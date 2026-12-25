@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="zh">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Toronto Walk · 建模地图</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #172f35;
+      background: #edede6;
+      font:
+        15px/1.55 system-ui,
+        sans-serif;
+    }
+    body {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      height: 100dvh;
+    }
+    aside {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      background: #fffef8;
+      box-shadow: 0 0 36px #1f36331c;
+      z-index: 1;
+    }
+    header {
+      padding: 24px 22px 16px;
+      border-bottom: 1px solid #deded7;
+    }
+    h1 {
+      font:
+        600 28px Georgia,
+        serif;
+      letter-spacing: -0.8px;
+      margin: 0 0 14px;
+    }
+    h1 small {
+      font: 500 16px system-ui;
+      color: #9c3a20;
+      letter-spacing: 0.08em;
+    }
+    input,
+    select,
+    button {
+      font: inherit;
+      color: inherit;
+      padding: 8px 10px;
+      border: 1px solid #cad0c6;
+      border-radius: 6px;
+      background: white;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    header input {
+      width: 100%;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #f7e8da;
+    }
+    header button {
+      float: right;
+    }
+    #count,
+    small {
+      color: #527172;
+      font-size: 13px;
+    }
+    #count {
+      padding-top: 9px;
+    }
+    nav {
+      overflow: auto;
+      flex: 1;
+    }
+    nav button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: none;
+      border-bottom: 1px solid #e8e8e0;
+      padding: 12px 22px;
+      background: none;
+      border-radius: 0;
+      overflow-wrap: anywhere;
+    }
+    nav b {
+      display: block;
+      font-size: 15px;
+      line-height: 1.35;
+      margin: 3px 0;
+    }
+    nav button.active {
+      background: #dcece6;
+      box-shadow: inset 4px 0 #167059;
+    }
+    main {
+      position: relative;
+      min-height: 0;
+      overflow: hidden;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    #controls {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      display: flex;
+      gap: 6px;
+    }
+    #hint {
+      position: absolute;
+      top: 21px;
+      left: 20px;
+      background: #fffef8df;
+      border-radius: 6px;
+      padding: 8px 12px;
+      pointer-events: none;
+      font-size: 13px;
+    }
+    article {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      background: #153538f5;
+      color: white;
+      padding: 18px 20px;
+      border-radius: 12px;
+      box-shadow: 0 5px 24px #15353830;
+      max-width: min(92%, 560px);
+      overflow-wrap: anywhere;
+    }
+    article small {
+      color: #b8dcd3;
+    }
+    h2 {
+      font-size: 19px;
+      line-height: 1.3;
+      margin: 5px 0;
+    }
+    a {
+      color: #ffcea8;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    article p {
+      margin: 6px 0;
+    }
+    code {
+      display: block;
+      user-select: all;
+      font-size: 13px;
+      padding: 8px 10px;
+      background: #051d20;
+      border-radius: 5px;
+      color: #d5f2e8;
+      margin: 10px 0 4px;
+    }
+    @media (max-width: 820px) {
+      body {
+        grid-template-columns: 100%;
+        grid-template-rows: 38% 62%;
+      }
+      header {
+        padding: 8px 14px;
+      }
+      h1 {
+        display: none;
+      }
+      #hint {
+        display: none;
+      }
+      article {
+        padding: 10px 14px;
+        bottom: 9px;
+        left: 9px;
+      }
+      h2 {
+        font-size: 16px;
+      }
+      #controls {
+        top: 9px;
+        right: 9px;
+      }
+      nav button {
+        padding: 6px 14px;
+      }
+    }
+  </style>
+  <aside>
+    <header>
+      <h1>Toronto Walk <small> / 建模地图</small></h1>
+      <select id="zone" aria-label="街区">
+        <option value="Campus">校园 · Willcocks · College</option>
+        <option value="Chinatown">唐人街 · Dundas</option>
+      </select>
+      <button id="clear">重置</button>
+      <input id="search" type="search" placeholder="名称、门牌、M 编号、A236 或 x,y" aria-label="查找模型" />
+      <div id="count"></div>
+    </header>
+    <nav></nav>
+  </aside>
+  <main>
+    <canvas></canvas>
+    <div id="hint">点选地点 · 拖动平移 · 滚轮缩放</div>
+    <div id="controls">
+      <button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button
+      ><button id="fit">全区</button>
+    </div>
+    <article></article>
+  </main>
+  <script id="atlas" type="application/json">
+    {}
+  </script>
+  <script>
+    const data = JSON.parse(document.querySelector('#atlas').textContent);
+    const $ = (s) => document.querySelector(s),
+      canvas = $('canvas'),
+      ctx = canvas.getContext('2d'),
+      zone = $('#zone'),
+      search = $('#search');
+    const groups = () => data.models.filter((g) => g.zone === zone.value);
+    const stops = () => data.stops[zone.value];
+    const limits = { Campus: [695, 103, 1520, 1300], Chinatown: [103, 0, 260, 130] };
+    let cx, cy, k, match, selection, pin, drag, origin;
+    function view() {
+      const [x, y, w, h] = limits[zone.value];
+      cx = x;
+      cy = y;
+      k = Math.min(canvas.clientWidth / w, canvas.clientHeight / h);
+    }
+    function coords(e) {
+      return [cx + (e.offsetX - canvas.clientWidth / 2) / k, cy - (e.offsetY - canvas.clientHeight / 2) / k];
+    }
+    const center = ({ bounds: [a, b, , c, d] }) => [(a + c) / 2, (b + d) / 2];
+    function shape(polys) {
+      const p = new Path2D();
+      for (const loop of polys) {
+        if (!loop.length) continue;
+        p.moveTo(...loop[0]);
+        for (let i = 1; i < loop.length; i++) p.lineTo(...loop[i]);
+        p.closePath();
+      }
+      return p;
+    }
+    const layers = data.outlines.map(shape),
+      footprints = Object.fromEntries(Object.entries(data.footprints).map(([z, r]) => [z, shape(r)]));
+    function draw() {
+      const ratio = Math.min(2, window.devicePixelRatio),
+        w = canvas.clientWidth,
+        h = canvas.clientHeight;
+      canvas.width = Math.round(w * ratio);
+      canvas.height = Math.round(h * ratio);
+      ctx.setTransform(k * ratio, 0, 0, -k * ratio, (w / 2 - k * cx) * ratio, (h / 2 + k * cy) * ratio);
+      if (zone.value === 'Campus')
+        layers.forEach((p, i) => {
+          ctx.fillStyle = ['#d0dfc8', '#c8c8be', '#fffef8', '#e0d0c2', '#b2cda6'][i];
+          ctx.fill(p, 'evenodd');
+        });
+      ctx.fillStyle = '#b3bcb890';
+      ctx.fill(footprints[zone.value], 'evenodd');
+      const box = (g, fill, stroke) => {
+        const [a, b, , c, d] = g.bounds;
+        if (a == null) return;
+        ctx.fillStyle = fill;
+        ctx.fillRect(a, b, c - a, d - b);
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 1.5 / k;
+        ctx.strokeRect(a, b, c - a, d - b);
+      };
+      for (const g of groups()) {
+        const [a, b, , c, d] = g.bounds;
+        if (a != null && Math.hypot(c - a, d - b) < (zone.value === 'Campus' ? 110 : 36))
+          box(g, '#2a77651a', '#42756866');
+      }
+      for (const g of match) {
+        if (g.bounds[0] == null) continue;
+        ctx.beginPath();
+        ctx.arc(...center(g), 3.4 / k, 0, Math.PI * 2);
+        ctx.fillStyle = '#176357';
+        ctx.fill();
+      }
+      if (selection && selection.bounds[0] != null) {
+        box(selection, '#dd562624', '#b93c18');
+        ctx.beginPath();
+        ctx.arc(...center(selection), 6 / k, 0, Math.PI * 2);
+        ctx.fillStyle = '#c3451c';
+        ctx.fill();
+      }
+      if (pin) {
+        ctx.beginPath();
+        ctx.arc(...pin, 10 / k, 0, Math.PI * 2);
+        ctx.strokeStyle = '#13383c';
+        ctx.lineWidth = 2 / k;
+        ctx.stroke();
+      }
+    }
+    function add(to, tag, text, href) {
+      const a = document.createElement(tag);
+      a.textContent = text;
+      if (href) {
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener';
+      }
+      to.append(a);
+      return a;
+    }
+    function select(g, pan = true) {
+      selection = g;
+      const el = $('article');
+      el.replaceChildren();
+      for (const b of $('nav').children) b.classList.toggle('active', b.dataset.id === g?.id);
+      if (!g) {
+        add(el, 'h2', '未找到对应分组');
+        add(el, 'small', '检查街区、拼写或尝试在地图上点选。');
+        draw();
+        return;
+      }
+      const [x, y] = center(g),
+        isStatic = g.bounds[0] != null;
+      if (pan && isStatic) {
+        cx = x;
+        cy = y - (canvas.clientHeight * 0.11) / k;
+      }
+      add(
+        el,
+        'small',
+        g.id +
+          ' · ' +
+          g.triangles.toLocaleString() +
+          ' 三角面' +
+          (isStatic ? ' · 中心 ' + x.toFixed(2) + ', ' + y.toFixed(2) + ' m' : ' · 动态对象'),
+      );
+      add(el, 'h2', g.title || g.name);
+      for (const f of [g.parcel, g.detail, g.file].filter(Boolean)) {
+        const p = add(el, 'p', '');
+        add(p, 'a', f + (f === g.file ? '  L' + g.line : ''), '../' + f + (f === g.file ? '#L' + g.line : ''));
+      }
+      if (isStatic) add(el, 'code', 'node tools/preview.js ' + g.id);
+      if (g.stop) {
+        const title = stops()[g.stop - 1][2];
+        add(el, 'a', '在游戏中打开附近机位 · ' + title, '../Toronto%20Walk.html?zone=' + g.zone + '&stop=' + g.stop);
+      }
+      draw();
+    }
+    function update(focus = true) {
+      const s = search.value.trim().toLowerCase(),
+        numbers = s.split(/[,，]/).map(Number);
+      const id = s.match(/^([ah])\d{3}$/);
+      if (id) zone.value = id[1] === 'a' ? 'Campus' : 'Chinatown';
+      pin = numbers.length === 2 && numbers.every(Number.isFinite) ? numbers : null;
+      const named = data.models.find((g) => g.title?.toLowerCase().includes(s));
+      if (s && named && !id) zone.value = named.zone;
+      const stop = stops().find((r, i) => 'm' + (i + 1) === s || (s && r[2].toLowerCase().includes(s)));
+      match = groups().filter((g) =>
+        [g.id, g.name, g.title, g.file, g.fn, g.parcel, g.detail].join(' ').toLowerCase().includes(s),
+      );
+      if (!match.length && !pin && stop) pin = stop.slice(0, 2);
+      if (pin) {
+        function dist({ bounds: [a, b, , c, d] }) {
+          return (
+            Math.hypot(Math.max(a - pin[0], pin[0] - c, 0), Math.max(b - pin[1], pin[1] - d, 0)) +
+            Math.hypot(c - a, d - b) * 0.025
+          );
+        }
+        match = groups()
+          .filter((g) => g.bounds[0] != null)
+          .sort((a, b) => dist(a) - dist(b))
+          .slice(0, 20);
+        if (focus) {
+          [cx, cy] = pin;
+        }
+      }
+      $('#count').textContent = pin
+        ? '附近分组 · ' + pin.map((x) => x.toFixed(2)).join(', ') + ' m'
+        : match.length + ' 个生成分组 · ' + stops().length + ' 个街区机位';
+      const nav = $('nav');
+      nav.replaceChildren();
+      for (const g of match) {
+        const b = add(nav, 'button', '');
+        b.dataset.id = g.id;
+        add(b, 'small', g.id + '  /  ' + (g.parcel || g.detail || g.file).split('/').at(-1));
+        add(b, 'b', g.title || g.name);
+        b.onclick = () => select(g);
+      }
+      nav.scrollTop = 0;
+      select(
+        s ? match[0] : match.find((g) => g.id === (zone.value === 'Campus' ? 'A236' : 'H010')),
+        !!s && focus && !pin,
+      );
+    }
+    function reset() {
+      search.value = '';
+      view();
+      update();
+    }
+    zone.onchange = reset;
+    $('#clear').onclick = reset;
+    $('#fit').onclick = () => {
+      view();
+      draw();
+    };
+    search.oninput = () => update();
+    function zoom(f, p = [cx, cy]) {
+      const z = Math.min(42, Math.max(0.06, k * f));
+      cx = p[0] - ((p[0] - cx) * k) / z;
+      cy = p[1] - ((p[1] - cy) * k) / z;
+      k = z;
+      draw();
+    }
+    $('#plus').onclick = () => zoom(1.6);
+    $('#minus').onclick = () => zoom(1 / 1.6);
+    canvas.onwheel = (e) => {
+      e.preventDefault();
+      zoom(Math.exp(-e.deltaY * 0.002), coords(e));
+    };
+    canvas.onpointerdown = (e) => {
+      canvas.setPointerCapture(e.pointerId);
+      drag = [e.clientX, e.clientY, cx, cy];
+      origin = coords(e);
+    };
+    canvas.onpointermove = (e) => {
+      if (drag) {
+        cx = drag[2] - (e.clientX - drag[0]) / k;
+        cy = drag[3] + (e.clientY - drag[1]) / k;
+        draw();
+      }
+    };
+    canvas.onpointercancel = () => (drag = null);
+    canvas.onpointerup = (e) => {
+      if (drag && Math.hypot(e.clientX - drag[0], e.clientY - drag[1]) < 4) {
+        search.value = origin.map((x) => x.toFixed(2)).join(',');
+        update(false);
+      }
+      drag = null;
+    };
+    window.onresize = draw;
+    reset();
+  </script>
+</html>

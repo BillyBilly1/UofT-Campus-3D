@@ -1,0 +1,7 @@
+# Campus walk and massing data
+
+The supplied local extracts are the review inputs. Keep the Toronto massing source separate from the OSM pedestrian inventory. The projected grid has its origin at longitude −79.4031284576122, latitude 43.6609264355332. The transformation and local OSM reader are in collect.js. The reader accepts a local XML extract and projected municipal footprint rows. It exports a review subset, including a margin around the walks, without downloading anything.
+
+In the development source, assets/Campus/survey contains the edited planar rings, height bands, openings, wall spans, signs, furnishings, path clearances, junctions and map outlines. The geo.js program triangulates polygon boundaries, builds the walkable surface in 1/6 m sample rows, connects the 0.5 m route grid, applies junction exceptions and writes map rings. District modules generate façade geometry, entrances, stairs, verges and vegetation. The navigation solver also checks the actual building and tree obstacles. Changes to a surveyed entrance may require changes to nearby height bands, clearance rows and the corresponding map outline.
+
+The review data includes corrections from site measurements and manually connected paths. It does not represent public access rights or current physical conditions. Use the generated paths for virtual exploration only. The scripts here illustrate data processing. Run them as part of the companion source distribution with all modules and local dependencies.

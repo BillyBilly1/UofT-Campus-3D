@@ -1,0 +1,36 @@
+WILLCOCKS STREET  /  Toronto, Ontario
+
+Contains information licensed under the Open Government Licence – Toronto.
+https://open.toronto.ca/open-data-licence/
+
+City of Toronto Open Data
+   3D Massing
+   https://open.toronto.ca/dataset/3d-massing/
+   Toronto Centreline
+   https://open.toronto.ca/dataset/toronto-centreline-tcl/
+   Street Tree Data
+   https://open.toronto.ca/dataset/street-tree-data/
+   Address Points
+   https://open.toronto.ca/dataset/address-points-municipal-toronto-one-address-repository/
+   Street Furniture – Transit Shelter
+   https://open.toronto.ca/dataset/street-furniture-transit-shelter/
+   TTC routes and schedules
+   https://open.toronto.ca/dataset/ttc-routes-and-schedules/
+
+Street centreline segments 14021768, 14021770, 14021769, 8106356 and 1143564
+define the local horizontal frame. Heights and footprints were converted
+to metres and clipped. The Spadina Crescent alignment is an approximation
+based on the street centreline and TTC 510 shapes 1132267 and 1132271.
+TTC 510 southbound stop
+https://www.ttc.ca/routes-and-schedules/510/0/15076
+
+The streets, buildings and vehicles are an artistic reconstruction.
+Visible facades, signs and vegetation are individually fitted. Interiors,
+inaccessible rear elevations, operating times and traffic are illustrative.
+No endorsement by the City, the TTC or the University is implied.
+
+Poly Haven material scans and sky references, adapted under CC0
+https://polyhaven.com/license
+Names and dimensions are in pbr/layers.tsv.
+Character and automobile asset credits are in Cast-Credits.txt.
+Microsoft Rocketbox licence text is in Rocketbox-LICENSE.txt.
