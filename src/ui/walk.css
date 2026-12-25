@@ -1,0 +1,80 @@
+@font-face {font-family:"Toronto Walk UI";src:url("TorontoWalkUI.woff2") format("woff2");font-weight:100 900;font-display:swap}
+* {box-sizing:border-box}
+:root {color-scheme:light;--paper:#f9f7f0;--ink:#182c31;--rust:#b74025;--line:#dbddd4}
+body {margin:0;overflow:hidden;font:15px/1.5 "Toronto Walk UI",sans-serif;background:#192e33;color:white}
+[hidden] {display:none!important}
+button,input {font:inherit;color:inherit;border:0}
+button {display:inline-flex;align-items:center;justify-content:center;cursor:pointer;background:#e8eae3;border-radius:8px;padding:8px 14px;white-space:nowrap}
+button:hover {background:#dbdfd5}
+button:disabled {opacity:.48;cursor:default}
+input {background:white;padding:10px 12px;border:1px solid var(--line);border-radius:8px;min-width:0}
+button:focus-visible,input:focus {outline:2px solid #d16039;outline-offset:2px}
+svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#street,#loading,#hud {position:fixed;inset:0;width:100%;height:100%;outline:none}
+#street {cursor:grab;touch-action:none}
+#hud {pointer-events:none;user-select:none;padding:clamp(14px,2vw,26px);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+nav,#toast,#place {background:rgba(14,28,32,.71);backdrop-filter:blur(10px);border-radius:10px}
+nav {align-self:flex-end;display:flex;pointer-events:auto;padding:2px}
+nav button {background:transparent;width:38px;height:38px;padding:0;font-size:20px;font-weight:550}
+nav button:hover {background:#ffffff26}
+#place {margin:0;max-width:100%;padding:8px 14px;font-size:clamp(14px,1.16vw,18px);font-weight:550;line-height:1.45;text-wrap:balance}
+#toast {position:fixed;top:12%;left:50%;transform:translateX(-50%);padding:9px 17px;pointer-events:none}
+dialog {border:0;border-radius:16px;color:var(--ink);background:var(--paper);padding:20px 22px;box-shadow:0 18px 95px #121e2266;width:min(640px,95vw);max-height:94dvh}
+dialog::backdrop {background:#0b1d215e;backdrop-filter:blur(5px)}
+h2 {font-size:21px;line-height:1.25;letter-spacing:-.02em;margin:0}
+.heading {display:flex;align-items:center;gap:8px;padding-bottom:14px}
+.heading h2 {margin-right:auto}
+.heading button {border-radius:50%;width:32px;height:32px;flex-shrink:0;padding:0;font-size:20px;line-height:1}
+.tabs {display:flex;gap:6px}
+.tabs button {flex:1;white-space:normal}
+button.active,button.accent {color:#fff;background:var(--ink)}
+button.accent {background:var(--rust)}
+button.accent:enabled:hover {background:#9c341d}
+#filter {display:block;margin:14px 0 8px;width:100%}
+#stops {overflow:auto;max-height:min(56dvh,540px);overscroll-behavior:contain}
+#stops button {display:flex;gap:10px;width:100%;border-radius:0;justify-content:start;text-align:left;white-space:normal;padding:11px 6px;background:none;border-bottom:1px solid var(--line)}
+#stops button:hover {background:#eeeae0}
+#stops button:focus-visible {outline-offset:-2px}
+#stops b {color:var(--rust);font-size:13px;font-weight:400;font-variant-numeric:tabular-nums;flex:0 0 43px}
+#panel.wide {width:min(1160px,96vw)}
+.planFrame {position:relative;isolation:isolate}
+#plan {display:block;cursor:crosshair;width:100%;height:max(172px,calc(90dvh - 144px));border-radius:8px;touch-action:none;outline:none}
+.mapZoom {position:absolute;inset:16px auto auto 16px;display:grid;gap:1px;border-radius:11px;overflow:hidden;box-shadow:0 2px 12px #1b302d36;background:#d4d6cc}
+.mapZoom button {background:#fffefb;width:38px;height:38px;padding:0;border-radius:0;font-size:19px;color:#244449}
+.mapZoom button:hover {background:#f5f1e7}
+.mapZoom button:focus-visible {outline-offset:-3px}
+#mapActions {display:flex;gap:10px;align-items:center;margin-top:12px}
+#goal {width:min(234px,26vw);padding:8px 10px}
+#length {flex:1;font-size:14px;line-height:1.38;overflow-wrap:anywhere}
+.settings {display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.settings button {flex:auto;padding:7px 10px}
+dl {display:grid;grid-template-columns:auto 1fr;font-size:14px;line-height:1.4;gap:9px 18px;margin:0 0 14px;padding:14px 0;border-block:1px solid var(--line)}
+dt {font-weight:600;color:#324f53}
+dd {margin:0}
+small {display:block;margin-top:14px;font-size:11px;color:#667376}
+a {color:inherit}
+#loading {display:grid;place-items:center;background:#172e35;color:#f4f1e6}
+#loading>div {width:min(84vw,460px)}
+#loading h2 {font-size:clamp(22px,2vw,30px);margin-bottom:20px;text-wrap:balance}
+progress {appearance:none;border:0;height:4px;width:100%;display:block;accent-color:coral;background:#42616a;border-radius:2px;overflow:hidden}
+progress::-webkit-progress-bar {background:#42616a}
+progress::-webkit-progress-value {background:#fd835c;transition:width .2s}
+#status {font-size:14px;margin:14px 0;color:#d1dbdc;overflow-wrap:anywhere}
+#loading button {color:var(--ink)}
+@media(max-width:760px){
+  dialog {padding:14px;font-size:14px}
+  .heading {padding-bottom:10px}
+  .heading h2 {font-size:17px}
+  button {padding:7px 9px}
+  #mapActions {gap:6px;flex-wrap:wrap;margin-top:8px;font-size:13px}
+  #length {order:-1;flex:0 0 100%;min-height:2.8em;font-size:12px}
+  #goal {flex:1;width:0;padding:7px}
+  #plan {height:max(128px,calc(92dvh - 168px))}
+  dl {grid-template-columns:minmax(0,28%) 1fr;font-size:13px;gap:10px}
+  .tabs button {padding:7px 4px;font-size:13px}
+}
+@media(max-height:520px){
+  dialog {padding-block:10px}
+  #plan {height:max(114px,calc(94dvh - 156px))}
+  #stops {max-height:calc(90dvh - 175px)}
+}

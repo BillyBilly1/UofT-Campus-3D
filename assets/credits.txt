@@ -1,0 +1,57 @@
+Toronto Walk · College + Willcocks + Dundas
+Contains information licensed under the Open Government Licence – Toronto.
+https://open.toronto.ca/open-data-licence/
+Toronto Centreline, 3D Massing and municipal address points
+https://open.toronto.ca/dataset/toronto-centreline-tcl/
+https://open.toronto.ca/dataset/3d-massing/
+https://open.toronto.ca/dataset/address-points-municipal-toronto-one-address-repository/
+University of Toronto architectural references
+https://www.daniels.utoronto.ca/news/wed-aug-30-2017-12am/new-daniels-building-one-spadina-crescent
+https://orientation.engsci.utoronto.ca/bahen-centre/
+https://governingcouncil.utoronto.ca/system/files/agenda-items/20220413-PB-3iP.pdf
+https://www.superkul.ca/projects/university-of-toronto-student-commons/
+https://blogs.studentlife.utoronto.ca/innovationhub/contactus/
+No street-view or university photographs are bundled. Outlines are survey-based.
+Entrances, shop lettering, landscaping, furnishings and conditions are interpretive.
+Legacy asset notices are included with each district.
+Campus plan, address and facade references used for 6.1
+https://www.mie.utoronto.ca/wp-content/uploads/2019/11/3D_Map20190723.pdf
+https://orientation.engsci.utoronto.ca/eng-buildings/
+https://exhibits.library.utoronto.ca/exhibits/show/engineering-buildings/wallberg-memorial-building
+https://updc.utoronto.ca/project/lassonde-mining-building/
+https://news.engineering.utoronto.ca/myhal-centre-in-the-words-of-the-architects/
+https://www.montgomerysisam.com/project/university-of-toronto-myhal-centre-for-engineering-innovation-and-entrepreneurship/
+https://vporep.utoronto.ca/u-t-buys-land-camh-operates/
+https://thevarsity.ca/2017/08/13/camh-renews-property-lease/
+https://thevarsity.ca/2017/09/18/understanding-opirg/
+https://www.classfind.com/toronto/room/AP120
+https://www.eqbuilding.com/484-spadina/
+https://locations.cibc.com/on/toronto/00402
+https://tpl.ca/locations/LS/
+Pedestrian paths and campus grounds © OpenStreetMap contributors.
+https://www.openstreetmap.org/copyright
+Walk inventory derived from the OpenStreetMap database, available under ODbL 1.0.
+https://opendatacommons.org/licenses/odbl/1-0/
+The separate local vector subset and processing scripts accompany the source.
+Toronto Walk 6.2 • Campus paths, architectural and landscape references
+https://www.uc.utoronto.ca/uc-architecture
+https://www.utoronto.ca/news/convocation-hall-close-u-t-carpenters-share-iconic-building-s-quirks
+https://stmikes.utoronto.ca/news/delving-into-st-basils-rich-architectural-history
+https://www.trinity.utoronto.ca/about-trinity-college/history/hoskin-at-100/
+https://www.vic.utoronto.ca/future-students/visit-our-campus/
+https://www.utoronto.ca/news/u-t-celebrates-official-opening-robarts-common
+https://www.pharmacy.utoronto.ca/about-leslie-dan-faculty-pharmacy
+Some passageways and courtyard connections are simulated. Virtual routes are
+not instructions for physical access. Sidewalk grades and steps are simplified.
+
+Interface, menus and maps · Toronto Walk UI
+This variable WOFF2 font is a renamed subset of Noto Sans SC.
+Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
+The subset is distributed under the SIL Open Font License 1.1.
+The full license accompanies these credits in NotoSansSC-OFL.txt.
+https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosanssc
+
+Campus and Chinatown · 3D lettering
+Arimo, Archivo, Archivo Black, Tinos, Gelasio, Damion and Noto Sans CJK
+were used to model inscriptions, transit signs and shopfront lettering.
+See Lettering-OFL.txt for attribution, sources and the SIL Open Font License 1.1.

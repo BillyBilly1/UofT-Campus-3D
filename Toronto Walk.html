@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多伦多步行 · Toronto Walk</title>
+<link rel="stylesheet" href="data/walk.css?v=902">
+</head>
+<body>
+<canvas id="street" aria-label="多伦多街景 · Toronto street view" tabindex="0"></canvas>
+<div id="hud" hidden>
+  <nav aria-label="漫游 · Explore">
+    <button id="places" aria-label="地点 · Places" title="地点 · Places">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+    </button>
+    <button id="map" aria-label="地图 · Map" title="地图 · Map">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3ZM9 3v15m6-12v15"/></svg>
+    </button>
+    <button id="help" aria-label="帮助 · Help" title="帮助 · Help">?</button>
+  </nav>
+  <h1 id="place"></h1>
+</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="panel" aria-labelledby="heading">
+  <div class="heading">
+    <h2 id="heading"></h2>
+    <button id="panelHelp" aria-label="帮助 · Help" title="帮助 · Help">?</button>
+    <button class="close" aria-label="关闭 · Close">×</button>
+  </div>
+  <section id="picker" hidden>
+    <div class="tabs">
+      <button data-zone="Campus">多伦多大学 · U of T</button><button data-zone="Chinatown">唐人街 · Chinatown</button>
+    </div>
+    <input id="filter" placeholder="搜索地点 · Search places" type="search" autocomplete="off" aria-label="搜索地点 · Search places">
+    <div id="stops"></div>
+  </section>
+  <section id="atlas" hidden>
+    <div class="planFrame">
+      <canvas id="plan" aria-label="步行地图 · Walking map" tabindex="0"></canvas>
+      <div class="mapZoom" role="group" aria-label="地图视图 · Map view">
+        <button id="mapIn" aria-label="放大 · Zoom in" title="放大 · Zoom in">＋</button>
+        <button id="mapOut" aria-label="缩小 · Zoom out" title="缩小 · Zoom out">－</button>
+        <button id="locate" aria-label="我的位置 · My location" title="我的位置 · My location"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7"/><circle cx="11" cy="11" r="2.4" fill="currentColor"/><path d="M11 0v4m0 14v4M0 11h4m14 0h4"/></svg></button>
+      </div>
+    </div>
+    <div id="mapActions">
+      <input id="goal" type="search" autocomplete="off" list="destinations" placeholder="目的地 · Destination" aria-label="目的地 · Destination">
+      <datalist id="destinations"></datalist>
+      <span id="length" role="status"></span>
+      <button id="resetMap">全图 · Fit</button>
+      <button id="go" class="accent" disabled>步行 · Walk</button>
+    </div>
+  </section>
+  <section id="options" hidden>
+    <dl>
+      <dt>F</dt><dd>查阅地点，按中英文名或编号搜索 · Browse places by name or M number</dd>
+      <dt>M</dt><dd>打开地图 · Open map</dd>
+      <dt>单击 · Click</dt><dd>选点预览路线，点“步行”或按回车出发 · Preview a route, then choose Walk or press Enter</dd>
+      <dt>双击 · Double-click</dt><dd>传送到地图上的地点或就近可走处 · Teleport to a place or the nearest walkable point</dd>
+      <dt>滚轮 · Scroll</dt><dd>缩放地图，拖动平移 · Zoom the map and drag to pan</dd>
+      <dt>W A S D · Shift</dt><dd>移动或接管导航，按住 Shift 快走 · Walk or take over navigation. Hold Shift to walk faster</dd>
+      <dt>鼠标 · Mouse</dt><dd>点击街景环视，Esc 释放，也可用方向键 · Click to look around, Esc to release, or use arrow keys</dd>
+      <dt>Tab · 1–9, 0</dt><dd>切换街区，数字键直达本区前十处 · Switch districts or use digits for the first ten places</dd>
+      <dt>[ ] &#92;</dt><dd>登打士、威尔科克斯、学院街 · Dundas, Willcocks, College</dd>
+      <dt>G · B · V</dt><dd>沿街导览、后校园导览、看街车 · Street tour, Back Campus tour, streetcar</dd>
+      <dt>T · L</dt><dd>切换日夜、斜阳 · Toggle day/night or sunset</dd>
+      <dt>C · Z</dt><dd>低机位、放大 · Low view, zoom</dd>
+      <dt>P · Ctrl / ⌘ S</dt><dd>暂停或继续、保存照片 · Pause or resume, save photo</dd>
+      <dt>Q · H</dt><dd>画质、反射 · Quality, reflections</dd>
+      <dt>R · I</dt><dd>返回首站、隐藏或显示界面 · First place, toggle interface</dd>
+      <dt>? · Esc</dt><dd>帮助、关闭 · Help, close</dd>
+    </dl>
+    <div class="settings">
+      <button id="light"></button><button id="quality"></button><button id="mirror"></button>
+      <button id="fullscreen">全屏 · Full screen</button>
+      <button id="switch">切换街区 · Switch district</button>
+      <button id="tour">沿街导览 · Tour</button><button id="tram">街车 · Streetcar</button><button id="photo">保存照片 · Save photo</button>
+    </div>
+    <small><span id="backend"></span> · © OpenStreetMap contributors · City of Toronto · <a target="_blank" href="data/notices/credits.txt">数据来源 · Credits</a></small>
+  </section>
+</dialog>
+<div id="loading">
+  <div>
+    <h2 id="destination">多伦多大学 · University of Toronto</h2>
+    <progress id="progress" max="1" value="0" aria-label="载入进度 · Loading progress"></progress>
+    <div id="status" role="status">正在载入 · Loading…</div>
+    <button id="retry" hidden>重新加载 · Reload</button>
+    <button id="compat" hidden>使用 WebGL 2 · Use WebGL 2</button>
+  </div>
+</div>
+<script src="data/catalogue.js?v=901"></script>
+<script src="data/walk.js?v=902"></script>
+</body>
+</html>
