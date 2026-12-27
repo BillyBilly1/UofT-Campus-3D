@@ -46,7 +46,9 @@ export function membrane(f, a, b, z, h, d, tone, rng) {
         right = (i + 1) / 15,
         low = j / 13,
         high = (j + 1) / 13;
-      quad(at(left, low), at(right, low), at(right, high), at(left, high), new M(tone, 0.041));
+      const a=at(left,low),b=at(right,low),c=at(right,high),q=at(left,high);
+      if(f.s<0)quad(b,a,q,c,new M(tone,0.041));
+      else quad(a,b,c,q,new M(tone,0.041));
     }
   }
   for (let x of [a, b]) {
@@ -120,7 +122,7 @@ export function glass(f, left, right, n, open) {
           h + 0.121,
           top - 0.126,
           -0.042,
-          rng.pick([0xb83e32, 0xbd422f, 0xc04832, 0xd35037, 0xd14f30]),
+          rng.pick([0xee4d32, 0xda4133, 0xe85535, 0xff633a, 0xed5831]),
           rng,
         );
         if ((k + 2 * i) % 4 == 1) {
@@ -235,7 +237,7 @@ export function oldWing() {
   _B(336.301,-41.925,.141,404.011,-30.792,27.793,stone);
   _B(336.301,-43.322,27.443,404.036,-41.884,27.793,stone);
   _B(403.917,-43.49,.141,404.039,-41.852,27.694,stone);
-  for (let j = 0; j < 6; j++) {
+  for (let j = 0; j < 5; j++) {
     let z = 4.154 + j * 3.753;
     f.part(336.241, 404.039, -0.063, 7.271, z - 0.234, z + 0.12, new M(0xb99f83));
     f.part(336.244, 404.027, -0.126, 0.342, z - 0.023, z + 0.149, new M(0xd7c49d, 0.132));
@@ -262,6 +264,15 @@ export function oldWing() {
         );
       }
     }
+  }
+  // Six storeys including the street level. The dark slots below
+  // the mechanical roof are vents, not a sixth row of office windows.
+  f.part(336.264,404.133,0.012,5.534,22.732,26.662,tile('buff',2.459,0xa37553));
+  for(let j=0;j<29;j++){
+    const a=336.274+w*j;
+    f.part(a+0.121,a+0.302,-0.035,0.062,22.728,26.649,stone);
+    f.part(a+0.511,a+2.142,-0.061,0.052,24.892,25.602,new M(0x373334,0.31));
+    for(let i=0;i<5;i++)f.part(a+0.486,a+2.163,-0.084,0.026,24.943+i*0.13,24.987+i*0.13,new M(0x786d5f,0.37));
   }
   f.part(336.264, 404.114, -0.154, 14.916, 26.562, 27.259, tile('grit', 2.39, 0xb9a485));
   f.part(336.169, 404.076, -0.244, 9.185, 27.25, 27.503, new M(0xb4b1a9, 0.29));
@@ -302,7 +313,7 @@ export function oldWing() {
   }
   place(new V(332.54, -25.449, 0), Y.scale(-1), () => {
     let t = new Wall(0, 1);
-    for (let j = 0; j < 6; j++) {
+    for (let j = 0; j < 5; j++) {
       let z = 4.173 + 3.75 * j;
       t.part(0, 17.98, -0.044, 0.574, z - 0.082, z + 1.056, new M(0xb6926b));
       t.part(0, 17.98, -0.061, 0.428, z + 3.479, z + 3.748, new M(0xb89d77));
@@ -318,7 +329,7 @@ export function oldWing() {
   for (let i = 0; i < 33; i++) {
     _B(336.147 + i * 2.897, -31.567, 27.683, 336.451 + i * 2.897, -31.403, 31.183, new M(0x96908a));
   }
-  for (let x of [341.24, 359.873, 383.907, 405.071]) {
+  for (let x of [341.24, 383.907]) {
     _B(x, -38.814, 30.981, x + 5.153, -36.712, 31.98, new M(0x918b83));
     pole(x + 0.371, -37.231, 31.91, 33.171, 0.192, new M(0x878582, 0.418), 10);
   }
@@ -547,7 +558,7 @@ export function works() {
     let f = new Wall(0, -1);
     fence(f, 0, 1.636, 2.91, true);
     gate(f, 1.636, 9.104, 2.869, 'GATE A');
-    fence(f, 9.104, 62.42, 2.946, true);
+    fence(f, 9.104, 32.41, 2.946, true);
     for (let x of [1.289, 9.427, 10.483, 11.662]) {
       f.part(x - 0.174, x + 0.17, -0.084, -0.033, 1.422, 2.033, new M(0xe3e1dc));
       f.text('NO ACCESS', x, -0.094, 1.87, 0.266, 0.053, 0.004, new M(red));
@@ -555,7 +566,11 @@ export function works() {
       f.text('ONLY', x, -0.11, 1.567, 0.164, 0.047, 0.005, new M(0x333334));
     }
   });
-  block(450.562, -66.485, 450.866, -4.52);
+  block(450.562, -37.045, 450.866, -4.52);
+  // Close the construction site against the new wing, leaving the
+  // recessed older vestibule and its approach outside the hoarding.
+  fence(new Wall(-37.042,1),439.029,450.751,2.916,true);
+  block(439.067,-37.148,450.747,-36.856);
   slabs(450.798, 454.819, -37.227, -10.995, 0.142, 1.931, 2.262, 0xcfc0b5);
   scaffold();
 }

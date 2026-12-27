@@ -1,4 +1,12 @@
-Toronto Walk · College + Willcocks + Dundas
+Toronto Walk
+Copyright (c) 2026 BillyBilly1
+The original software and documentation are distributed under the MIT License.
+See Toronto-Walk-LICENSE.txt in this folder for the full text.
+Third-party code, fonts, models and geographic data retain their own licenses.
+See the accompanying notices and the source repository for details.
+https://github.com/BillyBilly1/UofT-Campus-3D
+
+College + Willcocks + Dundas
 Contains information licensed under the Open Government Licence – Toronto.
 https://open.toronto.ca/open-data-licence/
 Toronto Centreline, 3D Massing and municipal address points

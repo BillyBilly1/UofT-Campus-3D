@@ -1,3 +1,13 @@
+import { axisAt } from '../src/simulation/campus/bloor-road.js';
+import { westOffset } from '../src/simulation/campus/grid.js';
+import { trinityLevel } from '../src/simulation/campus/trinity.js';
+import { civicLevel } from '../src/simulation/campus/civic-stairs.js';
+import { parkWestLevel } from '../src/simulation/campus/park-west.js';
+import { collegeWestLevel } from '../src/simulation/campus/west.js';
+import { robartsLevel } from '../src/simulation/campus/robarts.js';
+import { prattLevel, annesleyLevel, masonLevel, oldVicLevel, vicLandingLevel } from '../src/simulation/campus/park-steps.js';
+import { walkLevel } from '../src/simulation/campus/philosophers.js';
+import { circleLevel } from '../src/simulation/campus/circle.js';
 import { bloorSteps } from '../src/simulation/campus/bloor.js';
 import { legislativeSteps } from '../src/simulation/campus/legislature.js';
 import { courtLevel } from '../src/simulation/campus/court-grade.js';
@@ -81,14 +91,14 @@ function floors(mesh) {
       const q = j / R - 460;
       const edge = x + (m - x) * ((q - y) / (n - y));
       const other = q < v || v === n ? x + (u - x) * ((q - y) / (v - y)) : u + (m - u) * ((q - v) / (n - v));
-      const l = Math.max(1, Math.ceil((Math.min(edge, other) + 40) * R - 1e-6));
-      const r = Math.min(W - 2, Math.floor((Math.max(edge, other) + 40) * R + 1e-6));
+      const l = Math.max(1, Math.ceil((Math.min(edge, other) + westOffset) * R - 1e-6));
+      const r = Math.min(W - 2, Math.floor((Math.max(edge, other) + westOffset) * R + 1e-6));
       let a = Math.round((z + sy * (q - y)) * 200) + 76;
       const offset = j * W;
       for (let i = l; i <= r; i++) {
-        if (sx) a = Math.round((z + sy * (q - y) + sx * (i / R - 40 - x)) * 200) + 76;
+        if (sx) a = Math.round((z + sy * (q - y) + sx * (i / R - westOffset - x)) * 200) + 76;
         if (terrace) {
-          const zTop = 171 + Math.round((z + sy * (q - y) + sx * (i / R - 40 - x) - 0.72) * 100);
+          const zTop = 171 + Math.round((z + sy * (q - y) + sx * (i / R - westOffset - x) - 0.72) * 100);
           floor[offset + i] = Math.max(floor[offset + i], zTop);
         } else if (a > floor[offset + i] && a < 140) floor[offset + i] = a;
       }
@@ -169,7 +179,8 @@ function slices(mesh, plot) {
         r = Math.max(x, u, m);
       const b = Math.min(y, v, n),
         t = Math.max(y, v, n);
-      if (l < 194 && r > 94 && b < -132 && t > -179) ceiling = 8.8;
+      if (l < 438 && r > 395 && b < 340 && t > 228) ceiling = 6.7;
+      else if (l < 194 && r > 94 && b < -132 && t > -179) ceiling = 8.8;
       else if (l < 809 && r > 767 && b < 566 && t > 284) ceiling = 5.4;
       else if (l < 858 && r > 812 && b < 80 && t > -65) ceiling = 6.5;
     }
@@ -199,8 +210,21 @@ function markOriginal(floor, paths) {
     const y = j / R - 460;
     for (let i = 1; i < W - 1; i++) {
       const index = i + k;
-      const x = i / R - 40;
-      if ((x > 927 && x < 952 && legislativeSteps(x, y) !== null) || (y > 525 && bloorSteps(x, y) !== null)) {
+      const x = i / R - westOffset;
+      if (x < -40 || x >= 1400 || y > 710 || (y > 614 && y < 644 && Math.abs(y - axisAt(x)) < 8)) continue;
+      if ((x > 711 && x < 720 && trinityLevel(x, y) !== null) ||
+          (civicLevel(x,y) !== null) ||
+          (x > 775 && x < 816 && y > 394 && y < 408 && walkLevel(x, y) !== null) ||
+          (vicLandingLevel(x, y) !== null) ||
+          (x > 1046 && x < 1081 && y > 366 && y < 392 && oldVicLevel(x, y) !== null) ||
+          parkWestLevel(x, y) !== null ||
+          (x > 1081 && x < 1092 && y > 326 && y < 332 && prattLevel(x, y) !== null) ||
+          (x > 985 && x < 991 && y > 501 && y < 505 && annesleyLevel(x, y) !== null) ||
+          (x > 1072 && x < 1077 && y > 108 && y < 111 && masonLevel(x, y) !== null) ||
+          collegeWestLevel(x, y) !== null ||
+          robartsLevel(x, y) !== null ||
+          circleLevel(x, y) !== null ||
+          (x > 927 && x < 952 && legislativeSteps(x, y) !== null) || (y > 521 && bloorSteps(x, y) !== null)) {
         floor[index] = authored;
         continue;
       }
@@ -250,9 +274,9 @@ function wallField(mesh, floor) {
   // Limit the high-cost analytic queries to cells touched by actual geometry.
   const heights = new Map();
   slices(mesh, (x, y, u, v, z) => {
-    x = (x + 40) * R;
+    x = (x + westOffset) * R;
     y = (y + 460) * R;
-    u = (u + 40) * R;
+    u = (u + westOffset) * R;
     v = (v + 460) * R;
     const dx = u - x,
       dy = v - y,
@@ -270,13 +294,13 @@ function wallField(mesh, floor) {
           if (wall[p] || !floor[p]) continue;
           const t = length > 0 ? clamp(((k - x) * dx + (j - y) * dy) / length, 0, 1) : 0;
           if ((x + dx * t - k) ** 2 + (y + dy * t - j) ** 2 > radius * radius) continue;
-          const X = k / R - 40,
+          const X = k / R - westOffset,
             Y = j / R - 460;
           let g = (floor[p] - 76) * 0.005;
           if (floor[p] >= 171 && floor[p] <= 250) g = 0.72 + (floor[p] - 171) * 0.01;
           else if (
             floor[p] >= 251 ||
-            (X > 768 && X < 808 && Y > 285 && Y < 565) ||
+            (X > 762 && X < 808 && Y > 285 && Y < 565) ||
             (X > 532 && X < 536 && Y > -147 && Y < -141) ||
             (X > 818 && X < 857 && Y > -63 && Y < 80) ||
             (X > 120 && X < 570 && Y > -62 && Y < 211) ||
@@ -303,8 +327,8 @@ function wallField(mesh, floor) {
 // static vehicles, etc. Reject areas sealed by either geometry or a collider.
 function markBoxes(boxes, wall) {
   for (const { left: l, right: r, bottom: b, top: t } of boxes) {
-    const start = Math.max(0, Math.ceil((l + 40 - bodyRadius) * R));
-    const end = Math.min(W - 1, Math.floor((r + 40 + bodyRadius) * R));
+    const start = Math.max(0, Math.ceil((l + westOffset - bodyRadius) * R));
+    const end = Math.min(W - 1, Math.floor((r + westOffset + bodyRadius) * R));
     for (
       let j = Math.max(0, Math.ceil((b + 460 - bodyRadius) * R));
       j <= Math.min(H - 1, Math.floor((t + 460 + bodyRadius) * R));
@@ -312,7 +336,7 @@ function markBoxes(boxes, wall) {
     ) {
       const y = j / R - 460;
       for (let i = start; i <= end; i++) {
-        const x = i / R - 40;
+        const x = i / R - westOffset;
         if ((x - clamp(x, l, r)) ** 2 + (y - clamp(y, b, t)) ** 2 < bodyRadius ** 2) wall[j * W + i] = 1;
       }
     }
@@ -350,7 +374,7 @@ export function campusAccess(mesh, paths, stops) {
   const wall = wallField(mesh, floor);
   markBoxes(mesh.boxes, wall);
   for (const { pose: p } of stops)
-    connected(floor, wall, Math.round((p.y + 460) * R) * W + Math.round((p.x + 40) * R), W);
+    connected(floor, wall, Math.round((p.y + 460) * R) * W + Math.round((p.x + westOffset) * R), W);
   let available = 0;
   for (let k = 0; k < wall.length; k++) {
     if (wall[k] !== 2) floor[k] = 0;

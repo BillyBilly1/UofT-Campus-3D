@@ -1,3 +1,4 @@
+import { clearing } from '../landscape/queens/plan.js';
 import { M } from '../../../engine/geometry/context.js';
 import { Dice, emitter } from './design.js';
 import { V, duplicate } from '../../../engine/geometry/math.js';
@@ -225,6 +226,20 @@ export function furniture(g) {
     if (tag < 10 || tag > 19) {
       continue;
     }
+    // Mechanical Engineering has its own pair of lanterns with stone feet.
+    // Leave the next street lamp beyond the building sign in place.
+    if (tag === 10 && o.x > 655.5 && o.x < 656.9 && o.y > -311.5 && o.y < -310.5) continue;
+    // The single-head lanterns on the law lawn are rebuilt with their
+    // stone shoes and exact mapped positions in park-west/law-walk.
+    if(tag===16&&((Math.abs(o.x-829.31)<.03&&Math.abs(o.y-340.85)<.03)||
+      (Math.abs(o.x-829.58)<.03&&Math.abs(o.y-350.65)<.03)||
+      (Math.abs(o.x-836.61)<.03&&Math.abs(o.y-351.03)<.03)))continue;
+    // Cast-iron seats and lanterns follow the rebuilt plazas.
+    if (clearing(o.x, o.y, 1) && (tag === 10 || tag === 11 || tag >= 16)) continue;
+    // Replace the generic wood benches, hoop, bin and double lamps on
+    // this walk only. Keep the two lanterns on the law landing.
+    if (o.x > 775 && o.x < 808 && o.y > 276 && o.y < 610 &&
+        [11, 12, 13, 16].includes(tag) && !(tag === 16 && o.x > 800 && o.y < 350)) continue;
     // Discard only old path-edge litter over the replaced paving.
     if ((tag === 17 || tag === 18) && hockey(o.x, o.y)) continue;
     if (tag == 10) {

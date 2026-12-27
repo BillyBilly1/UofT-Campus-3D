@@ -1,5 +1,6 @@
+import { makeSkyData } from './horizon-data.js';
 import { silhouette, silhouetteMaterial, woodlands, woodMaterial } from './distance.js';
-import { releaseGeometry } from '../geometry/lifetime.js';
+import { buildings, forest } from './horizon-cells.js';
 // The distant city has its own depth range. It is drawn before the local
 // street and used for the very end of the fog transition. This retains
 // nearby depth precision (rails are millimetres above the track bed).
@@ -12,6 +13,7 @@ import {
   float,
   fog,
   fract,
+  fwidth,
   mix,
   normalize,
   positionWorld,
@@ -26,129 +28,13 @@ import {
 import survey from '../../../assets/skyline.json';
 import { patina } from '../materials/surfaces.js';
 
-// Source geometry, including ground reference, is stored as decimetres.
-// Keep the city mesh separate from the high-detail near-field model.
-export function makeSkyGeometry(zone) {
-  const { rows, tower, ground } = survey[zone];
-  const positions = [],
-    paint = [],
-    courses = [],
-    ids = [];
-  function quad(a, b, c, d, colour, kind = 0, length = 0, height = 0, unit = 1, storey = 1) {
-    const v = positions.length / 3;
-    positions.push(...a, ...b, ...c, ...d);
-    // Count bays along the wall itself to avoid stretching diagonals.
-    const bays = length < 1.72 ? 0 : Math.max(1, Math.round(length / unit));
-    const floors = Math.max(1, Math.round(height / storey));
-    const depth = ((d[2] - a[2]) * floors) / Math.max(1, height);
-    courses.push(0, depth, floors, bays, bays, depth, floors, bays, bays, 0, floors, bays, 0, 0, floors, bays);
-    for (let k = 0; k < 4; k++) paint.push(...colour, kind);
-    ids.push(v, v + 1, v + 2, v, v + 2, v + 3);
-  }
-  const paints = [
-    [0.132, 0.164, 0.208],
-    [0.228, 0.263, 0.283],
-    [0.196, 0.184, 0.174],
-    [0.19, 0.232, 0.24],
-    [0.145, 0.187, 0.223],
-    [0.26, 0.236, 0.194],
-  ];
-  for (const row of rows) {
-    const [id, h, s] = row;
-    const z = (h + s - ground) * 0.1;
-    if (z < 5) continue;
-    const base = Math.min(-18, z - h / 10 - 10);
-    const colour = paints[id % paints.length];
-    const tower = h > 420;
-    const bay = tower ? 1.82 + (id % 5) * 0.125 : 2.45 + (id % 6) * 0.242;
-    const storey = tower ? 3.15 + (id % 7) * 0.077 : 3.6 + (id % 6) * 0.229;
-    for (let i = 3, j = row.length - 2; i < row.length; j = i, i += 2) {
-      const x = row[j] / 10,
-        y = row[j + 1] / 10,
-        u = row[i] / 10,
-        v = row[i + 1] / 10;
-      const l = Math.hypot(u - x, v - y);
-      if (l < 0.06) continue;
-      const shade = 0.94 + (0.13 * (u - x)) / l - (0.22 * (v - y)) / l;
-      quad(
-        [x, y, base],
-        [u, v, base],
-        [u, v, z],
-        [x, y, z],
-        colour.map((c) => c * shade),
-        tower ? 1 : 0,
-        l,
-        h / 10,
-        bay,
-        storey,
-      );
-    }
-  }
-
-  // CN Tower. The City's massing stops at its upper pod. Preserve its
-  // survey centre and build the three leg fins, pod, shaft and mast here.
-  const [tx, ty, tz] = tower.map((v) => v / 10);
-  const pt = (a, r, z) => [tx + r * Math.cos(a), ty + r * Math.sin(a), tz - ground / 10 + z];
-  const band = (z0, r0, z1, r1, tint, segments = 18, kind = 2) => {
-    for (let j = 0; j < segments; j++) {
-      const a = (2 * Math.PI * j) / segments,
-        b = (2 * Math.PI * (j + 1)) / segments;
-      quad(
-        pt(a, r0, z0),
-        pt(b, r0, z0),
-        pt(b, r1, z1),
-        pt(a, r1, z1),
-        tint.map((c) => c * (0.69 + 0.24 * Math.cos(a - 2))),
-        kind,
-      );
-    }
-  };
-  const concrete = [0.274, 0.263, 0.252],
-    metal = [0.229, 0.225, 0.227],
-    glass = [0.092, 0.148, 0.176];
-  band(0, 11.4, 333, 6.8, concrete);
-  for (let i = 0; i < 3; i++) {
-    const a = ((i * 2) / 3 + 0.167) * Math.PI;
-    for (const s of [-1, 1]) {
-      quad(
-        pt(a + s * 0.62, 10, 0),
-        pt(a + s * 0.125, 32, 0),
-        pt(a + s * 0.19, 8.6, 332),
-        pt(a + s * 0.54, 6.6, 332),
-        concrete,
-        2,
-      );
-    }
-    quad(pt(a - 0.125, 32, 0), pt(a + 0.125, 32, 0), pt(a + 0.19, 8.6, 332), pt(a - 0.19, 8.6, 332), metal, 3);
-  }
-  band(329, 8.6, 339, 20.6, concrete);
-  band(339, 20.6, 342, 21.4, metal);
-  band(342, 21.4, 350, 22.8, glass, 24, 4);
-  band(350, 22.8, 352, 23.2, concrete);
-  band(352, 23.2, 357, 22.4, metal);
-  band(357, 22.4, 365, 14.6, concrete);
-  band(365, 14.6, 368, 6.65, metal);
-  band(365, 6.8, 441, 4.1, concrete, 18, 3);
-  band(441, 4.2, 446, 8.6, concrete);
-  band(446, 8.6, 451, 8.6, glass, 18, 4);
-  band(451, 8.6, 456, 3.8, metal);
-  for (let i = 0; i < 12; i++) {
-    const z = 456 + i * 8.11;
-    band(
-      z,
-      3.69 - 0.212 * i,
-      Math.min(553.33, z + 8.11),
-      3.69 - 0.212 * (i + 1),
-      i % 2 ? [0.44, 0.1, 0.072] : concrete,
-      10,
-      i === 11 ? 4 : 2,
-    );
-  }
+export function makeSkyGeometry(zone, data = makeSkyData(zone, survey)) {
+  const { positions, paint, courses, ids } = data;
   const geo = new T.BufferGeometry();
-  geo.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
-  geo.setAttribute('hue', new T.Float32BufferAttribute(paint, 4));
-  geo.setAttribute('bays', new T.Float32BufferAttribute(courses, 4));
-  geo.setIndex(ids);
+  geo.setAttribute('position', new T.BufferAttribute(positions, 3));
+  geo.setAttribute('hue', new T.BufferAttribute(paint, 4));
+  geo.setAttribute('bays', new T.BufferAttribute(courses, 4));
+  geo.setIndex(new T.BufferAttribute(ids, 1));
   geo.computeBoundingSphere();
   return geo;
 }
@@ -162,7 +48,7 @@ function skylineMaterial(view, range) {
   const landmark = step(1.6, colour.w);
   const margin = d.div(range);
   material.maskNode = margin.greaterThan(0.73);
-  const known = smoothstep(0.74, 0.976, margin);
+  const known = smoothstep(0.73, 0.872, margin);
   const facade = attribute('bays', 'vec4');
   const high = step(0.6, colour.w).mul(landmark.oneMinus());
   const y = fract(facade.y);
@@ -172,7 +58,10 @@ function skylineMaterial(view, range) {
   const height = smoothstep(0.127, 0.24, y).mul(smoothstep(0.694, 0.798, y).oneMinus());
   const width = mix(0.294, 0.418, high);
   const lite = smoothstep(width.sub(0.065), width.add(0.054), x).oneMinus();
-  const fade = smoothstep(586, 1340, d).oneMinus();
+  // Suppress window shimmer as individual storeys become sub-pixel.
+  const fade = smoothstep(586, 1340, d)
+    .oneMinus()
+    .mul(smoothstep(0.31, 1.05, fwidth(facade.xy).length()).oneMinus());
   const pane = lite.mul(height).mul(field).mul(edge).mul(fade);
   const facing = mix(0.72, 1.09, view.sunVector.z);
   const blocks = patina(facade.xy.floor().add(colour.rg.mul(129).floor()));
@@ -195,7 +84,7 @@ function skylineMaterial(view, range) {
   const backlight = dot(normalize(ray), view.sunVector).max(0).pow(12).mul(0.13).mul(view.night.oneMinus());
   const haze = view.horizon.mul(mix(0.815, 0.414, view.night)).add(view.sunColor.mul(backlight));
   const clear = float(1)
-    .div(d.mul(0.00162).add(1))
+    .div(d.mul(mix(0.00162, 0.00084, view.noon)).add(1))
     .mul(mix(0.91, 1.53, landmark))
     .add(landmark.mul(0.156));
   material.colorNode = mix(haze, mass, known.mul(clear)).add(lamps.mul(known).mul(view.night).mul(0.254));
@@ -222,9 +111,12 @@ export class Skyline {
     const background = texture(this.target.texture, screenUV).rgb;
     const dist = positionWorld.xy.sub(cameraPosition.xy).length();
     const fraction = dist.div(this.range);
-    const far = smoothstep(0.746, 1, fraction);
-    const haze = smoothstep(0.058, 0.96, fraction).mul(0.156);
-    const fogTint = mix(view.horizon, background, smoothstep(0.683, 0.93, fraction).mul(this.local));
+    // A block seen from 75 metres away should have the same air column
+    // on every quality setting. Only the geometry hand-off depends on LOD.
+    const far = smoothstep(0.793, 0.998, fraction);
+    const extinction = dist.mul(0.00032);
+    const haze = mix(smoothstep(0.058, 0.96, fraction).mul(0.156), extinction.div(extinction.add(1)), view.noon);
+    const fogTint = mix(view.horizon, background, smoothstep(0.73, 0.897, fraction).mul(this.local));
     view.scene.fogNode = fog(fogTint, mix(haze, 1, far));
     const backdrop = new T.MeshBasicNodeMaterial({ side: T.BackSide, depthWrite: false, fog: false });
     backdrop.colorNode = mix(view.horizon, background, this.local);
@@ -239,36 +131,30 @@ export class Skyline {
     this.range.value = view.range;
     this.dirty = true;
   }
+  stage(district) {
+    if (!district.background) {
+      const group = new T.Group();
+      group.matrixAutoUpdate = false;
+      const mesh = new T.Mesh(makeSkyGeometry(district.zone, district.outline?.city), this.landscape);
+      group.add(mesh);
+      const outline = district.outline ? new T.Mesh(silhouette(district.outline), this.nearby) : null;
+      if (outline) buildings(group, outline.geometry, this.nearby, district.outline?.blocks);
+      const trees = forest(group, woodlands(district), this.branches);
+      district.background = { group, mesh, outline, trees };
+    }
+  }
   draw(view, district) {
     const { cam, renderer } = view;
     const c = this.camera;
     if (this.zone !== district.zone) {
-      if (this.mesh) {
-        this.mesh.removeFromParent();
-        releaseGeometry(this.mesh.geometry);
-      }
-      this.mesh = new T.Mesh(makeSkyGeometry(district.zone), this.landscape);
-      this.scene.add(this.mesh);
-      if (this.outline) {
-        this.outline.removeFromParent();
-        releaseGeometry(this.outline.geometry);
-        this.outline = null;
-      }
-      if (district.outline) {
-        this.outline = new T.Mesh(silhouette(district.outline), this.nearby);
-        this.scene.add(this.outline);
-      }
-      if (this.grove) {
-        this.grove.removeFromParent();
-        releaseGeometry(this.grove.geometry);
-        this.grove = null;
-      }
-      const wood = woodlands(district);
-      if (wood) {
-        this.grove = new T.Mesh(wood, this.branches);
-        this.grove.frustumCulled = false;
-        this.scene.add(this.grove);
-      }
+      this.blocks?.removeFromParent();
+      this.stage(district);
+      const { group, mesh, outline, trees } = district.background;
+      this.scene.add(group);
+      this.blocks = group;
+      this.mesh = mesh;
+      this.outline = outline;
+      this.trees = trees;
       this.zone = district.zone;
       this.dirty = true;
     }
@@ -282,6 +168,10 @@ export class Skyline {
       c.zoom === cam.zoom
     )
       return;
+    for (const tree of this.trees) {
+      const { center, radius } = tree.geometry.boundingSphere;
+      tree.visible = (center.x - cam.position.x) ** 2 + (center.y - cam.position.y) ** 2 < (538 + radius) ** 2;
+    }
     c.position.copy(cam.position);
     c.quaternion.copy(cam.quaternion);
     c.zoom = cam.zoom;

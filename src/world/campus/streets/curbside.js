@@ -8,8 +8,7 @@ import { Z, X, Y } from '../../../simulation/campus/coordinates.js';
 import { chain, scuff } from './equipment.js';
 import { axis as _axis } from '../../../simulation/campus/plan.js';
 
-export function hydrant(x, y, direction = 0, campusRed = false) {
-  let z = wcGrade(x, y);
+export function hydrant(x, y, direction = 0, campusRed = false, z = wcGrade(x, y)) {
   let rng = new Dice((x * 991) >>> 0);
   place(new V(x, y, z), new V(Math.cos(direction), Math.sin(direction), 0), () => {
     let paint = new M(rng.tint(campusRed ? 0xab3127 : 0xe2b558, 0.079), 0.178),

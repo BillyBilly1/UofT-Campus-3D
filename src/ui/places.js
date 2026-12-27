@@ -1,7 +1,23 @@
+import { civicByName } from './yonge-civic.js';
+import {shopNames} from './yonge-search.js';
+import { yongeStops } from '../simulation/campus/yonge.js';
+import {frontageKeywords} from './axis-search.js';
+import { bloorFirst, bloorViews } from '../simulation/campus/bloor-views.js';
+import { axisStops } from '../simulation/campus/axis.js';
+import { queensFirst, queensViews } from '../simulation/campus/queens-views.js';
+import { robartsFirst, robartsViews, robartsStops } from '../simulation/campus/robarts-views.js';
+import { parkFirst, parkViews } from '../simulation/campus/park-east.js';
 import { hockey } from '../simulation/campus/site-levels.js';
 import { overlap, onDeck } from '../simulation/campus/bridge.js';
 import { aboveStand, stackedFlight, upperFloor } from '../simulation/campus/grandstand.js';
 import { lineDist } from '../simulation/campus/paths.js';
+import { language } from './language.js';
+
+// Keep both names in the search index. Only the active name goes to the
+// screen, including street titles supplied by the offline catalogue.
+export function placeName(title, locale = language) {
+  return title.split(' · ')[locale === 'zh' ? 0 : 1];
+}
 
 // Public place names, keyed by the existing M numbers. The longer camera
 // notes in simulation/*/locations.js are for the modelling and QA tools.
@@ -11,6 +27,17 @@ export const districts = {
 };
 
 const Campus = {
+  395: '梅西学院 · Massey College',
+  396: '蒙克学院庭院 · Munk School',
+  397: '威克利夫学院 · Wycliffe College',
+  398: '研究生院 · School of Graduate Studies',
+  402: '弗莱明楼 · Sandford Fleming Building',
+  401: '音乐学院爱德华约翰逊楼 · Edward Johnson Building',
+  400: '弗拉维尔楼 · Flavelle House',
+  399: '研究生院学生服务 · SGS Student Services',
+  ...Object.fromEntries(bloorViews.map(([, , , , zh, en], i) => [bloorFirst + i, zh + ' · ' + en])),
+  ...Object.fromEntries(queensViews.map(([, , , , , zh, en], i) => [queensFirst + i, zh + ' · ' + en])),
+  ...Object.fromEntries(robartsViews.map(([, , , , , zh, en], i) => [robartsFirst + i, zh + ' · ' + en])),
   1: '罗伯特街 · Robert Street',
   2: '哈博德村 · Harbord Village',
   3: '罗伯特街 · Robert Street',
@@ -88,7 +115,7 @@ const Campus = {
   75: '丹尼尔斯建筑学院 · Daniels Faculty',
   76: '丹尼尔斯庭院 · Daniels Courtyard',
   77: '丹尼尔斯新翼 · Daniels New Wing',
-  78: '加尔布雷思路 · Galbraith Road',
+  78: '查德威克旧宅 · E M Chadwick House',
   79: '迈哈尔中心 · Myhal Centre',
   80: '人类学系 · Anthropology',
   81: '班克罗夫特通道东口 · Bancroft Passage East Entrance',
@@ -187,6 +214,56 @@ const Campus = {
   174: '皇家音乐学院 · Royal Conservatory of Music',
   175: '巴塔鞋博物馆 · Bata Shoe Museum',
   176: '校队冰球馆 · Varsity Arena',
+  177: '格斯坦科学信息中心 · Gerstein Science Information Centre',
+  178: '格斯坦老馆与西塔 · Gerstein Old Library',
+  179: '格斯坦北阅览室 · Gerstein North Reading Room',
+  180: '格斯坦莫里森翼 · Gerstein Morrison Pavilion',
+  181: '诺克斯学院环路东门 · Knox College East Entrance',
+  182: '西姆科厅 · Simcoe Hall',
+  183: '普里查德校友楼 · Prichard Alumni House',
+  184: '诺克斯学院圣乔治街入口 · Knox College St George Entrance',
+  185: '加拿大文物馆 · Canadiana Gallery',
+  186: '麦克默里奇楼东门 · McMurrich East Entrance',
+  187: '医学科学楼北门 · Medical Sciences North Entrance',
+  188: '大礼堂南院 · Convocation Hall South Court',
+  189: '克罗夫特议事厅 · Croft Chapter House',
+  190: '莱德劳翼 · Laidlaw Wing',
+  191: '格斯坦老书库 · Gerstein Book Stacks',
+  192: '格斯坦西塔门廊 · Gerstein West Tower',
+  193: '格斯坦西侧草坪 · Gerstein West Lawn',
+  194: '文物馆与老书库连廊 · Canadiana Archway',
+  195: '医学科学楼东塔 · Medical Sciences East Tower',
+  196: '麦克劳德连廊 · Macleod Passage',
+  197: '麦克默里奇楼北翼 · McMurrich North Wing',
+  198: '大礼堂东半圆窗 · Convocation Hall East Window',
+  199: '士兵纪念塔钟面 · Soldiers’ Tower Clock',
+  200: '格斯坦老阅览室 · Gerstein Heritage Reading Room',
+  201: '格斯坦阅览室三连拱 · Gerstein Reading Room Arcade',
+  202: '大学学院西拱 · University College West Arch',
+  203: '莱德劳内院 · Laidlaw Quadrangle',
+  204: '学生会迎宾坡道 · UTSU Welcome Path Ramp',
+  205: '学生会迎宾步道东出口 · UTSU Welcome Path East Exit',
+  206: '格斯坦莫里森翼悬窗 · Gerstein Morrison North Window',
+  207: '哲学家小径露天剧场 · Philosopher’s Walk Amphitheatre',
+  208: '爱德华约翰逊楼步行桥 · Edward Johnson Footbridge',
+  209: '哲学家小径博物馆段 · Philosopher’s Walk by the ROM',
+  210: '女王公园地铁站 · Queen’s Park Station',
+  211: '博物馆站公园入口 · Museum Station Park Entrance',
+  212: '博物馆站西口 · Museum Station West',
+  213: '博物馆站东口 · Museum Station East',
+  214: '女王公园大道 · Queen’s Park at the ROM',
+  215: '布洛尔街与大道路 · Bloor and Avenue Road',
+  216: '多伦多柏悦酒店 · Park Hyatt Toronto',
+  217: '救赎主教堂 · Church of the Redeemer',
+  218: '路易威登与蒂芙尼 · Louis Vuitton and Tiffany',
+  219: '古驰与约克维尔商街 · Gucci on Bloor',
+  220: '柱廊商场 · The Colonnade',
+  221: '贝街站布洛尔街入口 · Bay Station at 110 Bloor',
+  222: '爱马仕与博柏利 · Hermès and Burberry',
+  223: '博物馆对街公寓 · Exhibit Residences',
+  224: '博物馆站站台 · Museum Station Platform',
+  225: '博物馆站站厅 · Museum Station Concourse',
+  ...Object.fromEntries(parkViews.map(([, , , , , zh, en], i) => [parkFirst + i, zh + ' · ' + en])),
 };
 
 const Chinatown = {
@@ -230,12 +307,52 @@ const Chinatown = {
   38: '士巴丹拿大道 · Spadina Avenue',
 };
 
+const axisBase = Math.max(...Object.keys(Campus).map(Number));
+axisStops.forEach(([zh,en],i)=>{ Campus[axisBase+i+1]=zh+' · '+en; });
+const yongeBase=axisBase+axisStops.length;
+yongeStops.forEach(([zh,en],i)=>{Campus[yongeBase+i+1]=zh+' · '+en;});
 const titles = { Campus, Chinatown };
 const aliases = {
-  Campus: { 7: '510 Spadina', 8: 'TTC', 45: 'Spadina × College', 70: 'CAMH', 72: '230 College', 109: 'UC', 134: 'Old Vic', 169: 'Queen’s Park 女王公园 安省议会 Parliament Ontario Legislature',
+  Campus: {
+    ...Object.fromEntries(yongeStops.map((q,i)=>[yongeBase+i+1,'央街 Yonge Street '+shopNames[i].join(' ')+' '+(q[6]||'')])),
+    ...Object.fromEntries(frontageKeywords.map((q,i)=>[axisBase+i+1,q+(i<13?' Avenue Road':' University Avenue 大学大道')])),
+    ...Object.fromEntries(bloorViews.map((view, i) => [bloorFirst + i, view[6] + ' Bloor 布洛尔'])),
+    ...Object.fromEntries(queensViews.map((view, i) => [queensFirst + i, view[7]])),
+    ...Object.fromEntries(robartsViews.map((view, i) => [robartsFirst + i, view[7]])),
+    395: '4 Devonshire Place 梅西书院 马西学院',
+    396: 'Devonshire House Graham Library Munk Centre 1 Devonshire Place 蒙克中心',
+    397: '5 Hoskin Avenue 威克里夫学院',
+    398: '65 St George SGS John Kay Junior House',
+    402: "10 King's College Road Physics Laboratory Sanford Fleming 桑福德 弗莱明工程楼 旧物理实验楼",
+    401: "80 Queen’s Park Faculty of Music Walter Hall 音乐学院 沃尔特音乐厅",
+    400: '78 Queen’s Park Holwood Faculty of Law 法学院 弗拉韦尔宅邸',
+    399: '63 St George School of Graduate Studies Macdonald-Mowat House 麦克唐纳莫瓦特故居',
+    7: '510 Spadina', 8: 'TTC', 45: 'Spadina × College', 70: 'CAMH', 72: '230 College', 109: 'UC', 134: 'Old Vic', 169: 'Queen’s Park 女王公园 安省议会 Parliament Ontario Legislature',
     172: 'ROM 水晶馆 皇家安省博物馆 Michael Lee-Chin Crystal',
     174: 'RCM Koerner Hall McMaster Hall Ihnatowycz Mazzoleni',
-    175: '贝塔鞋履博物馆 鞋子博物馆', 176: '冰场 冰球场 体育馆 Hockey' },
+    175: '贝塔鞋履博物馆 鞋子博物馆', 176: '冰场 冰球场 体育馆 Hockey',
+    177: 'Gerstein Library GSIC Sigmund Samuel Library 9 King’s College Circle 格斯坦图书馆 科学图书馆 杰斯坦 葛斯坦',
+    178: 'Gerstein 1892 1909 Periodicals', 179: 'Gerstein Hart House Circle', 180: 'Gerstein Field',
+    181: '23 King’s College Circle Caven Library 卡文图书馆', 182: '27 King’s College Circle', 183: '21 King’s College Circle',
+    207: "Trinity College 哲学家之路 哲学家小路 Philosopher's Walk 石座",
+    208: "Philosopher's Walk 哲学家小径 音乐学院 步行桥 Faculty of Music",
+    209: "Philosopher's Walk 哲学家小路 Bloor 布洛尔",
+    210: 'TTC Subway University Avenue College 大学大道 学院街',
+    211: 'Queen’s Park Circle TTC Subway 南口 一号线 地铁',
+    212: 'TTC Subway ROM 女王公园 地铁站 皇家安大略博物馆',
+    213: 'TTC Subway 地铁站 Victoria University',
+    214: 'University Avenue Museum 大学大道',
+    215: 'Bloor Street West Yorkville 大学大道 约克维尔',
+    216: 'Bloor Yorkville 柏悦',
+    217: 'Yorkville Bloor 约克维尔',
+    218: '150 Bloor Street West LV 奢侈品店 约克维尔 Tiffany & Co Renaissance Plaza',
+    219: '130 Bloor West Yorkville 古奇 奢侈品店 Luca Faloni Lafayette Alexander Wang',
+    220: '131 Bloor Cartier Prada Dior Moncler BVLGARI 宝格丽 迪奥 卡地亚 普拉达 Ferragamo Max Mara Montblanc',
+    221: 'TTC 地铁站 Bay 布洛尔街 Paris Baguette Laderach Loccitane',
+    222: 'Hermes Burberry Saint Laurent 圣罗兰 Van Cleef 梵克雅宝',
+    223: 'Museum House Bloor McDonalds 麦当劳',
+    224: '地铁 地铁站 TTC Line 1 Subway 岛式站台', 225: '地下站厅 闸机 地铁 TTC Subway',
+    184: '59 St George', 185: '14 Queen’s Park Crescent West Archives' },
   Chinatown: { 3: '唐人街百貨商場', 5: 'RBC Bank RBC银行', 38: '龙城商场 Dragon City Mall' },
 };
 export function placesFor(zone, stops) {
@@ -248,10 +365,20 @@ export function placesFor(zone, stops) {
 // label to its stop. Labels without a stop use the pedestrian network.
 const landmarks = {
   Campus: [
+    [928, -374, 210], [940, 294, 211], [927, 465, 212], [951, 441, 213],
+    [909, 656, 216], [960, 655, 217], [1004, 643, 218], [1086, 607, 220], [1109, 646, 221],
+    [868, 348, 400],
     [643, -70, 107],
+    [756, -85, 177],
     [764, 25, 164],
     [622, 41, 109],
-    [373, 255, 120, Campus[119]],
+    [383, 293, robartsStops.get('east'), Campus[119]],
+    [422, 238, robartsStops.get('fisher')],
+    [419, 354, robartsStops.get('bissell')],
+    [420, 417, robartsStops.get('innis')],
+    [291, 242, robartsStops.get('wolfond')],
+    [375, 144, robartsStops.get('wright')],
+    [291, 157, robartsStops.get('benson')],
     [138, -194, 75],
     [730, 129, 116],
     [681, 308, 122],
@@ -268,7 +395,9 @@ const landmarks = {
     [643, 534, 130],
     [399, -282, 154],
     [382, 66, 26],
-    [502, -111, null, '诺克斯学院 · Knox College'],
+    [516, -94, 181, '诺克斯学院 · Knox College'],
+    [553, -166, 182],
+    [527, -21, 183],
     [766, -249, 100],
     [612, 155, 113],
     [382, -32, 91],
@@ -276,8 +405,9 @@ const landmarks = {
     [815, 462, 126],
     [796, 332, 127],
     [561, -358, 86, Campus[157]],
-    [452, 409, null, '罗特曼管理学院 · Rotman School'],
-    [819, 556, null, '音乐学院 · Faculty of Music'],
+    [499, 351, robartsStops.get('rotman'), '罗特曼管理学院 · Rotman School'],
+    [841, 402, 401],
+    [593, -264, 402],
     [716, 73, 112],
     [98, -394, 45],
     [344, 208, null, '哈博德街 · Harbord Street'],
@@ -302,7 +432,12 @@ const landmarks = {
   ],
 };
 export function labelsFor(zone, places) {
-  return landmarks[zone].map(([cx, cy, number, text, x = cx, y = cy]) => {
+  const extra = zone === 'Campus' ? [
+    ...yongeStops.map((q,i)=>[q[2],q[3],yongeBase+i+1]),
+    ...axisStops.map((q,i)=>[q[2],q[3],axisBase+i+1]),
+    ...bloorViews.map(([x,y],i)=>[x,y,bloorFirst+i]),
+  ] : [];
+  return [...landmarks[zone],...extra].map(([cx, cy, number, text, x = cx, y = cy]) => {
     const stop = number ? places[number - 1] : null;
     return { ...(stop ?? { x, y }), cx, cy, title: text ?? stop.title };
   });
@@ -317,6 +452,24 @@ export function matches(places, query) {
   const input = normalize(query);
   const id = input.match(/^m?(\d+)$/);
   if (id) return places.filter((item) => item.index === Number(id[1]) - 1);
+  // Avoid e.g. 234 Yonge matching the suffix of 1234 Yonge. An exact
+  // civic query selects the nearest Yonge viewpoint, never a private door.
+  const number = input.match(/^(?:(\d+[a-z]?)yonge(?:st(?:reet)?)?|(?:央街|yonge(?:st(?:reet)?)?)(\d+[a-z]?)号?)$/);
+  if (number) {
+    const key = (number[1] || number[2]).toUpperCase();
+    const y = civicByName.get(key);
+    const candidates = places.filter(p => p.index >= yongeBase && p.index < yongeBase + yongeStops.length);
+    if (y !== undefined) {
+      if (candidates.length) {
+        const d = p => Math.abs(y - yongeStops[p.index - yongeBase][3]);
+        return [candidates.reduce((a,b) => d(a) <= d(b) ? a : b)];
+      }
+    }
+    // Storefront numbers such as 762A may be advertised independently
+    // of the municipality. Preserve only whole-number matches.
+    const prefix = new RegExp('^' + key + ' Yonge\\b', 'i');
+    return candidates.filter(p => shopNames[p.index - yongeBase].some(s => prefix.test(s)));
+  }
   const results = places.filter(({ title, alias }) => normalize(title).includes(input) || (alias && normalize(alias).includes(input)));
   if (!input) return results;
   const exact = (item) => item.title.split(' · ').some((part) => normalize(part) === input);
@@ -326,7 +479,11 @@ export function matches(places, query) {
 // Use the same levels as walking. The closest camera can be on a different
 // floor, or on the far side of a street from the player.
 export function currentPlace(zone, streets, { x, y, floor }, nearest, squaredDistance) {
-  const stop = titles[zone][nearest + 1];
+  if (zone === 'Campus' && floor < -1 && x > 924 && x < 955 && y > 292 && y < 467)
+    return floor < -5 ? Campus[224] : Campus[225];
+  const stop = zone === 'Campus' && (nearest === 223 || nearest === 224)
+    ? Campus[214]
+    : titles[zone][nearest + 1];
   for (const [cx, cy, number, text, px = cx, py = cy] of landmarks[zone]) {
     if (!number && Math.hypot(x - px, y - py) < (zone === 'Campus' ? 10 : 3) && squaredDistance > 4) return text;
   }

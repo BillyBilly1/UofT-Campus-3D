@@ -1,49 +1,78 @@
+import {lanes} from '../bay-east/lanes.js';
+import {bayNorth} from '../bay-east/north.js';
+import {baySouth} from '../bay-east/residences.js';
+import {miningCourt,miningRoof,haultain,haultainRoof,mechanical,mechanicalRoof} from '../charles/engineering-court.js';
+import {stewart,stewartRoof} from '../charles/stewart.js';
+import { residence as oldLoretto } from '../park-east/thomas.js';
+import { annesley, annesleyRoof } from '../park-east/annesley.js';
+import { prattStairs, birgeRidge } from '../park-east/library.js';
+import { parkProjects } from '../park-east/colleges.js';
 // The top surfaces and footprints remain in the survey. Dispatch the
 // corresponding perimeter exactly once, ahead of the six generic bay styles.
 import { group } from '../../../../engine/geometry/context.js';
 import { V } from '../../../../engine/geometry/math.js';
 import { Front } from '../context-skin.js';
-import { donnelly, goldring, jackman, medical, rotman, woodsworth } from './modern.js';
-import { gardiner, johnson, pratt, kelly, bader, innis } from './institutions.js';
-import { massey, flavelle, falconer, newman, annesley, emmanuel, fitzgerald, fleming } from './heritage.js';
+import { donnelly, medical, woodsworth } from './modern.js';
+import { rosebrugh, roseRoof } from '../park-west/rosebrugh.js';
+import { clinical, clinicalRoof } from '../park-west/clinical.js';
+import { clubhouse, clubRoof } from '../park-west/york-club.js';
+import { stationWing, busLoop, westStation, westStationRoof } from '../park-west/bedford-station.js';
+import { faculty, facultyRoof } from '../park-west/factor.js';
+import { hilda, hildaRoof } from '../park-west/hilda.js';
+import { munk, munkRoof } from '../park-west/munk.js';
+import { pavilion, pavilionRoof } from '../park-west/pavilion.js';
+import { enrolment, enrolmentRoof } from '../park-west/enrolment.js';
+import { larkin, larkinRoof } from '../park-west/larkin.js';
+import { oise, oiseBuilding } from '../park-west/oise.js';
+import { hart, hartCourt } from '../park-west/hart.js';
+import { wycliffe, wycliffeRoof } from '../park-west/wycliffe.js';
+import { library, libraryCourt, jackman, lawRoof } from '../park-west/law.js';
+import { johnson, musicRoof } from '../park-west/music.js';
+import { gardiner, gardinerRoof } from '../park-west/gardiner.js';
+import { pratt, kelly, bader } from './institutions.js';
+import { flavelle, flavelleRoof } from '../park-west/flavelle.js';
+import { falconer, falconerRoof } from '../park-west/falconer.js';
+import { massey, masseyRoof } from '../park-west/massey.js';
+import { emmanuel, fitzgerald } from './heritage.js';
+import { fleming, flemingRoof } from './fleming.js';
 
-import { residence, tartu, miles, flahiff, loretto, health, humanities, studentCentre } from './colleges.js';
+import { residence, tartu, miles, flahiff, health, humanities, studentCentre } from './colleges.js';
 
-import { athletics, naylor, exams, addison, alumni, continuing } from './faculties.js';
+import { athletics, athleticsFinish } from './athletics.js';
+import { naylor, exams, addison, alumni, continuing } from './faculties.js';
 
 export const projects = [
+  ...baySouth, ...bayNorth, ...lanes,
+  ['机械工程楼 · Mechanical Engineering Building / limestone clock tower and laboratories', mechanical,[138659,138660,138661,138662,138663,138664,138666,138667,138669],mechanicalRoof],
+  ['霍尔坦楼 · Haultain Building / brick laboratory and enclosed bridge',haultain,[138665,138668],haultainRoof],
+  ['矿业楼北院 · Lassonde Mining / north court and gabled roof',miningCourt,[138670,138671,138672,138673],miningRoof],
+  ['二百周年纪念馆 · Louis B. Stewart Observatory / Bicentennial House', stewart,[138594,138595],stewartRoof],
+  ['Bora Laskin Law Library / limestone fins and stepped forecourt', library, [138571, 138573, 138574], libraryCourt],
   ['Donnelly Centre / interrupted glass tower', donnelly, [137744]],
-  ['Goldring Centre / Devonshire inclined glazing', goldring, [139680, 139681, 139685, 139686, 139687, 139688]],
   ['Woodsworth College Residence / tower and podium', woodsworth, [138508, 138509]],
-  ['Jackman Law Building / limestone screens', jackman, [138575, 138576, 138577, 138578]],
-  [
-    'Rotman School of Management / bronze entrance box',
-    rotman,
-    [139694, 139698, 139699, 139700, 139701, 139702, 139703],
-  ],
+  ['Jackman Law Building / limestone screens', jackman, [138575, 138576, 138577, 138578], lawRoof],
   ['Medical Sciences / concrete ribs and west wing', medical, [138698, 138699, 138708]],
-  ['Gardiner Museum / framed gallery and terrace', gardiner, [139291]],
+  ['Gardiner Museum / framed gallery and terrace', gardiner, [139291], gardinerRoof],
   [
     'Edward Johnson Building / recital hall frontage',
     johnson,
-    [138563, 138564, 138565, 138566, 138567, 138568, 138569],
+    [138563, 138564, 138565, 138566, 138567, 138568, 138569, 138570],
+    musicRoof,
   ],
-  ['E. J. Pratt Library / stone book stack and clerestory', pratt, [137702]],
+  ['E. J. Pratt Library / stone book stack and clerestory', pratt, [137702], prattStairs],
   ['John M. Kelly Library / precast hoods', kelly, [139181, 139182, 139183]],
   ['Isabel Bader Theatre / lobby and auditorium', bader, [137704]],
-  ['Innis College / red brick street wing', innis, [138480, 138482, 138483, 138484]],
-  ['Lillian Massey Building / Queen’s Park portico', massey, [137699]],
-  ['Flavelle House / brick hall and portico', flavelle, [138572]],
-  ['Falconer Hall / gables and chimneys', falconer, [137748]],
-  ['Newman Centre / St George turret', newman, [138543]],
-  ['Annesley Hall / dormers facing Queen’s Park', annesley, [139293]],
-  ['Emmanuel College / stone bays and battlements', emmanuel, [139274]],
+  ['Lillian Massey Building / Queen’s Park portico', massey, [137699], masseyRoof],
+  ['Flavelle House / brick hall and portico', flavelle, [138572], flavelleRoof],
+  ['Falconer Hall / gables and chimneys', falconer, [137748], falconerRoof],
+  ['Annesley Hall / dormers facing Queen’s Park', annesley, [139293], annesleyRoof],
+  ['Emmanuel College / stone bays and battlements', emmanuel, [139274], birgeRidge],
   [
     'FitzGerald Building / College Street laboratories',
     fitzgerald,
     [138674, 138675, 138676, 138677, 138678, 138679, 138680, 138681, 138682],
   ],
-  ['Sandford Fleming / eastern engineering wings', fleming, [138633, 138634, 138638, 138639]],
+  ['Sandford Fleming / eastern engineering wings', fleming, [138633, 138634, 138638, 138639], flemingRoof],
   ['Tartu College / horizontal bands facing Bloor', tartu, [360502, 360503, 360505, 360506, 360507]],
   ['Miles Nadal JCC / glazed corner on Spadina', miles, [138451, 138452, 138450, 138447, 138448]],
   [
@@ -57,15 +86,30 @@ export const projects = [
     [138330, 138331, 138332, 138526, 138527, 138528, 138529, 138530, 138531, 138532],
   ],
   ['Goldring Student Centre / Victoria College lobby', studentCentre, [139292, 139294]],
-  ['Loretto College / residence on St Mary', loretto, [139790, 139791, 139792]],
+  ['Loretto College / residence on St Mary', oldLoretto, [139789, 139790, 139791, 139792, 139211, 139788, 139793]],
   ['Health Sciences Building / 155 College', health, [140866, 141667]],
   ['Jackman Humanities Building / former Medical Arts', humanities, [359876, 359878, 359879, 359880, 359881, 359882]],
-  ['Warren Stevens Building / Athletic Centre on Harbord', athletics, [138815]],
+  ['Warren Stevens Building / Athletic Centre on Harbord', athletics, [138815, 138821], athleticsFinish],
   ['C. David Naylor Building / corner balcony', naylor, [138328, 138329, 138683, 138684]],
   ['School of Continuing Studies / glazed canopy at 158 St George', continuing, [138502]],
   ['Central Exams Facility / McCaul factory piers', exams, [140865, 141669, 141670, 141668, 141671]],
   ['Margaret Addison Hall / garden residence', addison, [138321, 139295]],
   ['Muzzo Family Alumni Hall / stone wings', alumni, [139167, 139168, 139169, 139170]],
+  ['Wycliffe College / Hoskin entrance, chapel and lodge', wycliffe, [138593, 137770], wycliffeRoof],
+  ['Hart House / quadrangle, north lane, pool and gymnasium', hart, [138588, 138589, 138590, 138591], hartCourt],
+  ['Medical Sciences / service court, stair cores and Gerstein link', clinical, [138686, 138695, 138706, 138709, 138704, 138710], clinicalRoof],
+  ['Rosebrugh Building / arcaded wall and Donnelly atrium', rosebrugh, [137741], roseRoof],
+  ['Ontario Institute for Studies in Education / podium and folded lights', oise, [360519], oiseBuilding],
+  ['Factor-Inwentash Faculty of Social Work / McColl-Frontenac Building', faculty, [356905], facultyRoof],
+  ['The York Club / Bloor and St George', clubhouse, [359583, 359584], clubRoof],
+  ['St George Station / St George Street curved entrance', westStation, [359582], westStationRoof],
+  ['St George Station / Bedford Road entrance and bus loop', stationWing, [359578], busLoop],
+  ['Gerald Larkin Building / George Ignatieff Theatre and south piers', larkin, [138547, 138548], larkinRoof],
+  ['St Hilda’s College / Devonshire Place portico and mansard', hilda, [138533, 138534, 138535, 138536, 138537, 138538, 138539], hildaRoof],
+  ['Devonshire House / Munk Centre and Graham Library', munk, [138544, 138545, 138546], munkRoof],
+  ['Varsity Pavilion / south track and precast gallery', pavilion, [138554, 138555], pavilionRoof],
+  ['Enrolment Services / copper gable and corner turret', enrolment, [360520, 360521], enrolmentRoof],
+  ...parkProjects,
 ];
 const lookup = new Map(projects.flatMap((project) => project[2].map((id) => [id, project])));
 const key = (r) =>
@@ -86,7 +130,7 @@ export function selectProject(r) {
 
 export function surveyedBuildings(rows, frontage) {
   for (const project of projects) {
-    const [name, emit] = project,
+    const [name, emit, , finish] = project,
       segments = rows.filter((row) => selectProject(row) === project);
     if (!segments.length) continue;
     group(name);
@@ -110,5 +154,7 @@ export function surveyedBuildings(rows, frontage) {
       const points = (z < 0.26 ? (doors.get(key(r)) ?? []) : []).map((q) => f.width - q.station).sort((a, b) => a - b);
       emit(f, z, h, points, id);
     }
+    // Keep the roof, stairs and outbuildings with their own model in the studio.
+    finish?.();
   }
 }

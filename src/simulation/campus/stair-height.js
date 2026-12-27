@@ -27,7 +27,7 @@ export function stairHeight(x, y, camera, existing) {
   }
   if (x >= 174.526 && x <= 184.574 && y <= -18.13 && y > -23.39) {
     if (y >= -20.9) {
-      return flight(-18.13, -20.9, 0.156, 1.394, 8);
+      return flight(-18.13, -20.9, 0.156, 1.394, 9);
     }
     if (y > -21.452) {
       return 1.394;

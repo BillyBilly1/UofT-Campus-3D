@@ -934,7 +934,8 @@ export function wilsonCourt(r) {
 export function wilson() {
   group('St George / iron fence, retaining wall and stone finials');
   let r = new pavingRandom(380683);
-  wilsonFence(r, -36, -9.474);
+  // The open lawn of the graduate school ends at the north gate post.
+  wilsonFence(r, -36, -29.441);
   wilsonFence(r, -2.684, gateLow - 0.62);
   wilsonFence(r, gateHigh + 0.62, 86.69);
   gatePier(r, 87, 1);

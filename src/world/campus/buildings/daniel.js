@@ -1,3 +1,4 @@
+import { southElevation } from './circle-west-daniel.js';
 import { passageWall, vault } from './daniel-passage.js';
 import { Wall, Dice, place, slabs, hedge } from './design.js';
 import { M, group, block } from '../../../engine/geometry/context.js';
@@ -68,7 +69,8 @@ export function facade(a, b, count, north) {
   let r = new Dice((34948 + ((50 + a) >>> 0)) >>> 0);
   let f = danielWest;
   let pitch = (b - a) / count;
-  f.part(a, b, 2.66, 11.934, 0.106, 8.13, new M(0x55483c));
+  // The part of this return facing the south lane now has glazing and rooms.
+  f.part(north ? a : 0.441, b, 2.66, 11.934, 0.106, 8.13, new M(0x55483c));
   f.part(a, b, 0.016, 2.67, 0.06, 1.454, tile('buff', 2.4, 0xb4a396));
   f.bond(a, b, 0.245, 1.454, -0.013, 0x9e8267);
   f.part(a, b, -0.065, 2.67, 1.285, 1.365, new M(0x9b8067));
@@ -140,10 +142,10 @@ export function facade(a, b, count, north) {
     face(base.clone(), X.scale(b - a), hi.sub(base), new M(r.tint(0x515950, 0.064), 0.224));
     face(base.clone(), X.scale(b - a), Y.scale(-0.065), new M(0x383e3a));
   }
-  f.part(a, b, 1.5, 10.54, 8.12, 11.35, new M(0x57514b));
-  f.part(a, b, 1.43, 10.62, 11.35, 11.443, new M(0x855644, 0.211));
+  f.part(north ? a : 0.719, b, 1.5, 10.54, 8.12, 11.35, new M(0x57514b));
+  f.part(north ? a : 0.719, b, 1.43, 10.62, 11.35, 11.443, new M(0x855644, 0.211));
   for (let x of [a + 0.239, b - 0.236]) {
-    f.part(x - 0.228, x + 0.234, 0.009, 10.69, 0.186, 8.04, tile('buff', 2.41, 0xb29e8a));
+    f.part(x - 0.228, x + 0.234, 0.009, !north && x < a + 1 ? 2.698 : 10.69, 0.186, 8.04, tile('buff', 2.41, 0xb29e8a));
   }
   for (let x of [a + 2.49, b - 2.5]) {
     f.part(x - 0.44, x + 0.44, 1.847, 2.61, 10.78, 12.75, tile('buff', 2.41, 0xa99273));
@@ -343,14 +345,16 @@ export function danielLantern() {
 
 export function danielBuild() {
   group('University College / Sir Daniel Wilson Residence · two dormitory wings');
+  southElevation();
   place(new V(479.732, 0, 0), Y.clone(), () => {
     facade(-2, 38.03, 14, false);
     facade(49.57, 89.82, 14, true);
     danielTower();
     danielLantern();
     let f = danielWest;
-    f.part(-2.014, 10.179, 11.59, 64.35, 0.128, 8.11, tile('buff', 2.44, 0xb59979));
-    f.part(-0.791, 8.523, 11.74, 63.43, 8.109, 11.311, new M(0x625b52));
+    // Leave the depth of the new rooms on the south side of the wing.
+    f.part(0.441, 10.179, 11.59, 64.35, 0.128, 8.11, tile('buff', 2.44, 0xb59979));
+    f.part(0.719, 8.523, 11.74, 63.43, 8.109, 11.311, new M(0x625b52));
     f.part(77.914, 89.931, 11.72, 62.53, 0.144, 8.097, tile('buff', 2.61, 0xafa088));
     for (let s of [1, -1]) {
       for (let k = 0; k < 14; k++) {

@@ -1,109 +1,10 @@
-import { M, group } from '../../../engine/geometry/context.js';
-import { B as _B, face, pole, rod, quad } from '../core/geometry.js';
+import { M } from '../../../engine/geometry/context.js';
+import { B as _B, face, rod, quad } from '../core/geometry.js';
 import { duplicate, V, clamp } from '../../../engine/geometry/math.js';
 import { Dice, place } from '../buildings/design.js';
 import { X, Z, Y } from '../../../simulation/campus/coordinates.js';
 import { ravineSlab, dry, ravineBlack, ravineCurve, ravineIron, seam } from './garden-gates.js';
 import { steps as _steps, side, treads, level, fall } from '../../../simulation/campus/site-levels.js';
-
-export function libraryFront(width, count, door) {
-  let shadow = new M(0x3b3736, 0.241),
-    steel = new M(0x524c49, 0.316),
-    grey = new M(0xaea9a1, 0.0214);
-  let trim = new M(0xdad9cf, 0.0214),
-    back = new M(0x424a4b, 0.231),
-    seal = new M(0x4a4541, 0.18);
-  _B(-0.038, -0.051, 0.026, width + 0.033, 0.047, 12.576, duplicate(back));
-  let bay = width / count;
-  let d = new Dice(Math.trunc(width) > 30 ? 18683 : 28647);
-  let veneer = (x0, x1, z, t, rows) => {
-    let h = (t - z) / rows;
-    for (let j = 0; j < rows; j++) {
-      let a = x0;
-      while (a < x1 - 0.032) {
-        let b = Math.min(x1, a + d.sample(0.491, 1.286));
-        if (x1 - b < 0.265) {
-          b = x1;
-        }
-        let y = d.sample(-0.191, -0.146),
-          u = z + h * j + 0.007;
-        let rock = new M(d.tint(d.pick([0xafa69a, 0xb0aaa0, 0xada69d, 0x9d988f, 0xbbb6aa]), 0.065), 0.0216);
-        let p = new V(a + 0.005, y, u),
-          w = X.scale(b - a - 0.011);
-        face(p.clone(), w.clone(), Z.scale(h - 0.011), duplicate(rock));
-        face(p.add(Z.scale(h - 0.011)), w.clone(), Y.scale(-y - 0.041), duplicate(rock));
-        face(p.add(w), Y.scale(-y - 0.041), Z.scale(h - 0.011), duplicate(grey));
-        a = b;
-      }
-    }
-  };
-  veneer(0, width, 3.041, 4.436, 8);
-  veneer(0, width, 0.041, 0.487, 3);
-  _B(0, -0.213, 0.463, width, -0.081, 0.516, duplicate(grey));
-  _B(0, -0.24, 4.394, width, 0.031, 4.537, duplicate(steel));
-  for (let i = 0; i < count; i++) {
-    let a = i * bay,
-      b = a + bay;
-    let entrance = door && i == Math.trunc(count / 2);
-    let pier = i == 0 || i == count - 1 || (!door && i % 5 == 0);
-    if (!pier) {
-      let low = entrance ? 0.14 : 0.516;
-      let tint = d.pick([0x50483e, 0x54504b, 0x45505a, 0x51534d]);
-      face(new V(a, -0.075, low), X.scale(bay), Z.scale(3.04 - low), new M(tint, 0.367));
-      _B(a - 0.024, -0.149, low, a + 0.041, -0.057, 3.043, duplicate(steel));
-      _B(a, -0.144, 2.568, b, -0.056, 2.626, duplicate(shadow));
-      if (entrance) {
-        _B(a, -0.162, 0.142, b, -0.073, 0.506, duplicate(seal));
-        for (let s of [-1, 1]) {
-          let x = (a + b) * 0.5 + s * 0.113;
-          pole(x, -0.233, 0.893, 1.681, 0.017, duplicate(steel), 7);
-          for (let z of [0.927, 1.625]) {
-            rod(new V(x, -0.23, z), new V(x, -0.078, z), 0.014, duplicate(steel), 6);
-          }
-        }
-        _B(a - 0.533, -1.382, 3.108, b + 0.537, -0.037, 3.251, duplicate(steel));
-        _B(a - 0.556, -1.408, 3.25, b + 0.556, -0.057, 3.314, duplicate(grey));
-      }
-      if (i % 3 != 1) {
-        face(new V(a + 0.176, -0.081, 2.417), X.scale(bay - 0.348), Z.scale(0.039), new M(0xb99c69, -1.33));
-      }
-    } else {
-      veneer(a, b, 0.507, 3.041, 15);
-    }
-    face(new V(a, -0.091, 4.53), X.scale(bay), Z.scale(7.761), new M(d.tint(0x384044, 0.083), 0.37));
-    for (let z of [4.52, 8.051, 11.997]) {
-      _B(a, -0.255, z, b, -0.09, z + 0.158, duplicate(steel));
-    }
-    let x = a + 0.026;
-    for (let j = 0; j < 3; j++) {
-      let z = 4.467 + j * 2.679;
-      let l = new V(x, -0.146, z),
-        r = new V(x + 0.234, -0.148, z);
-      let end = new V(x + 0.672, -0.941, z),
-        toe = new V(x + 0.277, -0.894, z);
-      let h = Z.scale(2.653);
-      face(l.clone(), toe.sub(l), h.clone(), new M(0xb9b7b0, 0.0214));
-      face(toe.clone(), end.sub(toe), h.clone(), trim);
-      face(end.clone(), r.sub(end), h.clone(), new M(0xd4d5ca, 0.0214));
-      quad(l.add(h), toe.add(h), end.add(h), r.add(h), trim);
-      quad(r.clone(), end.clone(), toe.clone(), l.clone(), duplicate(grey));
-    }
-  }
-  _B(-0.02, -0.267, 12.352, width + 0.04, 0.052, 12.642, duplicate(grey));
-  _B(-0.029, -0.299, 12.622, width + 0.046, 0.064, 12.692, duplicate(seal));
-}
-
-export function ravineLibrary() {
-  group('Bora Laskin Law Library / limestone fins and stepped forecourt');
-  place(new V(806.78, 337.65, 0), new V(0.16, -43.73, 0).unit(), () => {
-    libraryFront(43.734, 32, false);
-  });
-  place(new V(816.98, 337.69, 0), new V(-10.2, -0.04, 0).unit(), () => {
-    libraryFront(10.204, 7, true);
-  });
-  _B(808.893, 337.702, 0.062, 814.927, 343.391, 0.161, new M(0x99938c, 0.0222));
-  _B(810.453, 337.553, 0.159, 813.105, 338.762, 0.189, duplicate(ravineSlab));
-}
 
 // Broad lower landing with three shallow risers. Keep the highest step
 // and grate below .475 m so every tread survives the walking-grid filter.
@@ -306,6 +207,21 @@ export function gardenSteps() {
 }
 
 export function customSteps(a, b) {
+  // Hart House. The surveyed flights and side ramp are built into the
+  // entrances, and the quad terrace edges leave a through path.
+  if (Math.hypot(a.x-773.79,a.y-85.29)<.03 || Math.hypot(a.x-729.26,a.y-90.4)<.03 ||
+    Math.hypot(a.x-764.05,a.y-93.68)<.03 || Math.hypot(a.x-771.42,a.y-90.27)<.03 ||
+    Math.hypot(a.x-758.88,a.y-90.08)<.03 || Math.hypot(a.x-770.98,a.y-130.59)<.03 ||
+    Math.hypot(a.x-770.99,a.y-120)<.03) return true;
+  // Replaced by the full-width approach on Queen’s Park and a side ramp.
+  if (Math.hypot(a.x - 862.32, a.y - 403.32) < 0.03) return true;
+  if (Math.hypot(a.x - 896.96, a.y - 322.81) < 0.03) return true;
+  // Replace the schematic strips by the two Gardiner flights and the
+  // raised Ionic portico, each shared with the analytical walking grade.
+  if (Math.hypot(a.x - 950.78, a.y - 533.05) < 0.03 || Math.hypot(a.x - 953.46, a.y - 581.44) < 0.03) return true;
+  // South door of Old Vic. Both flights and the central rail are modelled in the portico.
+  if (Math.abs(a.x - 1050.98) < .03 && Math.abs(a.y - 366.62) < .03) return true;
+  if (Math.abs(a.x - 986.83) < .03 && Math.abs(a.y - 356.12) < .03) return true;
   // #201, 809–822 s: transverse rubber strips at the Burwash passage,
   // not two elevated flights with continuous rails across the lane.
   if(Math.abs(a.x-1118.63)<0.03 && Math.abs(a.y-368.38)<0.03)return true;

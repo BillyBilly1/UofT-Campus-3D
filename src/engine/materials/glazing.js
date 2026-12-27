@@ -10,6 +10,8 @@ import {
   normalWorld,
   normalize,
   positionWorld,
+  positionLocal,
+  sin,
   reflectVector,
   smoothstep,
   step,
@@ -19,6 +21,7 @@ import {
   vec4,
 } from 'three/tsl';
 import { patina } from './surfaces.js';
+import { vision, spandrel, rubyFilm } from './solar-control.js';
 
 // Reproject the current point through the camera that produced the image.
 // A stored reflection remains world locked while the other pass is updated.
@@ -39,11 +42,30 @@ export function glazing(view) {
   const d = distance(cameraPosition, p);
   const tag = attribute('finish', 'float'),
     tint = attribute('color', 'vec3');
+  // Each Sankofa jet stores its own nozzle elevation in the finish.
+  // Scale from that base to keep the changing arcs anchored to the drain.
+  const jet = step(8.61, tag.negate()).mul(step(-8.91, tag));
+  const height = positionLocal.z.sub(tag.negate().sub(8.62).mul(10)).clamp(0, 2.42);
+  const surge = sin(positionLocal.x.mul(0.597).add(positionLocal.y.mul(0.419)).sub(view.elapsed.mul(2.11)))
+    .mul(0.44)
+    .add(0.49);
+  const shift = jet.mul(height).mul(surge);
+  glass.positionNode = positionLocal.sub(vec3(shift.mul(0.085), shift.mul(-0.027), shift));
   const direction = reflectVector;
   const grazing = abs(dot(sight, n)).clamp(0, 1).oneMinus();
-  const fresnel = grazing.pow(4.32);
+  const fresnel = grazing.pow(5);
   const clear = step(0.073, abs(tag.add(8.365))).oneMinus();
   const shop = step(0.49, abs(tag.add(6.12))).oneMinus();
+  // Solar-control glass on the library entrance. Keep the moving leaves
+  // transparent from both sides and preserve reflections when doors swing.
+  const smoked = step(0.013, abs(tag.add(7.47))).oneMinus();
+  // The tower has a neutral reflective outer skin over two different
+  // cavities. Pigmentation and daytime reflectance differ between panes.
+  // Reuse the same projected reflection and Fresnel term as other glass.
+  const lowE = step(0.009, abs(tag.sub(vision))).oneMinus();
+  const frit = step(0.009, abs(tag.sub(spandrel))).oneMinus();
+  const coated = lowE.add(frit);
+  const ruby = step(0.009, abs(tag.sub(rubyFilm))).oneMinus();
   const ground = step(10.99, tag.negate()).mul(step(-11.51, tag));
   const up = smoothstep(-0.086, 0.69, direction.z);
   const sky = mix(view.horizon.mul(0.56), view.zenith, up);
@@ -80,20 +102,51 @@ export function glazing(view) {
   const verdigris = vec3(0.811, 0.954, 0.976).add(tint.mul(0.077));
   const face = reflection
     .mul(verdigris)
-    .mul(mix(0.931, 0.681, clear))
-    .add(tint.mul(0.051))
-    .add(view.horizon.mul(fogged).mul(0.054));
-  const ripple = patina(p.xy.mul(vec2(6.321, 36.28)));
+    .mul(mix(vec3(1), vec3(0.812, 0.861, 0.918).add(tint.mul(0.473)), coated))
+    .mul(mix(0.931, 0.681, clear).mul(mix(1, 0.834, view.noon)))
+    .add(tint.mul(mix(0.051, 0.022, view.noon)))
+    .add(view.horizon.mul(fogged).mul(mix(0.054, 0.027, view.noon)));
+  const standing = step(11.485, tag.negate()).mul(ground);
+  const drift = view.breeze.mul(standing.add(view.rain.mul(0.38)));
+  const ripple = patina(p.xy.mul(vec2(6.321, 36.28)).add(vec2(drift.mul(0.73), drift.mul(1.31)))).mul(
+    smoothstep(12, 45, d).oneMinus(),
+  );
   const basin = patina(p.xy.mul(1.132));
   const pond = projected(view.waterReflection.texture, view.poolMatrix, vec2(ripple, basin).mul(vec2(0.005, 0.019)));
   const wet = mix(environment, pond.colour, view.poolMirror.mul(pond.mask).mul(smoothstep(26, 49, d).oneMinus()));
-  glass.colorNode = mix(face, wet.mul(0.913).add(vec3(0.009, 0.012, 0.018)), ground);
-  const wetOpacity = fresnel.mul(0.585).add(0.127).mul(view.night).mul(tag.negate().sub(11).mul(2).clamp(0, 1));
+  // The Grenville laminate filters both live reflections and sky. The
+  // conference room and the open terrace behind it remain transparent.
+  const filtered = face.mul(vec3(0.72, 0.018, 0.146)).add(tint.mul(0.41));
+  glass.colorNode = mix(
+    mix(face, filtered, ruby).mul(mix(vec3(1), vec3(0.217, 0.289, 0.268), smoked)),
+    wet
+      .mul(0.94)
+      .add(vec3(0.009, 0.012, 0.018))
+      .add(view.sunColor.mul(glitter).mul(standing.mul(0.49).add(0.13))),
+    ground,
+  );
+  // The thin film is rain-only. Deep spots also retain water after sundown.
+  const sheen = smoothstep(0.16, 0.38, basin.add(ripple.mul(0.13)).add(0.26));
+  const waterFilm = view.rain.mul(sheen.mul(0.59).add(0.41));
+  const apron = step(abs(tag.add(11.28)), 0.001);
+  // Permanent water (Lake Devo) uses the same planar camera as puddles.
+  // Its Fresnel term stays active in dry daylight.
+  const damp = view.night.mul(apron.oneMinus()).max(waterFilm).max(standing);
+  const wetOpacity = fresnel
+    .mul(0.704)
+    .add(0.166)
+    .add(standing.mul(0.072))
+    .mul(damp)
+    .mul(tag.negate().sub(11).mul(2.43).clamp(0, 1));
   const opacity = mix(0.211, 0.102, clear)
     .sub(shop.mul(0.034))
+    .add(smoked.mul(0.204))
+    .add(ruby.mul(0.362).mul(fresnel.oneMinus()))
+    .add(lowE.mul(0.146).add(frit.mul(0.297)).mul(fresnel.oneMinus()).mul(view.night.oneMinus()))
     .add(fresnel.mul(0.606))
-    .add(fogged.mul(0.027))
+    .add(fogged.mul(mix(0.027, 0.014, view.noon)))
     .add(confidence.mul(0.044));
-  glass.opacityNode = mix(opacity, wetOpacity, ground);
+  glass.colorNode = mix(glass.colorNode, vec3(0.474, 0.689, 0.83).add(ripple.mul(0.28)), jet);
+  glass.opacityNode = mix(mix(opacity, wetOpacity, ground), float(0.34).add(ripple.mul(0.22)), jet);
   return glass;
 }

@@ -1,3 +1,7 @@
+import { shift } from './history.js';
+import { Visibility } from '../streaming/visibility.js';
+import { marquee } from '../materials/marquee.js';
+import { shower } from './rain.js';
 import { WallHistory } from './wall-history.js';
 import { undergrowth } from '../materials/undergrowth.js';
 import { glazing } from '../materials/glazing.js';
@@ -6,13 +10,16 @@ import { canopy } from '../materials/canopy.js';
 import { trackDraws } from '../geometry/lifetime.js';
 import { Skyline } from './skyline.js';
 import { surfaces } from '../materials/surfaces.js';
-import { daylight, shadowFrame, sunlightFilter } from './daylight.js';
+import { SunCache } from './cascades.js';
+import { daylight, sunlightFilter } from './daylight.js';
 import { Lanterns, lightRig } from './lanterns.js';
 import { Atmosphere } from './ambient.js';
 import * as T from 'three/webgpu';
 import {
   Fn,
   normalLocal,
+  cameraPosition,
+  reflectVector,
   abs,
   attribute,
   dot,
@@ -24,6 +31,7 @@ import {
   positionLocal,
   positionWorld,
   smoothstep,
+  sin,
   step,
   uniform,
   vec2,
@@ -31,38 +39,15 @@ import {
   vec4,
 } from 'three/tsl';
 
-const lights = [
-  {
-    zenith: 0x326fa8,
-    horizon: 0xcaddf0,
-    sky: 0xd8eaff,
-    ground: 0xb8aa9a,
-    sunlight: 0xfff2dc,
-    sun: 2.76,
-    ambient: 1.92,
-    direction: [-0.42, -0.37, 0.76],
-  },
-  {
-    zenith: 0x486f9d,
-    horizon: 0xffd1a3,
-    sky: 0xc6d8fc,
-    ground: 0xbd866d,
-    sunlight: 0xffc37d,
-    sun: 3.2,
-    ambient: 1.5,
-    direction: [-1, -0.24, 0.36],
-  },
-  {
-    zenith: 0x142853,
-    horizon: 0x80768b,
-    sky: 0x9eb8ed,
-    ground: 0x9a86a2,
-    sunlight: 0xb3c8f2,
-    sun: 0.39,
-    ambient: 0.87,
-    direction: [-1, -0.14, 0.24],
-  },
-];
+// Same linear-light rig as the seven takes in tools/film/camera.js.
+// Keep compass bearings independent of the player's heading and position.
+const lights = {
+  day: [[-0.51, -0.72, 0.64], 0xffedcd, 4.52, 0xcfe4ff, 0xbbb2a6, 1.69, 0x28679f, 0xb9dbf4, 0.92],
+  east: [[0.89, 0.34, 0.6], 0xffe6bd, 4.65, 0xcddfff, 0xbfb39b, 1.65, 0x26659e, 0xbddbf4, 0.87],
+  late: [[-0.71, -0.63, 0.51], 0xffdda8, 4.56, 0xccdeff, 0xc9ad95, 1.74, 0x386699, 0xffdfbd, 0.65],
+  gold: [[-0.81, -0.54, 0.39], 0xffce8d, 4.72, 0xc9deff, 0xc2a593, 1.55, 0x416a9d, 0xffdab3, 0.46],
+  night: [[-1, -0.14, 0.24], 0xb3c8f2, 0.39, 0x9eb8ed, 0x9a86a2, 0.87, 0x142853, 0x80768b, 0],
+};
 const baseFov = (2 * Math.atan(1 / 1.49) * 180) / Math.PI;
 
 function materials(view) {
@@ -77,7 +62,9 @@ function materials(view) {
     n = normalWorld,
     tag = attribute('finish', 'float');
   const tint = attribute('color', 'vec3');
-  const { leaves } = surfaces(solid, tag, tint, view.night);
+  const { leaves, metal, wetness, enamel } = surfaces(solid, tag, tint, view.night, view.rain);
+  const { screen, rgb } = marquee(tag, tint, view.elapsed, view.night);
+  solid.colorNode = solid.colorNode.mul(screen.oneMinus());
   const signal = step(1.5, tag.negate()).mul(2.5);
   const lantern = tag.sub(1).clamp(0, 2.5).mul(view.night.mul(1.86).add(0.19));
   const signed = step(1.39, tag.negate()).mul(step(1.5, tag.negate()).oneMinus());
@@ -98,12 +85,16 @@ function materials(view) {
     .mul(abs(n.y))
     .add(vec3(0.83, 0.87, 0.96).mul(vault).mul(exit.mul(0.37).add(0.21)))
     .mul(passage);
-  const transmission = leaves.mul(float(0.13).add(dot(view.sunVector, n).negate().max(0).mul(0.48)));
+  const transmission = leaves
+    .mul(float(0.13).add(dot(view.sunVector, n).negate().max(0).mul(0.48)))
+    .mul(mix(1, 0.78, view.noon));
   const avenue = smoothstep(6, 12, abs(p.x.sub(390)))
     .oneMinus()
     .mul(smoothstep(24, 35, abs(p.y.add(151))).oneMinus())
     .mul(smoothstep(2, 6, p.z).oneMinus());
-  const scatter = vec3(0.88, 0.96, 1).mul(avenue.mul(0.266).add(transmission)).mul(view.night.oneMinus());
+  const scatter = vec3(0.88, 0.96, 1)
+    .mul(avenue.mul(mix(0.266, 0.105, view.noon)).add(transmission))
+    .mul(view.night.oneMinus());
   const warmth = smoothstep(2.1, 4.9, p.z).mul(smoothstep(5.2, 9.95, p.z).oneMinus());
   const litRoom = tag.sub(0.37909).mul(990).add(0.26).mul(warmth.mul(0.74).add(0.372));
   const indirect = view.lanterns.indirect(p, n, view.night);
@@ -111,6 +102,38 @@ function materials(view) {
     .mul(signal.add(lantern).add(signed.mul(view.night).mul(0.57)))
     .add(vec3(0.618, 0.316, 0.127).mul(window).mul(litRoom))
     .add(tint.mul(bounce.add(scatter).add(indirect)));
+  // Wide, low-frequency bounce from the two overlapping banks at Dundas.
+  // Keep the baked sources for occlusion, add only their changing hue.
+  const spill = smoothstep(8, 49, p.sub(vec3(1598, -993, 11)).length())
+    .oneMinus()
+    .add(smoothstep(5, 27, p.sub(vec3(1572, -1006, 9)).length()).oneMinus())
+    .mul(view.night)
+    .mul(view.rain.mul(0.138).add(0.124));
+  const wash = mix(vec3(0.21, 0.484, 0.92), vec3(1, 0.332, 0.129), sin(view.elapsed.mul(0.45)).mul(0.5).add(0.5));
+  solid.emissiveNode = mix(solid.emissiveNode.add(tint.mul(wash).mul(spill)), rgb, screen);
+  // A rough sky lobe has finite energy even outside the planar cameras.
+  // Tint only the conductor response. The diffuse bounce is strongest on
+  // downward-facing stone, keeping recessed soffits legible in daylight.
+  const toEye = normalize(cameraPosition.sub(p));
+  const incidence = dot(toEye, n).abs().clamp(0, 1);
+  const grazing = incidence.oneMinus().pow(5);
+  const reflected = reflectVector;
+  const skyLobe = mix(view.horizon.mul(0.42), view.zenith, smoothstep(0.04, 0.86, reflected.z));
+  const exposed = smoothstep(-0.35, 0.24, reflected.z);
+  const coat = metal.mul(0.21).add(enamel.mul(0.06)).add(wetness.mul(0.037));
+  const spec = skyLobe
+    .mul(exposed)
+    .mul(coat)
+    .mul(grazing.mul(0.79).add(0.31))
+    .mul(mix(vec3(1), tint.mul(0.78).add(0.22), metal));
+  const soffit = n.z.negate().max(0).mul(0.055).add(0.013);
+  solid.emissiveNode = solid.emissiveNode.add(spec).add(
+    tint
+      .mul(vec3(1, 0.85, 0.69))
+      .mul(soffit)
+      .mul(view.night.oneMinus())
+      .mul(leaves.oneMinus()),
+  );
   const glass = glazing(view);
   // All placed models share a vertex layout and shader. InstancedMesh in
   // r183 otherwise creates a separate shader graph per mesh, including on
@@ -140,6 +163,10 @@ export class View {
     this.cam.up.set(0, 0, 1);
     this.mirror = this.cam.clone();
     this.mirror.far = 72;
+    this.mirror.layers.set(5);
+    this.visibility = new Visibility();
+    this.mirrorReady = false;
+    this.lastReflection = new WeakMap();
     this.cam.layers.enable(1);
     this.wallHistory = new WallHistory();
     this.wallImages = [0, 1].map(() => ({
@@ -152,7 +179,12 @@ export class View {
     this.poolMatrix = uniform(new T.Matrix4());
     this.poolMirror = uniform(0);
     this.night = uniform(0);
+    this.noon = uniform(1);
     this.breeze = uniform(0);
+    this.elapsed = uniform(0);
+    this.rain = uniform(0);
+    this.shower = shower(this);
+    this.scene.add(this.shower);
     this.horizon = uniform(new T.Color());
     this.zenith = uniform(new T.Color());
     this.sunColor = uniform(new T.Color());
@@ -161,6 +193,7 @@ export class View {
     this.materials = materials(this);
     this.sky = new T.Mesh(new T.SphereGeometry(172, 40, 20), this.materials.sky);
     this.sky.frustumCulled = false;
+    this.sky.layers.enable(5);
     this.sky.renderOrder = -100;
     this.fill = new T.HemisphereLight();
     this.fill.position.set(0, 0, 1);
@@ -171,7 +204,7 @@ export class View {
     shadow.filterNode = sunlightFilter;
     Object.assign(shadow.camera, { left: -48, right: 48, top: 48, bottom: -48, near: 0.5, far: 320 });
     shadow.camera.updateProjectionMatrix();
-    shadow.normalBias = 0.012;
+    shadow.normalBias = 0.009;
     shadow.bias = -0.00008;
     shadow.autoUpdate = false;
     this.lamps = Array.from({ length: 5 }, () => new T.PointLight(0xffbc73, 0, 17, 2));
@@ -189,9 +222,14 @@ export class View {
     this.down.shadow.camera.near = 0.15;
     this.down.shadow.normalBias = 0.009;
     this.down.shadow.bias = -0.0002;
+    this.down.shadow.camera.layers.set(2);
+    this.down.shadow.camera.layers.enable(3);
     this.down.shadow.autoUpdate = false;
     this.down.shadow.needsUpdate = true;
     this.scene.add(this.sky, this.fill, this.sun, this.sun.target, this.down, this.down.target, ...this.lamps);
+    // r183 shares one LightsNode per *scene*. All camera layers must see
+    // the same lights, or each shadow draw invalidates the main pipelines.
+    for (const o of this.scene.children) if (o.isLight) o.layers.enableAll();
     this.quality = 1;
     this.reflections = true;
     this.frame = 0;
@@ -199,10 +237,12 @@ export class View {
     this.light(0);
   }
 
-  async init() {
+  async init({ direct = false } = {}) {
     this.renderer = new T.WebGPURenderer({
       canvas: this.canvas,
-      antialias: true,
+      // HDR geometry and skyline explicitly request 4x. The presentation
+      // triangle has no interior edges that need another MSAA resolve.
+      antialias: direct,
       powerPreference: 'high-performance',
       forceWebGL: new URLSearchParams(location.search).has('webgl'),
     });
@@ -236,8 +276,8 @@ export class View {
       // samplers on a frame with no active plane, even with strength zero.
       this.renderer.initRenderTarget(target);
     };
-    for (const slot of this.wallImages) reflectionSize(slot.image, 0.5);
-    reflectionSize(this.waterReflection, 0.4);
+    for (const slot of this.wallImages) reflectionSize(slot.image, this.quality === 2 ? 0.75 : 0.5);
+    reflectionSize(this.waterReflection, this.quality === 2 ? 0.6 : 0.4);
     this.reflectionsReady = true;
     this.cam.aspect = this.mirror.aspect = innerWidth / innerHeight;
     this.scene.fog.near = this.range * 0.38;
@@ -249,20 +289,25 @@ export class View {
     this.frame = 0;
   }
 
-  light(mode) {
+  light(mode, preset) {
     this.time = mode;
-    const l = lights[mode];
-    this.sun.color.setHex(l.sunlight);
-    this.sun.intensity = l.sun;
-    this.fill.color.setHex(l.sky);
-    this.fill.groundColor.setHex(l.ground);
-    this.fill.intensity = l.ambient;
-    this.zenith.value.setHex(l.zenith);
-    this.horizon.value.setHex(l.horizon);
+    this.preset =
+      mode === 2 ? 'night' : mode === 1 ? (preset === 'late' ? 'late' : 'gold') : preset === 'east' ? 'east' : 'day';
+    const [direction, sunlight, sun, sky, ground, ambient, zenith, horizon, clarity] = lights[this.preset];
+    this.noon.value = clarity;
+    this.sun.color.setHex(sunlight);
+    this.sun.intensity = sun * (this.rain.value ? 0.41 : 1);
+    this.fill.color.setHex(sky);
+    this.fill.groundColor.setHex(ground);
+    this.fill.intensity = ambient;
+    this.zenith.value.setHex(zenith);
+    if (this.rain.value) this.zenith.value.lerp(new T.Color(mode === 2 ? 0x1b2331 : 0x8998ad), 0.75);
+    this.horizon.value.setHex(horizon);
     this.scene.fog.color.copy(this.horizon.value);
-    this.sunVector.value.fromArray(l.direction).normalize();
+    this.sunVector.value.fromArray(direction).normalize();
     this.sunColor.value.copy(this.sun.color);
     this.night.value = mode === 2 ? 1 : 0;
+    if (this.city) this.city.dirty = true;
     this.frame = 0;
   }
 
@@ -291,12 +336,14 @@ export class View {
     p[10] = clip.z + (this.gpu ? 0 : 1);
     p[14] = clip.w;
     mirror.projectionMatrixInverse.copy(mirror.projectionMatrix).invert();
+    if (this.activeDistrict) this.visibility.select(this.activeDistrict, mirror, true);
     const transform = ground ? this.poolMatrix : wall.matrix;
     transform.value.multiplyMatrices(mirror.projectionMatrix, mirror.matrixWorldInverse);
     this.sky.position.copy(mirror.position);
     this.renderer.setRenderTarget(ground ? this.waterReflection : wall.image);
     try {
       this.renderer.render(this.scene, mirror);
+      this.mirrorReady = true;
     } finally {
       this.renderer.setRenderTarget(null);
       this.sky.position.copy(this.cam.position);
@@ -305,33 +352,102 @@ export class View {
     }
   }
 
+  // r183 caches render objects by mesh, material, render context and the
+  // scene's LightsNode. A throwaway Scene would prime a different cache.
+  // Compile a shallow view of the arriving meshes under the live lights.
+  // Do not reparent any mesh or leave the origin hidden across an await.
+  async primeArrival(district) {
+    const { scene, renderer } = this;
+    const lights = scene.children.filter((o) => o.isLight);
+    const queue = [];
+    let head = 0, scanned = 0;
+    const add = (o) => {
+      if (o.isMesh && o !== district.grass?.mesh) queue.push(o);
+    };
+    const compile = (batch) => {
+      const children = scene.children;
+      const target = renderer.getRenderTarget();
+      const culled = batch.filter((o) => o.frustumCulled);
+      try {
+        scene.children = lights.concat(batch);
+        for (const o of culled) o.frustumCulled = false;
+        renderer.setRenderTarget(this.air.target);
+        const main = renderer.compileAsync(scene, this.cam);
+        if (!this.reflections || !this.quality) return main;
+        renderer.setRenderTarget(this.wallImages[0].image);
+        return Promise.all([main, renderer.compileAsync(scene, this.mirror)]);
+      } finally {
+        renderer.setRenderTarget(target);
+        scene.children = children;
+        for (const o of culled) o.frustumCulled = true;
+      }
+    };
+    // New tiles arrive near-to-far. Walk only newly appended children.
+    // Bound the work even on a large district or a slow compiler.
+    const deadline = performance.now() + 195;
+    while (performance.now() < deadline) {
+      await new Promise(requestAnimationFrame);
+      const children = district.group.children;
+      while (scanned < children.length) children[scanned++].traverseVisible(add);
+      if (head >= queue.length) break;
+      const end = performance.now() + 2.6;
+      do {
+        const next = Math.min(head + 24, queue.length);
+        await compile(queue.slice(head, next));
+        head = next;
+      } while (head < queue.length && performance.now() < end);
+    }
+  }
+
   async prepare(district) {
     // Prime buffers on all sides, including glass that is invisible to the
     // shadow camera. Restore culling before yielding control to the browser.
     const hidden = [];
+    const saved = [];
+    const sky = this.sky.material;
     district.group.traverseVisible((mesh) => {
       if (!mesh.isMesh || !mesh.frustumCulled) return;
+      if (mesh.userData.bounds) {
+        saved.push([mesh, mesh.layers.mask]);
+        mesh.layers.enable(mesh.userData.pane ? 1 : 0);
+        if (!mesh.userData.pane) mesh.layers.enable(5);
+      }
       hidden.push(mesh);
       mesh.frustumCulled = false;
     });
     try {
       this.renderer.setRenderTarget(this.air.target);
-      return this.renderer.compileAsync(this.scene, this.cam);
+      const scene = this.renderer.compileAsync(this.scene, this.cam);
+      // The first pane can enter reflection range well into a walk, e.g.
+      // approaching Robarts from Harbord. Compile the mirror pass once
+      // during loading, without drawing into the live reflection texture.
+      if (!this.mirrorReady && this.reflections && this.quality > 0) {
+        this.renderer.setRenderTarget(this.wallImages[0].image);
+        this.sky.material = this.materials.sky;
+        const reflection = this.renderer.compileAsync(this.scene, this.mirror);
+        this.mirrorReady = true;
+        return Promise.all([scene, reflection]);
+      }
+      return scene;
     } finally {
+      this.sky.material = sky;
       this.renderer.setRenderTarget(null);
+      for (const [mesh, mask] of saved) mesh.layers.mask = mask;
       for (const mesh of hidden) mesh.frustumCulled = true;
     }
   }
 
-  draw(state, district) {
+  draw(state, district, lens) {
     const [x, y, z, yaw, pitch] = state;
+    this.elapsed.value = performance.now() * 0.001;
     const a = (yaw * Math.PI) / 180,
       b = (pitch * Math.PI) / 180;
     const dir = new T.Vector3(Math.cos(a) * Math.cos(b), Math.sin(a) * Math.cos(b), Math.sin(b));
     const cam = this.cam;
     cam.position.set(x, y, z);
     cam.lookAt(cam.position.clone().add(dir));
-    cam.zoom = this.mirror.zoom = this.zoom ? 2 : 1;
+    if (lens?.roll) cam.rotateZ(lens.roll);
+    cam.zoom = this.mirror.zoom = lens?.zoom ?? (this.zoom ? 2 : 1);
     cam.updateProjectionMatrix();
     this.sky.position.copy(cam.position);
     if (!this.city) {
@@ -339,9 +455,11 @@ export class View {
       this.city.resize(this);
     }
     this.city.draw(this, district);
-    if (this.frame % (this.quality === 0 ? 6 : 3) === 0) {
-      shadowFrame(this.sun, this.sunVector.value, x, y);
-    }
+    if (this.gpu && this.quality === 2) shift(cam, this);
+    this.activeDistrict = district;
+    this.visibility.select(district, cam);
+    this.cascades ??= new SunCache(this);
+    const staticUpdate = this.cascades.update(this, district, x, y, z);
     this.lanterns.assign(district.irradiance);
     if (this.frame % 3 === 0) lightRig(this, district, x, y, z);
     const enabled = this.reflections && this.quality > 0;
@@ -351,7 +469,7 @@ export class View {
           cam.position,
           dir,
           refresh ? null : this.wallPatch,
-          this.time === 2,
+          this.time === 2 || !!this.rain.value,
           cam.aspect,
           cam.zoom,
           this.mirror.far,
@@ -366,26 +484,51 @@ export class View {
     const slots = this.wallHistory.update(glass, alternate, fill, seconds, refresh || !enabled);
     // Refresh the two distinct corners in turn. Retain the last image
     // while a missing surface fades out, without drawing it again.
+    // Reproject the previous exposure on its original plane. Give small
+    // head movements a translation budget and bound staleness for traffic.
+    const due = (target, cadence) => {
+      const record = this.lastReflection.get(target);
+      if (!record) return true;
+      const age = this.frame - record.frame;
+      if (age < 1 || age >= 7) return true;
+      if (age < cadence || (staticUpdate && age < 4)) return false;
+      return record.pos.distanceToSquared(cam.position) > 0.0016 || record.dir.dot(dir) < 0.99985;
+    };
+    const record = (target) => {
+      let entry = this.lastReflection.get(target);
+      if (!entry) this.lastReflection.set(target, (entry = { pos: new T.Vector3(), dir: new T.Vector3() }));
+      entry.pos.copy(cam.position);
+      entry.dir.copy(dir);
+      entry.frame = this.frame;
+    };
     const both = slots.every((s) => s.request);
     for (let i = 0; i < 2; i++) {
       const slot = slots[i],
         wall = this.wallImages[i],
         patch = slot.request;
-      const due = both ? (this.frame & 1) === i : this.frame % 2 === 0;
-      if (patch && (refresh || slot.fresh || moved || due)) {
+      const turn = both ? (this.frame & 1) === i : this.frame % 2 === 0;
+      if (patch && (refresh || slot.fresh || moved || (turn && due(wall, this.quality === 2 ? 2 : 3)))) {
         this.reflect(dir, patch, wall);
+        record(wall);
         wall.plane.value.set(patch.nx, patch.ny, patch.nz, patch.d);
       }
       wall.strength.value = slot.strength;
     }
     this.wallPatch = glass;
-    if (pool && (refresh || moved || !samePlane(this.wetPatch, pool) || this.frame % 2 === 1)) {
+    if (
+      pool &&
+      (refresh || moved || !samePlane(this.wetPatch, pool) || (this.frame % 2 === 1 && due(this.waterReflection, 2)))
+    ) {
       this.reflect(dir, pool);
+      record(this.waterReflection);
       this.wetPatch = pool;
     } else if (!pool) this.wetPatch = null;
     this.previousDir = dir;
     this.poolMirror.value = pool ? 1 : 0;
+    this.shower.visible = !!this.rain.value;
     this.air.draw(this.renderer, this.scene, cam);
+    this.shower.visible = false;
+    if (!staticUpdate) district.prewarm(this.renderer);
     this.frame++;
   }
 }

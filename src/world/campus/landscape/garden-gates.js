@@ -413,16 +413,45 @@ export function alexandraPier(s) {
   wroughtCrown(h + 0.276);
 }
 
-export function railRun(points) {
+export function railRun(points, parapet = false) {
+  // The path widens into a round landing just inside Alexandra Gates.
+  // At the neck the high curved retaining wall becomes a low curb.
+  const height = y => parapet ? 0.32 + 0.38 * Math.max(0, Math.min(1, (y - 604.2) / 1.8)) : 0.121;
   let it = points[0];
-  let a = new V(it[0], it[1], 0.121);
+  let a = new V(it[0], it[1], height(it[1]));
   let post = (q) => {
     box(q.sub(new V(0.048, 0.048, 0.027)), q.add(new V(0.048, 0.048, 0.071)), duplicate(ravineIron));
     box(q.sub(new V(0.023, 0.023, 0)), q.add(new V(0.023, 0.023, 0.964)), duplicate(ravineBlack));
   };
   post(a.clone());
   for (let it of points.slice(1)) {
-    let b = new V(it[0], it[1], 0.121);
+    let b = new V(it[0], it[1], height(it[1]));
+    if (parapet) {
+      const axis = b.sub(a);
+      const side = new V(-axis.y, axis.x, 0).unit();
+      const length = Math.hypot(axis.x,axis.y);
+      const courses = Math.min(a.y,b.y) < 604.4 ? 1 : 4;
+      for (let row = 0; row <= courses; row++) {
+        const cap = row === courses, half = cap ? 0.197 : 0.164;
+        const at = (t, s, top) => {
+          const p = a.add(axis.scale(t)).add(side.scale(s * half));
+          p.z = cap ? p.z - (top ? 0 : 0.064) :
+            0.056 + (p.z - 0.12) * (row + top) / courses - (top ? 0.004 : 0);
+          return p;
+        };
+        const n = Math.max(1, Math.round(length / (cap ? 1.06 : 0.68)));
+        for (let i=0; i<n; i++) {
+          const start = i/n, end = (i+0.994)/n;
+          const paint = new M(cap ? 0xbab2a1 : [0xa3947b,0x948771,0x9e8f75][(i+row)%3],0.0214);
+          for (const s of [-1,1]) {
+            const u=s>0?end:start, v=s>0?start:end;
+            quad(at(u,s,0),at(v,s,0),at(v,s,1),at(u,s,1),paint);
+            quad(at(u,-s,0),at(u,s,0),at(u,s,1),at(u,-s,1),paint);
+          }
+          if (cap) quad(at(start,-1,1),at(end,-1,1),at(end,1,1),at(start,1,1),paint);
+        }
+      }
+    }
     let count = Math.max(1, Math.trunc(Math.round(b.sub(a).len() / 1.104)));
     for (let j = 1; j <= count; j++) {
       post(a.add(b.sub(a).scale(j / count)));
@@ -470,7 +499,7 @@ export function alexandra() {
     [796.24, 604.63],
     [796.71, 604.325],
     [799.71, 596.42],
-  ]);
+  ], true);
   railRun([
     [798.82, 611.49],
     [798.87, 609.96],
@@ -480,5 +509,5 @@ export function alexandra() {
     [801.75, 605.97],
     [801.37, 604.65],
     [803.66, 597.96],
-  ]);
+  ], true);
 }

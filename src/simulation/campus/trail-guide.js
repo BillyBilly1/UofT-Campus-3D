@@ -1,3 +1,5 @@
+import { westOffset, collisionCols, collisionRows } from './grid.js';
+import { extensionRoute } from './axis-guide.js';
 import { aboveStand, stackedFlight, atStair } from './grandstand.js';
 import { V, clamp, MinHeap } from '../../engine/geometry/math.js';
 import { overlap, bridgeY } from './bridge.js';
@@ -91,7 +93,7 @@ const bridgeSize = 48 * cols;
 const standBase = N + bridgeSize,
   standCols = 38;
 const standY = (450 + 460) * 2,
-  standX = (691 + 40) * 2;
+  standX = (691 + westOffset) * 2;
 const deckSize = bridgeSize + standCols * 306;
 const standIndex = (i) => standBase + (Math.floor(i / cols) - standY) * standCols + ((i % cols) - standX);
 const unprojectStand = (i) =>
@@ -101,19 +103,19 @@ const lift = N - firstDeck;
 const project = (i) => (i >= standBase ? unprojectStand(i) : i >= N ? i - lift : i);
 function stacked(i) {
   if (i >= standY * cols && i < (standY + 306) * cols) {
-    const x = (i % cols) * 0.5 - 40,
+    const x = (i % cols) * 0.5 - westOffset,
       y = Math.floor(i / cols) * 0.5 - 460;
     return aboveStand(x, y) || stackedFlight(x, y);
   }
   return (
-    i >= firstDeck && i < firstDeck + bridgeSize && overlap((i % cols) * 0.5 - 40, Math.floor(i / cols) * 0.5 - 460)
+    i >= firstDeck && i < firstDeck + bridgeSize && overlap((i % cols) * 0.5 - westOffset, Math.floor(i / cols) * 0.5 - 460)
   );
 }
 function neighbour(i, k) {
   const j = project(i) + delta[k];
   if (!stacked(j)) return j;
   if (i >= N) return liftIndex(j);
-  const x = (i % cols) * 0.5 - 40,
+  const x = (i % cols) * 0.5 - westOffset,
     y = Math.floor(i / cols) * 0.5 - 460;
   if (j >= standY * cols) return atStair(x, y) && !stackedFlight(x, y) ? standIndex(j) : j;
   return Math.abs(y - bridgeY(x)) >= 9 ? j + lift : j;
@@ -124,7 +126,7 @@ export class Guide {
     outlines = Array.from({ length: 5 }, () => []),
     clearance = [],
     edges = [],
-    cells = Array.from({ length: 26460 }, () => []),
+    cells = Array.from({ length: collisionCols * collisionRows }, () => []),
     costs = [],
     parent = [],
     touched = [],
@@ -138,22 +140,22 @@ export class Guide {
     this.touched = touched;
   }
   static index(x, y) {
-    return Math.trunc(Math.round((y + 460) * 2)) * cols + Math.trunc(Math.round((x + 40) * 2));
+    return Math.trunc(Math.round((y + 460) * 2)) * cols + Math.trunc(Math.round((x + westOffset) * 2));
   }
   static at(i) {
     const j = project(i);
-    const p = new V((j % cols) * 0.5 - 40, Math.trunc(j / cols) * 0.5 - 460, 0);
+    const p = new V((j % cols) * 0.5 - westOffset, Math.trunc(j / cols) * 0.5 - 460, 0);
     if (i >= N) p.upper = true;
     return p;
   }
   static cx(x) {
-    return clamp(Math.trunc((x + 40) * 0.125), 0, 179);
+    return clamp(Math.trunc((x + westOffset) * 0.125), 0, collisionCols - 1);
   }
   static cy(y) {
-    return clamp(Math.trunc((y + 460) * 0.125), 0, 146);
+    return clamp(Math.trunc((y + 460) * 0.125), 0, collisionRows - 1);
   }
   safe(p, floor = p.upper ? 4.5 : undefined) {
-    return !blocked(p.x, p.y, this.cells[Guide.cx(p.x) + 180 * Guide.cy(p.y)], floor);
+    return !blocked(p.x, p.y, this.cells[Guide.cx(p.x) + collisionCols * Guide.cy(p.y)], floor);
   }
   width(i) {
     return i < N ? this.clearance[i] : this.deckWidth[i - N];
@@ -188,6 +190,11 @@ export class Guide {
         build(i);
         if (stacked(i)) build(i + lift);
       }
+    // The raised meeting room over the YMCA forecourt hides the public
+    // landing in the raster. Sample both sides of the handrails against
+    // the same five risers and sloping surface used by the controller.
+    for (let y = -203.5; y <= -188.5; y += 0.5)
+      for (let x = 1469.5; x <= 1485.5; x += 0.5) build(Guide.index(x, y));
     // The deck rests above a separate, walkable passage. Only the 16
     // actual landings are neighbours of both stair and gallery.
     for (let y = 449.5; y <= 602.5; y += 0.5)
@@ -208,7 +215,7 @@ export class Guide {
       let b = boxes[j];
       for (let y = Guide.cy(b.bottom - 0.37); y <= Guide.cy(b.top + 0.37); ++y) {
         for (let x = Guide.cx(b.left - 0.37); x <= Guide.cx(b.right + 0.37); ++x) {
-          this.cells[x + 180 * y].push(b);
+          this.cells[x + collisionCols * y].push(b);
         }
       }
     }
@@ -257,7 +264,7 @@ export class Guide {
     return Math.abs(z - surface(b.x, b.y, b.upper ? 4.5 : undefined)) <= 0.34;
   }
   nearest(q, start, range = 34) {
-    let u = Math.trunc(Math.round(2 * (q.x + 40))),
+    let u = Math.trunc(Math.round(2 * (q.x + westOffset))),
       v = Math.trunc(Math.round(2 * (q.y + 460)));
     if (!Number.isFinite(q.x + q.y) || Math.abs(u) > cols * 3 || Math.abs(v) > rows * 3) {
       return -1;
@@ -288,6 +295,8 @@ export class Guide {
   }
   path(from, goal, route, maxSnap = 31) {
     from.z = goal.z = 0;
+    const extension = extensionRoute(this,from,goal,route,maxSnap);
+    if (extension !== null) return extension;
     route.reset();
     if (goal.y > 619 && goal.y < 641 && goal.x > 975) {
       maxSnap = Math.min(3, maxSnap);

@@ -1,3 +1,4 @@
+import { stationBase } from '../buildings/site-ground.js';
 import { group, M } from '../../../engine/geometry/context.js';
 import { face, tile, B } from '../core/geometry.js';
 import { V } from '../../../engine/geometry/math.js';
@@ -46,6 +47,7 @@ export function aprons() {
   }
   road(spadina, 13.75, 245.61, 331, 2.25);
   for (let side of [-1, 1]) {
-    strip(-350, side * 46.51, side * 468, 1220, -0.102, new M(0x5f5b50));
+    if (side < 0) stationBase(-350,-468,870,-46.51,-0.102,new M(0x5f5b50));
+    else strip(-350, 46.51, 468, 1220, -0.102, new M(0x5f5b50));
   }
 }

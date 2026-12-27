@@ -1,4 +1,6 @@
+import { centre, descent, end, landing, trinityLevel } from '../src/simulation/campus/trinity.js';
 import { readPacket } from '../tools/read-packet.js';
+import { axisAt } from '../src/simulation/campus/bloor-road.js';
 // Inspect the exported geometry, including large faces kept in shared packets.
 // No build directory, browser or network access required.
 import { readFileSync, readdirSync } from 'node:fs';
@@ -39,10 +41,11 @@ function grid(name, x0, y0, x1, y1, step, limit) {
 const samples = [
   grid('M91 west', 400.93, -100.18, 401.54, -60.92, 0.0231, 0.21),
   grid('M91 east', 404.42, -100.18, 405.73, -60.92, 0.0231, 0.21),
-  grid('M123', 714.04, 270.55, 717.83, 291.66, 0.059, 0.5),
+  grid('M123', 714.04, 270.55, 717.83, 291.66, 0.059, landing + 0.06),
   grid('M141 south', 525.84, -255.8, 529.31, -235.33, 0.059, 0.5),
   grid('M141 north', 525.36, -235.3, 529.79, -225.93, 0.059, 0.5),
   grid('M126', 794.155, 265.223, 794.267, 265.304, 0.007, 0.35),
+  grid('Bloor east', 1354.5, 624, 1655.5, 634, .25, .24),
 ];
 function raster(g, v, i, j, k, tag) {
   const ax = v[i],
@@ -116,13 +119,36 @@ for (const [x, y] of meta.Campus.cells) {
   const local = samples.filter((s) => s.x0 < (x + 1) * w && s.x1 > x * w && s.y0 < (y + 1) * w && s.y1 > y * w);
   if (local.length) read(x + '_' + y, local);
 }
-for (const { name, top, tag } of samples) {
+for (const { name, top, tag, x0, y0, step, w } of samples) {
+  if (name === 'M123') {
+    // All three floor sections must reach the walkable surface. Check
+    // the centre aisle to avoid the handrails and the jambs at its edges.
+    for (let i = 0; i < top.length; i++) {
+      const x = x0 + (i % w) * step,
+        y = y0 + Math.floor(i / w) * step;
+      if (Math.abs(x - centre) > 1) continue;
+      // The dressed edge projects 16 mm past each descending riser.
+      const h = trinityLevel(x, y > descent + 0.016 && y < end ? y - 0.016 : y);
+      assert(h !== null && Math.abs(top[i] - h) < 0.025, 'M123 pavement at ' + [x, y, top[i], h]);
+    }
+  }
   const grass = tag.reduce((n, f) => n + (Math.abs(f - 0.0217) < 0.00004), 0);
   assert(
     top.every((z) => z > -0.08),
     name + ' has a hole',
   );
-  if (name.startsWith('M91')) {
+  if (name === 'Bloor east') {
+    // A plate behind the Yonge kerb can hide both the road and the paint
+    // while the entire navigation mesh remains perfectly traversable.
+    let checked=0;
+    for (let i=0;i<top.length;i++) {
+      const x=x0+(i%w)*step, y=y0+Math.floor(i/w)*step;
+      if (Math.abs(y-axisAt(x))>1.8) continue;
+      assert(top[i]>.095 && top[i]<.154, 'Bloor missing or overlaid near '+[x,y,top[i]]);
+      checked++;
+    }
+    console.log(name,checked,'carriageway samples');
+  } else if (name.startsWith('M91')) {
     const open = top.filter((z) => Math.abs(z + 0.041) < 0.001).length;
     assert(open / top.length > 0.56 && open / top.length < 0.84, name + ' grate covered or missing');
     assert(

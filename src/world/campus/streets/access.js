@@ -42,6 +42,10 @@ function shell() {
       B(x - 0.16 + 0.09 * j, y + 0.041 * s, 4.49, x - 0.113 + 0.09 * j, y + 0.045 * s, 4.56, iron);
     const barY = y - 0.582 * s;
     rod(new V(351.77, barY, 3.76), new V(355.65, barY, 3.76), 0.061, amber, 10);
+    for(let i=0;i<11;i++){
+      const u=351.831+i*0.352;
+      rod(new V(u,barY,3.76),new V(u+0.17,barY,3.76),0.063,iron,9);
+    }
     for (const a of [352.04, 355.38]) pole(a, barY, 3.79, 4.17, 0.012, zinc, 6);
   }
   // Exposed beams, the secondary joists under the slab and the grid of
@@ -107,6 +111,10 @@ function utilityPipes() {
     const curve = (t) => new V(x, y + 0.465 * (1 - Math.cos(t)), z - 0.465 * (1 - Math.sin(t)));
     for (let k = 0; k < 7; k++) rod(curve((k * Math.PI) / 14), curve(((k + 1) * Math.PI) / 14), 0.195, zinc, 12);
     rod(curve(Math.PI / 2), new V(x, -205.317, z), 0.195, zinc, 12);
+    const bend = (t) => new V(x, -205.317+0.465*Math.sin(t), z-0.465*(1-Math.cos(t)));
+    for(let k=0;k<7;k++)rod(bend(k*Math.PI/14),bend((k+1)*Math.PI/14),0.195,zinc,12);
+    pole(x,-204.852,0.094,z-0.465,0.195,zinc,12);
+    for(const h of [0.285,1.607,2.473])pole(x,-204.852,h,h+0.066,0.21,iron,12);
     for (let k = 0; k < 12; k++) {
       const b = y + 0.612 + k * 1.717;
       rod(new V(x, b, z), new V(x, b + 0.041, z), 0.209, iron, 12);
@@ -224,7 +232,7 @@ function bahenHall() {
   const frame = new M(0x64605c, 0.46),
     limestone = new M(0xb89e79, 0.0216);
   const warm = new M(0xffe6b4, 1.72);
-  B(354.901, -308.14, 0.085, 369.911, -307.918, 7.421, new M(0x987759, 0.0215));
+  B(354.901, -308.14, 0.085, 369.911, -307.918, 7.421, new M(0xc6b990, 0.0215));
   for (let k = 0; k < 4; k++) {
     const x = 356.32 + 3.739 * k;
     B(x, -308.261, 4.314, x + 1.293, -308.138, 6.147, stone);
@@ -260,7 +268,7 @@ function bahenHall() {
   }
   B(369.8, -308.15, 0.105, 397.69, -300.57, 0.191, new M(0x9f846a, 0.0214));
   B(369.8, -308.15, 7.365, 397.69, -300.57, 7.456, stone);
-  B(369.801, -300.604, 0.19, 397.69, -300.374, 7.391, new M(0xbfb099, 0.42));
+  B(369.801, -300.604, 0.19, 397.69, -300.374, 7.391, new M(0xc0a278, -1.42));
   B(369.72, -308.144, 0.19, 369.91, -300.49, 7.394, limestone);
   B(397.55, -316.51, 0.19, 397.72, -300.49, 7.394, limestone);
   for (const x of [373.15, 377.86, 382.57, 387.28]) {
@@ -321,6 +329,14 @@ function bahenHall() {
   for (const x of [372.25, 380.44, 387.72]) {
     pole(x, -302.46, 0.191, 7.37, 0.228, new M(0xe1dac9, 0.0214), 14);
     pole(x, -302.46, 0.19, 0.419, 0.254, zinc, 14);
+  }
+  for (const x of [372.91, 377.61, 382.31, 387.01]) {
+    B(x - 1.63, -306.57, 6.962, x + 1.63, -306.33, 7.078, warm);
+    emitter(new V(x,-306.32,5.218), 7.1, 3.963, 0xffe0b7, 2);
+  }
+  for (const x of [383.94, 388.59]) {
+    pole(x,-309.109,0.163,1.081,0.108,zinc);
+    pole(x,-309.109,0.957,1.046,0.115,warm);
   }
   const bays = 13,
     w = 19.63 / bays;

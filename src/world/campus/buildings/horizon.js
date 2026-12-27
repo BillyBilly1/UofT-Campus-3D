@@ -1,3 +1,4 @@
+import { stationBase } from './site-ground.js';
 import { group, M, block } from '../../../engine/geometry/context.js';
 import { Dice, place, emitter } from './design.js';
 import { B, face, rod, PI, quad, steel, iron2 } from '../core/geometry.js';
@@ -180,6 +181,6 @@ export function roadReturns() {
   road(new V(398.35, -441), new V(399.961, -602.031), 4.2, false);
   road(new V(494, -450), new V(497.803, -602.648), 5.88, false);
   road(new V(592.8, -450), new V(594.902, -602.83), 4.14, false);
-  face(new V(-239, -723, -0.237), X.scale(1281), Y.scale(449), new M(0x918a7b, 0.0214));
+  stationBase(-239, -723, 1042, -274, -0.237, new M(0x918a7b, 0.0214));
   spadinaReturns();
 }

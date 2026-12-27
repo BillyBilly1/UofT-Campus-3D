@@ -45,35 +45,38 @@ export function collegeTower(f, base, top, seed) {
     for (let i = 0; i < n; i++) {
       let x = i * stride,
         r = x + stride,
-        l = z + 0.294,
-        u = z + pitch - 0.267;
-      let a = x + 0.183,
-        b = r - 0.183;
+        l = z + 0.529,
+        u = z + pitch - 0.417;
+      let a = x + 0.293,
+        b = r - 0.293;
       let chamfer = (dx, dz, X, Z, m, n) => {
         quad(
-          f.at(dx, dz, 0.287),
-          f.at(X, Z, 0.287),
-          f.at(X + m, Z + n, -0.181),
           f.at(dx + m, dz + n, -0.181),
+          f.at(X + m, Z + n, -0.181),
+          f.at(X, Z, 0.287),
+          f.at(dx, dz, 0.287),
           duplicate(inset),
         );
       };
-      f.panel(x, r, z, z + 0.139, 0.286, duplicate(limestone));
-      f.panel(x, r, z + pitch - 0.133, z + pitch, 0.286, duplicate(limestone));
-      f.panel(x, x + 0.061, z + 0.139, z + pitch - 0.133, 0.286, duplicate(limestone));
-      f.panel(r - 0.061, r, z + 0.139, z + pitch - 0.133, 0.286, duplicate(limestone));
-      chamfer(x + 0.061, z + 0.139, r - 0.061, z + 0.139, 0, 0.155);
-      chamfer(r - 0.061, z + pitch - 0.133, x + 0.061, z + pitch - 0.133, 0, -0.134);
-      for (let s of [-1, 1]) {
-        let t = s > 0 ? r - 0.061 : x + 0.061,
-          p = s > 0 ? b : a;
-        quad(
-          f.at(t, z + 0.139, 0.287),
-          f.at(t, z + pitch - 0.133, 0.287),
-          f.at(p, u, -0.182),
-          f.at(p, l, -0.182),
-          duplicate(limestone),
-        );
+      const edge=0.131, low=z+0.328, high=z+pitch-0.214;
+      f.panel(x,r,z,low,0.286,limestone);
+      f.panel(x,r,high,z+pitch,0.286,limestone);
+      f.panel(x,x+edge,low,high,0.286,limestone);
+      f.panel(r-edge,r,low,high,0.286,limestone);
+      chamfer(x+edge,low,r-edge,low,0,l-low);
+      chamfer(r-edge,high,x+edge,high,0,u-high);
+      for(let s of [-1,1]){
+        const t=s>0?r-edge:x+edge,p=s>0?b:a;
+        const A=f.at(t,low,0.287),D=f.at(t,high,0.287),
+          C=f.at(p,u,-0.182),E=f.at(p,l,-0.182);
+        if(s>0)quad(E,C,D,A,limestone);
+        else quad(A,D,C,E,limestone);
+        // Fan the four short returns into the inner corners.
+        for(const [outer,inner,z0,z1] of [[A,E,low,l],[D,C,high,u]]){
+          const end=f.at(t,z1,-0.181);
+          if((s>0)===(z0===low))quad(outer,inner,end,end,inset);
+          else quad(end,inner,outer,outer,inset);
+        }
         f.panel(Math.min(p, t), Math.max(p, t), l, u, -0.173, duplicate(iron));
       }
       f.panel(a, b, l, u, -0.153, glazing(upperPane));

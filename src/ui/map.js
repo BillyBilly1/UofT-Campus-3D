@@ -1,5 +1,9 @@
+import {drawYonge} from './yonge-map.js';
+import { junctions, walmer } from '../simulation/campus/bloor-road.js';
+import { drawAxis } from './axis-map.js';
 import { dundasMap, drawDundas } from './dundas-map.js';
-import { districts, labelsFor, matches, normalize } from './places.js';
+import { districts, labelsFor, matches, normalize, placeName } from './places.js';
+import { distance, matchCount, t } from './messages.js';
 
 const streets = [
   [-5, 34, '士巴丹拿大道 · Spadina Ave', true],
@@ -8,7 +12,6 @@ const streets = [
   [153, -51, '休伦街 · Huron St', true],
 ];
 const floors = { M160: false, M161: true, M166: true, M167: false };
-const distance = (metres) => metres + '\u00a0米\u00a0/\u00a0' + metres + '\u00a0m';
 const $ = (id) => document.getElementById(id);
 
 export function createMap(begin, teleport) {
@@ -21,7 +24,7 @@ export function createMap(begin, teleport) {
     go = $('go');
   let district, route, start, drag, zoom, focus, scale, width, height, roadSheet, bearing, available;
   const targets = [];
-  let landmarks, selection, firstClick;
+  let landmarks, selection, firstClick, status;
   const hit = (x, y) => targets.find(({ a, b, w, h }) => Math.abs(x - a) <= w && Math.abs(y - b) <= h)?.item;
   function scaleBar() {
     const max = width > 540 ? 115 : 64;
@@ -92,7 +95,7 @@ export function createMap(begin, teleport) {
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     scale =
-      (district.campus ? Math.min(width / 1435, height / 1190) : Math.min((width - 48) / 245, (height - 32) / 162)) *
+      (district.campus ? Math.min(width / 2390, height / 1250) : Math.min((width - 48) / 245, (height - 32) / 162)) *
       zoom;
     ctx.scale(ratio, ratio);
     ctx.fillStyle = '#ede9df';
@@ -112,6 +115,27 @@ export function createMap(begin, teleport) {
           ctx.stroke(path);
         }
       });
+      drawAxis(ctx);
+      drawYonge(ctx);
+      for (const {x,y,north,south,r,length,southLength} of junctions) {
+        if(north==='Walmer Rd') {
+          ctx.beginPath();
+          ctx.moveTo(x,y-southLength);
+          for(const [a,b]of walmer)ctx.lineTo(a,b);
+          ctx.lineJoin='round';
+          for(const [w,c]of [[2*r+2.8,'#fffef7'],[2*r,'#b2afa6']]){
+            ctx.lineWidth=w;
+            ctx.strokeStyle=c;
+            ctx.stroke();
+          }
+          continue;
+        }
+        const u=y+(north?length:0),v=y-(south?southLength:0);
+        ctx.fillStyle='#fffef7';
+        ctx.fillRect(x-r-1.4,v,2*r+2.8,u-v);
+        ctx.fillStyle='#b2afa6';
+        ctx.fillRect(x-r,v,2*r,u-v);
+      }
       if (district.meta.bloor?.length) {
         ctx.beginPath();
         for (const [x, y] of district.meta.bloor) ctx.lineTo(x, y);
@@ -164,7 +188,8 @@ export function createMap(begin, teleport) {
     ctx.lineWidth = 3.5;
     if (!district.campus) {
       ctx.font = streetFont;
-      for (const [x, y, title, vertical] of streets) {
+      for (const [x, y, names, vertical] of streets) {
+        const title = placeName(names);
         const [a, b] = point(x, y);
         const extent = ctx.measureText(title).width / 2 + 6;
         if (vertical && extent > scale * 32) continue;
@@ -183,12 +208,9 @@ export function createMap(begin, teleport) {
     }
     const shown = new Set();
     function label(item, a, b, minor) {
-      const [zh, en] = item.title.split(' · ');
-      const cnFont = minor ? `600 12px ${family}` : `650 13px ${family}`;
-      ctx.font = cnFont;
-      const cnWidth = ctx.measureText(zh).width;
-      ctx.font = minor ? `500 11px ${family}` : `550 12px ${family}`;
-      const w = Math.max(cnWidth, ctx.measureText(en).width) / 2 + 5, h = 17;
+      const title = placeName(item.title);
+      ctx.font = minor ? `600 12px ${family}` : `650 13px ${family}`;
+      const w = ctx.measureText(title).width / 2 + 5, h = 11;
       if (!district.campus && !minor && scale < 2.3 && Math.abs(item.cy) < 30) {
         // Keep shop captions clear of the tracks on narrow screens.
         b -= Math.sign(item.cy) * Math.max(0, 36 - scale * Math.abs(item.cy + 5.4));
@@ -197,19 +219,16 @@ export function createMap(begin, teleport) {
       occupied.push([a, b, w, h]);
       targets.push({ a, b, w, h, item });
       ctx.fillStyle = minor ? '#45645e' : '#25454b';
-      ctx.strokeText(en, a, b + 11);
-      ctx.fillText(en, a, b + 11);
-      ctx.font = cnFont;
-      ctx.strokeText(zh, a, b - 4);
-      ctx.fillText(zh, a, b - 4);
-      shown.add(item.title);
+      ctx.strokeText(title, a, b + 4);
+      ctx.fillText(title, a, b + 4);
+      shown.add(title);
       return true;
     }
     for (const item of landmarks) label(item, ...point(item.cx, item.cy), false);
     if (zoom > 1.23) {
       for (const item of available) {
         const [a, b] = point(item.x, item.y);
-        if (!shown.has(item.title) && label(item, a, b, true)) continue;
+        if (!shown.has(placeName(item.title)) && label(item, a, b, true)) continue;
         if (zoom < 2.5 || !fits(a, b, 8, 8)) continue;
         occupied.push([a, b, 8, 8]);
         targets.push({ a, b, w: 8, h: 8, item });
@@ -223,30 +242,41 @@ export function createMap(begin, teleport) {
     facing();
     scaleBar();
   }
-  function home() {
+  function resetView() {
     zoom = 1;
-    focus = district.campus ? { x: 670, y: 115 } : { x: 86.5, y: -9 };
-    draw();
+    focus = district.campus ? { x: 544, y: 148 } : { x: 86.5, y: -9 };
+    if (district.campus && start && (start[1]<-420 || start[1]>665 || start[0]>1440)) {
+      zoom = 2.2;
+      focus = { x:start[0], y:start[1] };
+    }
   }
-  function clearRoute(status = '') {
+  function showStatus() {
+    if (route) {
+      const name = selection.title ? placeName(selection.title) + ' · ' : '';
+      message.textContent = name + distance(Math.round(route.length));
+    } else {
+      message.textContent = typeof status === 'number' ? matchCount(status) : status ? t(status) : '';
+    }
+  }
+  function clearRoute(reason) {
     selection = route = firstClick = null;
     go.disabled = true;
-    message.textContent = status;
+    status = reason;
+    showStatus();
     draw();
   }
   function plan(item) {
-    const { x, y, code, title } = item;
+    const { x, y, code } = item;
     if (!district.campus) {
       const { left, bottom, width, height, scale } = district.layers;
       if (x < left || y < bottom || x > left + (width - 1) / scale || y > bottom + (height - 1) / scale)
-        return clearRoute('街区范围外 · Outside district');
+        return clearRoute('outside');
     }
     selection = item;
     route = district.plan(x, y, district.campus ? floors[code] : undefined);
     go.disabled = !route;
-    message.textContent = route
-      ? (title ? title + '　' : '') + distance(Math.round(route.length))
-      : '无可用路线 · No walking route';
+    status = route ? null : 'noRoute';
+    showStatus();
     draw();
   }
   goal.oninput = () => {
@@ -263,7 +293,7 @@ export function createMap(begin, teleport) {
     const named = matches(landmarks, input);
     if (named.length === 1) return plan(named[0]);
     const count = found.length || named.length;
-    clearRoute(count ? count + ' 个地点 · ' + count + ' matches' : '未找到地点 · No places found');
+    clearRoute(count || 'noPlaces');
   };
   $('locate').onclick = () => {
     zoom = district.campus ? 6 : 2.9;
@@ -275,7 +305,7 @@ export function createMap(begin, teleport) {
     draw();
   };
   $('mapOut').onclick = () => {
-    zoom = Math.max(0.8, zoom / 1.56);
+    zoom = Math.max(district.campus ? .35 : .8, zoom / 1.56);
     draw();
   };
   canvas.onwheel = (event) => {
@@ -283,7 +313,7 @@ export function createMap(begin, teleport) {
     const x = event.offsetX,
       y = event.offsetY;
     const [a, b] = world(x, y);
-    const next = Math.min(18, Math.max(0.8, zoom * Math.exp(-event.deltaY * 0.002)));
+    const next = Math.min(18, Math.max(district.campus ? .35 : .8, zoom * Math.exp(-event.deltaY * 0.002)));
     focus.x = a - ((a - focus.x) * zoom) / next;
     focus.y = b - ((b - focus.y) * zoom) / next;
     zoom = next;
@@ -297,7 +327,7 @@ export function createMap(begin, teleport) {
   canvas.onpointermove = (event) => {
     if (!drag) {
       const item = hit(event.offsetX, event.offsetY);
-      canvas.title = item?.title ?? '';
+      canvas.title = item?.title ? placeName(item.title) : '';
       canvas.style.cursor = item ? 'pointer' : 'crosshair';
       return;
     }
@@ -341,31 +371,48 @@ export function createMap(begin, teleport) {
       begin();
     }
   };
-  $('resetMap').onclick = home;
+  $('resetMap').onclick = () => {
+    resetView();
+    draw();
+  };
+  // Rebuild just the labels. Planning again would change the preview and
+  // opening the map again would reset the user's zoom and position.
+  function translate() {
+    if (!district) return;
+    canvas.title = '';
+    $('destinations').replaceChildren(
+      ...available.map(({ code, title }) => new Option(placeName(title), code)),
+      ...landmarks.filter((item) => !item.code).map(({ title }) => new Option(placeName(title))),
+    );
+    if (selection?.title && selection.title.split(' · ').includes(goal.value))
+      goal.value = placeName(selection.title);
+    showStatus();
+    draw();
+    // Canvas labels and their hit boxes need remeasuring after a font swap.
+    if (document.fonts.status === 'loading') document.fonts.ready.then(draw);
+  }
   return {
+    translate,
     show(area, state, places) {
       district = area;
       bearing = state[3];
       roadSheet = district.campus ? null : dundasMap(district.layers);
       available = places;
       landmarks = labelsFor(district.zone, places);
-      $('destinations').replaceChildren(
-        ...available.map(({ code, title }) => new Option(title, code)),
-        ...landmarks.filter((item) => !item.code).map(({ title }) => new Option(title, title)),
-      );
       start = [state[0], state[1]];
-      route = drag = selection = firstClick = null;
-      goal.value = message.textContent = canvas.title = '';
+      route = drag = selection = firstClick = status = null;
+      goal.value = '';
       go.disabled = true;
-      home();
-      // Canvas labels and their hit boxes need remeasuring after a font swap.
-      if (document.fonts.status === 'loading') document.fonts.ready.then(draw);
+      resetView();
+      translate();
       canvas.focus({ preventScroll: true });
     },
     close() {
       district = null;
       roadSheet = null;
       targets.length = 0;
+      $('destinations').replaceChildren();
+      goal.value = message.textContent = canvas.title = '';
     },
     draw,
   };

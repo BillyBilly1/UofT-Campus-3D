@@ -19,6 +19,7 @@ export function measurePanes(p, indices, finish) {
       nz = ux * vy - uy * vx;
     const area = Math.hypot(nx, ny, nz) / 2;
     const wet = finish[ia] <= -10.99 && finish[ia] >= -11.51;
+    const standing = wet && finish[ia] <= -11.485;
     if (area < (wet ? 0.004 : 0.034)) continue;
     if (wet) {
       if (Math.abs(nz) < 1.9 * area) continue;
@@ -39,6 +40,7 @@ export function measurePanes(p, indices, finish) {
     const key = [
       Math.round(Math.atan2(ny, nx) * 100),
       nz,
+      +standing,
       Math.round(20 * offset),
       Math.floor(x / 4),
       Math.floor(y / 4),
@@ -46,6 +48,7 @@ export function measurePanes(p, indices, finish) {
     ].join('/');
     let record = bins.get(key);
     if (!record) bins.set(key, (record = { nx, ny, nz, x: 0, y: 0, z: 0, area: 0 }));
+    if (standing) record.standing = true;
     record.x += area * x;
     record.y += area * y;
     record.z += area * z;
@@ -138,12 +141,12 @@ export class Reflectors {
         const candidates = this.grid.get(grid(i, j));
         if (!candidates) continue;
         for (const q of candidates) {
-          if (q.nz && !wet) continue;
+          if (q.nz && !wet && !q.standing) continue;
           const x = q.x - eye.x,
             y = q.y - eye.y,
             z = q.z - eye.z;
           const d2 = x * x + y * y + z * z;
-          if (d2 > 22 * 22 || d2 < 0.001) continue;
+          if (d2 > (q.standing ? 35 * 35 : 22 * 22) || d2 < 0.001) continue;
           const along = x * dir.x + y * dir.y + z * dir.z;
           const margin = q.margin;
           if (along < -margin) continue;

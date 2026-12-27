@@ -3,10 +3,41 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { View } from '../engine/renderer/render.js';
 import { geometry } from '../engine/geometry/renderable.js';
 import { unpack } from '../engine/streaming/packet.js';
+import { choose, initLanguage } from './language.js';
+import { modelNames } from './model-names.js';
+import { t } from './messages.js';
+
+const language = document.createElement('button');
+language.dataset.language = '';
+language.style.cssText = 'display:inline-flex;align-items:center;gap:6px;vertical-align:middle';
+language.append(document.createElement('span'));
+document.querySelector('aside').append(language);
+const names = modelNames(window.preview.name);
+let dimensions, failed = false;
+function render() {
+  const canvas = document.querySelector('canvas');
+  document.title = t('app') + choose(' · 独立模型', ' · Model preview');
+  canvas.setAttribute('aria-label', choose(...names));
+  document.querySelector('#name').textContent = failed ? t('failed') : dimensions ? choose(...names) : t('loading');
+  document.querySelectorAll('[data-light]').forEach(b => b.textContent = t(['day', 'sunset', 'night'][+b.dataset.light]));
+  document.querySelector('#wire').textContent = choose('线框', 'Wireframe');
+  document.querySelector('#reset').textContent = choose('复位', 'Reset');
+  document.querySelector('#save').textContent = choose('截图', 'Screenshot');
+  document.querySelector('footer').textContent = choose('拖动旋转　右键平移　滚轮缩放', 'Drag to orbit · Right-drag to pan · Scroll to zoom');
+  const info = document.querySelector('small');
+  if (failed) info.textContent = choose('无法载入模型', 'Model unavailable');
+  else if (dimensions) {
+    info.textContent = window.preview.triangles.toLocaleString(document.documentElement.lang) +
+      choose(' 个三角面 · ', ' triangles · ') + dimensions + choose(' 米 · ', ' m · ') +
+      choose(canvas.dataset.backend === 'WebGPU' ? '标准渲染' : '兼容渲染', canvas.dataset.backend);
+  }
+}
+initLanguage(render);
+
 async function start() {
-  const { name, encoded, bounds, layout, triangles } = window.preview;
+  const { encoded, bounds, layout } = window.preview;
   const view = new View(document.querySelector('canvas'));
-  await view.init();
+  await view.init({direct:true});
   const { scene, cam, sun, renderer } = view;
   const parts = await unpack({ encoded, layout });
   const pane = new T.MeshStandardMaterial({
@@ -77,17 +108,8 @@ async function start() {
   controls.maxDistance = r * 9;
   controls.addEventListener('change', draw);
   window.addEventListener('resize', resize);
-  document.querySelector('#name').textContent = name;
-  document.querySelector('small').textContent =
-    triangles.toLocaleString() +
-    ' 三角面 · ' +
-    boundsBox
-      .getSize(new T.Vector3())
-      .toArray()
-      .map((q) => q.toFixed(2))
-      .join(' × ') +
-    ' m · ' +
-    view.canvas.dataset.backend;
+  dimensions = boundsBox.getSize(new T.Vector3()).toArray().map((q) => q.toFixed(2)).join(' × ');
+  render();
   document.querySelectorAll('[data-light]').forEach((b) => (b.onclick = () => light(+b.dataset.light)));
   document.querySelector('#reset').onclick = () => controls.reset();
   document.querySelector('#wire').onclick = () => {
@@ -99,7 +121,7 @@ async function start() {
   document.querySelector('#save').onclick = () => {
     draw();
     const a = document.createElement('a');
-    a.download = 'model.png';
+    a.download = choose('模型.png', 'model.png');
     a.href = view.canvas.toDataURL();
     a.click();
   };
@@ -107,6 +129,7 @@ async function start() {
   view.canvas.dataset.ready = 'true';
 }
 start().catch((e) => {
-  document.querySelector('small').textContent = e.stack;
+  failed = true;
+  render();
   console.error(e);
 });

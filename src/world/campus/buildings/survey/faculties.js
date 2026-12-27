@@ -1,58 +1,15 @@
 // Campus photographs and game camera poses in docs/facade-sources.json.
-// The upper ring and the sheltered arcade at 55 Harbord have different
-// footprints. Do not skin the undercroft with the walls of the sports hall.
 import { M } from '../../../../engine/geometry/context.js';
 import { Front } from '../context-skin.js';
 import { rod } from '../../core/geometry.js';
 import { bronze, precast, aluminium, reveal, limestone } from '../reveals.js';
 import { ashlar, black, cap, masonry, shop, zinc } from './components.js';
 
-const concrete = new M(0xada69d, 0.0214),
-  wine = new M(0x922331, 0.24),
-  rib = new M(0x6e1c27, 0.31);
 const slate = new M(0x40454a, 0.32),
   white = new M(0xe1ddd1, 0.0216),
   cream = new M(0xcbb6a0, 0.0216);
 const tan = new M(0xad8e65, 0.0215),
   brown = new M(0x935848, 0.0215);
-
-export function athletics(f, z, h, points) {
-  const w = f.width;
-  if (h < 6) {
-    if (w < 2) return f.panel(0, w, z, h, 0, concrete);
-    // Wind lobby at the chamfer on Harbord. On Spadina the first run
-    // of glazing is set well behind the piers.
-    const corner = f.n.x < -0.2 && f.n.y > 0.2;
-    const entry = corner ? [w * 0.43, w * 0.69] : points;
-    if (w < 17 && !corner && !entry.length) return f.panel(0, w, z, h, 0, concrete);
-    shop(f, z, h, entry, black, 2.34, 0x242428);
-    if (w > 25) {
-      const n = Math.round(w / 14);
-      for (let j = 0; j < n; j++) {
-        let x = (w * j) / n;
-        f.ledge(x, x + 2.46, z, h, -0.23, 0.11, concrete);
-        for (let i = 1; i < 5; i++) f.panel(x, x + 2.46, i * 0.96, i * 0.96 + 0.041, 0.12, ashlar);
-      }
-    }
-    return;
-  }
-  if (w < 4) return f.panel(0, w, z, h, 0, concrete);
-  f.ledge(0, w, z, 11.14, -0.48, 0.08, concrete);
-  const n = Math.round(w / 14.5);
-  for (let j = 0; j < n; j++) {
-    const a = (w * j) / n,
-      b = (w * (j + 1)) / n;
-    f.ledge(a, a + 1.8, 11.14, h - 3.3, -1.08, 0.12, concrete);
-    f.panel(a + 1.8, b, 11.14, h - 3.3, -0.92, wine);
-    for (let x = a + 1.88; x < b - 0.06; x += 0.215) f.ledge(x, x + 0.048, 11.14, h - 3.3, -0.934, -0.86, rib);
-    // Sloping precast shoulders of each deep, red acoustic panel.
-    for (const s of [a + 1.8, b]) rod(f.at(s, 11.14, -0.08), f.at(s, 12.92, -0.87), 0.12, concrete, 6);
-    f.panel(a, a + 0.035, z, 11.14, 0.086, ashlar);
-  }
-  f.ledge(0, w, h - 3.3, h, -1.16, 0.26, precast);
-  for (const k of [6.4, 7.98, 9.56, h - 2.16, h - 1.09]) f.panel(0, w, k, k + 0.039, k > 12 ? 0.27 : 0.091, ashlar);
-  cap(f, h, concrete, 0.31);
-}
 
 export function continuing(f, z, h, points) {
   const w = f.width;
@@ -84,31 +41,7 @@ export function continuing(f, z, h, points) {
   cap(f, h, precast);
 }
 
-export function addison(f, z, h, points, id) {
-  if (id !== 138321 || f.width < 2.56) return f.panel(0, f.width, z, h, 0, brown);
-  const w = f.width;
-  // The residence is a chain of flat panels around a curved garden.
-  // Continue the slab joints around each short turn without adding piers.
-  const n = Math.max(1, Math.round(w / 6.44)),
-    pitch = w / n;
-  shop(f, z, 3.13, points, bronze, 2.01, 0x654734);
-  for (let i = 0; i < 5; i++) {
-    const lo = 3.13 + ((h - 3.13) * i) / 5,
-      hi = 3.13 + ((h - 3.13) * (i + 1)) / 5;
-    f.ledge(0, w, lo, lo + 0.122, -0.19, 0.065, cream);
-    for (let j = 0; j < n; j++) {
-      const a = j * pitch,
-        b = a + pitch,
-        l = a + 0.45 * pitch;
-      f.panel(a, l, lo + 0.122, hi, 0, brown);
-      f.panel(l, b, lo + 0.122, lo + 1.02, 0, cream);
-      f.ledge(l, b, hi - 0.16, hi, -0.22, 0.09, precast);
-      reveal(f, l, b, lo + 1.02, hi - 0.16, { divisions: 3, frame: slate, plane: -0.18, tint: 0x695d53 });
-      for (let u = a + 0.11; u < l - 0.05; u += 0.212) f.ledge(u, u + 0.037, lo + 0.122, hi, -0.025, 0.057, brown);
-    }
-  }
-  cap(f, h, cream);
-}
+export {addison} from '../victoria/addison.js';
 
 export function naylor(f, z, h, points, id) {
   const w = f.width;

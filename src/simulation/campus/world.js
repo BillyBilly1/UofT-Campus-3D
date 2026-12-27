@@ -8,6 +8,8 @@ import {
   firstEntry,
   firstCollege,
   firstVisitors,
+  firstGerstein,
+  firstTrinity,
   firstCarlton,
 } from './traffic.js';
 import { Consist, roadPose } from './articulation.js';
@@ -100,6 +102,8 @@ export class World {
       } else {
         if (i >= firstEntry && i < firstWalker) {
           const door =
+            i >= firstTrinity ? this.traffic.trinity :
+            i >= firstGerstein ? this.traffic.gerstein :
             i >= firstVisitors ? this.traffic.visitorsEntry : i >= firstCollege ? this.traffic.college : null;
           const side = (i - firstEntry) % 2 === 0 ? -1 : 1;
           const p = door ? door.pivot(side) : _pivot(side);

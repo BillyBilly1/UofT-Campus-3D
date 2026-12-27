@@ -1,10 +1,12 @@
+import { surveyedElevation } from './quad/index.js';
+import { parkCivic } from './park-east/mask.js';
 import { V, duplicate, clamp } from '../../../engine/geometry/math.js';
 import { M } from '../../../engine/geometry/context.js';
 import { B, face, quad } from '../core/geometry.js';
 import { X, Z } from '../../../simulation/campus/coordinates.js';
 import { tri, prototype } from './botany.js';
-import { graduateKnox } from './context-south.js';
-import { Front } from './context-skin.js';
+import { northWall } from './circle-north-mask.js';
+import { libraryLot } from './gerstein-mask.js';
 import { quarryField } from './trail-stone.js';
 import { replace } from '../landscape/garden-mike.js';
 import { Tree } from '../landscape/grove.js';
@@ -200,6 +202,12 @@ export function coursing(k, amount, floors, near, inset = 0) {
   }
 }
 
+// The municipal shell and the individual elevations share these polygons.
+// Reserve whole lots here so that reveal tests and full builds agree.
+const southLots = new Set([
+  138687, 138688, 138689, 138690, 138691, 138692, 138693, 138694,
+  138701, 138702, 138705, 138707,
+]);
 export function trailsWall(a, b, z, h, family, fidelity, oid, frontage) {
   let d = b.sub(a).len(),
     rise = h - z;
@@ -208,19 +216,14 @@ export function trailsWall(a, b, z, h, family, fidelity, oid, frontage) {
   }
   let u = b.sub(a).unit(),
     n = u.cross(Z);
+  if (surveyedElevation(a, b, z, h, family, fidelity, oid, frontage)) return;
+  if (parkCivic(oid)) return;
+  if (southLots.has(oid) || (oid === 138699 && n.y > 0.8 && a.y > -187)) return;
   if(oid>=139735 && oid<=139737) return;
-  if(oid===138632 && Math.min(a.x,b.x)<530 && Math.min(a.x,b.x)>529) return;
-  if (oid >= 138620 && oid <= 138624) {
-    graduateKnox(new Front(b.clone(), a.clone()), oid, Math.max(0, z), h, 30, (1287 * d) >>> 0);
-    return;
-  }
-  // Tower Road's projecting entrance is rebuilt around an actual
-  // recess. Keep the two short returns and full upper storey.
-  if (oid === 138590 && z < 0 && Math.abs(a.x - 705.28)<.03 && Math.abs(a.y - 124.95)<.02 &&
-      Math.abs(b.x - 705.31)<.02 && Math.abs(b.y-122.67)<.02) return;
-  let uc = oid >= 138596 && oid <= 138609;
-  let hart = oid == 138590 || oid == 138588;
-  const wall = uc ? duplicate(quarryField) : hart ? new M(0x817364, 0.0216) : cladding(family);
+  if (northWall(oid, a, b)) return;
+  if (libraryLot(oid) || (oid >= 138620 && oid <= 138624) || oid === 138632) return;
+  const uc = oid >= 138596 && oid <= 138609;
+  const wall = uc ? duplicate(quarryField) : cladding(family);
   const base = a.add(Z.scale(z));
   const solid = () => face(base, b.sub(a), Z.scale(rise), wall);
   if (
@@ -229,43 +232,36 @@ export function trailsWall(a, b, z, h, family, fidelity, oid, frontage) {
   ) {
     return solid();
   }
-  if (
-    (oid == 138699 && n.y > 0.8 && a.y > -187) ||
-    (oid == 138705 && n.y > 0.88 && a.y > -204) ||
-    (oid == 138701 && n.x < -0.85) ||
-    (oid == 138690 && n.y < -0.8 && a.y < -185)
-  ) {
+  // The overlapping UC rings and the interior mechanical cores described
+  // a second skin behind Bissell House, Laidlaw and the west kitchen. Keep
+  // the hall partitions and the concealed cores as masonry. The survey
+  // solids for collision do not depend on rendering a second set of lights.
+  if (oid===138601||oid===138604||oid===138597||oid===138607) return solid();
+  if (oid===138600||oid===138606) return;
+  if (oid===138608 || oid===138609) {
+    if ([a,b].every(p=>p.x>=636.71&&p.x<646.68&&p.y<17.34)) return solid();
+    if ([a,b].every(p=>p.x>=605.94&&p.x<673&&p.y>17.52&&p.y<65.63)) return;
+    if (Math.min(a.y,b.y)>72.61 && Math.max(a.x,b.x)<610.62) return;
+    if (Math.max(a.x,b.x)<610.62 && Math.min(a.y,b.y)>59) return;
+    if (Math.min(a.x,b.x)>=604 && Math.max(a.x,b.x)<606.1 && Math.min(a.y,b.y)>28) return;
     return solid();
   }
-  if (
-    oid == 137804 ||
-    (oid == 138590 && ((n.y < -0.8 && a.x > 725 && b.x < 779 && a.y < 100) || (n.x < -0.9 && a.x < 709 && a.y < 157)))
-  ) {
-    return solid();
-  }
+  if (oid == 137804) return solid();
   if (uc && ((n.x > 0.94 && a.x > 678 && a.y >= 17) || (n.y > 0.9 && a.x > 610 && a.y > 79))) {
     return solid();
   }
   if (oid >= 138550 && oid <= 138553) {
     return solid();
   }
-  if (oid >= 139269 && oid <= 139273) {
-    return solid();
-  }
-  if (oid >= 139263 && oid <= 139268 && ((a.y > 425 && n.y < -0.7) || (a.x > 1110 && n.x < -0.9))) {
-    return solid();
-  }
+  // The five Old Vic volumes now have recessed openings on all sides.
+  if (oid >= 139269 && oid <= 139273) return;
+  if (oid >= 139261 && oid <= 139268) return;
+  // The south gable and east threshold of St Basil have deep openings.
+  if (oid===139198 || (oid===139199&&(Math.abs(a.x-1240.95)<.04||Math.abs(a.x-1257.86)<.04)))return;
   if ((oid >= 139197 && oid <= 139199) || (oid >= 139202 && oid <= 139206)) {
     solid();
     replace(a.clone(), b.clone(), z, h, oid);
     return;
-  }
-  if (
-    (oid == 138571 || oid == 138579) &&
-    ((n.x < -0.95 && Math.max(a.x, b.x) < 807.1) ||
-      (n.y > 0.95 && Math.max(a.x, b.x) < 817.14 && Math.min(a.y, b.y) > 337.5))
-  ) {
-    return solid();
   }
   if (d < 1.01 || rise < 1.25) {
     return solid();

@@ -8,7 +8,7 @@ import { prepare } from './source.js';
 import { bundle } from './web.js';
 import { compile, merge, packet } from '../src/engine/geometry/pack.js';
 import { scene, group } from '../src/engine/geometry/context.js';
-import { Reader } from '../src/engine/streaming/packet.js';
+import { Reader, unpack } from '../src/engine/streaming/packet.js';
 const args = process.argv.slice(2),
   query = args.filter((a) => !a.startsWith('--')).join(' ') || 'examples/chapel.js';
 const source = fs.existsSync(query) && fs.statSync(query).isFile();
@@ -46,7 +46,7 @@ if (fresh) {
       scene.gen.i = cursor;
     });
     const mod = await import(pathToFileURL(entry.file)),
-      fn = mod[entry.fn];
+      fn = mod[entry.fn] ?? mod.previewGroup;
     if (entry.detail) {
       group(entry.name);
       const { huronCorner } = await import(pathToFileURL(entry.detail));
@@ -58,9 +58,28 @@ if (fresh) {
         .map((row) => row.map(Math.fround))
         .filter((row) => selectProject(row)?.[0] === entry.name);
       fn(rows, frontageIndex(rows));
+    } else if (mod.previewSelection) {
+      mod.previewSelection(entry.name);
     } else if (entry.parcel) {
       const parcel = (await import(pathToFileURL(entry.parcel))).default();
       fn(parcel, entry.name.startsWith('S / ') ? -1 : 1);
+    } else if (entry.file.includes('/streets/yonge/')) {
+      // Crossings and pavement segments take their inputs from the road
+      // profile. Recreate the parent pass before selecting the named group.
+      const { yongeRoad } = await import('../src/world/campus/streets/yonge/road.js');
+      yongeRoad();
+    } else if (entry.file.includes('/buildings/yonge-')) {
+      const section = entry.file.split('/').at(-2);
+      const create = {
+        'yonge-returns': 'yongeReturns',
+        'yonge-north': 'yongeNorth',
+        'yonge-mid': 'yongeMid',
+        'yonge-park': 'yongePark',
+        'yonge-college': 'yongeCollege',
+        'yonge-square': 'square',
+      }[section];
+      const build = await import('../src/world/campus/buildings/' + section + '/index.js');
+      build[create]();
     } else {
       if (!fn || fn.length)
         throw Error('This group requires district inputs. Rebuild its zone and use the cached preview.');
@@ -104,13 +123,35 @@ for (const [key, rows] of spans) {
       pane = input.number(),
       count = input.number(),
       length = input.number();
-    const attrs = input.array(Uint8Array, count * (tag === layout.firstWalker ? 28 : 24));
+    const positions = input.array(Uint32Array, count * 3);
+    const fields = Array.from({ length: 3 }, () => input.array(Uint32Array, count));
+    if (tag === layout.firstWalker) input.array(Uint32Array, count);
     const ids = input.array(Uint32Array, length);
     if (!rows.has(j)) continue;
     const slices = rows.get(j).map(([start, size]) => ids.subarray(start, start + size));
     const len = slices.reduce((a, b) => a + b.length, 0);
     triangles += len / 3;
-    parts.push(merge([new Int32Array([0, pane, count, len]), attrs, ...slices]));
+    // A packet may include neighbouring buildings. Keep only referenced
+    // vertices so the standalone mesh has valid counts and local bounds.
+    const remap = new Int32Array(count).fill(-1);
+    const used = new Uint32Array(count);
+    const indices = new Uint32Array(len);
+    let vertices = 0, cursor = 0;
+    for (const slice of slices) {
+      for (const id of slice) {
+        if (id >= count) throw Error('Invalid preview vertex ' + id);
+        if (remap[id] === -1) {
+          remap[id] = vertices;
+          used[vertices++] = id;
+        }
+        indices[cursor++] = remap[id];
+      }
+    }
+    const selected = used.subarray(0, vertices);
+    const xyz = new Uint32Array(vertices * 3);
+    selected.forEach((id, i) => xyz.set(positions.subarray(id * 3, id * 3 + 3), i * 3));
+    const attributes = fields.map(field => selected.map(id => field[id]));
+    parts.push(merge([new Int32Array([0, pane, vertices, len]), xyz, ...attributes, indices]));
   }
 }
 const name = groups[0].name;
@@ -118,12 +159,13 @@ if (entry && args.includes('--verify') && triangles !== entry.triangles) {
   throw Error(entry.id + ': independent ' + triangles + ' vs district ' + entry.triangles);
 }
 if (args.includes('--verify')) {
+  await unpack({ raw: packet(parts), layout });
   console.log(entry.id, name, triangles);
   process.exit(0);
 }
 const encoded = gzipSync(packet(parts), { level: 3 }).toString('base64');
-const html = `<!doctype html><html lang=zh><meta charset=utf-8><title>Toronto Walk · 独立模型</title><style>*{box-sizing:border-box}body{margin:0;font:15px system-ui;background:#183338;color:#fff}canvas{display:block;width:100vw;height:100vh}aside{position:absolute;left:18px;top:18px;padding:15px 20px;border-radius:12px;background:#102426dd;max-width:80vw}small{display:block;margin:5px 0 12px;color:#c3dbd5}button{padding:6px 10px;background:#ffffff19;color:white;border:0;border-radius:6px;margin-right:4px;cursor:pointer}button:hover{background:#c04d35}footer{position:absolute;bottom:14px;left:18px;text-shadow:0 1px 3px #000}</style>
-<canvas></canvas><aside><b id=name>正在准备独立模型…</b><small></small><button data-light=0>日间</button><button data-light=1>黄昏</button><button data-light=2>夜间</button><button id=wire>线框</button><button id=reset>复位</button><button id=save>截图</button></aside><footer>拖动旋转　右键平移　滚轮缩放</footer>
+const html = `<!doctype html><html><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title></title><style>*{box-sizing:border-box}body{margin:0;font:15px system-ui;background:#183338;color:#fff}canvas{display:block;width:100vw;height:100vh}aside{position:absolute;left:18px;top:18px;padding:15px 20px;border-radius:12px;background:#102426dd;max-width:80vw}small{display:block;margin:5px 0 12px;color:#c3dbd5}button{padding:6px 10px;background:#ffffff19;color:white;border:0;border-radius:6px;margin:2px 4px 2px 0;cursor:pointer}button:hover{background:#c04d35}footer{position:absolute;bottom:14px;left:18px;text-shadow:0 1px 3px #000}</style>
+<canvas></canvas><aside><b id=name></b><small></small><button data-light=0></button><button data-light=1></button><button data-light=2></button><button id=wire></button><button id=reset></button><button id=save></button></aside><footer></footer>
 <script>window.preview=${JSON.stringify({ name, layout, encoded, bounds, triangles }).replaceAll('<', '\\u003c')}</script><script src="studio.js"></script>`;
 const out = 'preview/' + (entry?.id ?? query.split('/').pop().replace(/\.js$/, '')) + '.html';
 fs.mkdirSync('preview', { recursive: true });

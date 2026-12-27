@@ -1,3 +1,4 @@
+import { northLift } from '../../../simulation/campus/circle-north.js';
 // Interior interpretation in the existing central bay. Sources include
 // Toronto heritage report 264800, pp.17–19, 74–76 (wood, paired stair,
 // polychrome floor). Routing and precise tile motifs are reconstructed.
@@ -189,15 +190,19 @@ export function hallInterior() {
     encaustic(-1.971, stepStart, collegeFloor, 12);
     twinFlights();
     encaustic(high, 16.742, floor, 14);
-    B(-2.99, -1.424, 4.441, 2.99, 16.93, 4.708, new M(0xcbb598, 0.0214));
-    for (let j = 0; j < 5; j++) {
-      const y = 1.568 + j * 3.81;
-      B(-2.871, y - 0.126, 4.21, 2.873, y + 0.126, 4.498, walnut);
-      B(-2.873, y - 0.133, 4.253, 2.874, y + 0.134, 4.308, beech);
-      if (j < 4) pendulum(y);
-      for (let s of sides) rod(new V(2.539 * s, y, 3.316), new V(1.316 * s, y, 4.34), 0.112, chestnut, 6);
-    }
-    for (let i = -4; i <= 4; i++) B(i * 0.542 - 0.056, -1.44, 4.341, i * 0.542 + 0.056, 16.92, 4.461, chestnut);
+    // The porch floor rises to the new landing. The surveyed tower
+    // soffit stays put, so keep clear of it and of the south tympanum.
+    place(new V(0, 0, 0.144 - northLift), X, () => {
+      B(-2.99, -1.116, 4.441, 2.99, 16.93, 4.708, new M(0xcbb598, 0.0214));
+      for (let j = 0; j < 5; j++) {
+        const y = 1.568 + j * 3.81;
+        B(-2.871, y - 0.126, 4.21, 2.873, y + 0.126, 4.498, walnut);
+        B(-2.873, y - 0.133, 4.253, 2.874, y + 0.134, 4.308, beech);
+        if (j < 4) pendulum(y);
+        for (let s of sides) rod(new V(2.539 * s, y, 3.316), new V(1.316 * s, y, 4.34), 0.112, chestnut, 6);
+      }
+      for (let i = -4; i <= 4; i++) B(i * 0.542 - 0.056, -1.119, 4.341, i * 0.542 + 0.056, 16.92, 4.461, chestnut);
+    });
     for (let s of sides) sideRange(s);
     // The old full-height wall bounds the north end of this bay. A glazed
     // reading recess terminates the public route short of it.

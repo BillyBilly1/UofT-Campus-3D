@@ -1,3 +1,17 @@
+import { bloorTrees } from '../streets/bloor-furniture.js';
+import { streetTrees } from './charles/streets.js';
+import { planting as trinityPlanting } from './trinity/grounds.js';
+import { parkFlowers } from '../landscape/queens/gardens.js';
+import { robartsLot, robartsRoof } from './robarts/mask.js';
+import { civicRoof } from './park-east/mask.js';
+import { lawTrees } from './park-west/music-yard.js';
+import { yorkTrees } from './yorkville/sidewalk.js';
+import { yorkvilleLot } from './yorkville/sites.js';
+import { quadrangleTrees } from './circle-north-trees.js';
+import { northStair } from '../../../simulation/campus/circle-north.js';
+import { northRoof } from './circle-north-mask.js';
+import { circleWestRoof } from './circle-west.js';
+import { libraryRoof } from './gerstein-mask.js';
 import { selectProject, surveyedBuildings } from './survey/buildings.js';
 import { M, group as _group, scene } from '../../../engine/geometry/context.js';
 import { objects, load, terrace, ObjectValue } from '../../../simulation/campus/trail-grade.js';
@@ -7,7 +21,7 @@ import { frontageIndex } from './trail-frontage.js';
 import { Data } from '../../../engine/geometry/input.js';
 import { V, resize } from '../../../engine/geometry/math.js';
 import { oldEdging, rebuilt } from '../../../simulation/campus/site-levels.js';
-import { cutEmit } from './site-ground.js';
+import { cutEmit, cutShaft } from './site-ground.js';
 import { tri, repairInstances } from './botany.js';
 import { quad, face, rod } from '../core/geometry.js';
 import { Z } from '../../../simulation/campus/coordinates.js';
@@ -23,6 +37,14 @@ import { landmarks } from './trail-monuments.js';
 import { stadiumSeats } from './trail-varsity.js';
 import { claddingVines } from './trail-ivy.js';
 import { furniture } from './trail-furniture.js';
+
+// Steps in the survey are schematic strips. Each listed flight now has
+// modelled treads and a corresponding walking grade on the same alignment.
+const circleFlights = [
+  [432.06, 331.74], [398.58, 243.12], [434.83, 256.38], // Bissell and Fisher
+  [737.62, -102.82], [834.64, -124.65], [721.89, -172.17],
+  [545.87, -90.62], [472.32, -91.06], [815.75, -231.08],
+];
 
 export function trailsPigment(kind) {
   switch (kind) {
@@ -102,8 +124,13 @@ export function trailsBuild() {
         if (Math.trunc(area < 0) != Math.trunc(surface == 14)) {
           [b, c] = [c, b];
         }
+        if (surface === 9 && (
+          civicRoof(a, b, c, z) || robartsRoof(a, b, c, z) || libraryRoof(a, b, c, z) || northRoof(a, b, c, z) || circleWestRoof(a, b, c, z)
+        )) continue;
         if(surface===9&&myhalRoof(a,b,c,z,paint))continue;
-        if (z < 0.29 && z > -0.16) {
+        if (surface === 11 && z <= -0.16) {
+          cutShaft(a, b, c, paint);
+        } else if (z < 0.29 && z > -0.16) {
           if (
             surface == 6 &&
             Math.min(a.x, b.x, c.x) > 790 &&
@@ -185,7 +212,8 @@ export function trailsBuild() {
               let d = b.sub(a).len();
               let steps = Math.trunc(Math.ceil(d / 0.418));
               let w = r[4];
-              if (customSteps(a.clone(), b.clone())) {
+              if (circleFlights.some(([x, y]) => Math.hypot(a.x - x, a.y - y) < 0.02)) continue;
+              if (northStair(a) || customSteps(a.clone(), b.clone())) {
                 continue;
               }
               for (let j = 0; j < steps; j++) {
@@ -222,29 +250,10 @@ export function trailsBuild() {
               const walls = Array.from({length:count},()=>inValue.floats(9));
               const frontage = frontageIndex(walls);
               for (const r of walls) {
+                // 138541 is the elevated screen over Massey's open gate.
+                if (r[8] === 138541 || robartsLot(r[8]) || yorkvilleLot(r[8])) continue;
                 if (selectProject(r)) {
                   namedWalls.push(r);
-                  continue;
-                }
-                if (Math.trunc(r[8]) == 138689 && r[1] < -188 && r[3] < -188) {
-                  trailsWall(
-                    new V(r[0], r[1], 0),
-                    new V(735.09, -188.18, 0),
-                    r[4],
-                    r[5],
-                    Math.trunc(r[6]),
-                    Math.trunc(r[7]),
-                    Math.trunc(r[8]),
-                  );
-                  trailsWall(
-                    new V(745.32, -188.35, 0),
-                    new V(r[2], r[3], 0),
-                    r[4],
-                    r[5],
-                    Math.trunc(r[6]),
-                    Math.trunc(r[7]),
-                    Math.trunc(r[8]),
-                  );
                   continue;
                 }
                 trailsWall(
@@ -299,6 +308,13 @@ export function finish(g) {
   stadiumSeats(g);
   claddingVines(g);
   furniture(g);
+  quadrangleTrees(g);
+  yorkTrees(g);
+  lawTrees(g);
+  parkFlowers(g);
+  streetTrees(g);
+  trinityPlanting(g);
+  bloorTrees(g);
   repairInstances(g);
   scene.joint = prev;
 }

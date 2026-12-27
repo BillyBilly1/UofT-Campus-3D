@@ -40,8 +40,9 @@ export function reveal(
   const station = f.at((a + b) / 2, lo);
   const phase = Math.abs(Math.round(station.x * 17 + station.y * 7 + lo * 3));
   const light = blind && phase % 11 === 1;
-  face(f.at(a, lo, Math.max(0, plane)), inward, rise, returns);
-  face(f.at(b, lo, Math.max(0, plane)), rise, inward, returns);
+  // Rise cross inward points along +u, towards the inside of the left jamb.
+  face(f.at(a, lo, Math.max(0, plane)), rise, inward, returns);
+  face(f.at(b, lo, Math.max(0, plane)), inward, rise, returns);
   face(f.at(a, lo, Math.max(0, plane)), inward, span, lining);
   face(f.at(a, hi, Math.max(0, plane)), span, inward, lining);
   f.panel(a, b, lo, hi, rear, light ? new M(0xb4a285, -1.28) : new M(tint, 0.15));

@@ -66,6 +66,6 @@ await web();
 const catalogue = Object.fromEntries(zones.map((z) => [z, JSON.parse(fs.readFileSync('.cache/' + z + '.json'))]));
 catalogue.Campus.streets = campusStreets();
 fs.writeFileSync('data/catalogue.js', 'window.Toronto = ' + JSON.stringify(catalogue) + ';\n');
-index();
+await index();
 notices();
 if (args.includes('--release')) await release(catalogue);

@@ -20,6 +20,18 @@
 |assets/Chinatown/pole.mesh|旧项目本地制作的独立电杆网格。位置、附件、线路及街景由唐人街模块处理。原记录没有单独的第三方作者署名|
 |node_modules|Three.js 0.183.2、附带的 fflate 和 OrbitControls、Rollup 3.29.5、pngjs 7。构建与测试使用本地 JS 实现。在项目根目录运行 npm ci 安装依赖|
 
+## 项目许可与街道数据
+
+原创软件和文档采用 [MIT 许可证](../LICENSE)。游戏包在 `data/notices/Toronto-Walk-LICENSE.txt` 中附有全文。上表所列第三方资源保留各自的许可。
+
+布洛尔街、大学大道和央街的坐标以校园为原点，单位为米。以下兴趣点摘录来自 [© OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。门牌、树木和建筑体量使用多伦多市开放数据，适用 [Open Government Licence – Toronto](https://open.toronto.ca/open-data-licence/)。投影和匹配脚本供复核数据来源，常规构建无需运行。实景未覆盖的楼层、内装和部分门面为推测。
+
+|区域|兴趣点|市政数据与匹配结果|处理脚本|
+|---|---|---|---|
+|布洛尔街|[兴趣点](bloor-pois.csv)|[门牌](bloor-addresses.csv) · [树木](bloor-trees.csv) · [建筑体量](bloor-mass.csv)|[bloor-register.py](../tools/bloor-register.py)|
+|大道路、女王公园、大学大道|[兴趣点](axis-pois.csv)|[门牌](axis-addresses.csv) · [路口](axis-junctions.csv) · [树木](axis-tree-survey.csv)|[axis-register.py](../tools/axis-register.py)|
+|央街|[兴趣点](yonge-pois.csv)|[地址记录](yonge-oar.csv) · [门牌关联](yonge-coverage.csv) · [地块复核](yonge-114.csv)|[yonge-survey.py](../tools/yonge-survey.py)|
+
 ## 界面字体
 
 `tools/web.js` 将 WOFF2 嵌入离线样式表，地图画布从页面读取字体族。发布包的 `data/notices/credits.txt` 和 `NotoSansSC-OFL.txt` 记录字体来源、版权和许可。子集覆盖当前中英文界面、地点、街名和快捷键符号。新增地名或译文时需检查新字符。搜索框输入范围以外的字可由设备字体补足。

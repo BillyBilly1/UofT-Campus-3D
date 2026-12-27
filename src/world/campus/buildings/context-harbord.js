@@ -1,6 +1,5 @@
 import { george } from '../../../simulation/campus/plan.js';
-import { robartsCloseFront } from './north-robarts.js';
-import { Dice, place, label } from './design.js';
+import { place, label } from './design.js';
 import { tile, quad, face, B as _B, rod, pole } from '../core/geometry.js';
 import { duplicate, V } from '../../../engine/geometry/math.js';
 import { M, group } from '../../../engine/geometry/context.js';
@@ -32,97 +31,6 @@ export const jointEast = edgeEast + harbordWalk;
 export const whiteLine = 0xd7d6d0;
 
 export const amber = 0xd4a044;
-
-export function robarts(w, id, z, h, range, key) {
-  if (robartsCloseFront(w, id, z, h, key)) {
-    return;
-  }
-  let random = new Dice((key + 218013) >>> 0);
-  let cast = tile('grit', 2.2, random.pick([0xb6ac9b, 0xb2aba2, 0xb1a692, 0xa9a094, 0xb6ad9d]));
-  let fascia = tile('bed', 4.45, 0xa39987);
-  let W = w.width;
-  w.panel(0, W, z - 0.061, h, 0, duplicate(cast));
-  if (h - z < 1.836 || W < 0.824) {
-    return;
-  }
-  w.ledge(0.008, W - 0.008, h - 0.641, h + 0.119, 0.003, 0.311, duplicate(fascia));
-  if (h > 63 || id == 138787 || id == 138796 || W < 2.883) {
-    if (W > 1.24 && z < h - 3) {
-      w.panel(0.153, W - 0.137, h - 2.552, h - 2.415, 0.081, new M(0x746d65));
-    }
-    return;
-  }
-  let stacks = id == 138792;
-  let connection = id == 138795 || id == 138786 || id == 138783;
-  let base = stacks ? 15.97 : connection ? 8.34 : 6.31;
-  let bottom = Math.max(base, z + 0.368),
-    top = h - 1.477;
-  if (top - bottom < 2.84) {
-    return;
-  }
-  let depth = stacks ? 1.091 : 0.53;
-  w.ledge(0.018, W - 0.018, bottom - 0.336, bottom + 0.096, 0.011, depth + 0.247, duplicate(fascia));
-  w.ledge(0.012, W - 0.012, top + 0.015, h - 0.521, 0.011, depth + 0.22, duplicate(cast));
-  if (z < base - 3.127) {
-    w.panel(0.11, W - 0.111, z + 0.723, base - 0.428, 0.047, new M(0x363d41, 0.28));
-    let run = Math.max(1, Math.trunc(Math.round(W / 4.771)));
-    for (let i = 0; i <= run; i++) {
-      let x = ((W - 0.713) * i) / run;
-      w.ledge(x, x + 0.701, z + 0.081, base - 0.211, 0.056, 0.81, duplicate(cast));
-    }
-    for (let a = base - 4.241; a > z + 1.108; a -= 3.983) {
-      w.ledge(0.051, W - 0.051, a, a + 0.579, 0.078, 0.356, duplicate(fascia));
-    }
-  }
-  if (W < 4.126 && !connection) {
-    return;
-  }
-  let count = Math.max(1, Math.trunc(Math.round(W / (stacks ? 3.415 : connection ? 1.65 : 2.411))));
-  let pitch = W / count;
-  for (let i = 0; i < count; i++) {
-    let c = (i + 0.5) * pitch;
-    let r = 0.5 * Math.min(pitch - 0.23, connection ? 1.29 : stacks ? 0.778 : 0.535);
-    let a = c - r,
-      b = c + r;
-    w.panel(a - 0.087, b + 0.087, bottom, top, 0.134, new M(0x292c2b));
-    let floor = stacks ? 4.112 : 3.872;
-    for (let s = bottom + 0.102; s < top - 0.302; s += floor) {
-      let lit = random.sample() < 0.089;
-      let high = Math.min(top - 0.081, s + floor * 0.941);
-      let tint = new M(random.pick([0x464a4a, 0x364048, 0x485457, 0x425258]), 0.276);
-      w.panel(a, b, s, high, 0.177, lit ? new M(0xd2ae7a, -1.343) : tint);
-      w.panel(a, b, high - 0.187, high, 0.221, new M(0x303231));
-    }
-    let left = i * pitch,
-      right = (i + 1) * pitch;
-    for (let s of [-1, 1]) {
-      let edge = s < 0 ? left : right,
-        u = c + s * (r + 0.042);
-      let inset = 0.103;
-      let A = w.at(u, bottom, 0.255),
-        B = w.at(u + s * inset, bottom, depth);
-      let C = w.at(edge, bottom, depth + 0.086);
-      let rise = Z.scale(top - bottom + 0.124);
-      quad(A.clone(), B.clone(), B.add(rise), A.add(rise), duplicate(fascia));
-      quad(B.clone(), C.clone(), C.add(rise), B.add(rise), duplicate(cast));
-      if ((s < 0 && i == 0) || (s > 0 && i + 1 == count)) {
-        quad(
-          C.clone(),
-          C.add(rise),
-          C.add(rise).sub(w.n.scale(depth + 0.086)),
-          C.sub(w.n.scale(depth + 0.086)),
-          duplicate(cast),
-        );
-      }
-      if (stacks) {
-        for (let p = 0.291; p < Math.abs(edge - u) - 0.11; p += 0.346) {
-          let at = u + s * p;
-          w.panel(at - 0.024, at + 0.024, bottom, top, depth + 0.109, new M(0x756c60));
-        }
-      }
-    }
-  }
-}
 
 export function centreline(x) {
   if (x >= george) {

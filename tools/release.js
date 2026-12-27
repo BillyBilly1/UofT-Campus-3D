@@ -11,6 +11,7 @@ function copy(source, dest) {
   fs.copyFileSync(source, dest);
 }
 export function notices() {
+  copy('LICENSE', 'data/notices/Toronto-Walk-LICENSE.txt');
   for (const f of [
     'credits.txt',
     'NotoSansSC-OFL.txt',

@@ -1,3 +1,4 @@
+import { inscription } from './bloor/detail.js';
 import { group, M, block } from '../../../engine/geometry/context.js';
 import { B, face, pole, rod, quad } from '../core/geometry.js';
 import { duplicate, V } from '../../../engine/geometry/math.js';
@@ -85,6 +86,11 @@ export function shops264() {
         emitter(new V((a + b) * 0.5, -0.453, 2.274), 6.94, 6.25, 0xffdfa9, 2);
       }
       B(a + 0.048, 1.904, 2.354, b - 0.049, 2.02, 2.395, duplicate(lamp));
+      if(west){
+        B(a+0.025,-0.033,0.568,b-0.029,-0.005,1.156,new M(0xcccfcf,0.39));
+        for(const [offset,color] of [[0,scarlet],[0.078,green],[0.152,orange]])
+          B(a+0.025,-0.046,1.194+offset,b-0.023,-0.034,1.238+offset,color);
+      }
       if (i + 1 == panes && west) {
         B(a + 0.081, 0.363, 0.497, b - 0.034, 0.514, 2.367, new M(0xbbad9f));
         for (let j = 0; j < 23; j++) {
@@ -128,7 +134,7 @@ export function shops264() {
       width = b - a;
     let check = name === 'POUTINERIE',
       coffee = name === 'Tim Hortons',
-      grill = name === 'Steak King';
+      grill = name === 'Jerk King';
     B(a, 2.711, 0.078, b, 2.99, 3.979, new M(0x745143, -1.42));
     B(a, -0.207, 0.037, b, 2.869, 0.171, duplicate(base));
     B(a, -0.086, 2.537, b, 2.735, 4.083, duplicate(wall));
@@ -252,7 +258,8 @@ export function shops264() {
         label("Smoke's", new V(c, -0.347, 3.566), X.clone(), w * 0.44, 0.374, 0.044, duplicate(white));
         label(name, new V(c, -0.341, 3.037), X.clone(), w * 0.813, 0.36, 0.055, duplicate(white));
       } else {
-        label(
+        if(grill)inscription('JERK KING',c-w*0.354,-0.326,3.154,w*0.707,0.497,scarlet,0.112);
+        else label(
           name,
           new V(c, -0.318, 3.379),
           X.clone(),
@@ -262,7 +269,7 @@ export function shops264() {
           coffee || grill ? new M(0xe4332b, -1.47) : duplicate(white),
         );
         if (grill) {
-          label('Barbecue & Grill', new V(c, -0.326, 2.891), X.clone(), w * 0.553, 0.176, 0.047, new M(0x9fbb57));
+          inscription('CARIBBEAN GRILL',c-w*0.272,-0.326,2.831,w*0.544,0.174,new M(0x9fbb57));
         }
       }
     }
@@ -270,7 +277,7 @@ export function shops264() {
       for (let k = 0; k < 28; k++) {
         let t = a + 0.06 + (k * (width - 0.12)) / 28,
           d = (width - 0.12) / 28;
-        let cloth = new M(k % 4 ? 0x9d3239 : 0xdbb490);
+        let cloth = new M(k % 4 ? 0x921830 : 0xece1d3);
         for (let j = 0; j < 5; j++) {
           let p = (n) => {
             return new V(0, -0.136 - 1.096 * Math.sin(n * 0.298), 2.549 + 0.994 * Math.cos(n * 0.298));
@@ -304,9 +311,14 @@ export function shops264() {
     for (let i = 0; i < 3; i++) {
       B(0.588 + i * 1.016, 0.877, 2.356, 1.302 + i * 1.016, 1.016, 2.437, duplicate(lamp));
     }
-    label('264', new V(1.628, 1.765, 2.294), X.clone(), 0.399, 0.161, 0.024, duplicate(white));
-    cafe(14.86, 23.566, 'Tim Hortons', new M(0x78614f, 0.0216), new M(0x644e40, 0.0218), false);
-    cafe(23.566, 31.214, '', new M(0x943f39, 0.0215), duplicate(scarlet), true);
+    inscription('260',1.436,1.751,2.218,0.391,0.163,white);
+    cafe(14.86, 20.851, 'Tim Hortons', new M(0x78614f, 0.0216), new M(0x644e40, 0.0218), false);
+    cafe(20.851, 31.214, '', new M(0x943f39, 0.0215), duplicate(scarlet), true);
+    inscription('KFC',24.82,-1.288,2.599,2.005,0.416,white);
+    for(const x of [15.15,17.79,20.47]){
+      pole(x,-2.123,0.159,1.113,0.039,steel);
+    }
+    for(const h of [0.452,1.093])rod(new V(15.15,-2.123,h),new V(20.47,-2.123,h),0.043,steel);
   });
   place(new V(167.49, -378.59, 0), new V(-0.008357, -0.999965, 0), () => {
     B(-10.135, -0.425, 3.111, 0.101, 0.152, 4.151, duplicate(green));
@@ -328,8 +340,23 @@ export function shops264() {
     face(new V(-2.458, 1.681, 0.226), X.scale(2.109), Z.scale(2.157), glazing(shopPane));
     B(-2.483, 1.607, 0.18, -2.421, 1.754, 2.591, duplicate(steel));
     B(-2.522, 1.667, 0.041, -0.184, 1.791, 0.313, duplicate(steel));
-    cafe(-16.32, -10.135, '', new M(0x72685c, 0.0216), duplicate(green), false);
-    cafe(-24.11, -16.32, 'Steak King', new M(0x946a50, 0.0215), duplicate(iron), false);
+    cafe(-16.32, -13.5, '', new M(0x72685c, 0.0216), duplicate(green), false);
+    B(-13.51,0.021,0.032,-10.121,2.416,0.173,base);
+    B(-13.51,0,2.422,-10.123,2.416,4.111,iron);
+    B(-13.51,2.394,0.17,-10.135,2.42,2.44,cedar);
+    for(let j=0;j<2;j++){
+      const x=-12.809+j*0.916;
+      curtain(x,0.916,0.43,0.173,2.43,steel,true,j===0);
+    }
+    for(const [a,b] of [[-13.51,-12.806],[-10.978,-10.135]]){
+      B(a,-0.043,0.156,b,1.048,2.549,base);
+      for(let t=a+0.08;t<b;t+=0.149)B(t-0.023,-0.089,0.183,t+0.023,0,2.539,sand);
+    }
+    B(-12.61,0.556,2.319,-11.113,0.731,2.396,lamp);
+    B(-13.5,-0.361,2.631,-10.145,0.146,3.77,green);
+    inscription('455',-12.209,-0.389,3.273,0.723,0.251,white);
+    inscription('SPADINA AVENUE',-12.947,-0.389,2.949,2.206,0.166,white);
+    cafe(-24.11, -16.32, 'Jerk King', new M(0x946a50, 0.0215), duplicate(iron), false);
     cafe(-33.481, -24.11, 'POUTINERIE', duplicate(coal), duplicate(scarlet), false);
     for (let i = 0; i < 9; i++) {
       let x = -33.09 + 0.162 * i;

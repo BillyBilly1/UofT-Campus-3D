@@ -86,12 +86,12 @@ export function arcades() {
     pole(287.678, -24.71 - k * 2.624, 3.932, 3.961, 0.171, new M(0xffe8bd, 1.553), 9);
   }
   group('Lash Miller to St George / north link with glazed display cabinets');
-  B(407.343, -49.262, 3.787, 443.416, -42.486, 4.14, duplicate(cement));
+  B(407.343, -49.262, 3.787, 426.036, -42.486, 4.14, duplicate(cement));
   const northCases=[];
   const brick=new M(0x71574a,.0215);
-  B(407.351,-42.231,.161,443.372,-35.432,4.263,brick);
-  for(const x of [407.355,443.298]) B(x,-43.492,.163,x+.086,-42.218,4.213,brick);
-  for (let i = 0; i < 9; i++) {
+  B(407.351,-42.231,.161,425.784,-35.432,4.263,brick);
+  for(const x of [407.355,425.713]) B(x,-43.492,.163,x+.086,-42.218,4.213,brick);
+  for (let i = 0; i < 4; i++) {
     let x = 407.671 + i * 3.947;
     B(x, -43.628, 0.171, x + 0.377, -43.271, 3.974, duplicate(cement));
     B(x, -49.227, 3.538, x + 0.388, -43.323, 3.971, duplicate(light));
@@ -106,21 +106,14 @@ export function arcades() {
     }
     B(x + 1.079, -46.139, 3.702, x + 3.1, -45.804, 3.967, metal);
     B(x + 1.108, -46.1, 3.685, x + 3.05, -45.865, 3.706, new M(0xffe3be, 1.741));
-    if (i > 5) {
-      continue;
-    }
     const other=[x+.356,x+3.591,.996,3.11];
     cutPanel(x,x+3.947,-49.237,.068,3.931,masonry,[other],.125);
     cutPanel(x+.305,x+3.666,-49.115,.931,3.181,iron,[other],.054);
     labBay(other[0],other[1],-49.042,other[2],other[3],.996,i*257+398,i%2?'desk':'display',true);
     B(x + 1.923, -49.13, 0.977, x + 1.994, -48.962, 3.164, metal);
   }
-  cutPanel(407.351,443.372,-43.486,.161,4.263,brick,northCases,.278);
-  for (let x of [407.569, 443.347]) {
-    let s = x > 420 ? 1 : -1;
-    B(x - 0.196, -49.363, 3.395, x + 0.196, -43.21, 4.147, new M(0x334746, 0.317));
-    label('LASH MILLER', new V(x + s * 0.221, -46.26, 3.732), Y.scale(s), 3.494, 0.277, 0.022, new M(0xdee1dc));
-  }
+  cutPanel(407.351,425.798,-43.486,.161,4.263,brick,northCases,.278);
+  B(423.451,-49.438,0.174,431.268,-49.119,4.139,masonry);
   B(357.875, -137.139, 3.516, 374.262, -124.655, 3.881, duplicate(cement));
   for (let y of [-135.661, -126.386]) {
     B(357.968, y, 0.079, 373.866, y + 0.391, 3.699, new M(0x594139, 0.0215));

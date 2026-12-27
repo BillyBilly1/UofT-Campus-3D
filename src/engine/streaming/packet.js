@@ -1,3 +1,4 @@
+import { screens } from './screens.js';
 import { restoreGeometry } from '../geometry/codec.js';
 import { measurePanes } from './panes.js';
 import { gunzipSync } from 'three/examples/jsm/libs/fflate.module.js';
@@ -105,7 +106,7 @@ function bounds(p) {
   for (let i = 0; i < p.length; i += 3) {
     r2 = Math.max(r2, (p[i] - x) ** 2 + (p[i + 1] - y) ** 2 + (p[i + 2] - z) ** 2);
   }
-  return [x, y, z, Math.sqrt(r2)];
+  return { sphere: [x, y, z, Math.sqrt(r2)], bounds: [x0, y0, z0, x1, y1, z1] };
 }
 
 function readMesh(input, { firstWalker, stride, campus }) {
@@ -121,7 +122,18 @@ function readMesh(input, { firstWalker, stride, campus }) {
   const rgb = input.array(Uint32Array, count);
   const finish = input.array(Float32Array, count);
   const joints = skin && input.array(Uint32Array, count);
-  const indices = input.array(Uint32Array, indexCount);
+  let indices = input.array(Uint32Array, indexCount);
+  // Shrink only the index view in place. No copy of the packet, no
+  // quantization of vertex data, no change to topology or triangle order.
+  if (count <= 65535) {
+    const compact = new Uint16Array(indices.buffer, indices.byteOffset, indexCount);
+    for (let i = 0; i < indexCount; i++) {
+      const v = indices[i];
+      if (v >= count) throw Error('索引越界');
+      compact[i] = v;
+    }
+    indices = compact;
+  }
   // Reuse packed color storage, and leave normals as signed normalized bytes.
   const colors = new Uint8Array(rgb.buffer, rgb.byteOffset, rgb.byteLength);
   const base = skin && firstWalker + Math.floor((joints[0] - firstWalker) / stride) * stride;
@@ -136,7 +148,14 @@ function readMesh(input, { firstWalker, stride, campus }) {
     colors[a + 2] = linear[v & 255];
     colors[a + 3] = 255;
     if (finish[i] < -1.5 && finish[i] > -5) {
-      const side = positions[i * 3] < (campus ? 250 : 50) ? 8 : 9;
+      // Side 5 uses absolute simulation time for the Yonge scramble.
+      const x = positions[i * 3],
+        y = positions[i * 3 + 1];
+      const yonge =
+        campus &&
+        ((Math.abs(x - 1555.91) < 12 && Math.abs(y - 626.75) < 12) ||
+          (Math.abs(x - 1579.09) < 13 && Math.abs(y + 988.73) < 13));
+      const side = yonge ? 5 : positions[i * 3] < (campus ? 250 : 50) ? 8 : 9;
       const channel = Math.round(-finish[i] * 100),
         key = channel * 10 + side;
       if (!signals.has(key)) signals.set(key, { side, channel, pixels: [] });
@@ -163,7 +182,8 @@ function readMesh(input, { firstWalker, stride, campus }) {
     ids,
     weights,
     patches: pane && tag <= 0 ? measurePanes(positions, indices, finish) : null,
-    sphere: bounds(positions),
+    ...bounds(positions),
+    screens: !pane && !tag ? screens(positions, indices) : null,
     lamps: [...signals.values()],
   };
 }

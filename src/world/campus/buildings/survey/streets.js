@@ -1,3 +1,5 @@
+import { athleticsWest } from './athletics.js';
+import { fields } from '../west/fields.js';
 // Sites in the older municipal layer. The wall passed here is the exposed
 // interval after clipping against all adjacent solids. Tower and roof details
 // are emitted once from the unsplit plan.
@@ -173,6 +175,13 @@ function steam(f, id, i, z, h) {
         blind: false,
         tint: 0x58493d,
       });
+      // Horizontal pipe runs and the internal platform behind the real pane.
+      f.panel(a+0.13,b-0.13,3.682,13.51,-3.626,new M(0xb79c78,-1.42));
+      for(const k of [5.02,8.394,11.698]){
+        f.ledge(a+0.104,b-0.109,k,k+0.143,-3.512,-1.514,bronze);
+        rod(f.at(a+0.119,k+0.712,-1.714),f.at(b-0.119,k+0.712,-1.714),0.041,aluminium,6);
+      }
+      if(j%2===0)rod(f.at(a+0.518,3.63,-2.072),f.at(b-0.511,13.527,-2.072),0.132,precast,8);
       for (let y = 4.44; y < 13.56; y += 0.832) f.panel(a + 0.12, b - 0.12, y, y + 0.052, -0.154, zinc);
       for (let y of [6.92, 10.23]) f.ledge(a + 0.12, b - 0.12, y, y + 0.126, -0.25, 0.139, zinc);
     }
@@ -191,28 +200,6 @@ function steam(f, id, i, z, h) {
     }
   }
   cap(f, h, bronze);
-}
-
-function fields(f, id, i, z, h) {
-  const w = f.width;
-  if (z > 1 || w < 1.24) return f.panel(0, w, z, h, 0, z > 1 ? zinc : red);
-  if (id === 138736 && (i === 16 || i === 21)) {
-    reveal(f, 0, w, 0.14, h - 0.18, { frame: zinc, divisions: 3, depth: 1.88, tint: 0x4a656b });
-    for (let y = 1.13; y < h; y += 1.42) f.ledge(0, w, y, y + 0.057, -0.12, 0.08, zinc);
-    f.panel(0, w, z, 0.14, 0, ashlar);
-    cap(f, h, zinc);
-    return;
-  }
-  const n = Math.max(1, Math.round(w / 3.96));
-  if (id === 138736 && i === 23) {
-    const x = w * 0.69;
-    shop(f, z, 4.51, [x], bronze);
-    f.ledge(x - 3.28, x + 3.28, 4.15, 4.47, -0.08, 3.18, black);
-    for (let u = -2.91; u <= 3; u += 0.73) f.ledge(x + u, x + u + 0.096, 3.99, 4.18, 0, 3.19, zinc);
-  } else masonry(f, z, 4.51, [], precast, limestone, 1, n, 0.67, zinc);
-  f.ledge(0, w, 4.27, 4.51, -0.09, 0.18, limestone);
-  masonry(f, 4.51, h, [], red, ashlar, 3, n, 0.48, zinc);
-  cap(f, h, zinc);
 }
 
 function cumberland(f, id, i, z, h) {
@@ -282,42 +269,6 @@ function schwartz(f, id, i, z, h) {
   } else cap(f, h, white, 0.51);
 }
 
-// 138818 is the 3.4 m deep Spadina projection in front of the surveyed
-// gymnasium (138815). It used to render as a freestanding brick apartment.
-function athleticsWest(f, id, i, z, h) {
-  const w = f.width,
-    concrete = new M(0xada69d, 0.0214),
-    redPanel = new M(0x922331, 0.24);
-  if (f.n.x > -0.94 || z > 1 || w < 6) return f.panel(0, w, z, h, 0, concrete);
-  const n = Math.max(1, Math.round(w / 14.5));
-  for (let j = 0; j < n; j++) {
-    const a = (w * j) / n,
-      b = (w * (j + 1)) / n,
-      l = a + 2.92,
-      r = b - 0.043;
-    f.ledge(a, l, z, 11.14, -1.56, 0.048, concrete);
-    f.ledge(l, r, z, 0.41, -1.6, 0, ashlar);
-    reveal(f, l, r, 0.41, 5.41, {
-      frame: black,
-      divisions: 6,
-      plane: -1.43,
-      depth: 1.38,
-      transom: 0.74,
-      blind: false,
-      tint: 0x302a28,
-    });
-    f.ledge(l, b, 5.41, 11.14, -1.62, 0.045, concrete);
-    f.ledge(r, b, z, 5.41, -1.5, 0.01, concrete);
-    f.ledge(a, a + 1.8, 11.14, h, -1.09, 0.041, concrete);
-    f.panel(a + 1.8, b, 11.14, h, -0.95, redPanel);
-    for (let u = a + 1.87; u < b - 0.07; u += 0.215)
-      f.ledge(u, u + 0.043, 11.14, h, -0.958, -0.89, new M(0x6e1c27, 0.31));
-    f.panel(a, a + 0.037, z, 11.14, 0.054, ashlar);
-    for (const k of [1.07, 2.17, 3.27, 4.37]) f.panel(a, l, k, k + 0.038, 0.057, ashlar);
-  }
-  for (const k of [6.4, 7.98, 9.56]) f.panel(0, w, k, k + 0.04, 0.059, ashlar);
-}
-
 export const districtProjects = [
   ['Warren Stevens Building', athleticsWest, [138818]],
   ['Knox Presbyterian Church', knox, [138949, 138950]],
@@ -346,7 +297,7 @@ export function districtRoof(p) {
     rod(new V(x, y, 16.79), new V(x, y, 65.9), 3.21, precast, 36, 1.97);
     for (let j = 1; j <= 11; j++) pole(x, y, 16.8 + 4.09 * j, 16.91 + 4.09 * j, 3.248 - j * 0.103, ashlar, 36);
     pole(x, y, 65.89, 66.13, 2.09, zinc, 36);
-    pole(x, y, 66.12, 66.16, 1.68, black, 36);
+
   }
   if (p.id === 137750) {
     quarryHip(510.44, -318.81, 19.54, 25.95, p.height, p.height + 2.36, 6.52, slate);

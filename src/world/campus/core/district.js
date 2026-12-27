@@ -1,3 +1,7 @@
+import { surveyedInstances } from '../buildings/quad/index.js';
+import {yongeTrees} from '../streets/yonge/road.js';
+import { streetTrees } from '../streets/axis/boulevard.js';
+import { medicalTrees } from '../buildings/axis-medical/trees.js';
 import { walkLinks } from '../streets/walk-links.js';
 import { additions, groundTrees } from '../additions.js';
 import { Grove, windMark } from '../landscape/grove.js';
@@ -82,6 +86,10 @@ export function generateCity(observe) {
   finish(mesh.grove);
   mesh.groups = scene.groups;
   groundTrees(mesh);
+  streetTrees(mesh.grove);
+  medicalTrees(mesh.grove);
+  yongeTrees(mesh.grove);
+  surveyedInstances(mesh.grove);
   mesh.prototypes = [...mesh.grove.high, ...mesh.grove.low, ...farCanopy(mesh.grove)];
   mesh.placements = mesh.grove.placements.map((t) => [
     t.origin.x,

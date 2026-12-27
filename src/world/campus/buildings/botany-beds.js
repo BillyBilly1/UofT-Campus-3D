@@ -170,7 +170,10 @@ export class Nursery {
     let edge = Math.min(x, y, w - x, h - y);
     return 0.073 * clamp(edge / 0.59, 0, 1) + 0.003 * Math.sin(x * 5.1 + y * 1.17);
   }
-  lawn(x, y, w, h, grade, density = 1) {
+  lawn(x, y, w, h, grade, density = 1, opening = null) {
+    // Preserve the distribution of plants on either side of a new
+    // threshold, even when regenerating the rest of the street.
+    const gap=(a,b)=>opening && x+b>opening[0] && x+a<opening[1];
     let id = prototype(this.g, (fine) => {
       let m = Math.max(3, Math.trunc(Math.ceil(w / (fine ? 0.42 : 0.87)))),
         n = Math.max(3, Math.trunc(Math.ceil(h / (fine ? 0.42 : 0.87))));
@@ -181,6 +184,7 @@ export class Nursery {
       };
       let bank = new M(0x726551, 0.0217);
       for (let i = 0; i < m; i++) {
+        if (gap(i*w/m,(i+1)*w/m)) continue;
         for (let j = 0; j < n; j++) {
           let a = pt(i, j),
             b = pt(i + 1, j),
@@ -198,10 +202,10 @@ export class Nursery {
             quad(p.clone(), r.clone(), s.clone(), q.clone(), new M(0x807661, 0.0214));
             quad(r.clone(), r.sub(Z.scale(0.242)), s.sub(Z.scale(0.242)), s.clone(), new M(0x645b50));
           };
-          if (!i) {
+          if (!i || gap((i-1)*w/m,i*w/m)) {
             skirt(e.clone(), a.clone());
           }
-          if (i == m - 1) {
+          if (i == m - 1 || gap((i+1)*w/m,(i+2)*w/m)) {
             skirt(b.clone(), c.clone());
           }
           if (!j) {
@@ -220,15 +224,10 @@ export class Nursery {
           b = clamp(j + this.d.sample(-0.158, 0.163), 0.231, h - 0.216);
         let e = Math.min(a, b, w - a, h - b);
         let scale = clamp(e / 0.52, 0.58, 1) * this.d.sample(0.705, 1.091);
-        let z = grade + Nursery.mound(a, b, w, h);
-        this.put(
-          (this.turf + (this.d.next() % 5)) >>> 0,
-          new V(x + a, y + b, z - 0.008),
-          scale,
-          this.d.sample(0.714, 1.19),
-          13,
-          this.d.sample(0, 2 * PI),
-        );
+        const z = grade + Nursery.mound(a, b, w, h);
+        const turf = (this.turf + (this.d.next() % 5)) >>> 0;
+        const depth = this.d.sample(0.714, 1.19),yaw=this.d.sample(0,2*PI);
+        if(!gap(a-0.232,a+0.232)) this.put(turf,new V(x+a,y+b,z-0.008),scale,depth,13,yaw);
       }
     }
   }

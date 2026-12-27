@@ -7,8 +7,9 @@ import { X, Y, Z } from '../../../simulation/campus/coordinates.js';
 import { collegeLeaf, collegeThreshold } from '../../../simulation/campus/college-entry.js';
 import { firstCollege } from '../../../simulation/campus/traffic.js';
 import { B, pole, rod, ring, quad, face } from '../core/geometry.js';
-import { emitter, Dice } from './design.js';
-import { quarryBand, quarryHip, quarryGable, quarryWindow, damp, soft, bone } from './trail-stone.js';
+import { Dice } from './design.js';
+import { arch, shadow, honey } from './circle-north-stone.js';
+import { quarryBand, quarryHip, quarryWindow, soft, bone } from './trail-stone.js';
 const pale = new M(0xcebb94, 0.0212),
   ochre = new M(0xb69770, 0.0212),
   cream = new M(0xd1bfa4, 0.0212);
@@ -132,8 +133,8 @@ function entranceDoors() {
     for (let i = 0; i < 11; i++) {
       let u = 0.008 + ((hinge - 0.028) * i) / 11,
         v = 0.004 + ((hinge - 0.028) * (i + 1)) / 11;
-      B(s * u, y - 0.054, 0.202, s * v, y + 0.058, top(v), new M(stream.tint(0x9c492b, 0.062), 0.187));
-      B(s * (u + 0.013), y - 0.059, 0.215, s * (u + 0.019), y - 0.055, top(v) - 0.011, new M(0xc2693d, 0.159));
+      B(s * u, y - 0.054, 0.202, s * v, y + 0.058, top(v), new M(stream.tint(0x642719, 0.062), 0.187));
+      B(s * (u + 0.013), y - 0.059, 0.215, s * (u + 0.019), y - 0.055, top(v) - 0.011, new M(0x7b4330, 0.159));
     }
     for (const z of [0.59, 1.387, 2.304]) {
       B(0.104 * s, y - 0.084, z - 0.038, (hinge - 0.013) * s, y - 0.052, z + 0.038, black);
@@ -214,6 +215,75 @@ function entranceDoors() {
   B(-1.378, y - 0.234, 0.164, 1.377, y + 0.145, 0.193, blue);
 }
 
+// Relief above the oak leaves. The centre roundel has a tilted shield,
+// its neighbours a pair of folded scrolls. The devices are understated
+// interpretations of the worn carving, not a new heraldic attribution.
+function relief(x, z, r) {
+  const at = (u, v, depth = 0) => new V(x + u * r, -1.634 - depth, z + v * r);
+  const spiral = (u, v, s, d = 1) =>
+    curve(
+      (t) => {
+        const a = t * PI * 2.23;
+        return at(u + s * (1 - t * 0.838) * Math.cos(a), v + d * s * (1 - t * 0.838) * Math.sin(a), 0.055);
+      },
+      17,
+      0.019,
+      pale,
+    );
+  const edge = (t, k = 1) => at(k * Math.cos(2 * PI * t), k * Math.sin(2 * PI * t), 0.004);
+  for (let k = 0; k < 24; k++) quad(at(0, 0), edge(k / 24), edge((k + 1) / 24), at(0, 0), k % 2 ? soft : joint);
+  ring(at(0, 0, 0.013), X, Z, r, 0.043, cream, 24);
+  ring(at(0, 0, 0.028), X, Z, r * 0.874, 0.019, pale, 24);
+  for (let i = 0; i < 24; i++) rod(edge(i / 24, 0.919), edge((i + 0.56) / 24, 0.856), 0.014, ochre, 4);
+  if (x === 0) {
+    for (let s of sides) {
+      spiral(s * 0.454, 0.05, 0.241, s);
+      spiral(s * 0.512, -0.264, 0.197, -s);
+    }
+    const on = (u, v, depth = 0.095) => at(0.887 * u + 0.462 * v, 0.887 * v - 0.462 * u, depth);
+    const pts = [
+      [-0.437, 0.569],
+      [0.437, 0.569],
+      [0.397, -0.142],
+      [0.273, -0.494],
+      [0, -0.841],
+      [-0.273, -0.494],
+      [-0.397, -0.142],
+    ];
+    for (let i = 0; i < pts.length; i++) {
+      const a = on(...pts[i]),
+        b = on(...pts[(i + 1) % pts.length]);
+      quad(a, b, b.add(Y.scale(0.062)), a.add(Y.scale(0.062)), joint);
+      quad(b, a, on(0, 0), on(0, 0), cream);
+      rod(a, b, 0.019, pale, 5);
+    }
+    for (let u of [-0.04, 0.04]) rod(on(u, 0.494, 0.102), on(u, -0.368, 0.102), 0.021, ochre, 5);
+    for (let v of [0.078, 0.153]) rod(on(-0.388, v, 0.102), on(0.385, v, 0.102), 0.021, ochre, 5);
+    for (let u of [-0.224, 0.224])
+      for (let v of [0.338, -0.156]) {
+        const point = (t) => on(u + 0.096 * Math.sin(t), v + 0.096 * Math.cos(t), 0.111);
+        for (let i = 0; i < 5; i++) rod(point(i * PI * 0.4), point((i + 1) * PI * 0.4), 0.014, ochre, 4);
+      }
+  } else {
+    const s = Math.sign(x);
+    for (const [u, v, a, d] of [
+      [0.113, 0.076, 0.426, 1],
+      [-0.484, -0.219, 0.232, -1],
+      [0.376, -0.353, 0.181, -1],
+      [-0.24, 0.522, 0.157, 1],
+    ])
+      spiral(u * s, v, a, s * d);
+    curve(
+      (t) => at(s * (0.103 - 0.438 * t - 0.183 * Math.sin(2 * PI * t)), 0.48 - 0.993 * t, 0.096),
+      16,
+      0.037,
+      cream,
+      5,
+    );
+    curve((t) => at(s * (-0.615 + 1.107 * t), 0.113 + 0.19 * Math.sin(2 * PI * t), 0.079), 14, 0.029, pale, 5);
+  }
+}
+
 export function collegiateEntry() {
   entranceDoors();
   for (let s of sides) {
@@ -240,7 +310,12 @@ export function collegiateEntry() {
     quarryBand(x, -3.115, 5.48, 0.33, 0.432, 0.126, 0.199, pale);
     for (let j = -2; j <= 2; j++) B(x + j * 0.23 - 0.075, -3.076, 6.431, x + j * 0.23 + 0.075, -2.768, 6.933, soft);
     B(x - 0.683, -3.082, 6.854, x + 0.683, -2.351, 6.979, pale);
-    quarryHip(x, -2.33, 1.536, 1.707, 6.981, 7.492, 0.764);
+    quarryHip(x, -2.531, 1.536, 1.707, 6.981, 7.667, 0.764, new M(0x535e6d, 0.33));
+    for (let j = -2; j <= 2; j++) {
+      const a = new V(x + j * 0.241, -3.383, 6.996);
+      const b = new V(x + j * 0.006, -2.529, 7.671);
+      rod(a, b, 0.017, blue, 4);
+    }
     for (let k = 0; k < 4; k++) shaft(s * (1.603 + k * 0.368), -1.676 - k * 0.343, k);
     for (let k = 0; k < 4; k++) mirror(1.441 + k * 0.365, 1.8 + k * 0.365, -1.688 - k * 0.33, -1.24, 0.182, 0.41, bone);
   }
@@ -256,55 +331,90 @@ export function collegiateEntry() {
   carvedArch(3.411, -2.485, 2.234, 34, 0.052, 'cable');
   carvedArch(3.411, -2.26, 1.977, 41, 0.075, 'dots');
   carvedArch(3.411, -2.01, 1.696, 39, 0.068, 'dots');
+  carvedArch(3.411, -1.776, 1.322, 25, 0.087, 'chevrons');
   quarryBand(0, -1.546, 3.372, 0, 0, 1.342, 0.135, pale, false, 32);
-  for (const [center, z, r] of [
-    [0, 3.76, 0.504],
-    [-0.761, 3.542, 0.342],
-    [0.761, 3.542, 0.342],
-  ]) {
-    ring(new V(center, -1.621, z), X, Z, r, 0.043, cream, 20);
-    for (let j = 0; j < 7; j++) {
-      const a = (j * 2 * PI) / 7;
-      ring(
-        new V(center + 0.62 * r * Math.cos(a), -1.642, z + 0.62 * r * Math.sin(a)),
-        X,
-        Z,
-        0.272 * r,
-        0.025,
-        ochre,
-        8,
-      );
-    }
+  relief(0, 3.793, 0.491);
+  relief(-0.786, 3.601, 0.328);
+  relief(0.786, 3.601, 0.328);
+  curve((t) => at(t * PI, 1.193, 3.304, -1.647), 34, 0.034, cream, 6);
+  for (let i = 0; i < 18; i++) {
+    const a = ((i + 0.5) * PI) / 18;
+    const base = at(a, 1.122, 3.304, -1.635);
+    const u = new V(Math.cos(a), 0, Math.sin(a)),
+      v = new V(-Math.sin(a), 0, Math.cos(a));
+    curve(
+      (t) => base.add(u.scale(0.061 * Math.sin(t * 5.624))).add(v.scale(0.083 * Math.cos(t * 5.624))),
+      8,
+      0.016,
+      pale,
+      4,
+    );
   }
   // A field of raised lozenges in the triangular sandstone tympanum.
   for (let j = 0; j < 20; j++) {
     let z = 5.126 + j * 0.27;
     for (let i = -12; i <= 12; i++) {
       let x = i * 0.366 + (j % 2) * 0.183;
-      if (Math.hypot(x, z - 3.372) < 3.314 || z + Math.abs(x) * 0.93 > 10.494) continue;
+      if (Math.abs(x) > 2.834 || Math.hypot(x, z - 3.372) < 3.314 || z + Math.abs(x) * 0.83 > 8.954) continue;
       const p = new V(x, -2.476, z),
         c = p.sub(Y.scale(0.057));
       const pts = [p.add(X.scale(0.17)), p.add(Z.scale(0.234)), p.sub(X.scale(0.17)), p.sub(Z.scale(0.234))];
       for (let k = 0; k < 4; k++) quad(pts[k], pts[(k + 1) % 4], c, c, (i + j + k) % 4 ? pale : ochre);
     }
   }
-  for (let s of sides) rod(new V(s * 4.293, -2.548, 6.861), new V(0, -2.548, 10.951), 0.097, blue, 6);
+  for (let s of sides) rod(new V(s * 3.442, -2.548, 6.406), new V(0, -2.548, 9.265), 0.097, blue, 6);
 }
 
+// Photo 1 of ERA's 2025 record and the south-west oblique show paired
+// dark windows within a single chequered tympanum, well clear of the gable.
 export function southBelfry() {
-  B(-3.516, -4.883, 9.271, 3.516, -4.644, 14.12, joint);
-  for (let s of sides) quarryWindow(s * 0.961, -4.937, 9.78, 11.874, 0.75, 0.828, 0.159);
-  for (let i = 0; i < 3; i++) shaft((i - 1) * 0.176, -5.316, i, 9.682, 11.831);
-  for (let i = 0; i < 2; i++)
-    quarryBand(0, -5.316 - i * 0.145, 11.964, 2.08 + i * 0.207, 1.896 + i * 0.207, 0.21, 0.251, pale);
-  carvedArch(11.964, -5.491, 2.248, 46, 0.077, 'dots');
-  for (let i = -3; i <= 3; i++)
-    for (let j = 0; j < 3; j++) {
-      const x = 0.393 * i + (j % 2) * 0.196,
-        z = 13.057 + j * 0.243;
-      if (x * x + (z - 12) ** 2 > 3.176) continue;
-      ring(new V(x, -5.117, z), X, Z, 0.148, 0.038, bone, 8);
+  B(-2.529, -4.937, 10.94, 2.529, -4.641, 14.549, honey);
+  for (const s of sides) {
+    quarryWindow(s * 0.996, -5.005, 11.394, 13.818, 0.782, 0.866, 0.151);
+    for (let j = -6; j <= 6; j++) {
+      const v = j * 0.227;
+      for (const d of sides) {
+        const x0 = Math.max(-0.72, -0.72 - v),
+          x1 = Math.min(0.72, 0.72 - v);
+        if (x1 - x0 < 0.041) continue;
+        const p = (x) => new V(s * 0.996 + d * x, -5.232, 12.59 + 1.541 * (x + v));
+        rod(p(x0), p(x1), 0.011, black, 4);
+      }
     }
-  for (let s of sides) shaft(s * 2.211, -5.167, 2, 9.72, 11.918);
-  B(-2.589, -5.374, 9.525, 2.589, -4.9, 9.703, bone);
+    shaft(s * 2.172, -5.282, 2, 11.179, 13.866);
+    shaft(s * 2.447, -5.139, 3, 11.141, 13.866);
+  }
+  for (let i = 0; i < 3; i++) shaft((i - 1) * 0.157, -5.322, i, 11.301, 13.813);
+  for (let i = 0; i < 4; i++) {
+    arch(
+      0,
+      -5.207 - i * 0.084,
+      13.871,
+      1.908 + i * 0.226,
+      1.947 + i * 0.226,
+      0.219,
+      0.402,
+      i === 3 ? shadow : i % 2 ? pale : honey,
+      26,
+    );
+  }
+  carvedArch(13.871, -5.402, 2.263, 48, 0.065, 'dots');
+  for (let j = 0; j < 10; j++) {
+    const z = 14.12 + j * 0.19;
+    for (let i = -7; i <= 7; i++) {
+      const x = 0.287 * i + (j % 2) * 0.144;
+      if (Math.hypot(x, z - 13.87) > 1.87 || Math.hypot(Math.abs(x) - 0.996, z - 13.818) < 0.988) continue;
+      const p = new V(x, -5.141, z);
+      quad(
+        p.add(X.scale(0.142)),
+        p.add(Z.scale(0.185)),
+        p.sub(X.scale(0.142)),
+        p.sub(Z.scale(0.185)),
+        (i + j) % 3 ? pale : ochre,
+      );
+    }
+  }
+  B(-2.658, -5.374, 10.851, 2.662, -4.811, 11.147, shadow);
+  B(-2.599, -5.431, 11.149, 2.604, -4.913, 11.272, bone);
+  for (let j = -11; j <= 11; j++) B(j * 0.223 - 0.063, -5.217, 10.651, j * 0.223 + 0.063, -4.836, 10.859, honey);
 }

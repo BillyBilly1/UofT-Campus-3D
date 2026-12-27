@@ -1,3 +1,4 @@
+import { centre, front, landing, base, descent, end } from '../../../simulation/campus/trinity.js';
 import { group, M, scene, block } from '../../../engine/geometry/context.js';
 import { place, emitter, label, Dice } from '../buildings/design.js';
 import { V, duplicate } from '../../../engine/geometry/math.js';
@@ -157,72 +158,6 @@ export function bloorStreet() {
     edge = new M(0xb7afa3, 0.0214),
     paint = new M(0xd4cfc3, 0.118);
   let d = new Dice(190027);
-  for (let j = 1; j < bloor.length; j++) {
-    let a = bloor[(j - 1) >>> 0].clone(),
-      b = bloor[j].clone();
-    let count = Math.trunc(Math.ceil((b.x - a.x) / 1.79));
-    for (let i = 0; i < count; i++) {
-      let u = b.sub(a).scale(1 / count),
-        p = a.add(u.scale(i));
-      let strip = (l, r, h, k, m, width = 1) => {
-        let A = p.add(Y.scale(l)).add(Z.scale(h)),
-          C = p.add(Y.scale(r)).add(Z.scale(k));
-        quad(A.clone(), A.add(u.scale(width)), C.add(u.scale(width)), C.clone(), m);
-      };
-      for (let s of [-1, 1]) {
-        let h = crown(7.13);
-        if (s < 0) {
-          strip(-7.13, 0, h, 0.133, duplicate(asphalt));
-        } else {
-          strip(0, 7.13, 0.133, h, duplicate(asphalt));
-        }
-        let y = s * 7.13;
-        strip(y, y, s < 0 ? 0.184 : h, s < 0 ? h : 0.184, new M(0x807e79));
-        strip(Math.min(y, y + s * 0.26), Math.max(y, y + s * 0.26), 0.184, 0.184, duplicate(edge), 0.997);
-        let f = s < 0 ? -10.43 : 12.284;
-        strip(Math.min(f, y + s * 0.26), Math.max(f, y + s * 0.26), 0.178, 0.178, new M(0x8d8882, 0.0214));
-        for (let k = 0; k < 2; k++) {
-          let l = y + s * 0.26 + (f - y - s * 0.26) * k * 0.5,
-            r = l + (f - y - s * 0.26) * 0.5;
-          strip(
-            Math.min(l, r) + 0.006,
-            Math.max(l, r) - 0.006,
-            0.183,
-            0.183,
-            new M(d.tint(0xb4afa7, 0.025), 0.0214),
-            0.995,
-          );
-        }
-        for (let t of [0.104, 3.18, 5.459]) {
-          if (t > 3 && t < 4 && i % 4 > 0) {
-            continue;
-          }
-          let z = crown(t) + 0.003;
-          strip(t * s - 0.054, t * s + 0.054, z, z, t < 1 ? new M(0xc79b48, 0.13) : paint);
-        }
-        if ((((i >>> 0) + (Math.imul(3, j) >>> 0)) >>> 0) % 11 == 2) {
-          let t = s * 6.871,
-            h = crown(6.81) + 0.009;
-          strip(t - 0.204, t + 0.204, h, h, new M(0x313234), 0.48);
-          for (let k = 0; k < 8; k++) {
-            strip(t - 0.19 + k * 0.049, t - 0.168 + k * 0.049, h + 0.002, h + 0.002, new M(0x787671, 0.48), 0.47);
-          }
-          let edgeOfDrain = p.add(Y.scale(t - s * 0.184)).add(Z.scale(crown(t - s * 0.184) + 0.0027));
-          let len = Math.min(3.85, p.x - a.x - 0.072);
-          if (len > 0.76) {
-            ribbon(
-              edgeOfDrain.sub(u.unit().scale(len)),
-              edgeOfDrain.sub(X.scale(0.142)),
-              0.182,
-              (p.x * 139) >>> 0,
-              0.011,
-              0.87,
-            );
-          }
-        }
-      }
-    }
-  }
   B(787.24, 614.69, 0.059, 807.18, 618.24, 0.174, duplicate(edge));
   for (let i = 0; i < 12; i++) {
     B(787.246 + i * 1.66, 614.771, 0.169, 788.898 + i * 1.66, 618.054, 0.18, new M(d.tint(0xb9b2a7, 0.02), 0.0214));
@@ -251,97 +186,15 @@ export function bloorStreet() {
     });
     block(x - 2.38, y - 0.988, x + 2.38, y + 0.988);
   }
-  for (let i = 0; i < 14; i++) {
-    let x = 748.34 + i * 7.312,
-      y = siteAxis(x) + 11.89;
-    place(new V(x, y, 0), X.clone(), () => {
-      let trim = new M(i % 3 ? 0x393c3e : 0x66605a, 0.245),
-        pier = new M(i % 2 ? 0xaba293 : 0x9d8973, 0.0216);
-      let backing = new M(d.pick([0x374344, 0x283134, 0x453930, 0x393632]), 0.37916 + 0.000055 * (i % 6));
-      let awning = new M(d.pick([0x56372f, 0x2b3e41, 0x414535, 0x814734, 0x27374a]), 0.192);
-      let oak = new M(0x856749, 0.147),
-        nickel = new M(0xb8b5a8, 0.634);
-      B(0, 0.336, 0.078, 7.309, 1.422, 4.222, duplicate(pier));
-      B(0.196, 0.242, 0.211, 7.118, 0.372, 3.339, duplicate(backing));
-      B(0.19, -0.384, 0.148, 7.132, 0.246, 0.206, duplicate(edge));
-      for (let u of [0.01, 7.094]) {
-        B(u, -0.329, 0.154, u + 0.196, 0.43, 3.377, duplicate(pier));
-      }
-      let door = 1 + ((i * 3) % 4);
-      for (let k = 0; k < 6; k++) {
-        let a = 0.246 + k * 1.139;
-        let entry = k == door;
-        B(a, -0.333, 0.195, a + 0.066, 0.26, 3.263, trim);
-        B(a, -0.337, 2.524, a + 1.148, -0.233, 2.587, trim);
-        B(a, -0.328, 3.151, a + 1.139, 0.251, 3.251, trim);
-        face(new V(a + 0.063, -0.286, 0.219), X.scale(1.078), Z.scale(2.939), new M(0x829494, -8.31));
-        if (entry) {
-          B(a + 0.057, -0.312, 0.203, a + 1.15, -0.255, 0.296, trim);
-          B(a + 0.087, -0.343, 0.197, a + 0.148, -0.211, 2.52, trim);
-          B(a + 1.032, -0.343, 0.197, a + 1.13, -0.211, 2.52, trim);
-          pole(a + 0.92, -0.441, 0.968, 1.761, 0.019, duplicate(nickel), 8);
-          for (let z of [1.033, 1.69]) {
-            rod(new V(a + 0.92, -0.441, z), new V(a + 0.92, -0.307, z), 0.018, duplicate(nickel), 7);
-          }
-          B(a + 0.294, 0.221, 1.338, a + 0.812, 0.247, 1.617, new M(0xe5cfaa, 0.48));
-          continue;
-        }
-        B(a, -0.364, 0.205, a + 1.14, 0.37, 0.428, duplicate(edge));
-        B(a, -0.35, 0.418, a + 1.14, 0.37, 0.476, trim);
-        if (i % 3 == 0) {
-          let z = 1.742 + d.sample(-0.16, 0.116);
-          for (let u of [a + 0.233, a + 0.963]) {
-            pole(u, 0.038, z, 2.94, 0.006, duplicate(nickel), 5);
-          }
-          B(a + 0.21, 0.011, z - 0.786, a + 0.983, 0.064, z, duplicate(oak));
-          B(a + 0.252, -0.01, z - 0.751, a + 0.948, 0.025, z - 0.036, new M(k % 2 ? 0xe1cc96 : 0xbb8660, 0.37941));
-        } else {
-          for (let j = 0; j < (i % 2 ? 3 : 2); ++j) {
-            let z = 0.533 + 0.411 * j;
-            B(a + 0.065, -0.163, z - 0.043, a + 1.134, 0.222, z, duplicate(oak));
-            for (let n = 0; n < 5; n++) {
-              if (d.sample() < 0.32) {
-                continue;
-              }
-              let u = a + 0.106 + n * 0.2,
-                v = d.sample(-0.126, -0.021);
-              B(
-                u,
-                v,
-                z,
-                u + d.sample(0.089, 0.176),
-                v + 0.156,
-                z + d.sample(0.091, 0.281),
-                new M(d.pick([0xb8a28c, 0x70645a, 0xdfc398, 0x544844, 0x884f34])),
-              );
-            }
-          }
-        }
-      }
-      B(0.152, -0.613, 3.271, 7.136, 0.21, 3.461, trim);
-      B(0.12, -0.26, 3.49, 7.221, 0.361, 4.09, duplicate(awning));
-      B(0.06, -0.382, 4.11, 7.241, 0.327, 4.223, duplicate(pier));
-      if (i % 4 != 1) {
-        let r = d.sample(0.983, 1.68);
-        face(new V(0.212, -r, 2.984), X.scale(6.886), new V(0, r - 0.25, 0.581), duplicate(awning));
-        B(0.21, -r - 0.042, 2.819, 7.113, -r + 0.03, 2.994, duplicate(awning));
-        for (let a of [0.233, 3.61, 7.052]) {
-          rod(new V(a, -r, 2.947), new V(a, -0.316, 2.634), 0.023, trim, 7);
-        }
-      }
-      for (let k = 0; k < 4; k++) {
-        B(0.612 + k * 1.75, -0.478, 3.248, 1.224 + k * 1.75, -0.334, 3.277, new M(0xffdea5, 1.34));
-      }
-      emitter(new V(3.54, -0.648, 2.536), 6.5, i % 3 ? 8.1 : 4.1, 0xffd194, 2);
-    });
-  }
+
 }
 
 export function streetDetails() {
   macLeod();
   bloorStreet();
   group('Trinity / flagstones, granite plinths and channel drains');
-  arcadeFloor(715.94, 270.53, 291.67, 1.969);
+  place(new V(0, 0, landing - base), X, () => arcadeFloor(centre, front, descent, 1.969));
+  arcadeFloor(centre, end, 291.67, 1.969);
   for (let y = 273.45; y < 290; y += 3.099) {
     for (let s of [-1, 1]) {
       let x = 715.941 + s * 1.837;

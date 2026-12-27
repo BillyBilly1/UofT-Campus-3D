@@ -10,6 +10,7 @@ export const scene = {
   v: new VertexBuffer(65536),
   joint: 0,
   carltonRun: false,
+  queenRun: false,
   sourceDir: '',
   currentCity: null,
 };

@@ -187,87 +187,7 @@ export function emergency() {
   group('Back Campus / emergency phone and field light');
   let x = 544.896,
     y = 117.698;
-  let paint = new M(0x9a151c, 0.244),
-    gasket = new M(0x291d1e, 0.34),
-    enamel = new M(0xe2d8cb, 0.126);
-  pole(x, y, 0.06, 0.171, 0.239, new M(0xb4ad9b), 24);
-  pole(x, y, 0.17, 0.199, 0.181, new M(0x561719), 40);
-  pole(x, y, 0.193, 3.128, 0.173, paint, 56);
-  pole(x, y, 3.121, 3.161, 0.177, duplicate(gasket), 56);
-  pole(x, y, 3.155, 3.383, 0.168, new M(0x25426c, 0.69), 48);
-  pole(x, y, 3.376, 3.426, 0.178, paint, 48);
-  rod(new V(x, y, 3.425), new V(x, y, 3.446), 0.177, new M(0x79131a), 40, 0.012);
-  for (let j = 0; j < 8; j++) {
-    let q = new V(x + 0.166 * Math.cos((j * PI) / 4), y + 0.166 * Math.sin((j * PI) / 4), 3.15);
-    rod(q.clone(), q.add(Z.scale(0.232)), 0.009, duplicate(gasket), 5);
-  }
-  pole(x, y, 3.266, 3.281, 0.169, new M(0x3071b5, 1.24), 48);
-  for (let yaw of [2.018, 3.727, 0.309]) {
-    let start = scene.v.length;
-    label('EMERGENCY', new V(), X.clone(), 1.154, 0.126, 0.0012, duplicate(enamel));
-    let flat = [];
-    for (let i = start; i < scene.v.length; i++) {
-      flat.push(scene.v[i].p.clone());
-    }
-    resize(scene.v, start, () => new Vertex());
-    let wrap = (p) => {
-      let a = yaw + p.z / 0.174;
-      let out = new V(Math.cos(a), Math.sin(a), 0);
-      return new V(x, y, 2.376).add(out.scale(0.1742 - p.y)).sub(Z.scale(p.x));
-    };
-    let split = (self, a, b, c) => {
-      let ab = Math.abs(a.z - b.z),
-        bc = Math.abs(b.z - c.z),
-        ca = Math.abs(c.z - a.z);
-      if (Math.max(ab, bc, ca) < 0.022) {
-        let e = wrap(c.clone());
-        quad(wrap(a.clone()), wrap(b.clone()), e.clone(), e.clone(), duplicate(enamel));
-        return;
-      }
-      if (bc > ab && bc >= ca) {
-        let tmp = a.clone();
-        a = b;
-        b = c;
-        c = tmp;
-      } else {
-        if (ca > ab && ca > bc) {
-          let tmp = c.clone();
-          c = b;
-          b = a;
-          a = tmp;
-        }
-      }
-      let m = a.add(b).scale(0.5);
-      self(self, a.clone(), m.clone(), c.clone());
-      self(self, m.clone(), b.clone(), c.clone());
-    };
-    for (let j = 0; j < flat.length; j += 3) {
-      split(split, flat[j].clone(), flat[j + 1].clone(), flat[j + 2].clone());
-    }
-  }
-  place(new V(x, y, 0), new V(-0.95233, -0.30506, 0), () => {
-    B(-0.092, -0.188, 1.122, 0.092, -0.135, 1.628, duplicate(gasket));
-    B(-0.084, -0.195, 1.132, 0.084, -0.186, 1.619, new M(0x7c8085, 0.46));
-    for (let j = 0; j < 7; j++) {
-      B(-0.041, -0.197, 1.47 + 0.013 * j, 0.041, -0.194, 1.477 + 0.013 * j, new M(0x303339));
-    }
-    rod(new V(0, -0.194, 1.268), new V(0, -0.2, 1.268), 0.042, new M(iron2), 28);
-    rod(new V(0, -0.199, 1.268), new V(0, -0.212, 1.268), 0.033, new M(0xb5190c, 0.353), 28, 0.029);
-    for (let a of [-0.073, 0.073]) {
-      for (let h of [1.148, 1.6]) {
-        rod(new V(a, -0.193, h), new V(a, -0.198, h), 0.004, duplicate(gasket), 6);
-      }
-    }
-    for (let j = 0; j < 3; j++) {
-      face(
-        new V(-0.052, -0.1736, 0.34 + 0.011 * j),
-        X.scale(j == 1 ? 0.115 : 0.083),
-        Z.scale(0.004),
-        duplicate(enamel),
-      );
-    }
-  });
-  block(x - 0.174, y - 0.174, x + 0.174, y + 0.181);
+  emergencyPost(x, y);
   let root = new V(544.505, 118.318, 0.124);
   let coat = new M(0x777573, 0.369);
   for (let j = 0; j < 29; j++) {
@@ -391,4 +311,88 @@ export function lawnLight(a, b) {
     quad(lid(i / 32), lid((i + 1) / 32), new V(a, b, 4.298), new V(a, b, 4.298), duplicate(lamp));
   }
   block(a - 0.113, b - 0.114, a + 0.112, b + 0.11);
+}
+
+export function emergencyPost(x, y) {
+  let paint = new M(0x9a151c, 0.244),
+    gasket = new M(0x291d1e, 0.34),
+    enamel = new M(0xe2d8cb, 0.126);
+  pole(x, y, 0.06, 0.171, 0.239, new M(0xb4ad9b), 24);
+  pole(x, y, 0.17, 0.199, 0.181, new M(0x561719), 40);
+  pole(x, y, 0.193, 3.128, 0.173, paint, 56);
+  pole(x, y, 3.121, 3.161, 0.177, duplicate(gasket), 56);
+  pole(x, y, 3.155, 3.383, 0.168, new M(0x25426c, 0.69), 48);
+  pole(x, y, 3.376, 3.426, 0.178, paint, 48);
+  rod(new V(x, y, 3.425), new V(x, y, 3.446), 0.177, new M(0x79131a), 40, 0.012);
+  for (let j = 0; j < 8; j++) {
+    let q = new V(x + 0.166 * Math.cos((j * PI) / 4), y + 0.166 * Math.sin((j * PI) / 4), 3.15);
+    rod(q.clone(), q.add(Z.scale(0.232)), 0.009, duplicate(gasket), 5);
+  }
+  pole(x, y, 3.266, 3.281, 0.169, new M(0x3071b5, 1.24), 48);
+  for (let yaw of [2.018, 3.727, 0.309]) {
+    let start = scene.v.length;
+    label('EMERGENCY', new V(), X.clone(), 1.154, 0.126, 0.0012, duplicate(enamel));
+    let flat = [];
+    for (let i = start; i < scene.v.length; i++) {
+      flat.push(scene.v[i].p.clone());
+    }
+    resize(scene.v, start, () => new Vertex());
+    let wrap = (p) => {
+      let a = yaw + p.z / 0.174;
+      let out = new V(Math.cos(a), Math.sin(a), 0);
+      return new V(x, y, 2.376).add(out.scale(0.1742 - p.y)).sub(Z.scale(p.x));
+    };
+    let split = (self, a, b, c) => {
+      let ab = Math.abs(a.z - b.z),
+        bc = Math.abs(b.z - c.z),
+        ca = Math.abs(c.z - a.z);
+      if (Math.max(ab, bc, ca) < 0.022) {
+        let e = wrap(c.clone());
+        quad(wrap(a.clone()), wrap(b.clone()), e.clone(), e.clone(), duplicate(enamel));
+        return;
+      }
+      if (bc > ab && bc >= ca) {
+        let tmp = a.clone();
+        a = b;
+        b = c;
+        c = tmp;
+      } else {
+        if (ca > ab && ca > bc) {
+          let tmp = c.clone();
+          c = b;
+          b = a;
+          a = tmp;
+        }
+      }
+      let m = a.add(b).scale(0.5);
+      self(self, a.clone(), m.clone(), c.clone());
+      self(self, m.clone(), b.clone(), c.clone());
+    };
+    for (let j = 0; j < flat.length; j += 3) {
+      split(split, flat[j].clone(), flat[j + 1].clone(), flat[j + 2].clone());
+    }
+  }
+  place(new V(x, y, 0), new V(-0.95233, -0.30506, 0), () => {
+    B(-0.092, -0.188, 1.122, 0.092, -0.135, 1.628, duplicate(gasket));
+    B(-0.084, -0.195, 1.132, 0.084, -0.186, 1.619, new M(0x7c8085, 0.46));
+    for (let j = 0; j < 7; j++) {
+      B(-0.041, -0.197, 1.47 + 0.013 * j, 0.041, -0.194, 1.477 + 0.013 * j, new M(0x303339));
+    }
+    rod(new V(0, -0.194, 1.268), new V(0, -0.2, 1.268), 0.042, new M(iron2), 28);
+    rod(new V(0, -0.199, 1.268), new V(0, -0.212, 1.268), 0.033, new M(0xb5190c, 0.353), 28, 0.029);
+    for (let a of [-0.073, 0.073]) {
+      for (let h of [1.148, 1.6]) {
+        rod(new V(a, -0.193, h), new V(a, -0.198, h), 0.004, duplicate(gasket), 6);
+      }
+    }
+    for (let j = 0; j < 3; j++) {
+      face(
+        new V(-0.052, -0.1736, 0.34 + 0.011 * j),
+        X.scale(j == 1 ? 0.115 : 0.083),
+        Z.scale(0.004),
+        duplicate(enamel),
+      );
+    }
+  });
+  block(x - 0.174, y - 0.174, x + 0.174, y + 0.181);
 }

@@ -1,3 +1,4 @@
+import { primrose } from './west/club.js';
 import { Wall, Dice, slabs, hedge } from './design.js';
 import { patchMesh } from '../core/shapes.js';
 import { nearest, V } from '../../../engine/geometry/math.js';
@@ -228,7 +229,7 @@ export function clubBuild() {
   let rng = new Dice(39531);
   let a = 199.591,
     b = 219.32;
-  f.part(a, b, 4.363, 34.64, 0.127, 8.759, tile('terracotta', 3.1, 0xa79b93));
+  f.part(a, b, 4.363, 4.458, 0.127, 8.759, tile('terracotta', 3.1, 0xa79b93));
   for (let x of [a, b - 0.142]) {
     f.part(x, x + 0.142, 0, 4.891, 0.134, 8.653, tile('terracotta', 3.1, 0xbcafa5));
   }
@@ -289,7 +290,7 @@ export function clubBuild() {
     let x = a + 0.193 + i * 0.379;
     f.part(x, x + 0.083, -0.338, -0.023, 8.124, 8.313, tile('grit', 0.91, 0xd4c6ac));
   }
-  B(a - 0.106, -51.04, 8.585, b + 0.105, cy + 0.155, 8.77, new M(0x5d5250));
+
   clubFlag(mid, cy - 0.373, 8.741);
   group('Faculty Club / portico, hedges and paired urns');
   for (let s of [-1, 1]) {
@@ -348,5 +349,7 @@ export function clubBuild() {
   B(190.35, -43.339, 0.098, 195.43, -8.714, 0.142, tile('road', 4.42, 0xdecfbe));
   slabs(216.71, 218.735, -15.734, -8.959, 0.149, 1.015, 1.55, 0xbfbebc);
   B(195.36, -31, 0.102, 199.601, -11.241, 0.144, tile('grit', 1.94, 0xb9ab9d));
-  block(a, cy - 32, b, cy + 0.05);
+  block(a, -37.864, b, cy + 0.05);
+  block(200.652,-49.271,b,-37.662);
+  primrose();
 }

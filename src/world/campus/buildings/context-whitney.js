@@ -1,3 +1,4 @@
+import { flue, headers, flashing } from './flues.js';
 import { tile, quad, face, B, pole, PI, rod } from '../core/geometry.js';
 import { M, group } from '../../../engine/geometry/context.js';
 import { glazing, upperPane } from './interiors.js';
@@ -115,9 +116,10 @@ export function whitneyChimney(w, x, d) {
   B(p.x - 0.37, p.y - 0.77, 11.341, p.x + 0.37, p.y + 0.77, 14.85, redBrick());
   B(p.x - 0.417, p.y - 0.815, 14.63, p.x + 0.417, p.y + 0.815, 14.823, redBrick());
   B(p.x - 0.476, p.y - 0.844, 14.824, p.x + 0.476, p.y + 0.844, 14.976, new M(0x878076));
-  for (let y of [p.y - 0.433, p.y, p.y + 0.433]) {
-    pole(p.x, y, 14.967, 15.345, 0.159, new M(0x875343), 6);
-    pole(p.x, y, 15.277, 15.398, 0.182, new M(0x674843), 6);
+  headers(p.x, p.y, 14.483, 0.37, 0.77, new M(0x823f31));
+  flashing(p.x, p.y, 12.781, 0.37, 0.77);
+  for (const y of [p.y - 0.433, p.y, p.y + 0.433]) {
+    flue(p.x, y, 14.968, 0.43, 0.164, { material: new M(0x875343), rim: new M(0x674843), sides: 10 });
   }
 }
 

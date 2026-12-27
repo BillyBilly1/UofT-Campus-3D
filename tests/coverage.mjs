@@ -1,3 +1,4 @@
+import { bloorFront } from '../src/world/campus/buildings/bloor/sites.js';
 import { bloorLot, bloorRoofs } from '../tools/bloor.js';
 import { readPacket } from '../tools/read-packet.js';
 import fs from 'node:fs';
@@ -168,13 +169,13 @@ function layers(path) {
 const features = layers('.cache/survey/campus.gz');
 // The legislature and Bloor landmarks are independent. Every other surveyed wall must
 // still be present with its exact original coordinates, height and ID.
-const ordinary = survey.filter((row) => row[8] !== 137696 && !bloorLot(row[8]));
+const ordinary = survey.filter((row) => row[8] !== 137696 && !bloorLot(row[8]) && !bloorFront(row[8]));
 const roof = bloorRoofs();
 const surfaces = JSON.parse(read('assets/Campus/survey/surfaces.json'));
 const replacements = surfaces.filter(s => s.surface === 9).flatMap(s => s.polygons.filter(([p]) => roof(s.z,p)));
 assert.equal(replacements.length, 43);
 assert.equal(survey.filter(row => bloorLot(row[8])).length, 363);
-const bloor = JSON.parse(read('.cache/Campus-groups.json')).filter(g => g.file.includes('/buildings/bloor/'));
+const bloor = JSON.parse(read('.cache/Campus-groups.json')).filter(g => g.file.includes('/buildings/bloor/') && !g.file.endsWith('/returns.js'));
 assert.deepEqual(bloor.map(g => g.file.split('/').pop()), ['rom.js','conservatory.js','bata.js','arena.js']);
 for (const [i,top] of [35.5,28.92,18.52,14.73].entries()) {
   assert(Math.abs(bloor[i].bounds[5]-top)<.2, bloor[i].name + ' height ' + bloor[i].bounds[5]);
@@ -183,7 +184,7 @@ for (const [i,top] of [35.5,28.92,18.52,14.73].entries()) {
 const building = JSON.parse(read('.cache/Campus-groups.json')).filter(
   (g) => g.file === 'src/world/campus/buildings/legislature.js',
 );
-assert.equal(survey.length - ordinary.length, 177 + 363);
+assert.equal(survey.length - ordinary.length, 177 + 363 + survey.filter(row => bloorFront(row[8]) && !bloorLot(row[8]) && row[8] !== 137696).length);
 assert.equal(building.length, 1);
 assert.equal(building[0].bounds[5], 55.5);
 assert.equal(features.facades.count, ordinary.length);

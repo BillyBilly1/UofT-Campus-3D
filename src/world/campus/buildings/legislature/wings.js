@@ -1,3 +1,4 @@
+import { westHall } from './west-court.js';
 // West hall has a ridge lantern and a row of gabled dormers. The older
 // east hall has a shorter, pyramidal skylight and a narrower end pavilion.
 import { V } from '../../../../engine/geometry/math.js';
@@ -36,7 +37,20 @@ function stack(x, y, z, h, w = 1.36) {
   }
   B(x - w * 0.5 - 0.16, y - 1.19, h - 0.69, x + w * 0.5 + 0.16, y + 1.19, h - 0.53, shadow);
   B(x - w * 0.5 - 0.2, y - 1.28, h - 0.53, x + w * 0.5 + 0.2, y + 1.28, h, cut);
+  // Closed metal crown over the heavy sandstone cap. Keep its
+  // standing seams separate from the open clay pots across the park.
   B(x - w * 0.44, y - 0.97, h, x + w * 0.44, y + 0.97, h + 0.085, lead);
+  for (const s of sides) {
+    const end = x + s * w * 0.44;
+    for (let k = -2; k <= 2; k++) {
+      const a = y + k * 0.464;
+      rod(new V(x, a, h + 0.167), new V(end, a, h + 0.089), 0.025, iron, 5);
+    }
+    const a = new V(x, y - 0.97, h + 0.162), b = new V(end, y - 0.97, h + 0.084);
+    const c = new V(end, y + 0.97, h + 0.084), d = new V(x, y + 0.97, h + 0.162);
+    if (s === 1) quad(a, b, c, d, lead);
+    else quad(b, a, d, c, lead);
+  }
 }
 
 function dormer(x, y, z, r) {
@@ -91,7 +105,11 @@ function frontEnd(x, y, r, west, h) {
     }
     if (west) {
       row(-w, w, 0, band, 23.06, 4, 1.28, 20.03, 22.51);
-      row(-w, w, 0, 23.06, h, 5, 1.07, 23.8, h - 0.76, true);
+      for(let i=-2;i<=2;i++){
+        const x=i*1.648,top=h-.39-.404*Math.abs(i);
+        bay(x-.824,x+.824,0,23.06,h,1.067,23.8,top,true);
+        mould(x,0,top-.533,.547,.178,.236,false,14,[cut]);
+      }
       cornice(-w, w, 0, 23.18, 0.267);
     } else {
       row(-w, w, 0, band, h, 3, 1.83, 19.16, 25.91, true, stone, 2);
@@ -102,6 +120,15 @@ function frontEnd(x, y, r, west, h) {
     for (const z of [h + 2.28, h + 3.35, h + 4.33]) {
       const extent = w * (1 - (z - h) / 6.89);
       B(-extent, -0.136, z, extent, 0.05, z + 0.161, trim);
+    }
+    for(const s of sides) {
+      const x=s*w;
+      pole(x,-.09,h+2.2,h+2.48,.463,cut,10);
+      rod(new V(x,-.09,h+2.48),new V(x,-.09,h+3.29),.396,lead,8,.061);
+      for(let i=0;i<7;i++){
+        const a=s*(3.431-.467*i),z=h+1.01+i*.757;
+        B(a-.164,-.203,z,a+.164,.163,z+.248,cut);
+      }
     }
     pole(0, 0, h + 6.85, h + 7.41, 0.152, lead, 8);
   });
@@ -190,7 +217,8 @@ export function wings() {
       b = west ? -16.77 : 41.53,
       h = west ? 22.68 : 21.885;
     // Recessed south courts, the glazed hall roofs and the return walls.
-    hall(a, b, 22.18, h, west ? 5 : 6, west);
+    if(west)westHall(a,b,22.18,h);
+    else hall(a,b,22.18,h,6);
     elevation(0, 48.52, 2, () => hall(west ? 16.76 : -41.2, west ? 41 : -16.76, 0, h, west ? 5 : 6, west));
     hip(
       a - 0.33,
@@ -198,12 +226,42 @@ export function wings() {
       21.765,
       49.06,
       h + 0.3,
-      west ? 29.82 : 31.03,
+      west ? 30.51 : 32.17,
       west ? 4.1 : 14.62,
       12.87,
-      true,
+      !west,
     );
-    if (west) for (const k of [-38.74, -32.37, -26, -19.63]) dormer(k, 21.45, h, 1.65);
+    if (west) {
+      for(const sign of sides){
+        const u=x+sign*(r-.73);
+        B(u-.731,y+.964,.117,u+.7,y+1.631,2.829,brown);
+        B(u-.832,y+.524,.096,u+.815,y+1.559,.438,trim);
+        B(u-.746,y+.721,2.634,u+.731,y+1.592,2.916,cut);
+      }
+      // Iron balcony above the basement windows, carried by stone consoles.
+      for(let j=0;j<7;j++){
+        const t=x-3.675+j*1.225;
+        B(t-.142,y-.827,2.307,t+.142,y+.137,2.792,trim);
+        B(t-.178,y-.943,2.622,t+.183,y-.071,2.852,cut);
+      }
+      B(x-4.106,y-1.066,2.837,x+4.106,y+.041,3.014,cut);
+      for(let j=0;j<33;j++){
+        const u=x-4.02+j*.251;
+        pole(u,y-.965,2.993,4.11,j%8===0?.064:.028,iron,5);
+        if(j%8===0)pole(u,y-.965,4.097,4.272,.085,iron,6);
+      }
+      for(const z of [3.3,3.909,4.104])rod(new V(x-4.1,y-.964,z),new V(x+4.099,y-.964,z),.036,iron,5);
+      for (const k of [-38.74, -32.37, -26, -19.63]) {
+        dormer(k, 21.19, h, 1.85);
+        pole(k,21.173,h+4.94,h+5.77,0.104,lead,7);
+      }
+    } else {
+      // Narrow glazed roof band and copper cap against the east pavilion.
+      pole(32.56,35.42,31.99,33.27,0.174,lead,8);
+      pole(32.56,35.42,33.19,33.66,0.1,lead,8);
+      B(41.04,18.61,22.16,48.3,23.67,23.36,stone);
+      B(41.02,18.57,23.35,48.42,23.71,23.67,lead);
+    }
     const e = west ? 27.87 : 26.62;
     frontEnd(x, y, r, west, e);
     for (const t of sides) {
@@ -216,8 +274,8 @@ export function wings() {
     // Close the two short joins above the lower transverse hall.
     elevation(x - s * r, s > 0 ? 33.56 : 22.18, s > 0 ? 3 : 1, () => panel(0, 11.38, 0, h, e));
     elevation(x, 33.55, 2, () => panel(-r, r, 0, 24.42, e));
-    hip(x - r - 0.395, x + r + 0.395, y + 0.885, 39.66, e + 0.31, west ? 39.64 : 38.15, r - 0.44, 8.14);
-    for (const k of [y + 9.03, 31.52]) pole(x, k, west ? 39.61 : 38.12, west ? 40.5 : 39.02, 0.127, lead);
+    hip(x - r - 0.395, x + r + 0.395, y + 0.885, 39.66, e + 0.31, west ? 39.64 : 38.15, r - 0.44, 5.38);
+    for (const k of [y + 6.265, 34.28]) pole(x, k, west ? 39.61 : 38.12, west ? 40.5 : 39.02, 0.127, lead);
     if (!west) {
       // The lower east volume returns into the tall pavilion.
       elevation(60.3, 8 + 1.26, 1, () => panel(0, 2.04, -0.021, -0.14, 22));

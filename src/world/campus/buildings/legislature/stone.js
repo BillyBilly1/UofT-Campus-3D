@@ -7,11 +7,11 @@ import { B, face, quad, rod } from '../../core/geometry.js';
 import { glazing, upperPane } from '../interiors.js';
 import { Dice, place } from '../design.js';
 
-export const stone = new M(0xac7c6c, 0.0216),
+export const stone = new M(0xa17a69, 0.0216),
   brown = new M(0x895c50, 0.0216);
-export const cut = new M(0xc39380, 0.0212),
+export const cut = new M(0xb78d78, 0.0212),
   shadow = new M(0x774b40, 0.0212);
-export const trim = new M(0xab7868, 0.0212),
+export const trim = new M(0xa37b6a, 0.0212),
   iron = new M(0x35363a, 0.51);
 export const bronze = new M(0x705747, 0.43),
   copper = new M(0x587b77, 0.36);
@@ -66,6 +66,26 @@ export function mould(x, y, z, r, width, depth, full = false, n = 17, stoneset =
       c = at(i + 1, r + width, d),
       e = at(i + 1, r, d);
     const m = stoneset[(i * 3 + 1) % stoneset.length];
+    // Chamfer both arrises of the rusticated ring. The central key stands
+    // proud of the surrounding stones, with a separate dressed edge.
+    if (r > .42 && width > .1 && d > .055) {
+      const bevel=Math.min(.038,width*.218);
+      for(const t of [r+bevel,r+width-bevel]){
+        const radial=t<r+width*.5?-1:1;
+        const low=t+bevel*.81*radial;
+        quad(at(i+.051,low,d),at(i+.051,t,d+bevel),at(i+.949,t,d+bevel),at(i+.949,low,d),radial<0?shadow:cut);
+        quad(at(i+.051,t,d+bevel),at(i+.051,t-.53*bevel*radial,d),at(i+.949,t-.53*bevel*radial,d),at(i+.949,t,d+bevel),m);
+      }
+      if(width>.45){
+        const shoulder=r+width*.5;
+        for(const sign of sides) {
+          const lo=at(i+.1,shoulder,d+.005), hi=at(i+.9,shoulder,d+.005);
+          const middle=at(i+.5,shoulder+.24*width*sign,d+.042);
+          const ridge=at(i+.5,shoulder,d+.093);
+          quad(lo,middle,hi,ridge,sign<0?trim:cut);
+        }
+      }
+    }
     quad(a, b, c, e, m);
     quad(e, at(i + 1, r, 0), at(i, r, 0), a, shadow);
     quad(b, at(i, r + width, 0), at(i + 1, r + width, 0), c, m);
@@ -130,6 +150,15 @@ export function bay(a, b, y, base, top, width, z, h, round = false, m = stone, l
     if (width > 1.65) B(t - 0.085, y - 0.083, z, t + 0.085, y + 0.028, spring, trim);
   }
   const cross = round ? spring : z + 0.68 * (h - z);
+  // Recessed sash pockets with a narrow light-facing return, sloping
+  // stone wash and drip below each sill.
+  quad(new V(l-.12,y-.251,z-.042),new V(u+.12,y-.251,z-.042),new V(u+.12,y+.261,z+.008),new V(l-.12,y+.261,z+.008),trim);
+  B(l-.145,y-.227,z-.158,u+.145,y-.208,z-.137,shadow);
+  for(const s of sides){
+    const a=x+s*r;
+    B(a-s*.018,y+.042,z,a+s*.027,y+.269,spring,shadow);
+    B(a-s*.039,y+.212,z,a+s*.019,y+.239,spring,cut);
+  }
   panel(l, u, y + d - 0.056, cross - 0.058, cross + 0.058, wood);
   for (let j = 1; j < lights; j++) {
     const t = l + (width * j) / lights;
@@ -245,7 +274,7 @@ export function hip(a, b, y, v, z, h, insetX, insetY, skylight = false) {
     for (let k = 0; k < rows; k++) {
       const t = k / rows,
         u = (k + 1) / rows;
-      const glass = skylight && t >= 0.43 && t < 0.79;
+      const glass = skylight && t >= 0.49 && t < 0.69;
       quad(at(i, t), at(j, t), at(j, u), at(i, u), glass ? new M(0x39565a, 0.49) : tiles[(k * 7 + i) % 4]);
     }
     if (skylight) {
@@ -257,7 +286,7 @@ export function hip(a, b, y, v, z, h, insetX, insetY, skylight = false) {
               .sub(at(i, t))
               .scale(k / count),
           );
-        rod(p(0.43), p(0.83), 0.049, copper, 5);
+        rod(p(0.49), p(0.71), 0.049, copper, 5);
       }
     }
     rod(corners[i], ends[i], 0.107, lead, 6);

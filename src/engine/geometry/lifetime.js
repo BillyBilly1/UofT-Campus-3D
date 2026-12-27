@@ -3,8 +3,44 @@
 // A single streamed mesh can have separate colour, shadow and mirror passes.
 // Retire every pass, without invalidating other users of the same material.
 const passes = new WeakMap();
+const warmed = new WeakMap();
+
+// r183 expands all unnormalized shorts to 32 bits in createAttribute,
+// even in its index-only path. Index binding consumes the integer type,
+// never a normalized vertex format. Preserve normal CPU getX semantics.
+function compactIndices(backend) {
+  const make = backend.createIndexAttribute;
+  backend.createIndexAttribute = function (attribute) {
+    if (!(attribute.array instanceof Uint16Array) || attribute.isStorageBufferAttribute)
+      return make.call(this, attribute);
+    const flag = attribute.normalized;
+    attribute.normalized = true;
+    try {
+      return make.call(this, attribute);
+    } finally {
+      attribute.normalized = flag;
+    }
+  };
+}
+
+// Prime a small amount of immutable geometry outside the current frustum.
+// A cell may leave without ever being drawn. Track these allocations too.
+export function primeGeometry(renderer, geometry) {
+  const attrs = renderer._attributes;
+  if (!attrs || passes.has(geometry) || warmed.has(geometry)) return 0;
+  warmed.set(geometry, attrs);
+  let bytes = 0;
+  for (const stream of Object.values(geometry.attributes)) {
+    attrs.update(stream, 1);
+    bytes += stream.array.byteLength;
+  }
+  if (!geometry.index) return bytes;
+  attrs.update(geometry.index, 2);
+  return bytes + geometry.index.array.byteLength;
+}
 
 export function trackDraws(renderer) {
+  if (renderer.backend.isWebGPUBackend) compactIndices(renderer.backend);
   if (renderer.backend.isWebGLBackend) trackVertexArrays(renderer.backend);
   const objects = renderer._objects;
   const create = objects?.createRenderObject;
@@ -27,6 +63,12 @@ export function trackDraws(renderer) {
 export function releaseGeometry(geometry) {
   // Geometry listeners still need the attribute list to delete GPU resources.
   geometry.dispose();
+  const primed = warmed.get(geometry);
+  if (primed) {
+    if (geometry.index) primed.delete(geometry.index);
+    for (const stream of Object.values(geometry.attributes)) primed.delete(stream);
+    warmed.delete(geometry);
+  }
   const draws = passes.get(geometry);
   if (draws) {
     // The first pass to bind this geometry could have been a shadow

@@ -1,10 +1,33 @@
+import { parkLevel } from './quad-park.js';
+import { eastLevel } from './quad-east.js';
+import { northSideLevel } from './north-side29.js';
+import { brunswickLevel } from './brunswick-park.js';
+import { majorLevel } from './major-park.js';
+import { howlandLevel } from './howland-park.js';
+import { bloorRecess } from './bloor-recesses.js';
+import { bloorStair } from './bloor-stairs.js';
+import { sushiLanding } from './sushi-entry.js';
+import {inYonge,yongeSurface} from './yonge.js';
+import { curbAt, bookshop, bookshopLevel, mezcalero, mezcaleroLevel } from './bloor-road.js';
+import { inExtension, axisSurface } from './axis.js';
+import { trinityLevel } from './trinity.js';
+import { civicLevel } from './civic-stairs.js';
+import { parkWestLevel } from './park-west.js';
+import { collegeWestLevel } from './west.js';
+import { westLevel } from './quad-west.js';
+import { coreLevel } from './quad-core.js';
+import { robartsLevel } from './robarts.js';
+import { prattLevel, annesleyLevel, masonLevel, oldVicLevel, vicLandingLevel } from './park-steps.js';
+import { stationLevel } from './museum.js';
+import { circleLevel } from './circle.js';
 import { bloorSteps } from './bloor.js';
 import { legislativeSteps } from './legislature.js';
 import { danielsApron } from './heritage-levels.js';
 import { hockey } from './site-levels.js';
 import { standLevel } from './grandstand.js';
 import { courtLevel } from './court-grade.js';
-import { lobbyFloor, sideStep } from './college-entry.js';
+import { sideStep } from './college-entry.js';
+import { walkLevel } from './philosophers.js';
 import { groundAt } from './corridor.js';
 import { wilsonStep } from './wilson.js';
 import { bridgeSurface } from './bridge.js';
@@ -16,6 +39,7 @@ import { stairHeight } from './stair-height.js';
 import { seatPaving, plazaTop, vestibule, entrance, north, siteAxis, crown, garden } from './site-levels.js';
 import { ground, top, authored, terrace, R } from './trail-grade.js';
 import { accessible, grade } from './paths.js';
+import { onBahenStair } from './bahen.js';
 
 export class Block {
   constructor(start = 0, end = 0, kerb = 0, inner = 0, outer = 0, limit = 0) {
@@ -462,7 +486,73 @@ export function wcGrade(x, y) {
 // During wall extraction the dense terrain already includes new paving.
 // Supply its current cell directly, before the final bands are serialized.
 export function surface(x, y, previous, cell) {
-  const step = legislativeSteps(x, y) ?? bloorSteps(x, y);
+  if(y>659&&y<679&&x> -195&&x< -166){
+    const z=northSideLevel(x,y);
+    if(z!==null&&z>=0)return z;
+  }
+  if(y>596&&y<668&&x> -292&&x< -88){
+    const plaza=x> -194&&x< -169?brunswickLevel(x,y)
+      :x> -92?majorLevel(x,y):x< -285?howlandLevel(x,y):null;
+    if(plaza!==null&&plaza>=0)return plaza;
+  }
+  // One and two empty 1/6-m cells between the public footway and
+  // the thresholds of 469, 471 and 475. Keep the higher stone step
+  // on the west, and the existing closed leaves and rails in scene.js.
+  if(x> -149.37&&x< -122.66&&y<619.21&&y>(x< -142.61?618.746:618.913))
+    return .18+(x< -142.61?.075:.01)*Math.max(0,Math.min(1,(619.084-y)/(x< -142.61?.334:.167)));
+  if(y>618&&y<652&&x< -110&&x> -334){
+    const entry=bloorRecess(x,y);
+    if(entry!==null&&entry>=0)return entry;
+  }
+  if(y>673&&y<765&&x> -297&&x<211){
+    const level=bloorStair(x,y);
+    if(level!==null&&level>=0)return level;
+  }
+  if (x > -357 && x < -352 && y > 639 && y < 644) {
+    const passage = sushiLanding(x,y);
+    if (passage !== null) return passage;
+  }
+  const eastLanding = eastLevel(x,y);
+  if(eastLanding !== null) return eastLanding;
+  if(inYonge(x,y)) return yongeSurface(x,y);
+  if(y>619.21&&y<=bookshop.front-mezcalero.edge&&
+      Math.abs(bookshop.origin-x-mezcalero.axis)<.56)return mezcaleroLevel(y);
+  if (x < -266 && y>bookshop.front && y<bookshop.lip) {
+    const u=bookshop.origin-x;
+    if(u>=bookshop.start && u<=bookshop.end) return bookshopLevel(u);
+  }
+  if ((y>=673 || y<=-458) && inExtension(x,y)) return axisSurface(x,y);
+  if (x > 711 && x < 720) {
+    const level = trinityLevel(x, y);
+    if (level !== null) return level;
+  }
+  if((x>1085&&x<1094&&y> -426&&y< -416)||(x>1037 && x<1077 && y< -47 && y> -311)||(x>715&&x<721&&y>50&&y<56)||(x>1292&&x<1299&&y>-99&&y< -83)){
+    const h=civicLevel(x,y);
+    if(h!==null)return h;
+  }
+  const vicLanding = vicLandingLevel(x, y);
+  if (vicLanding !== null) return vicLanding;
+  if (x > 1046 && x < 1081 && y > 366 && y < 392) {
+    const landing = oldVicLevel(x, y);
+    if (landing !== null) return landing;
+  }
+  if (x > 1081 && x < 1092 && y > 326 && y < 332) {
+    const landing = prattLevel(x, y);
+    if (landing !== null) return landing;
+  }
+  if (x > 985 && x < 991 && y > 501 && y < 505) {
+    const landing = annesleyLevel(x, y);
+    if (landing !== null) return landing;
+  }
+  if (x > 1072 && x < 1077 && y > 108 && y < 111) {
+    const landing = masonLevel(x, y);
+    if (landing !== null) return landing;
+  }
+  const westLanding = parkWestLevel(x, y);
+  if (westLanding !== null) return westLanding;
+  const subway = stationLevel(x, y, previous);
+  if (subway !== null) return subway;
+  const step = westLevel(x,y) ?? coreLevel(x,y) ?? parkLevel(x,y) ?? collegeWestLevel(x,y) ?? robartsLevel(x, y) ?? circleLevel(x, y) ?? legislativeSteps(x, y) ?? bloorSteps(x, y);
   if (step !== null) return step;
   if (hockey(x, y)) {
     if (y >= 100.94 && y < 200.802 && Math.min(Math.abs(x - 588.663), Math.abs(x - 651.694)) < 31.31) return 0.146;
@@ -480,7 +570,6 @@ export function surface(x, y, previous, cell) {
     const z = sideStep(x, y);
     if (z !== null) return z;
   }
-  if (Math.abs(x - 641.72) < 3.1 && y > -2.28 && y < 17.18) return lobbyFloor(x, y);
   if (x > 176 && x < 208 && y > -187 && y < -174) {
     const apron = danielsApron(x, y);
     if (apron !== null) return apron;
@@ -491,7 +580,11 @@ export function surface(x, y, previous, cell) {
     const z = terrace(x, y);
     if (z > 0.2) return z;
   }
-  if (x > 768 && x < 808 && y > 285 && y < 565) {
+  if (x > 775 && x < 816 && y > 394 && y < 408) {
+    const deck = walkLevel(x, y);
+    if (deck !== null) return deck;
+  }
+  if (x > 762 && x < 808 && y > 285 && y < 565) {
     const bank = groundAt(x, y);
     if (bank > 0.17) return bank;
   }
@@ -517,7 +610,6 @@ export function surface(x, y, previous, cell) {
     return plazaTop;
   }
   if (
-    (Math.abs(x - 715.94) < 1.969 && y > 270.53 && y < 291.67) ||
     (Math.abs(x - 527.58) < 1.767 && y > -255.84 && y < -225.92)
   ) {
     return 0.176;
@@ -529,10 +621,13 @@ export function surface(x, y, previous, cell) {
     let f = clamp((y - entrance.y + 0.35) * 1.7, 0, 1);
     return 0.163 + f * 0.026;
   }
+  if (y > 617.1 && y < 640 && x > 928.86 && x < 946.47) return .187;
   if (north(x, y)) {
     let d = y - siteAxis(x);
-    let t = clamp((Math.abs(d) - 6.927) / 0.406, 0, 1);
-    return crown(d) * (1 - t) + 0.184 * t;
+    if (Math.abs(d) < curbAt(x) - 2.08) return crown(d);
+    const measured = cell ?? ground(x, y);
+    if (measured && measured !== authored) return top(measured,x,y);
+    return Math.abs(d) >= curbAt(x) ? .175 : .12;
   }
   {
     let h = garden(x, y);
@@ -546,6 +641,9 @@ export function surface(x, y, previous, cell) {
       return z;
     }
   }
+  // The surveyed strip ends halfway up the east flight. Sample the
+  // authored profile across all five treads, including on the way down.
+  if (onBahenStair(x, y)) return grade(x, y);
   const z = cell ?? ground(x, y);
   if (z && z !== authored) return top(z, x, y);
   if (y < -32) {

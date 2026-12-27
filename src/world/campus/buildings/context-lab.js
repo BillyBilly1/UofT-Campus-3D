@@ -1,11 +1,12 @@
 import { tile, rod, B, pole, quad, PI } from '../core/geometry.js';
 import { Dice, label, place, Wall, slabs, hedge } from './design.js';
-import { M, group } from '../../../engine/geometry/context.js';
+import { M } from '../../../engine/geometry/context.js';
 import { duplicate, V } from '../../../engine/geometry/math.js';
-import { glazing, upperPane, shopPane } from './interiors.js';
+import { glazing, shopPane } from './interiors.js';
 import { Front } from './context-skin.js';
+import { flue } from './flues.js';
 import { Y } from '../../../simulation/campus/coordinates.js';
-import { cycle, parking } from '../../../simulation/campus/context-traffic.js';
+import { cycle } from '../../../simulation/campus/context-traffic.js';
 import { campusLawn } from '../landscape/turf.js';
 import { axis } from '../../../simulation/campus/plan.js';
 
@@ -25,115 +26,6 @@ export function labsConcrete() {
 
 export function labsBrick() {
   return tile('wine', 3.1, 0x9c8981);
-}
-
-export function fenestration(w, base, height, range, key) {
-  let W = w.width;
-  let rng = new Dice(((Math.imul(key, 56731) >>> 0) + 0x839ee1) >>> 0);
-  let aluminum = new M(0x625f5a, 0.316),
-    frame = new M(0x383939, 0.297),
-    cement = labsConcrete();
-  if (W < 1.75 || base > height - 1.16) {
-    return;
-  }
-  let service = w.o.x > 440 && w.o.y > 141 && w.o.y < 149 && Math.abs(w.n.y) > 0.9;
-  let deep = range < 76;
-  w.ledge(0, W, height - 0.221, height + 0.17, -0.021, 0.279, duplicate(cement));
-  w.ledge(0, W, height + 0.158, height + 0.235, -0.354, 0.31, new M(0x736d68, 0.237));
-  if (base < 0.05) {
-    w.ledge(0, W, 0.081, labsPlinth, 0.004, 0.164, duplicate(cement));
-  }
-  if (service) {
-    return;
-  }
-  let count = Math.max(1, Math.trunc(Math.round(W / 6.171)));
-  let step = W / count;
-  for (let j = 0; j < 6; j++) {
-    let bottom = j * story + labsPlinth,
-      top = bottom + story;
-    let z = bottom + 0.552,
-      h = top - 1.172;
-    if (z < base + 0.047 || top > height + 0.237) {
-      continue;
-    }
-    if (!j && w.o.x > 440.01 && w.n.x > 0.83) {
-      w.panel(0, W, labsPlinth, top, 0.024, new M(0x534c44, 0.177));
-      for (let i = 0; i < 4; i++) {
-        let x = i * W * 0.25;
-        w.panel(x + 0.033, x + W * 0.25 - 0.037, labsPlinth + 0.067, top - 0.211, 0.055, glazing(upperPane));
-        w.ledge(x, x + 0.079, labsPlinth, top, 0.018, 0.142, duplicate(frame));
-      }
-      continue;
-    }
-    w.ledge(0.013, W - 0.013, h + 0.118, top + 0.29, 0.012, 0.176, labsBrick());
-    w.ledge(0, W, z - 0.229, z - 0.071, 0.004, 0.262, duplicate(cement));
-    w.ledge(0, W, h + 0.064, h + 0.166, 0.007, 0.22, new M(0x999188, 0.166));
-    for (let i = 0; i < count; i++) {
-      let x = i * step;
-      let l = x + 0.254,
-        r = x + step - 0.254;
-      if (i == 0) {
-        w.ledge(0.006, l - 0.065, bottom + 0.018, top + 0.017, 0.008, 0.197, duplicate(cement));
-      }
-      w.ledge(
-        r + 0.058,
-        x + step + (i + 1 == count ? -0.006 : 0.194),
-        bottom + 0.018,
-        top + 0.017,
-        0.004,
-        i % 3 ? 0.181 : 0.228,
-        duplicate(cement),
-      );
-      let n = Math.max(1, Math.trunc(Math.round((r - l) / 1.361)));
-      let span = (r - l) / n;
-      w.panel(l - 0.072, r + 0.072, z - 0.072, h + 0.078, 0.023, duplicate(frame));
-      let transom = h - rng.sample(0.397, 0.435);
-      for (let k = 0; k < n; k++) {
-        let a = l + k * span,
-          b = a + span - 0.053;
-        let warm = rng.sample() < 0.163;
-        let room = warm ? new M(0xcaad79, -1.342) : new M(0x262b31, 0.139);
-        if (deep) {
-          w.panel(a, b, z, h, 0.042, duplicate(room));
-          if (rng.sample() < 0.73) {
-            let curtain = rng.pick([0x88817b, 0xb3aba2, 0x80817c, 0x948a7e, 0x686565]);
-            let blind = h - rng.sample(0.134, 1.753);
-            w.panel(a, b, blind, h, 0.058, new M(curtain));
-            w.panel(a, b, blind, blind + 0.047, 0.063, new M(0x63574c));
-          }
-          w.panel(a, b, z, h, 0.087, glazing(upperPane));
-        } else {
-          w.panel(
-            a,
-            b,
-            z,
-            h,
-            0.068,
-            warm ? duplicate(room) : new M(rng.pick([0x364752, 0x465159, 0x424c54, 0x596063]), 0.317),
-          );
-        }
-        if (k) {
-          w.panel(a - 0.06, a, z, h, 0.109, duplicate(aluminum));
-        }
-      }
-      w.panel(l - 0.063, r + 0.045, transom - 0.041, transom + 0.039, 0.123, duplicate(frame));
-      if (deep) {
-        for (let x of [l - 0.046, r + 0.039]) {
-          w.ledge(x - 0.041, x + 0.041, z - 0.062, h + 0.066, 0.014, 0.132, duplicate(aluminum));
-        }
-      }
-    }
-  }
-  if (height > 23.012) {
-    let low = 6 * story + labsPlinth + 0.323;
-    if (low < base || low + 0.49 >= height) {
-      return;
-    }
-    w.panel(0.186, W - 0.186, low, height - 0.361, 0.061, new M(0x292c30));
-    for (let z = low + 0.042; z < height - 0.38; z += 0.153) {
-      w.panel(0.193, W - 0.193, z, z + 0.061, 0.106, new M(0x75746e, 0.224));
-    }
-  }
 }
 
 export function stairwell(w) {
@@ -206,8 +98,7 @@ export function labsWing() {
   for (let i = 0; i < 4; i++) {
     let x = 421.52 - 11.652 * i;
     for (let y of [142.46, 143.64]) {
-      pole(x, y, 25.519, 27.589, 0.373, duplicate(steel), 9);
-      pole(x, y, 27.46, 27.697, 0.454, duplicate(steel), 9);
+      flue(x, y, 25.915, 1.782, 0.373, { metal: true, material: steel });
     }
   }
 }
@@ -217,7 +108,12 @@ export function labsEntrance() {
     front = 445.312,
     porch = 0.936;
   let stone = labsConcrete();
-  B(left, 140.347, porch - 0.017, 444.796, 148.665, 3.295, new M(0x343333));
+  // Preserve the vestibule behind the St George doors.
+  B(left, 140.347, porch - 0.017, 441.677, 148.665, 3.295, new M(0x524c44));
+  for (const y of [141.53, 144.51, 147.49]) {
+    B(442.21, y - 0.073, 3.236, 444.49, y + 0.073, 3.289, new M(0xffe6b5, 1.57));
+  }
+  B(441.688, 143.37, porch, 441.83, 145.64, 3.19, new M(0x262c32));
   B(left, 140.246, 3.278, 445.892, 148.753, 3.487, new M(0x9d988d, 0.226));
   B(445.887, 140.251, 3.261, 445.933, 148.749, 3.912, new M(0x2b2f33, 0.274));
   B(441.51, 140.245, 3.272, 445.898, 140.283, 3.895, new M(0x2f3336, 0.274));
@@ -358,12 +254,4 @@ export function labsForecourt() {
   }
   campusLawn(446.984, edge, 129.355 - axis(446.984), 141.847 - axis(edge), 0.13);
   campusLawn(436.638, 444.282, 129.355 - axis(436.638), 133.389 - axis(444.282), 0.13);
-}
-
-export function labsBuild() {
-  group('110 St George / Ramsay Wright Laboratories');
-  labsWing();
-  labsForecourt();
-  labsEntrance();
-  parking();
 }

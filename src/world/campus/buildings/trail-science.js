@@ -11,7 +11,7 @@ import { tri } from './botany.js';
 import { southWing } from './mclennan-wing.js';
 import { offcut, put, Leaf } from './debris.js';
 
-function oculus(x, z, wall, paint) {
+export function oculus(x, z, wall, paint) {
   // A true circular cut through the 1.48 m square surround. The opaque
   // reveals join the room, with a single transmissive disk inside the rim.
   const center = new V(x, -0.431, z);
@@ -46,16 +46,17 @@ export function scienceFront() {
     iron = new M(0x424342, 0.29),
     metal = new M(0x939c9c, 0.396);
   place(new V(307.911, -91.917, 0), new V(-0.214, 62.838, 0).unit(), () => {
-    const entryCuts = [28.5, 42.748].map((x) => [x - 1.795, x + 1.795, 0.162, 3.574]);
-    const openings = entryCuts.slice();
-    cutPanel(-0.092, 62.925, -0.527, 0.02, 0.508, soft, entryCuts, 0.815);
+    // #166, 219–237 s. Huron has a continuous verge and a blank pair
+    // of stone panels at the lower centre, no doors or canopies.
+    const openings = [];
+    cutPanel(-0.092,62.925,-0.527,0.02,0.508,soft,[],0.815);
     let rng = new Dice(742761);
     for (let i = 0; i < 22; i++) {
       let x = (i + 0.5) * 2.85;
-      const cuts = [[x - 0.74, x + 0.74, 13.841, 15.321], ...entryCuts];
+      const cuts = [[x - 0.74, x + 0.74, 13.841, 15.321]];
       for (let j = 0; j < 3; j++) {
         const z = 1.527 + j * 4.062;
-        if (j || ![9, 10, 14, 15].includes(i)) cuts.push([x - 0.691, x + 0.689, z, z + 2.32]);
+        if (j || ![10, 11].includes(i)) cuts.push([x - 0.691, x + 0.689, z, z + 2.32]);
       }
       openings.push(...cuts.filter((c) => c[2] > 1));
       for (let j = 0; j < 21; j++) {
@@ -69,7 +70,7 @@ export function scienceFront() {
       cutPanel(x - 1.493, x - 1.366, -0.44, 0.394, 16.721, light, cuts, 0.17);
       for (let j = 0; j < 3; j++) {
         let z = 1.527 + j * 4.062;
-        if (!j && ((i >= 9 && i <= 10) || (i >= 14 && i <= 15))) {
+        if (!j && (i === 10 || i === 11)) {
           continue;
         }
         for (const s of [-1, 1]) {
@@ -127,23 +128,14 @@ export function scienceFront() {
     for (let z of [4.234, 12.783, 16.791]) {
       B(0, -0.474, z, 62.839, 0.003, z + 0.106, duplicate(quarryTrim));
     }
-    for (let x of [28.5, 42.748]) {
-      labBay(x - 1.799, x + 1.799, -0.482, 0.168, 3.589, 3.18, Math.round(x * 197), 'entry');
-      emitter(new V(x, -0.848, 3.451), 4.637, 5.8, 0xffe1bd, 2);
-      B(x - 1.806, -1.006, 3.528, x + 1.796, -0.909, 3.601, new M(0xffedc2, 1.794));
-      B(x - 2.298, -1.231, 3.582, x + 2.312, -0.174, 3.821, duplicate(frame));
-      for (let j = -2; j < 2; j++) {
-        let a = x + j * 0.86;
-        B(a + 0.033, -0.536, 0.169, a + 0.832, -0.422, 0.394, green);
-        B(a - 0.044, -0.571, 0.161, a + 0.043, -0.388, 3.581, metal);
-      }
-      for (let s of [-1, 1]) {
-        B(x + s * 0.137, -0.617, 1.054, x + s * 0.174, -0.532, 1.767, metal);
-        B(x + s * 1.813, -0.738, 0.183, x + s * 2.047, -0.171, 3.672, stone);
-      }
-      B(x - 1.844, -0.54, 2.499, x + 1.849, -0.41, 2.642, duplicate(iron));
-      label('Earth Sciences Centre', new V(x, -1.24, 3.708), X.clone(), 3.996, 0.155, 0.014, new M(0xeeead5));
+    for(const z of [17.886,18.237,18.593])B(0,-0.571,z,62.816,-0.508,z+0.052,metal);
+    for(let j=0;j<=43;j++){
+      const x=j*1.458;
+      B(x-0.031,-0.58,17.495,x+0.032,-0.502,18.642,metal);
+      if(j%3===0)rod(new V(x,-0.517,17.684),new V(x,0.167,18.489),0.023,metal,5);
     }
+    B(0,-0.684,17.359,62.869,0.54,17.523,frame);
+    for(let j=0;j<3;j++)B(30.856+j*0.24,-0.332,0.561,30.904+j*0.24,-0.295,3.846,metal);
   });
   group('Lash Miller / west court, green spandrels and brick labs');
   place(new V(332.981, -44.134, 0), new V(71.101, 0.69, 0).unit(), () => {
@@ -153,7 +145,7 @@ export function scienceFront() {
     for (let i = 0; i < 24; i++) {
       let x = 1.481 + i * 2.961;
       cutPanel(x - 1.493, x - 1.226, -0.358, 0.124, 26.718, new M(0xb4a083, 0.0214), doorCuts, 0.42);
-      for (let j = 0; j < 6; j++) {
+      for (let j = 0; j < 5; j++) {
         let z = 4.211 + j * 3.741;
         const opening = [x - 0.836, x + 0.961, z + 1.143, z + 3.089];
         cuts.push(opening);
@@ -188,13 +180,19 @@ export function scienceFront() {
         B(l - 0.014, -0.372, 2.832, r + 0.031, -0.202, 2.935, metal);
       }
       B(x - 1.461, -0.49, 26.399, x + 1.501, 0.171, 26.943, duplicate(light));
-      if (i % 5 == 2) {
-        for (let j = -4; j <= 4; j++) {
-          pole(x + j * 0.285, 0.629, 27.57, 28.654, 0.064, duplicate(frame), 6);
-        }
+      B(x-1.433,-0.348,22.889,x+1.51,-0.079,23.239,stone);
+      B(x-0.892,-0.232,24.612,x+0.992,-0.167,25.229,new M(0x282729,0.313));
+      for(let k=0;k<6;k++){
+        const v=24.619+k*0.103;
+        B(x-0.891,-0.278,v,x+0.991,-0.221,v+0.024,new M(0x665752,0.415));
       }
+      for(let j=0;j<3;j++){
+        const u=x-1.311+j*0.959;
+        pole(u,-0.135,26.92,27.949,0.031,light,6);
+      }
+      B(x-1.432,-0.164,27.911,x+1.534,-0.092,27.996,light);
     }
-    cutPanel(0, 71.16, -0.17, -0.051, 27.766, new M(0x8f6045, 0.0215), cuts, 0.438);
+    cutPanel(0, 71.16, -0.17, -0.051, 27.766, new M(0x9b6a4e, 0.0215), cuts, 0.438);
     for (const x of entryX) {
       labBay(x - 1.71, x + 1.71, -0.465, 0.171, 3.382, 1.681, Math.round(x * 541), 'entry');
       emitter(new V(x, -1.069, 3.071), 4.957, 6.099, 0xffecbd, 2);
@@ -231,6 +229,15 @@ export function physics() {
   let wing = (n, levels, L, H) => {
     let rng = new Dice((L * 442) >>> 0);
     const openings = [];
+    const doors=n===8?[[7.086,8.618,0.174,2.765],[34.188,35.523,0.174,2.765]]:[];
+    for(const door of doors){
+      const [a,b,u,v]=door;
+      openings.push(door);
+      labBay(a,b,-0.469,u,v,1.801,Math.floor(873*a),'entry');
+      for(const t of [a,(a+b)/2,b])B(t-0.032,-0.547,u,t+0.041,-0.415,v,silver);
+      B(a,-0.561,1.114,b,-0.452,1.244,mull);
+      B(a-0.177,-1.414,2.758,b+0.163,-0.321,2.869,cement);
+    }
     for (let i = 0; i < n; i++) {
       let x = (L * i) / n,
         r = (L * (i + 1)) / n;
@@ -238,8 +245,8 @@ export function physics() {
       for (let j = 0; j < levels; j++) {
         let z = (j * H) / levels,
           top = ((j + 1) * H) / levels;
-        B(x, -0.447, z - 0.132, r, 0.121, z + 0.911, duplicate(slab));
-        B(x, -0.466, z + 0.806, r, -0.267, z + 0.957, duplicate(cement));
+        cutPanel(x,r,-0.447,z-0.132,z+0.911,slab,doors,0.568);
+        cutPanel(x,r,-0.466,z+0.806,z+0.957,cement,doors,0.199);
         const q = j === 0 ? 2.986 : 2.459,
           h = top - 0.572;
         const l = x + 0.241,
@@ -253,7 +260,7 @@ export function physics() {
           z + 0.922,
           top - 0.249,
           new M(rng.tint(0x483431, 0.087), 0.0215),
-          [opening],
+          [opening,...doors],
           0.243,
         );
         cutPanel(x + 0.193, r - 0.147, -0.448, z + q, h, bronze, [opening], 0.201);
@@ -284,18 +291,18 @@ export function physics() {
   // #166 73–97 s. The narrow windows turn the right-hand corner to
   // face the entrance. Opposite is brown brick with a single stair tower.
   place(new V(374.118, -124.417, 0), X.clone(), () => wing(1, 3, 8.751, 13.283));
-  B(376.911, -140.011, 0.012, 387.831, -139.635, 9.697, spandrel);
+  B(376.911, -140.263, 0.012, 387.831, -140.055, 9.697, spandrel);
   southWing(spandrel);
   B(377.019, -143.592, 9.612, 387.82, -139.639, 9.751, slab);
-  B(385.641, -179.066, 0.029, 387.849, -178.67, 9.744, spandrel);
+
   B(385.659, -178.857, 9.569, 387.872, -143.475, 9.71, slab);
 
   B(375.836, -139.712, 0.136, 377.758, -139.584, 9.556, spandrel);
   B(375.868, -128.447, 0.136, 377.852, -128.243, 9.566, spandrel);
   place(new V(396.863, -144.431, 0), Y.scale(-1), () => {
     const cuts = [];
-    for (let j = 0; j < 8; j++) {
-      let x = 1.922 + j * 3.977;
+    for (let j = 0; j < 7; j++) {
+      let x = j===6 ? 24.579 : 1.922 + j * 3.977;
       B(x - 1.871, -0.235, 0.101, x + 1.904, 0.243, 0.802, duplicate(cement));
       cuts.push([x - 1.239, x + 1.243, 0.845, 1.59]);
       labBay(x - 1.239, x + 1.243, -0.347, 0.845, 1.59, 1.283, 337 + j * 683);
@@ -304,18 +311,14 @@ export function physics() {
         B(t, -0.366, 0.817, t + 0.046, -0.181, 1.644, mull);
       }
       B(x - 1.457, -0.429, 0.636, x + 1.436, -0.259, 0.801, duplicate(slab));
-      if (j == 1 || j == 5) {
-        const light = [x - 0.546, x + 0.546, 2.531, 8.819];
-        cuts.push(light);
-        cutPanel(x - 0.681, x + 0.686, -0.433, 1.761, 9.666, cement, [light], 0.324);
-        labBay(x - 0.546, x + 0.546, -0.466, 2.531, 8.819, 1.863, 565 + j * 19);
-        for (const s of [-1, 1]) B(x + s * 0.199 - 0.023, -0.497, 2.519, x + s * 0.199 + 0.023, -0.363, 8.832, mull);
-        B(x - 0.548, -0.499, 5.164, x + 0.547, -0.353, 5.269, mull);
+      if(j===0){
+        // Landing serving the white door above the drive.
+        cuts.push([0.844,2.204,2.635,5.061]);
       }
     }
-    cutPanel(0, 31.992, -0.193, 0.017, 9.86, new M(0x844f3b, 0.0215), cuts, 0.522);
+    cutPanel(0, 25.996, -0.193, 0.017, 9.86, new M(0x844f3b, 0.0215), cuts, 0.522);
     B(0, -0.197, 0.013, 0.123, 1.981, 9.851, cement);
-    B(0, -0.202, 9.741, 31.986, 1.949, 9.853, cement);
+    B(0, -0.202, 9.741, 25.989, 1.949, 9.853, cement);
   });
   place(new V(377.414, -133.958, 0), Y.clone(), () => {
     for (let j = -2; j <= 2; j++) {
@@ -429,9 +432,10 @@ export function physics() {
     const openings = [];
     for (let j = 0; j < 9; j++) {
       let x = j * 6.29;
-      B(x - 0.127, -0.478, 0.131, x + 0.113, 0.265, 19.394, duplicate(slab));
+      B(x - 0.127, -0.478, 0.131, x + 0.113, 0.265, j<3?10.726:19.394, duplicate(slab));
       B(x, -0.424, 0.117, x + 6.279, 0.117, 0.742, duplicate(cement));
       for (let z of [3.415, 6.991, 11.182, 15.212]) {
+        if(j<2 && z>10)continue;
         let h = z + (z < 4 ? 1.265 : 3.617);
         const opening = [x + 0.077, x + 6.178, z + 0.045, h - 0.055];
         openings.push(opening);
@@ -588,49 +592,7 @@ export function scienceGarden() {
   };
   bench(new V(398.914, -139.376, 0.155), X.scale(-1), 2.72);
   bench(new V(391.924, -124.74, 0.155), X.clone(), 2.577);
-  bench(new V(394.063, -168.179, 0.154), Y.clone(), 2.386);
-  bench(new V(393.548, -144.274, 0.166), Y.clone(), 2.479);
   bench(new V(383.816, -182.734, 0.155), X.clone(), 2.81);
-  for (let x of [392.232, 395.716]) {
-    B(x - 0.092, -175.918, 0.17, x + 0.074, -141.456, 0.214, duplicate(soft));
-  }
-  B(392.289, -175.941, 0.166, 395.721, -141.471, 0.196, duplicate(bark));
-  for (let i = 0; i < 5; i++) {
-    let y = -170.296 + i * 6.41;
-    B(392.549, y, 0.192, 395.48, y + 0.577, 0.217, new M(0xb1a399, 0.0214));
-    for (let j = 0; j < 3; j++) {
-      B(393.23 + j * 0.97, y - 0.004, 0.211, 393.254 + j * 0.97, y + 0.577, 0.221, duplicate(bark));
-    }
-    for (let x of [389.103, 395.833]) {
-      pole(x, y, 0.206, 0.931, 0.064, duplicate(silver), 9);
-      pole(x, y, 0.898, 1.127, 0.072, new M(0xbbc2bb, 1.381), 9);
-      for (let h = 0; h < 3; h++) {
-        pole(x, y, 0.939 + h * 0.081, 0.967 + h * 0.081, 0.077, duplicate(iron), 9);
-      }
-    }
-  }
-  for (let x of [389.281, 391.847]) {
-    pole(x, -178.134, 0.161, 1.214, 0.075, duplicate(iron), 9);
-    for (let z of [0.212, 0.927, 1.089]) {
-      pole(x, -178.134, z, z + 0.057, 0.079, duplicate(silver), 9);
-    }
-  }
-  B(386.041, -176.347, 0.157, 388.125, -176.017, 2.681, new M(0x1e2c44, 0.18));
-  for (let [z, t] of [
-    [2.327, 'McLennan'],
-    [1.848, 'Physics'],
-    [1.575, 'Chemistry'],
-  ]) {
-    label(
-      t,
-      new V(387.08, -176.377, z),
-      X.clone(),
-      z > 2 ? 1.62 : 1.063,
-      z > 2 ? 0.208 : 0.146,
-      0.013,
-      new M(0xd9dedb, 0.233),
-    );
-  }
   B(328.342, -50.353, 0.094, 345.023, -49.917, 0.737, duplicate(soft));
   B(328.32, -50.378, 0.718, 345.077, -49.885, 0.791, duplicate(quarryTrim));
   B(329.994, -51.242, 0.149, 331.878, -50.711, 0.974, new M(0x276a57, 0.277));
@@ -650,7 +612,5 @@ export function scienceGarden() {
       );
     }
   }
-  for (let i = 0; i < 51; i++) {
-    put(new V(d.sample(392.394, 395.549), d.sample(-175.632, -141.656), 0.199), (3441 + (i >>> 0)) >>> 0, Leaf);
-  }
+
 }

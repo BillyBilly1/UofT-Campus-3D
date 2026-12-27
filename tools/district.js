@@ -56,7 +56,7 @@ const meta = {
   visitors: mesh.grove && npcEnabled ? visitors.map((v, i) => [first + i, v.hours]) : [],
   bloor: mesh.grove
     ? bloor.map((p) => {
-        let x = Math.min(p.x, 978);
+        const x = p.x;
         return [x, siteAxis(x)];
       })
     : [],

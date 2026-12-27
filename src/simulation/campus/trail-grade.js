@@ -1,3 +1,4 @@
+import { westOffset, gridWidth, gridHeight } from './grid.js';
 import { lowerBound, resize } from '../../engine/geometry/math.js';
 import { danielsBank } from './heritage-levels.js';
 import { Data } from '../../engine/geometry/input.js';
@@ -18,9 +19,9 @@ export const objects = [];
 
 export const R = 6;
 
-export const W = 1440 * R;
+export const W = gridWidth * R;
 
-export const H = 1170 * R;
+export const H = gridHeight * R;
 
 export class Range {
   constructor(first = 0, last = 0, z = 0) {
@@ -35,7 +36,7 @@ export const authored = 255;
 export let finalized = false;
 
 export function ground(x, y) {
-  let u = Math.trunc(Math.round((x + 40) * R)),
+  let u = Math.trunc(Math.round((x + westOffset) * R)),
     v = Math.trunc(Math.round((y + 460) * R));
   if (v >>> 0 >= bands.length || u >>> 0 >= W >>> 0) {
     return 0;

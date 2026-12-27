@@ -130,7 +130,7 @@ export class Dust {
         }
         const opacity = exposure
           .mul(path)
-          .mul(0.00183 / steps)
+          .mul(mix(0.00183 / steps, 0.00048 / steps, this.view.noon))
           .mul(phase);
         scattered.addAssign(sunColor.mul(opacity));
       });

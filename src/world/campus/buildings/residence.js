@@ -1,3 +1,4 @@
+import { collegeResidence } from './west/new-college.js';
 import { Dice, hedge, Wall, slabs, label, place } from './design.js';
 import { PI, quad, tile, B, rod, pole, cream, iron2, face } from '../core/geometry.js';
 import { V } from '../../../engine/geometry/math.js';
@@ -105,10 +106,8 @@ export function residence() {
     pole(x, y, 0.793, 0.823, 0.072, new M(0x464844, 0.48), 16);
     block(x - 0.071, y - 0.071, x + 0.071, y + 0.071);
   }
-  for (let i = 0; i < 2; i++) {
-    let x = i ? 171.17 : 166.53;
-    let y0 = i ? -19.22 : -16.02;
-    let count = i ? 2 : 7;
+  {
+    const x = 171.17, y0 = -19.22, count = 2;
     for (let j = 0; j < count; j++) {
       for (let k = 0; k < 4; k++) {
         let y = y0 - j * 1.412,
@@ -123,13 +122,13 @@ export function residence() {
     }
   }
   B(166.539, -25.89, 0.116, 171.557, -19.433, 0.156, tile('bed', 1.673, 0x86807f));
-  B(166.542, -27.295, 0.137, 171.557, -25.77, 4.549, tile('grit', 2.134, 0xbeb6ac));
+  B(166.569, -27.295, 0.137, 171.557, -25.77, 4.549, tile('grit', 2.134, 0xbeb6ac));
   let court = new Wall(-20.817, -1);
   court.glass(166.964, 171.406, 0.017, 2.567, 4.494, 3, 0.058, anodized);
   court.glass(166.979, 168.065, 0.024, 0.153, 2.568, 1, 0.052, anodized);
   court.glass(169.991, 171.433, 0.018, 0.154, 2.569, 1, 0.052, anodized);
   court.doors(169.037, 0.011, 0.156, 0.928, 2.337, anodized);
-  court.text('45 WILLCOCKS STREET', 169.042, -0.036, 3.193, 1.23, 0.091, 0.008, new M(cream));
+
   court.part(167.101, 171.046, 4.622, 4.989, 0.217, 3.652, new M(0x635444));
   for (let x of [167.152, 169.801]) {
     soffit(court.p(x, 1.78, 4.233), 0.716, 0.166, 0xffdfaa, 2.13);
@@ -139,10 +138,9 @@ export function residence() {
     court.part(166.871, 171.33, d, d + 0.086, 4.128, 4.312, new M(0x7e5335));
   }
   court.part(166.647, 171.598, 0, 5.363, 4.32, 4.49, new M(0x716354));
-  B(166.5, -16.46, 0.139, 168.86, -15.978, 4.473, tile('grit', 2.2, 0xbdb9b4));
-  B(169.194, -16.46, 0.139, 169.741, -15.978, 4.473, tile('grit', 2.2, 0xbdb9b4));
   B(166.502, -23.48, 4.393, 173.274, -15.93, 4.657, tile('grit', 2.24, 0x918e8d));
-  block(166.5, -16.46, 169.75, -15.966);
+  block(166.449,-20.769,166.962,-16.144);
+  block(171.206,-20.765,171.603,-16.661);
   block(166.5, -24.78, 171.53, -20.692);
   block(166.51, -20.852, 166.894, -16.273);
   group('New College / lobby and luminous number');
@@ -209,24 +207,6 @@ export function residence() {
   block(178.61, -17.685, 179.07, -17.189);
   block(184.09, -17.68, 190.186, -17.11);
   group('New College / suspended volumes and north curtain wall');
-  B(166.484, -79.572, 0.123, 190.151, -29.888, 24.675, tile('wine', 3.1, 0xc29e9d));
-  f.part(166.51, 171.717, -2.821, 9.99, 4.462, 24.834, tile('wine', 3.1, 0xb2aea6));
-  for (let floor = 0; floor < 7; floor++) {
-    let z = 1.1 + 3.319 * floor;
-    for (let j = 0; j < 16; j++) {
-      let y = -24.026 - 3.469 * j;
-      let h = 1.529;
-      B(166.384, y - 2.07, z - 0.076, 166.529, y + 0.126, z + h + 0.074, new M(0x473d3c));
-      if (j < 2) {
-        B(166.49, y - 3.494, z - 1.009, 173.5, y + 0.133, z + h + 0.89, tile('wine', 2.4, 0xaca29c));
-      }
-      face(new V(166.149, y, z), Y.scale(-1.917), Z.scale(h), glazing(-7));
-      B(166.09, y - 2.06, z - 0.075, 166.484, y + 0.146, z, new M(0x999190, 0.416));
-      B(166.066, y - 0.655, z, 166.174, y - 0.598, z + h, new M(0x6e7171));
-      B(166.056, y - 0.024, z, 166.163, y + 0.062, z + h, new M(0x8b8987));
-      B(166.082, y - 1.945, z, 166.193, y - 1.894, z + h, new M(0x78797a));
-    }
-  }
   f.part(185.49, 190.155, -2.826, 9.975, 7.867, 24.781, new M(0x807c75, 0.24));
   f.part(185.49, 190.155, 1.44, 9.975, 4.469, 7.896, new M(0x645d53));
   for (let k = 0; k < 4; k++) {
@@ -288,14 +268,5 @@ export function residence() {
   for (let i = 0; i < 8; i++) {
     B(190.21, -20.96 + i * 0.619, 8.56, 190.241, -20.947 + i * 0.619, 24.742, new M(0x584d49, 0.432));
   }
-  for (let i = 0; i < 10; i++) {
-    let d = 22.651 + i * 4.843;
-    for (let j = 0; j < 6; j++) {
-      let z = 5.72 + j * 3.066;
-      B(190.159, -d - 2.7, z, 190.18, -d, z + 1.91, new M(0x353136, 0.22));
-      B(190.18, -d - 1.42, z, 190.226, -d - 1.38, z + 1.91, new M(0xb3a89b));
-      B(190.17, -d - 2.744, z - 0.171, 190.331, -d + 0.03, z, new M(0x8f837a));
-    }
-  }
-  B(166.391, -79.61, 24.769, 190.299, -15.884, 24.953, new M(0x716561, 0.394));
+  collegeResidence();
 }

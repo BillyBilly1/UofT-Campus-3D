@@ -15,6 +15,11 @@ export const softscapeBanks = [
   new Bank(791.57, 359.52, 4.337, 10.861, 1.548, -0.114),
   new Bank(789.11, 324.71, 4.662, 12.274, 1.371, 0.123),
   new Bank(785.74, 297.07, 2.642, 10.849, 0.747, 0.053),
+  // The Trinity fence follows the crest. Leave the diagonal cut to
+  // the college and both approaches to the stone seats unobstructed.
+  new Bank(773.4, 369.3, 6.08, 30.7, 1.86, 0.17),
+  new Bank(772.3, 403, 4.2, 14.3, 1.53, 0.035),
+  new Bank(771.1, 436.6, 6.2, 19.4, 1.48, -0.025),
   new Bank(777.11, 424.61, 4.413, 12.67, 0.836, 0.076),
   new Bank(774.06, 480.57, 3.834, 12.839, 0.919, 0.043),
   new Bank(789.615, 502.82, 4.103, 14.634, 0.862, 0.231),

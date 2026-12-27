@@ -1,3 +1,4 @@
+import { terraceStair } from './circle-south-terrace.js';
 import { Z, X, Y } from '../../../simulation/campus/coordinates.js';
 import { group, M, block } from '../../../engine/geometry/context.js';
 import { V, duplicate } from '../../../engine/geometry/math.js';
@@ -154,22 +155,16 @@ export function plazas() {
     pole(x, -174.321, 0.997, 1.029, 0.081, duplicate(dark), 10);
     pole(x, -174.321, 0.166, 0.211, 0.106, duplicate(dark), 10);
   }
-  B(728.347, -199.52, 4.557, 758.236, -187.796, 4.849, stone);
+  terraceStair();
+  B(755.79, -201.72, 4.555, 758.26, -188.31, 4.8, stone);
   for (let x of [732.22, 739.615, 747.051, 754.433]) {
-    B(x - 0.457, -199.119, 0.042, x + 0.457, -198.18, 4.679, duplicate(polished));
-    B(x - 0.083, -196.052, 4.505, x + 0.084, -194.051, 4.584, duplicate(brushed));
-    B(x - 0.057, -196.014, 4.498, x + 0.053, -194.091, 4.531, new M(0xebdfc3, 1.54));
+    B(x - 0.457, -199.119, 0.042, x + 0.457, -198.18, 4.479, duplicate(polished));
+    B(x - 0.083, -196.052, 4.388, x + 0.084, -194.051, 4.475, duplicate(brushed));
+    B(x - 0.057, -196.014, 4.367, x + 0.053, -194.091, 4.401, new M(0xebdfc3, 1.54));
     emitter(new V(x, -195.03, 4.38), 8.1, 18.4, 0xffdfae, 5);
     if (x < 745) {
       continue;
     }
     B(x - 0.426, -188.911, 0.042, x + 0.426, -187.93, 4.683, stone);
-  }
-  for (let i = 0; i < 7; i++) {
-    let x = 745.231 + i * 1.889;
-    B(x, -189.017, 0.31, x + 1.892, -188.933, 4.558, new M(0x384b49, 0.421));
-    B(x, -189.121, 0.277, x + 0.073, -188.914, 4.471, duplicate(dark));
-    B(x, -189.101, 2.57, x + 1.941, -188.87, 2.684, duplicate(dark));
-    B(x, -189.132, 0.163, x + 1.919, -188.89, 0.305, duplicate(brushed));
   }
 }

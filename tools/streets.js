@@ -1,9 +1,18 @@
+import {yongeStreets} from '../src/simulation/campus/yonge-profile.js';
+import { axisStreets } from './axis-streets.js';
+import { junctions, streetAxis, walmer } from '../src/simulation/campus/bloor-road.js';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 
 // Local display translations for the named centre lines in walks.json.gz.
 // Keep the original spelling and geometry for the English label.
 const names = {
+  'Markham Street':'马克姆街', 'Bathurst Street':'巴瑟斯特街', 'Loretto Lane':'洛雷托巷',
+  'Lippincott Street':'利平科特街', 'Albany Avenue':'奥尔巴尼大道', 'Croft Street':'克罗夫特街',
+  'Borden Street':'博登街', 'Howland Avenue':'霍兰大道', 'Brunswick Avenue':'布伦瑞克大道',
+  'Dalton Road':'道尔顿路', 'Major Street':'梅杰街', 'Walmer Road':'沃尔默路',
+  'Bellair Street':'贝莱尔街', 'Balmuto Street':'巴尔穆托街', 'Mayfair Mews':'梅费尔巷',
+  'Yonge Street':'央街', 'Bloor Street East':'布洛尔东街',
   'Anatomy Lane': '解剖学巷',
   'Annex Lane': '安尼克斯巷',
   'Avenue Road': '大道路',
@@ -78,10 +87,26 @@ const names = {
 export function campusStreets() {
   const { features } = JSON.parse(gunzipSync(readFileSync('assets/Campus/walks.json.gz')));
   const margins = { primary: 17, secondary: 16, tertiary: 12, residential: 10, footway: 4, steps: 3 };
-  return features
-    .filter(([, tags, points]) => tags.name && tags.highway && points.length >= 2)
+  const streets = features
+    .filter(([, tags, points]) => tags.name && tags.name !== 'Bloor Street West' && tags.highway && points.length >= 2)
     .map(([, { name, highway }, points]) => {
       if (!names[name]) throw Error('Missing Chinese street name for ' + name);
       return [names[name] + ' · ' + name, margins[highway] ?? 7, points];
     });
+
+  for (const [name,sign] of [['Bloor Street East',1],['Bloor Street West',-1]])
+    streets.push([names[name]+' · '+name,17,streetAxis.filter(([x])=>sign*(x-1555.91)>=0).map(([x,y])=>[Math.min(1727,Math.max(-639,x)),y])]);
+  for(const {x,y,south,north,length,southLength,r} of junctions) {
+    for(const [s,short] of [[-1,south],[1,north]]) {
+      if(!short) continue;
+      const name=short.replace(/ St$/,' Street').replace(/ Ave$/,' Avenue').replace(/ Rd$/,' Road')
+        .replace(/ Pl$/,' Place').replace('St George','St. George').replace('Queens Park',"Queen's Park");
+      if (!names[name]) throw Error('Missing Chinese street name for '+name);
+      const title=names[name]+' · '+name;
+      if(streets.some(([label,,points])=>label===title&&points.some(([u,t])=>Math.abs(u-x)<12&&s*(t-y)>4&&s*(t-y)<length)))continue;
+      streets.push([title,r*2+2,short==='Walmer Rd'?walmer:[[x,y],[x,y+s*(s<0?southLength:length)]]]);
+    }
+  }
+  streets.push(...axisStreets(),...yongeStreets());
+  return streets;
 }

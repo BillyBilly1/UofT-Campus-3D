@@ -1,4 +1,4 @@
-import { bahenStair as ba } from './bahen.js';
+import { bahenStair as ba, onBahenStair } from './bahen.js';
 import { clamp } from '../../engine/geometry/math.js';
 import { links, routes, ramps } from './plan.js';
 import { danielsWalk } from './heritage-levels.js';
@@ -106,12 +106,10 @@ export function accessible(x, y) {
   if (x > 291.56 && x < 309.42 && Math.abs(y + 99.147) < 8.11 && Math.abs(y + 99.147) > 3.13) {
     return false;
   }
-  if (Math.abs(x - 327.91) < 4.129 && y > -201.71 && y < -197.12) {
+  if (Math.abs(x - 328.06) < 11.38 && y > -202.02 && y < -196.12) {
     return true;
   }
-  if (Math.abs(x - 260.71) < 1.974 && y < -90.03 && y > -94.27) {
-    return true;
-  }
+  if (Math.abs(x - 235.38) < 2.514 && y < -89.67 && y > -96.214) return true;
   if (bordenWalk(x, y) && bordenFront(x, y) > 0.34 && bordenFront(x, y) < 9.17) {
     return true;
   }
@@ -141,13 +139,7 @@ export function grade(x, y) {
   let steps = (q, step, rise) => {
     return 0.209 + rise * clamp(0.37 + q / step, 0, 4);
   };
-  if (Math.abs(x - 420.63) < 3.02 && y > -371.71 && y < -367) {
-    return steps(y + 371.69, 0.388, 0.156);
-  }
-  if (x < 454.182 && x > 449.63 && Math.abs(y + 307.21) < 3.02) {
-    return steps(454.182 - x, 0.388, 0.156);
-  }
-  if (x < ba.x + ba.run && x > ba.x && Math.abs(y - ba.y) < ba.radius) {
+  if (onBahenStair(x, y)) {
     return steps(ba.x + ba.run - x, ba.tread, ba.rise);
   }
   if (x > 186.21 && x < 199 && y > -359.86 && y < -344.63) {
@@ -156,15 +148,6 @@ export function grade(x, y) {
   if (x > 238.58 && x < 245.42 && y > -381.11 && y < -372.01) {
     return 0.159 + 0.037 * clamp((y + 380.73) / 1.09, 0, 1) + 0.027 * clamp((y + 380.73) / 5.45, 0, 1);
   }
-  if (x > 442.26 && x < 445.261 && Math.abs(y + 218.812) < 1.32) {
-    return steps(445.237 - x, 0.349, 0.141);
-  }
-  if (Math.abs(x - 260.71) < 1.89 && y < -89.73 && y > -91.427) {
-    return Math.min(0.521, steps(y + 91.424, 0.374, 0.156));
-  }
-  if (bordenWalk(x, y) && bordenFront(x, y) < 2.16) {
-    return steps(2.16 - bordenFront(x, y), 0.36, 0.157);
-  }
   if (x > 472 && x < 484 && y > -189.85 && y < -142.49) {
     return 0.159;
   }
@@ -172,7 +155,7 @@ export function grade(x, y) {
     return 0.123;
   }
   if (x > 392.16 && x < 448.91 && y > -382.76 && y < -369.73) {
-    return (x < 415 || x > 427) && y < -372 && y > -381 ? 0.245 : 0.119;
+    return x > 406.22 && x < 435.61 && y < -370.12 && y > -381.79 ? 0.236 : 0.174;
   }
   {
     let h = danielsWalk(x, y);

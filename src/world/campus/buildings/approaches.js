@@ -12,79 +12,37 @@ export function collegeEntrance() {
   group('250 College / hospital vestibule, sign band, walk and low barrier');
   let o = new V(241.675, -372.115, 0),
     u = new V(11.91, -0.17, 0).unit();
-  let concrete = new M(0xb8b2a6, 0.0214),
-    frame = new M(0x525354, 0.4),
-    steel = new M(0x969692, 0.56);
-  let violet = new M(0x64307e, 0.0219),
-    white = new M(0xedeae6, -1.42);
-  place(o.clone(), u.clone(), () => {
-    foyer(5.76, 0.224, 3.376, 2.64);
-    for (let s of [-1, 1]) {
-      B(5.742 * s, -0.212, -0.1, 5.96 * s, 1.761, 4.12, duplicate(concrete));
-      B(2.248 * s, -0.181, 0.007, 2.54 * s, 1.409, 3.421, duplicate(concrete));
-      for (let i = 0; i < 3; i++) {
-        curtain(
-          s < 0 ? -5.756 + i * 1.082 : 2.518 + i * 1.082,
-          1.082,
-          0.223,
-          0.225,
-          3.352,
-          duplicate(frame),
-          false,
-          false,
-        );
-      }
-      B(s * 2.18, -2.392, -0.1, s * 2.48, -2.106, 3.51, duplicate(concrete));
-      B(s * 2.14, -2.432, 0.016, s * 2.518, -2.028, 0.654, new M(0x706b66));
-      B(s * 2.12, -2.434, 0.97, s * 2.512, -2.389, 1.483, duplicate(violet));
-      let p = new V(s * 2.294, -2.457, 1.281);
-      rod(p.add(Z.scale(0.106)), p.add(Z.scale(0.122)), 0.048, duplicate(white), 9);
-      rod(p.add(Z.scale(0.052)), p.sub(Z.scale(0.076)), 0.025, duplicate(white), 7);
-      rod(p.sub(Z.scale(0.076)), p.sub(Z.scale(0.076)).add(X.scale(0.082)), 0.02, duplicate(white), 7);
-      for (let j = 0; j < 12; j++) {
-        let pt = (k) => {
-          return p
-            .sub(X.scale(0.038))
-            .sub(Z.scale(0.103))
-            .add(X.scale(0.092 * Math.cos(k * 0.47 + 0.9)))
-            .add(Z.scale(0.092 * Math.sin(k * 0.47 + 0.9)));
-        };
-        rod(pt(j), pt(j + 1), 0.012, duplicate(white), 5);
-      }
+  const concrete = new M(0xb9b5ad,0.0214), frame = new M(0x252b2e,0.36),
+    steel = new M(0x969692,0.56), violet = new M(0x673480,0.0219),
+    white = new M(0xf1efee,0.0219);
+  place(o.clone(),u.clone(),()=>{
+    foyer(5.86,0.224,3.655,4.11);
+    // Low glazed lobby with a projecting, stone-framed pair of doors.
+    for(const s of [-1,1]){
+      B(1.4*s,-0.116,0.211,5.93*s,0.198,0.795,concrete);
+      for(let i=0;i<3;i++)curtain(s<0?-5.935+i*1.505:1.42+i*1.505,1.505,0.014,0.794,3.683,frame,false,false);
+      B(1.071*s,-0.811,0.204,1.446*s,0.18,2.946,concrete);
+      curtain(s<0?-1.075:0,1.075,-0.613,0.219,2.508,frame,true,s<0);
+      curtain(s<0?-1.427:0,1.427,0.031,2.936,3.689,frame,false,false);
+      B(s*4.53,-2.44,0.225,s*5.26,-1.68,1.137,frame);
+      B(s*4.48,-2.47,1.14,s*5.31,-1.61,1.247,steel);
+      B(s*4.624,-2.477,1.155,s*5.144,-2.468,1.238,new M(0x1d1c1b));
     }
-    for (let k = -2; k < 2; k++) {
-      curtain(k * 1.108, 1.108, 1.28, 0.226, 3.39, duplicate(frame), true, k % 2 == 0);
-    }
-    B(-5.939, -0.38, 3.23, 5.939, 2.729, 4.048, duplicate(concrete));
-    B(-5.922, -2.915, 3.268, 5.92, 0.036, 3.842, duplicate(concrete));
-    B(-6.076, -3.019, 3.728, 6.073, -0.111, 3.871, new M(0x777472));
-    for (let x of [-4.66, -3.18, -1.19, 1.19, 3.18, 4.66]) {
-      B(x - 0.403, -2.038, 3.231, x + 0.404, -1.842, 3.291, new M(0xffecc4, 1.55));
-      B(x - 0.403, -1.16, 3.231, x + 0.404, -0.967, 3.291, new M(0xffecc4, 1.55));
-    }
-    B(-5.74, -3.074, 3.052, 5.748, -2.946, 3.911, duplicate(violet));
-    label('CAMH', new V(-4.59, -3.085, 3.458), X.clone(), 1.86, 0.46, 0.058, duplicate(white));
-    label('250', new V(4.809, -3.085, 3.491), X.clone(), 1.15, 0.466, 0.056, duplicate(white));
-    label(
-      'Centre for Addiction and Mental Health',
-      new V(0.221, -3.087, 3.667),
-      X.clone(),
-      6.66,
-      0.206,
-      0.031,
-      duplicate(white),
-    );
-    label(
-      'Centre de toxicomanie et de santé mentale',
-      new V(0.221, -3.087, 3.293),
-      X.clone(),
-      6.952,
-      0.201,
-      0.031,
-      duplicate(white),
-    );
-    for (let x of [-3.345, 3.929]) {
-      B(x, -3.089, 3.144, x + 0.028, -3.071, 3.82, duplicate(white));
+    B(-1.462,-0.864,2.467,1.463,0.174,2.974,concrete);
+    label('250',new V(0,-0.883,2.72),X.clone(),0.763,0.233,0.038,frame);
+    B(-6.073,-2.33,3.641,6.068,1.615,4.57,concrete);
+    B(-6.119,-2.393,4.547,6.113,1.654,4.646,frame);
+    B(-4.422,-2.423,3.596,4.419,-2.327,4.622,white);
+    B(-4.396,-2.446,3.633,-4.012,-2.421,4.58,violet);
+    label('CAMH',new V(-2.793,-2.447,4.199),X.clone(),1.795,0.419,0.036,violet);
+    label('Centre for Addiction and Mental Health',new V(1.185,-2.449,4.342),X.clone(),5.403,0.155,0.022,violet);
+    label('Centre de toxicomanie et de santé mentale',new V(1.185,-2.449,4.06),X.clone(),5.493,0.155,0.022,violet);
+    label('250',new V(-3.503,-2.457,3.773),X.clone(),0.348,0.117,0.024,frame);
+    for(const x of [-3.62,-1.29,1.24,3.62]){
+      B(x-0.065,-2.687,4.586,x+0.065,-2.066,4.76,frame);
+      B(x-0.163,-2.739,4.576,x+0.163,-2.531,4.737,frame);
+      B(x-0.121,-2.691,4.547,x+0.121,-2.542,4.578,new M(0xffebc3,1.61));
+      B(x-0.173,-1.113,3.571,x+0.17,-0.784,3.657,new M(0xffe2b2,1.51));
     }
     B(-5.854, -3.189, -0.044, 5.853, 2.41, 0.224, new M(0xafaaa0, 0.0214));
     for (let s of [-1, 1]) {
@@ -116,7 +74,7 @@ export function collegeEntrance() {
     }
   });
   for (let s of [-1, 1]) {
-    block(o.x + s * 2.317 - 0.17, o.y - 2.406, o.x + s * 2.317 + 0.17, o.y - 2.104);
+    block(o.x + s * 4.89 - 0.37, o.y - 2.406, o.x + s * 4.89 + 0.37, o.y - 1.681);
     block(o.x + s * 4.646 - 1.21, o.y - 3.612, o.x + s * 4.646 + 1.212, o.y - 3.094);
   }
 }

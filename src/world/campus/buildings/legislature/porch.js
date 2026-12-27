@@ -1,10 +1,11 @@
+import { bosses } from './relief.js';
 import { M } from '../../../../engine/geometry/context.js';
 import { V } from '../../../../engine/geometry/math.js';
 import { X, Y, Z } from '../../../../simulation/campus/coordinates.js';
 import { landing } from '../../../../simulation/campus/legislature.js';
 import { B, quad, pole, rod } from '../../core/geometry.js';
 import { emitter, place } from '../design.js';
-import { glazing } from '../interiors.js';
+const recessedGlass = new M(0x463839, -6);
 import {
   rough,
   stone,
@@ -53,7 +54,7 @@ export function steps(f) {
 // Tripartite glazed oak vestibule recessed behind the masonry arcade.
 export function vestibule(r, y, z, h) {
   const brass = new M(0xc09657, 0.67);
-  panel(-r, r, y + 4, z, h, new M(0x504035, 0.38));
+  panel(-r, r, y + 4, z, h, new M(0x291f1c, 0.15));
   B(-r, y, z - 0.18, r, y + 4, z, shadow);
   B(-r, y, h, r, y + 4, h + 0.15, stone);
   for (const s of sides) {
@@ -65,7 +66,7 @@ export function vestibule(r, y, z, h) {
     B(x - 0.57, y - 0.045, z, x + 0.57, y + 0.03, z + 0.59, wood);
     B(x - 0.465, y - 0.067, z + 0.099, x + 0.465, y - 0.04, z + 0.491, bronze);
     B(x - 0.405, y - 0.081, z + 0.153, x + 0.405, y - 0.065, z + 0.431, wood);
-    panel(x - 0.52, x + 0.52, y, z + 0.59, z + 2.96, glazing());
+    panel(x - 0.52, x + 0.52, y, z + 0.59, z + 2.96, recessedGlass);
     const a = s * 0.236;
     B(a - 0.07, y - 0.094, z + 1, a + 0.07, y - 0.05, z + 1.76, brass);
     pole(a, y - 0.175, z + 1.06, z + 1.71, 0.034, brass, 8);
@@ -73,7 +74,7 @@ export function vestibule(r, y, z, h) {
     const l = s > 0 ? 1.29 : -r,
       b = s > 0 ? r : -1.29;
     B(l, y - 0.13, z, b, y + 0.11, z + 0.64, wood);
-    panel(l, b, y + 0.027, z + 0.64, z + 3.02, glazing());
+    panel(l, b, y + 0.027, z + 0.64, z + 3.02, recessedGlass);
     B(l, y - 0.08, z + 2.14, b, y + 0.1, z + 2.23, wood);
     const n = Math.ceil((b - l) / 1.35);
     for (let k = 0; k < n; k++) {
@@ -82,7 +83,7 @@ export function vestibule(r, y, z, h) {
     }
   }
   B(-r, y - 0.14, z + 2.99, r, y + 0.16, z + 3.21, wood);
-  panel(-r, r, y, z + 3.21, h, glazing());
+  panel(-r, r, y, z + 3.21, h, recessedGlass);
   B(-r, y - 0.1, h - 0.24, r, y + 0.12, h, wood);
   for (const x of [-1.3, 0, 1.3]) B(x - 0.055, y - 0.08, z + 3.21, x + 0.055, y + 0.08, h, wood);
   for (const s of sides) {
@@ -140,13 +141,13 @@ function standards(x, y, z) {
   const colour = new M(0xf2d987, 0.48);
   for (const j of [-1, 0, 1]) {
     const root = new V(x + 0.31 * j, y, z),
-      axis = new V(0.448 * j, -0.087, 1);
+      axis = new V(0.324 * j, -0.087, 0.752);
     rod(root, root.add(axis.scale(3.68)), 0.038, bronze, 7);
     rod(root.add(axis.scale(3.67)), root.add(axis.scale(3.83)), 0.091, colour, 7, 0.032);
     const p = (u, v) =>
       root
-        .add(axis.scale(3.48 - 1.23 * v))
-        .add(new V(1.52 * u, -0.17 * Math.sin(7 * u) - 0.42 * u, -0.48 * u + 0.09 * Math.sin(7 * u)));
+        .add(axis.scale(3.32 - 1.19 * v))
+        .add(new V(0.96 * u, -0.11 * Math.sin(7 * u) - 0.61 * u, -0.59 * u + 0.09 * Math.sin(7 * u)));
     for (let i = 0; i < 16; i++) {
       const u = i / 16,
         t = (i + 1) / 16;
@@ -207,7 +208,15 @@ export function southPorch(f) {
     const t = j * 0.315;
     B(t - 0.094, y - 0.237, 10.52, t + 0.094, y + 0.024, 10.83, trim);
   }
+  bosses(y);
   for (const [x, w] of spans) {
+    for (const [d,k] of [[.371,.087],[1.841,.121],[3.948,.119]]) {
+      mould(x,y+d,5.13,w-k,k+.034,.229,false,21,[d<1?trim:shadow]);
+      for(const side of sides){
+        const t=x+side*(w-k/2);
+        B(t-k*.566,y+d-.22,2.669,t+k*.564,y+d,5.13,shadow);
+      }
+    }
     arch(x, y, 5.13, w, 10.58, back - y, stone, null, 24);
     mould(x, y, 5.13, w, 0.225, 0.29, false, 23, [cut]);
     mould(x, y, 5.13, w + 0.224, 0.86, 0.18, false, 29);
@@ -249,7 +258,7 @@ export function southPorch(f) {
       B(s * x - 0.6, y - 0.34, 11.15, s * x + 0.6, y + 0.66, 12.49, stone);
       B(s * x - 0.65, y - 0.389, 12.49, s * x + 0.65, y + 0.67, 12.64, cut);
     }
-    standards(s * 3.64, y + 0.08, 12.64);
+    standards(s * 3.64, y + 0.08, 12.34);
     balustrade(s === 1 ? 4.22 : -9.76, s === 1 ? 9.76 : -4.22, y + 0.12, 11.15);
   }
   cornice(-r - 0.24, r + 0.24, y, 11.05, 0.52);

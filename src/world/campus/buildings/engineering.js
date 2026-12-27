@@ -348,11 +348,27 @@ export function miningWing(start, end, kind) {
         for(const z of [3.941,4.552])rod(new V(.216*side,-.441,z),new V(.216*side,-.351,z),.017,new M(0xb69f6b,.61),8);
       }
       miningArch(0, -0.538, 5.532, 1.439, 0.423, duplicate(miningTrim));
+      for (let i = 0; i < 17; i++) {
+        const point = (u, r) => new V(r*Math.cos(u), -.57, 5.532+r*Math.sin(u));
+        const a=(i+.061)*PI/17, b=(i+.939)*PI/17, r=i===8?2.117:1.941;
+        quad(point(a,1.481),point(a,r),point(b,r),point(b,1.481),duplicate(miningStone));
+        quad(point(a,r),point(a,r).add(Y.scale(.4)),point(b,r).add(Y.scale(.4)),point(b,r),duplicate(miningTrim));
+      }
       for (let s of [-1, 1]) {
+        const x = s * 2.119;
+        for (let i=0;i<6;i++)B(x-.236,-.313,3.179+i*.402,x+.236,-.109,3.55+i*.402,duplicate(miningStone));
+        rod(new V(x,-.321,4.942),new V(x,-.743,5.329),.047,duplicate(miningSash),6);
+        B(x-.136,-.867,5.234,x+.136,-.594,5.646,new M(0xffe9b4,1.43));
+        for(const z of [5.18,5.64])B(x-.167,-.902,z,x+.167,-.551,z+.072,duplicate(miningSash));
+        for(let k=0;k<5;k++){
+          const t=-5.614+1.074*k;
+          B(s*3.019,t,.05,s*3.736,t+1.043,1.657+k*.505,duplicate(miningStone));
+          B(s*2.997,t-.05,1.605+k*.505,s*3.793,t+1.045,1.784+k*.505,duplicate(miningTrim));
+        }
         B(s * 1.44, -0.531, 3.05, s * 1.879, -0.12, 5.542, duplicate(miningTrim));
-        B(s * 3.111, -5.649, 0.011, s * 3.613, 0.133, 3.471, duplicate(miningStone));
-        B(s * 2.986, -5.682, 3.47, s * 3.767, 0.045, 3.739, duplicate(miningTrim));
-        B(s * 2.926, -5.924, 0.038, s * 3.801, -5.121, 3.994, duplicate(miningStone));
+        B(s * 3.111, -5.649, 0.011, s * 3.613, 0.133, 1.51, duplicate(miningStone));
+        B(s * 2.986, -1.252, 3.683, s * 3.767, 0.045, 3.849, duplicate(miningTrim));
+        B(s * 2.926, -5.924, 0.038, s * 3.801, -5.121, 1.897, duplicate(miningStone));
         rod(new V(s * 2.818, -5.713, 1.149), new V(s * 2.818, -0.549, 4.038), 0.048, duplicate(miningSash));
       }
       for (let k = 0; k < 17; k++) {

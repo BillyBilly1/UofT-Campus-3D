@@ -192,6 +192,8 @@ export class GroundCover {
     const mesh = (this.mesh = new T.Mesh(geometry, style.material));
     mesh.matrixAutoUpdate = false;
     mesh.castShadow = mesh.receiveShadow = true;
+    mesh.layers.enable(3);
+    mesh.layers.enable(5);
     mesh.visible = false;
     group.add(mesh);
     this.lastX = this.lastY = Infinity;

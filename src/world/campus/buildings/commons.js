@@ -1,9 +1,10 @@
-import { group, M, block } from '../../../engine/geometry/context.js';
+import { inscription } from './bloor/detail.js';
+import { group, M, block, scene } from '../../../engine/geometry/context.js';
 import { Dice, place, label } from './design.js';
 import { B, face, pole, PI, quad, rod } from '../core/geometry.js';
 import { V, duplicate } from '../../../engine/geometry/math.js';
 import { X as _X, Z, Y } from '../../../simulation/campus/coordinates.js';
-import { glazing, upperPane, shopPane } from './interiors.js';
+import { glazing, upperPane, shopPane, railPane } from './interiors.js';
 import { foyer, curtain } from './portals.js';
 import { brass } from './landmarks.js';
 
@@ -19,6 +20,18 @@ export function studentCommons() {
     milk = new M(0xe4daca, 0.0216);
   let black = new M(0x242629, 0.33),
     light = new M(0xffebcc, 1.67);
+  const directory=(x,y)=>{
+    for(const s of [-1,1]){
+      pole(x+s*0.588,y,0.157,2.112,0.037,black,8);
+      pole(x+s*0.588,y,0.108,0.236,0.137,milk,12);
+    }
+    B(x-0.572,y-0.057,0.579,x+0.572,y+0.056,2.112,milk);
+    for(const z of [0.871,1.751])B(x-0.581,y-0.084,z,x+0.581,y-0.052,z+0.036,lead);
+    inscription('U OF T',x-0.474,y-0.087,1.844,0.529,0.081,lead);
+    inscription('STUDENT',x-0.472,y-0.087,1.48,0.591,0.086,lead);
+    inscription('COMMONS',x-0.469,y-0.087,1.332,0.674,0.09,lead);
+    inscription('230 COLLEGE ST',x-0.47,y-0.087,0.674,0.923,0.084,lead);
+  };
   let elevation = (count, half, west) => {
     let random = new Dice(west ? 6791 : 173);
     let pitch = (2 * half - 0.871) / count;
@@ -207,10 +220,27 @@ export function studentCommons() {
     for (let j = 0; j < 10; j++) {
       B(-2.86, -1.872 - j * 0.467, 0.151, 2.86, -1.851 - j * 0.467, 0.161, new M(0x7b756c));
     }
-    label('230', new V(-2.286, -1.613, 1.437), _X.clone(), 0.78, 0.306, 0.023, new M(0x49413d));
-    B(3.322, -1.457, 0.019, 4.462, -1.207, 1.697, duplicate(lead));
-    label('UTSU', new V(3.897, -1.472, 1.34), _X.clone(), 0.92, 0.228, 0.023, duplicate(milk));
-    label('230 COLLEGE STREET', new V(3.897, -1.472, 0.876), _X.clone(), 1.019, 0.113, 0.021, duplicate(milk));
+    for(const s of [-1,1]){
+      const x=s*1.798;
+      quad(new V(x,-1.585,0.15),new V(x*0.96,-0.409,0.15),new V(x*0.96,-0.409,2.212),new V(x,-1.585,2.212),milk);
+      B(s*2.589-0.06,-1.641,0.139,s*2.592+0.059,-1.587,2.187,ash);
+    }
+    // Rotate the two complete lines on the west jamb to read upwards.
+    for(const [i,txt] of ['UNIVERSITY','OF TORONTO'].entries()){
+      const x=-2.17+i*0.191;
+      const first=scene.v.length;
+      inscription(txt,0,0,0,1.605,0.132,lead);
+      for(let k=first;k<scene.v.length;k++){
+        const v=scene.v[k],p=v.p,n=v.n;
+        v.p=new V(x-p.z,-1.686+p.y,0.418+p.x);
+        v.n=new V(-n.z,n.y,n.x);
+      }
+    }
+    B(2.042,-2.021,0.149,2.173,-1.929,1.389,black);
+    B(2.028,-2.036,1.178,2.188,-1.975,1.376,lead);
+    B(2.064,-2.04,1.219,2.152,-2.032,1.342,milk);
+    for(const u of [-1.235,1.235])pole(u,-1.271,2.194,2.233,0.101,light,12);
+    directory(3.891,-1.4);
   });
   block(311.51, -359.59, 313.44, -353.79);
   block(311.6, -361.23, 312.32, -359.97);
@@ -283,6 +313,15 @@ export function studentCommons() {
       }
     }
     B(-2.476, -2.567, 0.119, 2.269, -2.376, 1.212, duplicate(ash));
+    for(let k=0;k<4;k++){
+      const t=-2.017+k*0.976;
+      face(new V(t,-2.429,1.194),_X.scale(0.958),Z.scale(0.934),glazing(railPane));
+    }
+    B(-2.461,-2.749,0.127,2.261,-2.568,0.318,duplicate(milk));
+    B(-2.575,-2.573,1.181,2.359,-2.296,1.269,duplicate(milk));
+    B(-2.446,-3.087,0.383,2.225,-2.543,0.464,duplicate(milk));
+    for(const u of [-2.109,-0.707,0.693,1.958])B(u-0.047,-2.97,0.139,u+0.047,-2.531,0.386,lead);
+    directory(3.418,-2.313);
     label('UNIVERSITY OF TORONTO', new V(-0.55, -2.582, 0.864), _X.clone(), 2.603, 0.126, 0.021, new M(0x62594c));
     label('STUDENT COMMONS', new V(-0.081, -2.582, 0.591), _X.clone(), 3.652, 0.221, 0.031, new M(0x726450));
     for (let x of [-2.979, 2.988]) {
@@ -303,5 +342,6 @@ export function studentCommons() {
     }
     B(-5.115, -4.116, -0.105, 2.633, -0.034, 0.148, new M(0xb5aea0, 0.0214));
   });
+  block(331.743,-381.03,333.01,-380.771);
   block(324.318, -381.03, 331.261, -378.41);
 }

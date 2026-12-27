@@ -1,3 +1,6 @@
+import { signalStops, scramblePhase } from './bloor-road.js';
+import { pivot as trinityPivot, halfLeaf as trinityLeaf } from './trinity.js';
+import { pivotLine, vestibuleAxis, leaf } from './gerstein.js';
 import { CollegeEntrance, visitorsLeaf, visitorsOrigin, visitorsRight } from './college-entry.js';
 import { duplicate, V, clamp, copySign, resize } from '../../engine/geometry/math.js';
 import {
@@ -160,7 +163,9 @@ export const firstEntry = firstCarlton + 19;
 
 export const firstCollege = firstEntry + 2;
 export const firstVisitors = firstCollege + 2;
-export const firstWalker = firstVisitors + 2;
+export const firstGerstein = firstVisitors + 2;
+export const firstTrinity = firstGerstein + 2;
+export const firstWalker = firstTrinity + 2;
 
 // A rigid transform stated as a local Y-axis rotation and world translation.
 export class Motion {
@@ -179,6 +184,8 @@ export class Motion {
 
 export class Traffic {
   college = new CollegeEntrance();
+  trinity = new CollegeEntrance(trinityPivot, new V(1, 0), trinityLeaf);
+  gerstein = new CollegeEntrance(pivotLine, vestibuleAxis, leaf);
   visitorsEntry = new CollegeEntrance(visitorsOrigin, visitorsRight, visitorsLeaf);
   constructor(
     transforms = Array.from({ length: firstWalker + activeWalkers * jointsPerPerson }, () => new Motion()),
@@ -373,7 +380,7 @@ export class Traffic {
         nose = this.vehicleY(i) + dir * 2.38;
       if (i >= 5) {
         let north = i >= northFleet;
-        let period = north ? 1352 : 881;
+        let period = north ? 2366 : 881;
         let frame = roadPose(i, this.vehicleY(i));
         let clear = period;
         let crossing = (root) => {
@@ -399,7 +406,14 @@ export class Traffic {
             clear = Math.min(clear, (d < 0 ? d + period : d) - 6.31);
           }
         }
-        if (!north) {
+        if (north) {
+          for (const {x,r} of signalStops) {
+            const t = x===1555.91 ? scramblePhase(this.seconds) : routePhase(this.seconds + (x < 250 ? 0 : 9.5));
+            const left = (x-nose)*dir - r - 4.94;
+            if (left >= -0.01 && (t<30 || t>=57 || (t>=54 && left>this.speed[i]*1.2)))
+              clear = Math.min(clear,left);
+          }
+        } else {
           for (let x of [146.52, 300.84, 492.79]) {
             let left = (x - nose) * dir - (x < 200 ? 18.35 : x < 400 ? 8.67 : dir > 0 ? 19.3 : 10.81);
             let t = routePhase(this.seconds + (x < 250 ? 0 : 9.5));
@@ -421,7 +435,7 @@ export class Traffic {
           dt,
         );
         this.transforms[2 + i].t.x =
-          dir * (wrapStreet(carY(i) + dir * this.travel[i], north ? -117 : -58, period) - carY(i));
+          dir * (wrapStreet(carY(i) + dir * this.travel[i], north ? -639 : -58, period) - carY(i));
       } else {
         let clear = gapFor(carX(i), nose, dir, 1.11);
         let line = i < 3 ? (dir < 0 ? 13.07 : -9.84) : dir < 0 ? 5.08 : -0.94;
@@ -623,6 +637,8 @@ export class Traffic {
     this.entry(dt, duplicate(viewer));
     this.college.tick(dt, viewer);
     this.visitorsEntry.tick(dt, viewer);
+    this.gerstein.tick(dt, viewer);
+    this.trinity.tick(dt, viewer);
     if (!npcEnabled) {
       return;
     }
@@ -799,6 +815,8 @@ export class Traffic {
     resize(boxes, fixed, () => new Collider());
     this.college.colliders(boxes);
     this.visitorsEntry.colliders(boxes);
+    this.gerstein.colliders(boxes);
+    this.trinity.colliders(boxes);
     let angle = this.entryAngle(),
       c = Math.cos(angle),
       s = Math.sin(angle);

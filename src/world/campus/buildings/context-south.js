@@ -3,6 +3,7 @@ import { tile, PI, quad, rod, B } from '../core/geometry.js';
 import { M } from '../../../engine/geometry/context.js';
 import { duplicate, clamp, V } from '../../../engine/geometry/math.js';
 import { glazing, upperPane } from './interiors.js';
+import { reveal } from './reveals.js';
 import { Front } from './context-skin.js';
 import { graduateSash, graduateIron } from './context-graduate.js';
 import { Z, X, Y } from '../../../simulation/campus/coordinates.js';
@@ -135,29 +136,12 @@ export function graduateKnox(w, id, low, h, dist, seed) {
   }
 }
 
-export function graduateHuron(w, id, low, h, dist, seed) {
+export function graduateHuron(w, low, h, seed) {
   let W = w.width;
   const pre = new M(0xaaa49b, 0.0214), cast = new M(0xc4baaa, 0.0214);
-  if (id === 138756 || W < 1.45) w.panel(0, W, low - 0.044, h, 0, pre);
+  if (W < 1.45) w.panel(0, W, low - 0.044, h, 0, pre);
   if (W < 1.45) return;
   let dice = new Dice(seed);
-  if (id == 138756) {
-    w.ledge(0.017, W - 0.017, h - 0.27, h + 0.066, -0.04, 0.143, new M(0x636263));
-    w.panel(0.035, W - 0.035, low + 0.112, low + 1.163, 0.032, new M(0x32383b));
-    if (w.n.y > 0.996 && w.o.x > 346 && W > 6.173) {
-      rod(w.at(W * 0.58, h - 0.223, -2.248), w.at(W * 0.58, h + 1.012, -2.248), 1.868, new M(0x555a5e), 12, 1.208);
-    }
-    if (W < 4.161) {
-      return;
-    }
-    let a = W * 0.179,
-      b = W * 0.717;
-    w.panel(a, b, low + 1.343, low + 2.731, 0.051, new M(0x454b4c));
-    for (let z = low + 1.434; z < low + 2.747; z += 0.182) {
-      w.panel(a, b, z, z + 0.048, 0.096, new M(0x8b8e8e));
-    }
-    return;
-  }
   // McLennan / Burton Tower. #186, 670 and 710 seconds: four wide
   // double lights, narrow returns, light precast fins, dark spandrels.
   // Exposed wall runs keep the bands on every side. The survey views
@@ -173,13 +157,30 @@ export function graduateHuron(w, id, low, h, dist, seed) {
     w.ledge(x - 0.268, x + 0.268, low - 0.018, h - 0.362, -0.046, 0.581, duplicate(cast));
   }
   let covered = low - .044;
-  for (let level = 0; level < 15; level++) {
+  // #186 749–765 s. Four high lights at the base on Huron. These
+  // extend into the spandrel of the first office floor.
+  const tall = broad && w.n.x < -0.99 && low < 1;
+  if (tall) {
+    covered=4.726;
+    w.panel(0,W,low-0.05,1.486,0,pre);
+    for(let k=0;k<4;k++){
+      const l=inset+pitch*k+0.264,r=inset+pitch*(k+1)-0.264;
+      reveal(w,l,r,1.419,covered,{frame:divider,glass:glazing(-6),depth:2.85,divisions:4,transom:0.691,plane:-0.213,blind:false});
+      w.ledge(l,r,4.127,4.206,-0.24,-0.061,divider);
+      for(const v of [l,r])w.ledge(v-0.117,v+0.117,1.362,covered,-0.294,0.162,cast);
+    }
+    for(const a of [0,W-inset])w.panel(a,a+inset,1.447,covered,0,pre);
+  }
+  // MP south entrance photograph, classfind mp1. The first row at
+  // terrace level has taller lights and less infill below the next sill.
+  const terrace=broad && w.n.y < -0.99 && low < 1;
+  for (let level = tall ? 1 : 0; level < 15; level++) {
     let z = (level * h) / 15;
     if (z < low - 0.065) {
       continue;
     }
     let a = z + 1.616,
-      b = z + 3.119;
+      b = z + 3.119 + (terrace && level===0 ? 0.748 : 0);
     w.panel(0,W,covered,a,0,pre);
     covered = b;
     w.panel(0,W,a,b,-1.136,shadow);
@@ -194,7 +195,7 @@ export function graduateHuron(w, id, low, h, dist, seed) {
       if (t - x < 0.411) {
         return;
       }
-      w.panel(x, t, z + 0.401, a - 0.187, 0.105, new M(0x373236, 0.177));
+      w.panel(x, t, tall && level===1?4.757:terrace && level===1?4.105:z + 0.401, a - 0.187, 0.105, new M(0x373236, 0.177));
       for (const side of [x,t]) {
         const u=Math.max(0,side-.085),v=Math.min(W,side+.085);
         w.ledge(u,v,a,b,-1.142,.14,frame);
@@ -208,7 +209,7 @@ export function graduateHuron(w, id, low, h, dist, seed) {
       else w.panel(x-.364,x,a,b,.018,pre);
       w.panel(x,t,a,a+.058,.106,frame);
       w.panel(x,t,b-.086,b,.106,frame);
-      const near=level<4 && dist<80;
+      const near=level<4;
       let unitLight = dice.sample() < 0.029;
       for (let j = 0; j < panes; j++) {
         let x0 = x + ((t - x) * j) / panes + 0.047,
@@ -218,7 +219,7 @@ export function graduateHuron(w, id, low, h, dist, seed) {
         w.panel(x0,x1,a,b,-1.101,lit ? new M(0xe4cd9e,-1.339) : backing);
         w.panel(x0, x1, a + 0.05, b - 0.077, 0.078, glazing(level===0 ? -6 : upperPane));
         if (!lit && dice.sample() < 0.65) {
-          const drop = b - dice.sample(0.237, 1.396);
+          const drop = z + 3.119 - dice.sample(0.237, 1.396);
           w.panel(x0, x1, drop, b - 0.06, -.242, new M(0xadaea7,0.0218));
           w.panel(x0,x1,drop-.024,drop+.014,-.231,divider);
         }
@@ -227,11 +228,11 @@ export function graduateHuron(w, id, low, h, dist, seed) {
           w.panel(x0+.175,x0+.366,a+.184,a+.434,-.651,frame);
         }
         for(let k=1;k<5;k++) {
-          const at=a+.058+k*.272;
+          const at=a+.058+k*(b-a-0.143)/5;
           w.panel(x0,x1,at-.009,at+.009,.092,divider);
         }
         if (j) {
-          w.panel(x0 - 0.096, x0, z + 0.412, a - 0.154, 0.13, new M(0x595855));
+          w.panel(x0 - 0.096, x0, terrace&&level===1?4.115:z + 0.412, a - 0.154, 0.13, new M(0x595855));
         }
       }
     };

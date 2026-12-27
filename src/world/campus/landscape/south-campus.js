@@ -1,3 +1,7 @@
+import { westGardens } from '../buildings/west/gardens.js';
+import { Crimson } from './tree-sites.js';
+import { huronTrees } from '../buildings/robarts/verges.js';
+import { robartsPlant } from '../buildings/robarts/mask.js';
 import { PI } from '../core/geometry.js';
 import { scene, block } from '../../../engine/geometry/context.js';
 import { links } from '../../../simulation/campus/plan.js';
@@ -51,6 +55,9 @@ export function southPlant(g) {
     let angle = d.sample(0, 2 * PI),
       height = scale * d.sample(0.96, 1.21);
     if (
+      (x>316.2&&x<340.4&&y> -203&&y< -194.2) ||
+      (y < -368.44 && y > -383.41 && (Math.abs(x - 442.29) < 5.914 || Math.abs(x - 399.155) < 4.51)) ||
+      (x > 449.33 && x < 457.46 && Math.abs(y + 307.21) < 3.119) ||
       (x > 304 && x < 313.3 && y < -352.67 && y > -360.97) ||
       (x > 322.96 && x < 332.53 && y < -378.4 && y > -386.45) ||
       (x > 289.4 && x < 310.5 && y > -107.3 && y < -89.1)
@@ -133,7 +140,11 @@ export function southPlant(g) {
         }
         let stream = duplicate(d);
         if (!avoid) {
-          tree(p.x, p.y, 0.156, scale, model);
+          if(Math.hypot(p.x-264.66,p.y+103.81)<0.079)p.x=268.638;
+          if(Math.hypot(p.x-251.03,p.y+94.82)<0.079)p.x=247.696;
+          if(Math.hypot(p.x-279.85,p.y+103.64)<0.079)p.x=284.066;
+          const entrance = Math.hypot(p.x-362.754,p.y+185.081)<0.053;
+          tree(entrance ? 367.53 : p.x, p.y, 0.156, scale, model);
         }
         d = stream;
       }
@@ -219,6 +230,7 @@ export function southPlant(g) {
       nursery.soil(p.add(Z.scale(0.008)), 0.62);
       continue;
     }
+    if(west && Math.abs(p.y+163.87)<0.08) p=t.origin=new V(451.932,-170.426,0.156);
     let lawn = west && p.y > -240 && p.y < -198;
     let edge = _edge(p.x, p.y);
     p.z = lawn
@@ -268,7 +280,7 @@ export function southPlant(g) {
   landscapeTree(310.452, -351.08, 0.214, Linden >>> 0, 0.664, 0.819);
   for (let s of [-1, 1]) {
     for (let t of [10, 20]) {
-      let x = 420.54 + s * t;
+      let x = 420.54 + s * (t === 20 ? 14.16 : t);
       tree(x, -376.341, 0.22, 0.809, Sugar, false);
       nursery.soil(new V(x, -376.341, 0.245), 0.72);
       tree(145.414 + s * t, -226.725, 0.119, 0.57, Birch, false);
@@ -303,13 +315,17 @@ export function southPlant(g) {
   }
   let copse = (x, y, end, width, trees) => {
     let z = 0.129;
-    nursery.lawn(x, y, end - x, width, z, 0.724);
+    const gap=y< -180 && y> -183 ?
+      x===328.03?[357.63,364.271]:x===378.21?[388.829,396.95]:x===404.57?[414.529,418.481]:null : null;
+    const reservedX=t=>gap && t>gap[0]-0.18 && t<gap[1]+0.18;
+    nursery.lawn(x, y, end - x, width, z, 0.724, gap);
     let line = y + width * 0.52;
     if (trees) {
       for (let t = x + Math.min(4, (end - x) * 0.5); t < end - 0.94; t += nursery.d.sample(8.79, 13.63)) {
         let size = nursery.d.sample(0.795, 1.049);
         let id = nursery.d.pick([Linden, Chestnut, Plane, Sugar, Norway]) >>> 0;
-        landscapeTree(t, line, z + 0.069, id, size, size * nursery.d.sample(0.982, 1.132));
+        const trunk=reservedX(t) ? gap[0]-3.102 : Math.hypot(t-279.81,line+91.12)<0.085?274.29:t;
+        landscapeTree(trunk, line, z + 0.069, id, size, size * nursery.d.sample(0.982, 1.132));
       }
     }
     for (let p = x + 0.24; p < end - 0.31; ) {
@@ -318,7 +334,7 @@ export function southPlant(g) {
         let b = line + nursery.d.sample(-0.31, 0.34);
         if (!reserved(t, b, 0.18)) {
           nursery.clump(
-            new V(t, b, z + Nursery.mound(t - x, b - y, end - x, width)),
+            new V(reservedX(t)?gap[0]-0.491-(gap[1]-t)*0.548:t, b, z + Nursery.mound(t - x, b - y, end - x, width)),
             nursery.d.next() % 7 | 0,
             nursery.d.sample(0.49, 0.932),
           );
@@ -350,7 +366,7 @@ export function southPlant(g) {
   for (let [a, b] of [
     [231.22, 255.04],
     [259.76, 291.33],
-    [332.18, 377.98],
+    [361.14, 377.98],
     [382.73, 404.84],
     [409.98, 441.14],
   ]) {
@@ -409,6 +425,7 @@ export function southPlant(g) {
     let garden = new Garden(nursery);
     garden.whitney();
     for (let p of objects) {
+      p = robartsPlant(p);
       let root = new V(p.x, p.y, p.z);
       let tag = Math.trunc(p.tag);
       if (tag == 1) {
@@ -424,20 +441,15 @@ export function southPlant(g) {
         garden.edge(root.clone(), root.add(new V(Math.cos(p.yaw), Math.sin(p.yaw), 0).scale(p.k)), p.w, 1, tag - 4);
       }
     }
-    for (let i = 0; i < 6; i++) {
-      let y = -174.483 + i * 6.394;
-      garden.tree(
-        new V(392.856 + 0.324 * Math.sin(7 * i), y, 0.148),
-        i & 1 ? Linden : Elm,
-        12.8 + 1.48 * (i % 3),
-        0.273,
-      );
-      if (i != 2) {
-        garden.tree(new V(388.88, y + 0.823, 0.151), i % 3 ? Plane : Norway, 10.12 + i * 0.98, 0.247);
-      }
+    // #17 234–265 s. Keep the plinth, bridge and ramp open. Trees
+    // continue west of the stairs and east of the Astronomy walk.
+    for (let i = 0; i < 4; i++) {
+      garden.tree(new V(401.151 + i*3.174,-177.661 - i*0.236,0.128),i%2?Linden:Elm,10.32+i*0.527,0.291);
     }
     garden.tree(new V(397.91, -178.028, 0.142), Sugar, 13.07, 0.461);
-    garden.tree(new V(385.44, -181.009, 0.138), Plane, 12.426, 0.439);
+    garden.tree(new V(372.74, -180.598, 0.138), Plane, 12.426, 0.439);
+    for(const x of [407.124,414.622,424.118,432.129,447.021])
+      garden.tree(new V(x,-118.022-2.622*Math.sin(x),0.134),x>433?Sugar:Plane,12.121+1.7*Math.sin(x*0.3),0.372);
     garden.tree(new V(399.49, -140.291, 0.12), Sugar, 11.262, 0.369);
     garden.tree(new V(387.229, -121.413, 0.12), Budding, 12.412, 0.317);
     garden.tree(new V(391.831, -120.511, 0.12), Elm, 10.237, 0.236);
@@ -449,18 +461,9 @@ export function southPlant(g) {
     }
     garden.edge(new V(386.49, -92.51, 0.121), new V(386.49, -70.55, 0.121), 1.41, 1, 3);
     garden.edge(new V(399.927, -64.576, 0.121), new V(399.943, -75.57, 0.121), 1.132, -1, 3);
-    garden.edge(new V(388.184, -175.337, 0.173), new V(388.184, -144.61, 0.173), 0.651, 1, 3);
-    garden.edge(new V(392.467, -175.432, 0.155), new V(392.467, -141.03, 0.155), 1.782, -1, 1);
-    garden.edge(new V(389.312, -172.939, 0.176), new V(389.312, -150.364, 0.176), 0.53, 1, 0);
-    for (let p of [
-      new V(385.56, -178.353, 0.14),
-      new V(386.96, -178.248, 0.14),
-      new V(388.465, -178.251, 0.14),
-      new V(392.624, -178.204, 0.14),
-      new V(394.116, -178.155, 0.14),
-    ]) {
-      garden.boulder(p.clone(), 1.068 + 0.201 * Math.cos(p.x * 7.76));
-    }
+    garden.edge(new V(388.413,-161.49,0.165),new V(388.413,-142.77,0.165),0.61,1,3);
+    for(const p of [new V(386.354,-182.93,0.145),new V(401.923,-180.617,0.134)])
+      garden.boulder(p,1.034);
     for (let i = 0; i < 6; i++) {
       let x = 331.03 + 7.279 * i;
       garden.tree(new V(x, -48.493, 0.113), i % 3 ? Sugar : Linden, 10.84 + 0.617 * i, 0.327);
@@ -498,22 +501,25 @@ export function southPlant(g) {
     garden.edge(new V(682.729, 41.736, 0.102), new V(682.729, 71.447, 0.102), 1.139, -1, 1);
     garden.edge(new V(692.48, 292.206, 0.11), new V(709.993, 292.582, 0.11), 0.813, -1, 3);
     garden.edge(new V(724.96, 293.997, 0.11), new V(724.962, 301.49, 0.11), 1.214, -1, 2);
-    garden.edge(new V(695.694, 341.238, 0.107), new V(718.726, 341.331, 0.107), 1.19, 1, 3);
+    garden.edge(new V(695.694, 341.238, 0.107), new V(713.117, 341.309, 0.107), 1.19, 1, 3);
+    garden.edge(new V(718.581, 341.33, 0.107), new V(725.73, 341.36, 0.107), 1.19, 1, 3);
     garden.edge(new V(696.35, 333.482, 0.106), new V(708.81, 333.482, 0.106), 0.816, 1, 1);
     garden.edge(new V(688.63, 266.411, 0.111), new V(710.664, 266.918, 0.111), 1.67, 1, 0);
     garden.edge(new V(722.181, 266.512, 0.104), new V(737.17, 266.528, 0.104), 1.381, 1, 0);
     garden.tree(new V(697.8, 340.11, 0.103), Elm, 11.64, 0.32);
     garden.tree(new V(728.258, 336.926, 0.104), Linden, 8.923, 0.252);
     garden.tree(new V(730.768, 246.829, 0.104), Sugar, 15.776, 0.46);
-    garden.tree(new V(1033.147, 365.711, 0.112), Linden, 13.91, 0.32);
-    garden.tree(new V(1067.419, 362.539, 0.113), Sugar, 12.761, 0.382);
-    garden.tree(new V(1062.617, 368.636, 0.107), Budding, 7.371, 0.181);
-    garden.edge(new V(1033.722, 366.912, 0.109), new V(1046.673, 366.972, 0.109), 2.14, 1, 1);
-    garden.edge(new V(1053.174, 367.196, 0.109), new V(1072.173, 367.287, 0.109), 2.461, 1, 2);
+    garden.tree(new V(1020.386, 370.713, 0.128), Crimson, 6.36, 0.151);
+    garden.tree(new V(1068.571, 369.355, 0.471), Budding, 5.417, 0.152);
+    garden.tree(new V(1062.617, 369.374, 0.469), Budding, 3.711, 0.109);
+    garden.edge(new V(1033.722, 368.812, 0.469), new V(1046.673, 368.872, 0.469), 1.09, 1, 1);
+    garden.edge(new V(1054.781, 369.016, 0.469), new V(1072.173, 369.087, 0.469), 1.21, 1, 2);
     garden.edge(new V(687.74, 105.63, 0.114), new V(690.734, 105.63, 0.114), 1.023, 1, 3);
     garden.edge(new V(687.981, 106.461, 0.114), new V(690.33, 106.461, 0.114), 0.64, -1, 1);
     garden.edge(new V(703.53, 111.82, 0.115), new V(703.438, 123.24, 0.115), 1.02, -1, 1);
     corridor(garden);
+    huronTrees(garden);
+    westGardens(garden);
   }
   {
     class StreetTree {

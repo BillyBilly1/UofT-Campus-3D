@@ -3,9 +3,9 @@
 import { group, M } from '../../../engine/geometry/context.js';
 import { V } from '../../../engine/geometry/math.js';
 import { angle, origin } from '../../../simulation/campus/legislature.js';
-import { B, pole, quad, rod } from '../core/geometry.js';
-import { place, Dice } from './design.js';
-import { sides, trim, cut, iron } from './legislature/stone.js';
+import { B, pole, quad } from '../core/geometry.js';
+import { place } from './design.js';
+import { sides, trim } from './legislature/stone.js';
 import { lamp } from './legislature/porch.js';
 import { centre } from './legislature/centre.js';
 import { wings } from './legislature/wings.js';
@@ -107,56 +107,11 @@ function eastGround() {
       B(u - 0.11, a, 0.08, u + 0.11, b, 0.16, border);
   }
   for (const v of [3.8, 25.74, 47.84, 61.72]) lamp(76.31, v, 0.089);
-  // Mark the outside of the walkable garden with iron rails on a stone plinth.
-  B(85.84, -57.5, 0.041, 86.32, 65.4, 0.36, trim);
-  for (const h of [0.48, 1.34]) B(86.04, -57.5, h, 86.12, 65.4, h + 0.062, iron);
-  for (let i = 0; i <= 560; i++) {
-    const y = -57.5 + (i * 122.9) / 560;
-    if (i % 20) B(86.064, y - 0.016, 0.36, 86.096, y + 0.016, 1.48, iron);
-    else {
-      B(85.93, y - 0.15, 0.35, 86.23, y + 0.15, 1.56, iron);
-      pole(86.08, y, 1.56, 1.68, 0.19, cut, 8, 0.096);
-    }
-  }
 }
 
 function approach() {
-  const random = new Dice(137696);
-  const path = new M(0xb8aba0, 0.0214);
-  B(-11.39, -7.82, 0.052, 11.39, -5.857, 0.181, path);
-  for (const s of sides) {
-    for (const y of [-32.05, -53.28]) lamp(s * 1.896 + 0.21, y, 0.123);
-    standard(29.61 * s, -40.2, s < 0);
-    {
-      const a = 15.6 * s;
-      B(a - 1.19, -36.86, 0.08, a + 1.19, -34.48, 0.36, trim);
-      pole(a, -35.67, 0.36, 0.7, 1.044, cut, 8);
-      rod(new V(a, -35.67, 0.7), new V(a, -35.67, 2.99), 0.921, trim, 8, 0.723);
-      pole(a, -35.67, 2.99, 3.14, 0.898, cut, 8);
-      lamp(a, -35.67, 3.14, true);
-    }
-    for (const x of [6.94, 13.89]) {
-      const a = x * s;
-      B(a - 0.83, -56.43, 0.085, a + 0.83, -42.22, 0.26, new M(0x6c5c46, 0.0217));
-      for (let j = 0; j < 23; j++) {
-        const y = -56.28 + j * 0.612,
-          w = random.sample(0.58, 0.653);
-        const m = new M(random.tint(0x3a5627, 0.09), 0.0217);
-        B(a - w, y, 0.215, a + w, y + 0.63, random.sample(1.03, 1.16), m);
-        for (let k = 0; k < 12; k++) {
-          const p = a + random.sample(-0.635, 0.635),
-            q = y + random.sample(0, 0.61);
-          rod(new V(p, q, 0.417), new V(p + 0.018, q, random.sample(1.088, 1.214)), 0.176, m, 5, 0.137);
-          if (x < 8 && k < 4) {
-            const u = a - s * random.sample(0.9, 1.345);
-            const flower = new M(random.pick([0xebe2b6, 0xe0af37, 0xdf8e39, 0xc36944]));
-            rod(new V(u, q, 0.116), new V(u, q, 0.277), 0.092, m, 4, 0.117);
-            pole(u, q, 0.28, random.sample(0.311, 0.416), 0.075, flower, 5);
-          }
-        }
-      }
-    }
-  }
+  B(-11.39,-7.82,.052,11.39,-5.857,.181,new M(0xb8aba0,.0214));
+  for(const s of sides) standard(30.58*s,-54.59,s<0);
 }
 
 export function legislature() {

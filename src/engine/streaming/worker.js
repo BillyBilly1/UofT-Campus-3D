@@ -1,9 +1,41 @@
-import { unpack } from './packet.js';
+import survey from '../../../assets/skyline.json';
+import { blocksFor, makeSkyData, outlineData } from '../renderer/horizon-data.js';
+import { siteIndex } from './sites.js';
+import { Reader, unpack } from './packet.js';
 
 self.onmessage = async ({ data }) => {
   const { id, layout } = data;
   try {
+    if (data.city) {
+      const result = makeSkyData(data.city, survey);
+      self.postMessage(
+        { id, result },
+        Object.values(result).map((a) => a.buffer),
+      );
+      return;
+    }
     const result = await unpack(data);
+    if (data.sites) {
+      const reader = new Reader(result);
+      reader.array(Float32Array, reader.number() * 4);
+      const places = reader.array(Float32Array, reader.number() * 9);
+      reader.check();
+      const index = siteIndex(places, data.sites.models, data.sites.far);
+      self.postMessage({ id, result: { raw: result, index } }, [
+        result,
+        index.placements.buffer,
+        index.capacity.buffer,
+        index.trees.buffer,
+      ]);
+      return;
+    }
+    if (data.horizon) {
+      const shape = outlineData(result);
+      const blocks = blocksFor(shape.xyz);
+      const transfer = [...Object.values(shape), blocks.indices].map((a) => a.buffer);
+      self.postMessage({ id, result: { ...shape, blocks } }, transfer);
+      return;
+    }
     const transfer = [];
     if (!layout) transfer.push(result);
     else if (result.length) {

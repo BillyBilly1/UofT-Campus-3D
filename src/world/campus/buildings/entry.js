@@ -167,7 +167,7 @@ export function lobby(f) {
 }
 
 export function entryStairs() {
-  stair(new V(179.55, -18.13, 0.156), 10.047, 2.77, 1.238, 8, 0xc3b7ae, false);
+  stair(new V(179.55, -18.13, 0.156), 10.047, 2.77, 1.238, 9, 0xc3b7ae, false);
   B(174.537, -21.455, 0.156, 184.557, -20.899, 1.394, tile('bed', 2.621, 0xbdb4a6));
   stair(new V(179.55, -21.452, 1.394), 10.041, 1.823, 0.651, 6, 0xb3997f, false);
   for (let x of [174.928, 177.89, 180.788, 183.905]) {

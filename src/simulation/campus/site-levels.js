@@ -1,3 +1,4 @@
+import { streetAxis, axisAt } from './bloor-road.js';
 import { V, clamp } from '../../engine/geometry/math.js';
 import { X, Z } from './coordinates.js';
 
@@ -85,56 +86,8 @@ export function garden(x, y) {
   return -10;
 }
 
-// Bloor Street West nodes from walks.json.gz, including 124690743.
-// Beyond the walkable stretch the surveyed road continues so traffic
-// enters from outside the north gate's view.
-export const bloor = [
-  new V(479.47, 630.18),
-  new V(505.54, 629.79),
-  new V(586.93, 629.69),
-  new V(625.87, 629.76),
-  new V(673.2, 629.96),
-  new V(714.77, 629.41),
-  new V(747.84, 628.86),
-  new V(772.38, 628.44),
-  new V(824.82, 627.76),
-  new V(878.22, 627.94),
-  new V(905.27, 627.82),
-  new V(937.64, 627.67),
-  new V(983.47, 627.54),
-  new V(993.63, 627.59),
-  new V(1126.87, 629.43),
-];
-
-// The original road still carries the westbound stream to St George.
-export function siteAxis(x) {
-  if (x < bloor[0].x) {
-    let west = [
-      new V(20.02, 629.86),
-      new V(103.04, 629.78),
-      new V(185.3, 629.69),
-      new V(286.74, 629.58),
-      new V(318.36, 629.55),
-      new V(398.16, 629.96),
-      new V(479.47, 630.18),
-    ];
-    for (let j = 1; j < west.length; ++j) {
-      if (x <= west[j].x) {
-        let a = west[(j - 1) >>> 0].clone(),
-          d = west[j].sub(a);
-        return a.y + clamp((x - a.x) / d.x, 0, 1) * d.y;
-      }
-    }
-  }
-  for (let i = 1; i < bloor.length; ++i) {
-    if (x <= bloor[i].x) {
-      let a = bloor[(i - 1) >>> 0].clone(),
-        u = bloor[i].sub(a);
-      return a.y + ((x - a.x) * u.y) / u.x;
-    }
-  }
-  return bloor[bloor.length - 1].y;
-}
+export const bloor = streetAxis.map(([x,y])=>new V(x,y));
+export const siteAxis = axisAt;
 
 export const hockeySurface = { left: 557.069, right: 683.326, south: 99.151, north: 206.342 };
 export function hockey(x, y) {
@@ -148,7 +101,7 @@ export function rebuilt(p) {
 }
 
 export function north(x, y) {
-  return x > bloor[0].x && x < 978 && y > 614 && y > siteAxis(x) - 10.38 && y < siteAxis(x) + 11.12;
+  return x > bloor[0].x && x < bloor.at(-1).x && y > 614 && Math.abs(y - siteAxis(x)) < 7.15;
 }
 
 export function crown(d) {

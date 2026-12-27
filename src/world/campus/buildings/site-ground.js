@@ -1,3 +1,5 @@
+import { cutting } from '../../../simulation/campus/west.js';
+import { shafts } from '../../../simulation/campus/museum.js';
 import { steps, side, bloor, hockeySurface } from '../../../simulation/campus/site-levels.js';
 import { append, V } from '../../../engine/geometry/math.js';
 import { Y } from '../../../simulation/campus/coordinates.js';
@@ -19,6 +21,25 @@ export class Opening {
       }
     }
   }
+}
+
+const stationHoles = shafts.map(([x, y, u, v]) =>
+  new Opening(new V(x, y), new V(u, y), new V(u, v), new V(x, v)),
+);
+
+// The physics service ramp also pierces the backing layers. Keep the
+// cutting independent of the Museum station's six entrance outlines.
+stationHoles.push(new Opening(
+  new V(cutting.west,cutting.south),new V(cutting.east,cutting.south),
+  new V(cutting.east,cutting.north),new V(cutting.west,cutting.north),
+));
+export function cutShaft(a, b, c, m) {
+  cutEmit(a, b, c, m, 0, stationHoles);
+}
+export function stationBase(x, y, u, v, z, m) {
+  const a = new V(x, y, z), b = new V(u, y, z), c = new V(u, v, z), d = new V(x, v, z);
+  cutShaft(a, b, c, m);
+  cutShaft(a, c, d, m);
 }
 
 export function footprints() {
@@ -47,12 +68,11 @@ export function footprints() {
       s = Y.scale(8);
     append(out, new Opening(a.sub(s), b.sub(s), b.add(s), a.add(s)));
   }
-  return out;
+  return out.concat(stationHoles);
 }
 
 let cutEmitHoles;
-export function cutEmit(a, b, c, m, from = 0) {
-  let holes = (cutEmitHoles ??= footprints());
+export function cutEmit(a, b, c, m, from = 0, holes = (cutEmitHoles ??= footprints())) {
   let l = Math.min(a.x, b.x, c.x),
     r = Math.max(a.x, b.x, c.x);
   let s = Math.min(a.y, b.y, c.y),
@@ -86,7 +106,7 @@ export function cutEmit(a, b, c, m, from = 0) {
           u = outside[k - 1].clone(),
           v = outside[k].clone();
         if (u.sub(o).cross(v.sub(o)).z > 1e-7) {
-          cutEmit(o.clone(), u.clone(), v.clone(), m, i + 1);
+          cutEmit(o.clone(), u.clone(), v.clone(), m, i + 1, holes);
         }
       }
       [poly, inside] = [inside, poly];

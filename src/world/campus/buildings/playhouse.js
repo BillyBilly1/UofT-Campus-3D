@@ -1,8 +1,10 @@
+import { flue, headers } from './flues.js';
 import { tile, PI, quad, rod, B, pole, face } from '../core/geometry.js';
 import { M, group, block } from '../../../engine/geometry/context.js';
 import { V } from '../../../engine/geometry/math.js';
 import { Dice, place, Wall, slabs } from './design.js';
 import { Z, Y } from '../../../simulation/campus/coordinates.js';
+import { kayHouse } from './park-west/john-kay.js';
 import { veranda } from './playhouse-porch.js';
 import { auditoriumBuild } from './playhouse-fans.js';
 
@@ -109,14 +111,15 @@ export function roof(l, r, b, t, z, h, inset) {
 }
 
 export function playhouseChimney(x, y, z, top) {
-  B(x - 0.302, y - 0.387, z, x + 0.301, y + 0.388, top, tile('wine', 2.694, 0x934438));
+  B(x - 0.302, y - 0.387, z, x + 0.301, y + 0.388, top + 0.103, tile('wine', 2.694, 0x934438));
+  headers(x, y, top - 0.393, 0.302, 0.387, new M(0x803e34));
   for (let i = 0; i < 4; i++) {
     let u = 0.316 + 0.021 * i,
       h = top - 0.244 + 0.113 * i;
-    B(x - u, y - u - 0.074, h, x + u, y + u + 0.074, h + 0.078, new M(i == 3 ? 0xb0a192 : 0x803e34));
+    B(x - u, y - u - 0.074, h, x + u, y + u + 0.074, h + (i === 3 ? 0.078 : 0.114), new M(i === 3 ? 0xb0a192 : 0x803e34));
   }
   for (let i of [-1, 1]) {
-    pole(x, y + i * 0.198, top + 0.148, top + 0.356, 0.132, new M(0x8e513d), 10);
+    flue(x, y + i * 0.198, top + 0.163, 0.264, 0.141, { sides: 10 });
   }
 }
 
@@ -201,46 +204,9 @@ export function playhouseHall() {
   block(482.691, 124.328, 497.129, 142.127);
 }
 
-export function sgs() {
-  group('65 St George / School of Graduate Studies');
-  B(483.491, -25.122, 0.152, 501.891, -10.94, 7.399, tile('wine', 2.845, 0x91584b));
-  B(501.097, -26.515, 0.151, 509.646, -12.863, 8.067, tile('wine', 2.648, 0x986852));
-  place(new V(482.588, 0, 0), Y.clone(), () => {
-    wing(new Wall(0, -1), -25.121, -10.897, 7.016, 5, 0x854b40);
-  });
-  wing(new Wall(-10.831, -1), 482.621, 494.113, 7.031, 4, 0x894c41);
-  roof(482.257, 501.866, -25.399, -10.516, 7.4, 11.579, 5.417);
-  playhouseChimney(483.286, -14.031, 6.745, 11.029);
-  playhouseChimney(495.647, -24.17, 6.795, 11.059);
-  let f = new Wall(0, -1);
-  place(new V(480.312, 0, 0), Y.clone(), () => {
-    wing(f, -25.169, -17.041, 7.397, 3, 0x77403c);
-    f.part(-25.141, -17.051, 0.886, 2.763, 0.142, 7.664, tile('wine', 3.231, 0x743832));
-    f.part(-19.084, -17.112, -0.311, 0.091, 0.914, 3.944, new M(0x5f4037));
-    f.panel(-18.876, -17.345, -0.335, 1.073, 3.671, new M(0x30272a));
-    f.text('65', -18.105, -0.362, 3.051, 0.289, 0.193, 0.015, new M(0xc9aa79));
-    for (let j = 0; j < 6; j++) {
-      f.part(-19.422, -16.892, -2.304 + j * 0.315, 0.158, 0.195, 0.335 + j * 0.142, new M(0x9b8b7b));
-    }
-    let peak = f.p(-21.149, -0.156, 9.539);
-    for (let side of [-1, 1]) {
-      let a = f.p(-21.149 + 4.196 * side, -0.156, 7.685);
-      quad(
-        a.clone(),
-        peak.clone(),
-        f.p(-21.149, -0.156, 7.685),
-        f.p(-21.149, -0.156, 7.685),
-        tile('wine', 2.613, 0x873f3b),
-      );
-      face(a.clone(), peak.sub(a), Y.scale(-4.652), new M(0x524d52, 0.24));
-      face(a.clone(), peak.sub(a), Z.scale(0.143), new M(creamPaint));
-    }
-  });
-  B(479.698, -36.211, 0.057, 512.094, -10.809, 0.201, new M(0x516b3e, -0.693));
-  block(479.986, -25.274, 509.515, -10.779);
-}
+export { kayHouse as sgs };
 
 export function playhouseBuild() {
   playhouseHall();
-  sgs();
+  kayHouse();
 }

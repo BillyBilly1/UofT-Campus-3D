@@ -101,9 +101,25 @@ export class Lanterns {
 const isCone = (p) => p[6] === 1 || p[6] === 3 || p[6] === 5;
 export function lightRig(view, district, x, y, z) {
   const night = view.time === 2;
-  const near = (district.meta.lights ?? []).filter(
-    (p) => (night || p[6] === 3) && Math.abs(x - p[0]) < 34 && Math.abs(y - p[1]) < 34,
-  );
+  // The whole campus has over ten thousand fixtures. Include the same
+  // 34 m square as before, but inspect just the neighbouring bins.
+  const grid = (district.fixtureGrid ??= new Map());
+  if (!grid.size)
+    for (const p of district.meta.lights ?? []) {
+      const key = Math.floor(p[0] / 34) + 65536 * Math.floor(p[1] / 34);
+      let bin = grid.get(key);
+      if (!bin) grid.set(key, (bin = []));
+      bin.push(p);
+    }
+  const near = [];
+  const index = Math.floor(x / 34) + 65536 * Math.floor(y / 34);
+  for (let i = -1; i <= 1; i++)
+    for (let j = -1; j <= 1; j++) {
+      const bin = grid.get(index + i + 65536 * j);
+      if (!bin) continue;
+      for (const p of bin)
+        if ((night || p[6] === 3) && Math.abs(x - p[0]) < 34 && Math.abs(y - p[1]) < 34) near.push(p);
+    }
   const distance = (p) => Math.sqrt((p[0] - x) ** 2 + (p[1] - y) ** 2 + 0.28 * (p[2] - z) ** 2);
   near.sort((a, b) => distance(a) - distance(b));
   view.air.dust.nearby(near);
@@ -123,7 +139,10 @@ export function lightRig(view, district, x, y, z) {
       lamp.position.fromArray(point);
       if (cone) {
         lamp.target.position.set(point[0], point[1], point[2] - 1);
-        if (i === 0) lamp.shadow.needsUpdate = true;
+        if (i === 0 && (lamp.userData.source !== point || !view.frame || view.frame % 9 === 0)) {
+          lamp.userData.source = point;
+          lamp.shadow.needsUpdate = true;
+        }
       }
       lamp.distance = point[3];
       lamp.color.setHex(point[5] ?? 0xffc388);

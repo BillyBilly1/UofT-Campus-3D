@@ -1,6 +1,7 @@
 {
   "name": "toronto-walk",
-  "version": "9.0.0",
+  "version": "9.1.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "engines": {
@@ -9,7 +10,7 @@
   "scripts": {
     "build": "node tools/build.js",
     "release": "node tools/build.js --release",
-    "test": "node tests/world.mjs && node tests/geometry.mjs && node tests/modeling.mjs && node tests/coverage.mjs",
+    "test": "node tests/world.mjs && node tests/geometry.mjs && node tests/modeling.mjs && node tests/coverage.mjs && node tests/language.mjs",
     "preview": "node tools/preview.js"
   },
   "devDependencies": {

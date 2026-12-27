@@ -1,6 +1,7 @@
 import { group, M, block } from '../../../engine/geometry/context.js';
-import { B, pole, quad } from '../core/geometry.js';
+import { B, pole, quad, rod } from '../core/geometry.js';
 import { duplicate, V, clamp } from '../../../engine/geometry/math.js';
+import { wall, sign } from './west/details.js';
 import { label, Dice } from './design.js';
 import { Y } from '../../../simulation/campus/coordinates.js';
 
@@ -16,14 +17,33 @@ export function passage() {
     z = 4.346;
   for (let s of [-1, 1]) {
     let y = -99.151 + w * s;
-    B(291.687, y, -0.109, 309.319, y + 0.423 * s, z, duplicate(ash));
-    B(291.72, y - 0.069 * s, 0.011, 309.315, y + 0.302 * s, 0.528, new M(0x847967));
-    for (let i = 0; i < 4; i++) {
-      let x = 292.12 + 5.527 * i;
-      B(x - 0.213, y - s * 0.167, 0.012, x + 0.24, y + s * 0.162, z, duplicate(white));
-      B(x - 0.234, y - s * 0.186, 0.035, x + 0.262, y + s * 0.179, 0.48, new M(0x857f74));
-      B(x - 0.123, y - s * 0.275, 2.704, x + 0.123, y, 3.318, duplicate(frame));
-      B(x - 0.064, y - s * 0.286, 2.797, x + 0.064, y - s * 0.266, 3.226, new M(0xffdfa9, 1.75));
+    // There are two open shoulders beside the brick carriageway. The
+    // colonnade widens at each end, revealing the lateral bike parking.
+    const bands=[[291.694,292.691],[297.781,298.869],[304.073,305.09],[307.526,308.781]];
+    for(const [a,b] of bands){
+      B(a,y-s*0.106,-0.094,b,y+s*0.956,z,ash);
+      B(a-0.03,y-s*0.129,0.024,b+0.031,y+s*0.989,0.752,new M(0x897d6d,0.0214));
+      block(a,y-s*0.127,b,y+s*0.985);
+      for(let j=0;j<10;j++)
+        B(a,y-s*0.11,0.798+j*0.344,b,y-s*0.105,0.813+j*0.344,new M(0x89786a,0.0212));
+    }
+    B(291.683,y-s*0.101,3.546,309.303,y+s*1.318,z,ash);
+    B(291.714,y-s*0.123,3.501,309.316,y+s*0.954,3.701,white);
+    const k=s>0?3.91:3.52;
+    B(293.031,y+k*s,-0.133,307.918,y+(k+0.247)*s,z,ash);
+    block(293.018,y+k*s,308.032,y+(k+0.216)*s);
+    B(291.62,y+s*0.098,0,308.541,y+k*s,0.139,new M(0x978375,0.0214));
+    for(const x of [293.71,298.326,304.56]){
+      B(x-0.127,y-s*0.16,3.812,x+0.118,y,4.042,frame);
+      B(x-0.087,y-s*0.176,3.853,x+0.091,y-s*0.145,3.977,new M(0xffe6c9,1.34));
+    }
+    for(let j=0;j<4;j++){
+      const x=293.54+j*1.153;
+      const v=y+s*1.015;
+      pole(x,v+0.423*s,0.135,1.133,0.034,steel,8);
+      const pt=a=>new V(x,v+(0.423+0.375*Math.cos(a))*s,0.674+0.375*Math.sin(a));
+      for(let l=0;l<16;l++)rod(pt(l*Math.PI/8),pt((l+1)*Math.PI/8),0.023,steel,6);
+      block(x-0.03,v,x+0.03,v+0.844*s);
     }
     let b = s > 0 ? -89.795 : -106.845;
     B(291.707, y, -0.098, 293.124, b, z, duplicate(ash));
@@ -31,31 +51,36 @@ export function passage() {
     let e = s > 0 ? -91.815 : -103.479;
     B(307.891, y, -0.026, 309.292, e, z, duplicate(ash));
     B(309.127, y, 0.123, 309.443, y + 0.364 * s, z, duplicate(ash));
-    block(291.59, y - 0.131 * s, 309.399, y + 0.554 * s);
-    for (let k = 0; k < 4; k++) {
-      let t = 292.812 + k * 4.41;
-      B(t - 0.773, y - 0.093 * s, 1.211, t + 0.773, y - 0.068 * s, 2.239, duplicate(frame));
-      B(t - 0.712, y - 0.101 * s, 1.283, t + 0.711, y - 0.088 * s, 2.175, new M(0x59696a, 0.51));
-      for (let h of [0.482, 1.133, 2.318]) {
-        B(t - 1.152, y - 0.076 * s, h, t + 1.155, y - 0.011 * s, h + 0.061, duplicate(white));
+  }
+  // Small two-colour pedestrian priority plates on the inside piers.
+  // #166 (269 s) and #186 (815 s) look along opposite shoulders.
+  const red=new M(0xad322c,0.0219),ivory=new M(0xe8e5da,0.0219);
+  for(const y of [-102.939,-95.356]){
+    for(const [x,d] of [[298.869,1],[304.073,-1]]){
+      const f=wall(x,y+d*0.451,x,y-d*0.451);
+      f.ledge(0.062,0.84,1.623,2.272,0.002,0.029,ivory);
+      const P=(a,b,z)=>f.at(a,b,z);
+      for(const [r,h,m] of [[0.189,0.035,red],[0.117,0.039,ivory]]){
+        quad(P(0.624-r,2.074+r*0.773,h),P(0.624+r,2.074+r*0.773,h),
+          P(0.624,2.074-r,h),P(0.624,2.074-r,h),m);
       }
+      // Walking symbol on the right of the triangle.
+      for(const [a,b,u,v] of [[0.242,2.144,0.263,2.011],[0.235,2.12,0.136,2.027],
+          [0.237,2.121,0.357,2.027],[0.269,2.022,0.167,1.91],[0.256,2.032,0.337,1.901]])
+        rod(P(a,b,0.047),P(u,v,0.047),0.021,frame,5);
+      rod(P(0.242,2.19,0.036),P(0.242,2.19,0.059),0.035,frame,8);
+      sign(f,'TO PEDESTRIANS',0.451,1.754,0.693,0.083,0.036,frame);
     }
   }
   B(291.676, -106.86, z - 0.026, 309.345, -91.769, z + 0.314, duplicate(white));
-  for (let i = 0; i < 6; i++) {
-    let x = 291.92 + 3.378 * i;
-    B(x - 0.086, -102.63, z - 0.159, x + 0.083, -95.691, z, new M(0x9c9281));
-    B(x + 0.133, -100.527, z - 0.114, x + 0.222, -97.784, z, new M(0xffe7bf, 1.73));
-  }
-  for (let s of [-1, 1]) {
-    let x = s > 0 ? 309.361 : 291.609;
-    B(x, -102.61, 3.917, x - s * 0.154, -95.683, 4.694, duplicate(white));
-    label('BANCROFT AVENUE', new V(x + s * 0.009, -99.133, 4.274), Y.scale(s), 3.985, 0.241, 0.031, duplicate(frame));
+  for(const x of [293.519,300.199,306.642]){
+    B(x-0.168,-99.291,z-0.057,x+0.168,-99.026,z,frame);
+    B(x-0.119,-99.264,z-0.071,x+0.119,-99.049,z-0.046,new M(0xffe2bc,1.51));
   }
   for (let x of [290.99, 310.12]) {
     for (let t of [-2.735, 2.735]) {
       let y = -99.18 + t;
-      pole(x, y, 0.017, 0.964, 0.087, duplicate(steel), 10);
+      pole(x, y, 0.017, 0.988, 0.106, new M(0xe9ae34,0.26), 10);
       pole(x, y, 0.763, 0.842, 0.089, new M(0xe7bc54, 0.28), 10);
       block(x - 0.083, y - 0.083, x + 0.083, y + 0.083);
     }

@@ -1,3 +1,4 @@
+import { shield, oak } from './relief.js';
 import { V } from '../../../../engine/geometry/math.js';
 import { Z } from '../../../../simulation/campus/coordinates.js';
 import { north, landing } from '../../../../simulation/campus/legislature.js';
@@ -47,7 +48,8 @@ function libraryWall(a, b, n) {
 function portal() {
   const y = -1.62,
     z = landing(north);
-  steps(north);
+  // Match the local origin of legislativeSteps at v=123.24.
+  place(new V(0,119.92-north.edge),new V(1,0),()=>steps(north));
   for (const [x, r, spring] of [
     [0, 2.14, 3.14],
     [-4.79, 0.85, 2.48],
@@ -72,6 +74,21 @@ function portal() {
   }
   B(-6.54, y, 6.8, 6.54, 1.66, 6.94, trim);
   vestibule(6.5, 1.59, z, 6.81);
+  oak(z,1.59);
+  shield(y);
+  for(const d of [.314,.75,1.489])mould(0,y+d,3.14,2.024,.153,.23,false,23,[trim]);
+  for(const s of sides){
+    const x=s*4.878;
+    B(x-1.03,y-.059,4.386,x+1.03,y+.106,5.358,shadow);
+    for(let k=-5;k<=5;k++)for(const j of sides){
+     const p=new V(x+k*.162,y-.106,4.52);
+     rod(p,p.add(new V(.214*j,0,.719)),.033,trim,5);
+    }
+    for(const z of [4.394,5.256])B(x-1.097,y-.166,z,x+1.097,y+.018,z+.127,cut);
+    B(s*3.05-.303,y-.464,3.108,s*3.05+.303,y-.167,3.341,trim);
+    for(let j=-1;j<=1;j++)pole(s*3.04+j*.123,y-.769,3.331,4.324,.027,iron,5);
+    pole(s*3.04,y-.557,4.418,4.71,.277,iron,7,.058);
+  }
   B(-2.88, y - 0.15, 6.92, 2.88, 1.41, 7.35, brown);
   for (let i = -2; i <= 2; i++) shaft(i * 1.214, y + 0.13, 7.35, 8.71, 0.234);
   cornice(-3.04, 3.04, y, 8.98);
@@ -97,6 +114,16 @@ function northFace() {
   cornice(-6.54, 6.54, y, 25.68);
   row(-6.51, 6.51, y, 25.71, 27.55, 8, 1.01, 25.89, 27.28, true, brown);
   gable(0, y, 27.54, 6.51, 29.33, 1.13);
+  B(-1.041,1.628,27.539,1.041,3.136,29.865,brown);
+  B(-1.116,1.527,29.874,1.116,3.224,30.083,cut);
+  for(const s of sides){
+    B(3.922*s-2.131,y-.49,10.319,3.922*s+2.131,y+.118,10.517,cut);
+    for(let j=-3;j<=3;j++){
+      const x=3.922*s+.55*j;
+      mould(x,y-.185,10.889,.188,.069,.195,true,10,[trim]);
+    }
+    B(3.922*s-2.149,y-.514,11.146,3.922*s+2.149,y+.061,11.27,cut);
+  }
   for (const s of sides) {
     B(s * 6.51 - 0.254, 0, 6.8, s * 6.51 + 0.254, y + 0.12, 27.83, brown);
     elevation(s * 11.41, 0, 0, () => libraryWall(-5.04, 5.04, 3));

@@ -1,21 +1,27 @@
+import { contextElevation, contextCap } from './quad/index.js';
+import { bloorFront } from './bloor/sites.js';
+import { charlesLot, museumLot, bloorEastLot, universityLot } from './charles/sites.js';
+import { westWall, westRoof } from './west/index.js';
+import { robartsLot } from './robarts/mask.js';
+import { parkEnvelope } from './park-east/mask.js';
+import { stationBase } from './site-ground.js';
 import { districtWall, districtRoof } from './survey/streets.js';
 import { bahenWall } from './bahen.js';
 import { resize, V, duplicate, clamp } from '../../../engine/geometry/math.js';
 import { Tokens } from '../../../engine/geometry/input.js';
 import { scene, M, group } from '../../../engine/geometry/context.js';
 import { quad, B } from '../core/geometry.js';
-import { graduateHouse } from './context-graduate.js';
 import { skinStyle, close, Front, skinDot, decorate, contains, area as _area, Exposure } from './context-skin.js';
 import { classicFace } from './north-classic.js';
 import { collegeFront } from './front.js';
-import { graduateKnox, graduateHuron, hoskin, avenues } from './context-south.js';
-import { robarts, harbordBuild } from './context-harbord.js';
-import { stairwell, labsBrick, fenestration, labsBuild } from './context-lab.js';
+import { graduateKnox, hoskin, avenues } from './context-south.js';
+import { harbordBuild } from './context-harbord.js';
+import { parking } from '../../../simulation/campus/context-traffic.js';
 import { replaced } from './campus.js';
 import { replaces, circleBuild } from './context-crescent.js';
 import { whitneyBuild } from './context-whitney.js';
 import { rearBuild } from '../landscape/context-garden.js';
-import { robartsCloseBuild } from './north-robarts.js';
+import { robartsCloseCommon } from './north-robarts.js';
 import { willParked } from './heritage-willcocks.js';
 import { cycle } from '../../../simulation/campus/context-traffic.js';
 import { aprons } from '../landscape/context-verges.js';
@@ -72,6 +78,12 @@ export function survey() {
     if (!p.read(inValue)) {
       break;
     }
+    // The 250 College entrance canopy is one level in the street photos.
+    if (p.id === 138849) p.height = 17.79; // flues extend to the top of the recorded mass
+    if (p.id === 138880) p.height = 4.56;
+    if (p.id === 137786) p.height = 7.21;
+    if (p.id === 138721) p.height = 9.19; // eaves beneath the gable
+    if (p.id === 138756) p.height = 59.52; // roof datum below the two observing domes
     site.push(p);
   }
   if (!site.length) {
@@ -144,11 +156,9 @@ export function cityscapeRoof(line, z, cap, underside = false) {
 export function mass(p, buildings, sun, visit) {
   // Survey 137794 is a suspended service wing. Its through-drive, roof,
   // utility rooms and steelwork are modelled together in streets/access.js.
+  if (parkEnvelope(p.id)) return;
   if (p.id === 137794) return;
-  if (p.id == 138616 && p.p.length == 18) {
-    graduateHouse(p);
-    return;
-  }
+  if (p.id === 138616) return; // Macdonald-Mowat House in additions.js
   let style = new skinStyle(p);
   let adjacent = [];
   for (let b of buildings) {
@@ -195,6 +205,8 @@ export function mass(p, buildings, sun, visit) {
       let dist = sun.view(left.clone(), right.clone(), f.n.clone(), p.height);
       let seed = ((Math.imul(p.id >>> 0, 1913) >>> 0) + i * 6271) >>> 0;
       visit?.('exposed');
+      if (contextElevation(f, p.id, i, base, p.height, seed)) return;
+      if (westWall(f, p.id, i, base, p.height, seed)) return;
       if (bahenWall(f, p.id, i, base, p.height)) return;
       if (districtWall(f, p.id, i, base, p.height)) return;
       if (p.id == 138828 && classicFace(f, base, p.height, seed)) {
@@ -202,35 +214,6 @@ export function mass(p, buildings, sun, visit) {
       }
       if (p.id == 138825 || p.id == 138824) {
         dist = Math.min(dist, 42);
-      }
-      // Unobstructed recesses at the return and north/east elevations of
-      // McLennan. The east survey wall used to bisect every room.
-      if (p.id===138753 && (i===0 || i===1 || i===2)) return;
-      if (p.id===138745 && Math.max(left.x,right.x)<397.18) return;
-      if (p.id == 138845 && Math.max(left.x, right.x) > 284.1) {
-        f.panel(0, f.width, Math.max(base, 4.184), p.height, 0, new M(0xb4a480, 0.0216));
-        return;
-      }
-      if (
-        (p.id == 138749 || p.id == 138750 || p.id == 138755) &&
-        Math.max(left.y, right.y) > -137 &&
-        Math.min(left.y, right.y) < -125 &&
-        Math.max(left.x, right.x) < 375.7
-      ) {
-        if (p.height > 3.734) {
-          f.panel(0, f.width, Math.max(base, 3.711), p.height, 0, new M(0x5c4741, 0.0215));
-        }
-        return;
-      }
-      if (p.id == 138837) {
-        let p = f.at(f.width * 0.5, 0);
-        if (f.n.x > 0.96 && p.x > 307 && p.y > -91.82) {
-          return;
-        }
-        if (Math.max(left.x, right.x) > 287.01 && Math.min(left.x, right.x) < 294.77 && p.y > -174.6 && p.y < -27) {
-          f.panel(0, f.width, Math.max(base, 4.166), 17.508, 0, new M(0xa49583, 0.0216));
-          return;
-        }
       }
       // Keep the penthouse above the roof. The podium is in the surveyed
       // layer, so ordinary same-layer overlap detection misses it here.
@@ -243,25 +226,8 @@ export function mass(p, buildings, sun, visit) {
         graduateKnox(f, p.id, base, p.height, dist, seed);
         return;
       }
-      if (p.id == 138754 || p.id == 138756) {
-        graduateHuron(f, p.id, base, p.height, dist, seed);
-        return;
-      }
-      if (p.id == 138542 || p.id == 138540 || p.id == 137758) {
+      if (p.id == 137758) {
         hoskin(f, p.id, base, p.height, dist, seed);
-        return;
-      }
-      if (p.id >= 138770 && p.id <= 138801) {
-        robarts(f, p.id, base, p.height, dist, ((Math.imul(p.id >>> 0, 5381) >>> 0) + i * 227) >>> 0);
-        return;
-      }
-      if (style.family == 7) {
-        if (p.id == 138757 && f.n.x > 0.992 && f.o.x > 444 && f.width > 3.839) {
-          stairwell(f);
-        } else {
-          f.panel(0, f.width, base - 0.062, p.height, 0, labsBrick());
-          fenestration(f, base, p.height, dist, ((Math.imul(p.id >>> 0, 1469) >>> 0) + i * 7891) >>> 0);
-        }
         return;
       }
       if (nearby(f, p, style, floor, p.height, seed)) {
@@ -325,13 +291,18 @@ export function mass(p, buildings, sun, visit) {
     }
     emit(width);
   }
-  cityscapeRoof(duplicate(p.p), p.height, new M(0x6b6966, 0.09));
+  if (!contextCap(p, site, cityscapeRoof) && !westRoof(p, site, cityscapeRoof)) cityscapeRoof(duplicate(p.p), p.height, new M(0x6b6966, 0.09));
   districtRoof(p);
 }
 
+// Street elevations in axis-medical replace the solid site envelopes.
+// Keep the surrounding hospital campus, including its rooftop equipment.
+const hospitalReplacement=new Set([142409,142411,142413,142416,142419]);
 export function activePlans() {
   let active = [];
   for (let p of site) {
+    if ((p.id>=141652 && p.id<=141664)||hospitalReplacement.has(p.id)) continue;
+    if (bloorFront(p.id) || universityLot(p.id) || robartsLot(p.id) || charlesLot(p.id) || museumLot(p.id) || bloorEastLot(p.id)) continue;
     if (p.right > -48 && p.left < 128 && p.top > -46 && p.bottom < 46) {
       continue;
     }
@@ -369,6 +340,10 @@ export function activePlans() {
       case 138530:
       case 138531:
       case 138532:
+      // Both rings of 138542 and the two smaller roofs share one cut
+      // over the Massey College quadrangle in additions.js.
+      case 138540:
+      case 138542:
       case 138541:
       case 138543:
       case 138545:
@@ -472,6 +447,10 @@ export function activePlans() {
       // Tower drip ledges and covered portals, now part of myhalEnvelope().
       case 139733:
       case 139734:
+      // The complete envelopes and entries are built in circle-west.js.
+      case 137752:
+      case 138615:
+      case 138619:
       case 138626:
       case 139735:
       case 139736:
@@ -482,6 +461,9 @@ export function activePlans() {
       case 139771:
       case 139772:
       case 139773:
+      case 139774:
+      case 139775:
+      case 139776:
       case 139777:
       case 140866:
       case 140980:
@@ -505,7 +487,7 @@ export function activePlans() {
     ) {
       continue;
     }
-    if (replaces(p.id) || p.id == 138760 || _area(p) >= -0.001) {
+    if (replaces(p.id) || _area(p) >= -0.001) {
       continue;
     }
     active.push(p);
@@ -528,14 +510,21 @@ export function context() {
     }
   }
   rearBuild();
-  labsBuild();
+  parking();
   harbordBuild();
-  robartsCloseBuild();
+  robartsCloseCommon();
   willParked(cycle);
   circleBuild();
   aprons();
   avenues();
   westWingBuild();
   theatreBuild();
-  B(-1000, -850, -1.62, 1300, 850, -0.828, new M(0x716b65));
+  const backing = new M(0x716b65);
+  // Retain the full perimeter slab. Its inner area has a cut top face
+  // to leave headroom over the two stair flights and the station hall.
+  stationBase(-1000, -850, 924, 850, -0.828, backing);
+  B(924, -850, -1.62, 1112, -380, -0.828, backing);
+  B(924, 654, -1.62, 1112, 850, -0.828, backing);
+  B(1112, -850, -1.62, 1300, 850, -0.828, backing);
+  stationBase(924, -380, 1112, 654, -0.828, backing);
 }

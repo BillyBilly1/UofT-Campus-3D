@@ -1,3 +1,18 @@
+import { parkPassage } from './quad-park.js';
+import { eastPassage } from './quad-east.js';
+import { westPassage } from './quad-west.js';
+import { corePassage } from './quad-core.js';
+import { northSideLevel } from './north-side29.js';
+import { brunswickLevel } from './brunswick-park.js';
+import { majorLevel } from './major-park.js';
+import { howlandLevel } from './howland-park.js';
+import { bloorRecess } from './bloor-recesses.js';
+import { bloorStair } from './bloor-stairs.js';
+import { sushiBarrier } from './sushi-entry.js';
+import {inYonge,yongeBlocked} from './yonge.js';
+import { bookshop, mezcalero } from './bloor-road.js';
+import { inExtension, axisBlocked } from './axis.js';
+import { stationBarrier } from './museum.js';
 import { standCollision } from './grandstand.js';
 import { onDeck, rail } from './bridge.js';
 import { collides } from '../barriers.js';
@@ -83,6 +98,8 @@ export function streetView(x) {
 }
 
 export function playable(x, y) {
+  if (inYonge(x,y)) return !yongeBlocked(x,y);
+  if ((y>=673 || y<=-458) && inExtension(x,y)) return !axisBlocked(x,y);
   // The build retains the authored grades, fills accessible terrain between
   // paths and removes the actual wall planes. Only the generator needs the
   // former footprint tests as a fallback for streets with analytical grades.
@@ -188,6 +205,69 @@ export function playable(x, y) {
 }
 
 export function blocked(x, y, boxes, previous) {
+  const porch = westPassage(x,y) ?? corePassage(x,y) ?? parkPassage(x,y) ?? eastPassage(x,y);
+  if (porch !== null) return porch;
+  if(y>659&&y<679&&x> -195&&x< -166){
+    const z=northSideLevel(x,y);
+    if(z!==null)return z<0;
+  }
+  if(y>596&&y<668&&x> -292&&x< -88){
+    const plaza=x> -194&&x< -169?brunswickLevel(x,y)
+      :x> -92?majorLevel(x,y):x< -285?howlandLevel(x,y):null;
+    if(plaza!==null)return plaza<0;
+  }
+  if(y>618&&y<652&&x< -110&&x> -334){
+    const entry=bloorRecess(x,y);
+    if(entry!==null)return entry<0;
+  }
+  if(y>673&&y<765&&x> -297&&x<211){
+    const level=bloorStair(x,y);
+    if(level!==null)return level<0;
+  }
+  // 469 has an independent recessed stair door beside the restaurant.
+  // The street outline bridges this recess with the adjacent brick pier.
+  if(x> -128.211&&x< -127.702&&y>618.54&&y<619.83)return y<618.914;
+  // Robert Street timber deck at 425 Bloor. Keep the shop-side
+  // footway and the path between boulders clear.
+  if(x>1.38&&x<7.12&&y>580.53&&y<604.39){
+    if(x<2.69&&x>1.38&&y<584.61){
+      const k=Math.round((584.384-y)/1.211);
+      if(k>=0&&k<4&&Math.abs(y-(584.384-1.211*k))<.197)return true;
+    }
+    if(x>4.623&&y>586.31){
+      if(x<6.81&&y>601.91||x<7.1&&y<588.25)return true;
+      if(x<5.92&&y>592.08&&y<597.17)return true;
+    }
+  }
+  if (x>4.64&&x<7.28&&y>588.36&&y<599.37) {
+    if (x>5.14&&y>596.58||x<7.06&&y<591.92||
+        x>6.34&&x<6.98&&y>593.38&&y<595.21) return true;
+  }
+  if (x > -357 && x < -352 && y > 639 && y < 644) {
+    const passage = sushiBarrier(x,y);
+    if (passage !== null) return passage;
+  }
+  // Up to the closed double doors. Keep both steel rails solid
+  // and the separate east end of the downward flight accessible.
+  if(x< -264&&x> -266&&y>619.21&&y<621.49){
+    const dx=Math.abs(bookshop.origin-x-mezcalero.axis);
+    if(dx<.775){
+      if(dx>.335||y<bookshop.front-.298)return true;
+      return false;
+    }
+  }
+  // Closed shop and retaining rails. The entry from the sidewalk is at
+  // the east end beside the upward flight, then three steps lead west.
+  if (x < -266 && y>bookshop.front-.24 && y<bookshop.lip+.2) {
+    const u=bookshop.origin-x;
+    if(u>=bookshop.start && u<bookshop.end+.16) {
+      if(y<bookshop.front+.23 || u>bookshop.end-.28) return true;
+      if(u>bookshop.head-.18 && y>bookshop.lip-.29) return true;
+      if(u>bookshop.start+.13) return false;
+    }
+  }
+  const subway = stationBarrier(x, y, previous);
+  if (subway !== null) return subway;
   if (x > 690.96 && x < 710 && y > 449.95 && y < 602.39) {
     const test = standCollision(x, y, previous);
     if (test !== null) return test;

@@ -20,60 +20,23 @@ import {
 } from 'three/tsl';
 import { patina } from '../materials/surfaces.js';
 
-const scale = 40;
-const linear = Uint8Array.from({ length: 32 }, (_, i) =>
-  Math.round(255 * (i > 1 ? ((i / 31 + 0.055) / 1.055) ** 2.4 : i / 31 / 12.92)),
-);
-
+import { outlineData } from './horizon-data.js';
 export function silhouette(buffer) {
-  const a = new Int16Array(buffer);
-  if (!a.length || a.length % 10) throw Error('Invalid outline packet');
-  const count = a.length / 10;
-  const xyz = new Float32Array(count * 9),
-    colour = new Uint8Array(count * 12),
-    normals = new Int8Array(count * 12);
-  for (let i = 0; i < count; i++) {
-    const k = i * 10,
-      col = a[k + 9] & 65535;
-    const dx = a[k + 3] - a[k],
-      dy = a[k + 4] - a[k + 1],
-      dz = a[k + 5] - a[k + 2];
-    const ux = a[k + 6] - a[k],
-      uy = a[k + 7] - a[k + 1],
-      uz = a[k + 8] - a[k + 2];
-    const x = dy * uz - dz * uy,
-      y = dz * ux - dx * uz,
-      z = dx * uy - dy * ux;
-    const weight = 127 / Math.max(1, Math.sqrt(x * x + y * y + z * z));
-    for (let j = 0; j < 3; j++) {
-      const v = i * 9 + 3 * j,
-        d = k + 3 * j,
-        o = i * 12 + 4 * j;
-      xyz[v] = a[d] / scale + 600;
-      xyz[v + 1] = a[d + 1] / scale;
-      xyz[v + 2] = a[d + 2] / scale;
-      colour[o] = linear[(col >> 10) & 31];
-      colour[o + 1] = linear[(col >> 5) & 31];
-      colour[o + 2] = linear[col & 31];
-      colour[o + 3] = col & 32768 ? 255 : 0;
-      normals[o] = Math.round(x * weight);
-      normals[o + 1] = Math.round(y * weight);
-      normals[o + 2] = Math.round(z * weight);
-    }
-  }
+  const { xyz, colour, normals } = buffer.xyz ? buffer : outlineData(buffer);
   const geo = new T.BufferGeometry();
   geo.setAttribute('position', new T.BufferAttribute(xyz, 3));
   geo.setAttribute('tone', new T.BufferAttribute(colour, 4, true));
   geo.setAttribute('normal', new T.BufferAttribute(normals, 4, true));
-  geo.computeBoundingSphere();
+  if (buffer.blocks) geo.boundingSphere = new T.Sphere(new T.Vector3(), 10000);
+  else geo.computeBoundingSphere();
   return geo;
 }
 function depth(view, range) {
   const d = positionWorld.xy.sub(cameraPosition.xy).length();
   const margin = d.div(range);
-  const near = smoothstep(0.739, 0.949, margin);
+  const near = smoothstep(0.737, 0.867, margin);
   const haze = view.horizon.mul(mix(0.875, 0.315, view.night));
-  const send = near.mul(float(0.941).div(d.mul(0.00198).add(1)));
+  const send = near.mul(mix(0.941, 1, view.noon).div(d.mul(mix(0.00198, 0.00053, view.noon)).add(1)));
   return { d, margin, near, haze, send };
 }
 export function silhouetteMaterial(view, range) {

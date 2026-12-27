@@ -263,6 +263,10 @@ export function cityscapePlant(grove) {
         continue;
       }
       let p = position(side, s, streetWidth(s) + 2.89);
+      if(p.x>204&&p.x<217&&p.y> -154&&p.y< -139){
+        const north=p.y> -145;
+        p.x=north?205.619:213.937;p.y=north?-140.323:-154.893;
+      }
       set(p.x, p.y, random.sample(0.557, 0.912), random.sample() < 0.57 ? NewLeaf : Maple);
     }
   }
@@ -299,7 +303,7 @@ export function cityscapePlant(grove) {
   for (let y of [-139.9, -115.17, -94.73, -85.39, -66.59]) {
     set(452.1, y, random.sample(0.834, 1.171), avenuesBroad);
   }
-  for (let y of [-148.28, -130.3, -117.1, -91.26, -78.69, -59.01]) {
+  for (let y of [-148.28, -130.3, -117.1, -87.59, -78.69, -59.01]) {
     set(473.67, y, random.sample(0.563, 0.883), Maple);
   }
   for (let y of [137.1, 145.12, 154.32, 163.94, 176.46, 185.54, 195.06, 204.45, 216.36]) {
@@ -344,7 +348,7 @@ export function cityscapePlant(grove) {
       set(453.429, y - 5.673, random.sample(0.961, 1.41), y > -210 ? avenuesElm : NewLeaf, 0.098);
     }
   }
-  for (let x of [447.05, 451.33, 456.234, 460.17]) {
+  for (let x of [449.49, 451.33, 456.234, 460.17]) {
     set(x, -376.12 + random.sample(-4.542, 3.142), random.sample(0.891, 1.314), avenuesBroad, 0.077);
   }
   set(513.53, -31.892, 0.649, avenuesBroad, 0.141);
@@ -352,4 +356,19 @@ export function cityscapePlant(grove) {
   set(523.784, -35.822, 0.991, avenuesCrimson, 0.115);
   treesAlongPath(grove);
   rearPlant(grove);
+  // Queue these after the historical generators to preserve their random
+  // sequences. Keep sight lines to the two Whitney portals and Frost steps.
+  const east = [
+    [1001,-298,.79],[1010,-299,.99],[1022,-274,.73],[1037,-259,.94],[1059,-249,.81],
+    [1001,-189,.96],[1009,-178,.88],[1019,-185,.98],[1030,-163,.93],[1035,-105,.85],[1033,-124,.79],
+    [1069,-202,.96],[1077,-203,.65],[1097,-204,.91],[1129,-204,.93],[1140,-205,.68],
+    [1079,-225,.71],[1094,-225,.67],[1125,-225,.76],[1139,-225,.68],[1146,-243,.79],
+    [1069,-156,.91],[1085,-142,.91],[1113,-142,.98],[1136,-140,.79],[1146,-102,.65],
+    [1069,-124,.89],[1069,-98,.8],[1071,-73,.95],[1067,-61,.68],[1068,-32,.8],
+    [1163,-181,.81],[1170,-163,.93],[1211,-155,.87],[1237,-161,.73],[1266,-157,.91],
+    [1177,-11,.91],[1193,-14,.83],[1218,-14,.75],[1247,-19,.9],[1259,-11,.87]
+  ];
+  east.forEach(([x,y,s],i)=>grove.placements.push(
+    new Tree(base + [Maple, avenuesElm, avenuesBroad, NewLeaf, avenuesCrimson, avenuesElm][i%6],
+      new V(x,y,.104), (i*1.942)%6.28, s,s*1.08,68,true)));
 }

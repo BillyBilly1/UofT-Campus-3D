@@ -1,14 +1,15 @@
+import { coveredPassage } from './victoria/gate.js';
 import { V, duplicate } from '../../../engine/geometry/math.js';
 import { Plane, Crimson, Linden, Norway, Sugar, Oak, Elm } from '../landscape/tree-sites.js';
 import { Tree } from '../landscape/grove.js';
 import { prototype, chips, polar } from './botany.js';
 import { softscapeHedge } from './botany-props.js';
-import { Dice, place, emitter } from './design.js';
+import { Dice, emitter } from './design.js';
 import { objects, ObjectValue } from '../../../simulation/campus/trail-grade.js';
 import { block, group, M } from '../../../engine/geometry/context.js';
 import { B, rod, PI } from '../core/geometry.js';
-import { quarryLead, quarryBand, soft, quarryTrim, bone, quarryField, deep } from './trail-stone.js';
-import { Y, Z } from '../../../simulation/campus/coordinates.js';
+import { quarryLead, soft, quarryTrim, bone, quarryField } from './trail-stone.js';
+import { Z } from '../../../simulation/campus/coordinates.js';
 import { southParked } from './assets.js';
 
 export class Planting {
@@ -47,6 +48,9 @@ export const extendedViewsVerge = [
   new Planting(new V(661.33, -159.89, 0.095), Linden, 0.82, 0.87, 3.28),
   new Planting(new V(669.69, -156.51, 0.095), Plane, 0.71, 0.84, 1.45),
   new Planting(new V(680.18, -149.53, 0.095), Crimson, 0.91, 0.82, 2.66),
+  // Macleod Auditorium, two small trees behind the bicycle stands.
+  new Planting(new V(737.641, -167.718, 0.095), Sugar, 0.351, 0.413, 0.873),
+  new Planting(new V(740.235, -176.802, 0.095), Linden, 0.276, 0.321, 3.847),
 ];
 
 export function treesAlongWalks(g) {
@@ -75,6 +79,33 @@ export function treesAlongWalks(g) {
       ),
     );
   }
+  // Reuse the same high/low hedge assets for the west planting bed and
+  // the south court. Keep the paved walk through the bridge clear.
+  const planting = new Dice(138690);
+  for (const [x, y, n, dx, dy] of [
+    [735.42, -169.89, 8, 0.912, -0.177],
+    [735.52, -168.99, 8, 0.911, -0.195],
+    [743.31, -174.39, 8, 0.155, -0.901],
+    [742.6, -174.27, 5, 0.126, -0.929],
+    [760.017, -190.762, 16, 1.012, -0.114],
+    [760.092, -189.83, 16, 1.017, -0.13],
+    [767.293, -192.826, 9, 0.928, -0.072],
+  ]) {
+    for (let j = 0; j < n; ++j) {
+      const p = new V(x + j * dx, y + j * dy + planting.sample(-0.12, 0.12), 0.091);
+      if (p.x > 742.2 && p.x < 743.57 && p.y < -178.29) continue;
+      g.placements.push(
+        new Tree(
+          first + (planting.next() % 2),
+          p,
+          Math.atan2(dy, dx) + planting.sample(-0.29, 0.31),
+          planting.sample(1.017, 1.285),
+          planting.sample(0.755, 1.281),
+          18,
+        ),
+      );
+    }
+  }
 }
 
 export function extendedViewsLantern(x, y, z) {
@@ -98,7 +129,7 @@ export function frontCampus() {
     }
   }
   extendedViewsLantern(577.01, -145.03, 0.095);
-  extendedViewsLantern(601.22, -165.72, 0.166);
+  extendedViewsLantern(600.61, -162.91, 0.166);
   extendedViewsLantern(648.01, -182.04, 0.095);
   extendedViewsLantern(668.41, -171.19, 0.095);
   objects.push(new ObjectValue(11, 578.26, -152.16, 0.095, 2.368, 1, 1));
@@ -107,30 +138,7 @@ export function frontCampus() {
 
 export function gatePassage() {
   group('Burwash / transverse ribs, lamp chains and inner parapets');
-  for (let x of [1116.71, 1120.59, 1124.95, 1129.43, 1133.94]) {
-    let wide = x > 1121;
-    let r = wide ? 2.78 : 2.13;
-    place(new V(x, wide ? 368.26 : 368.07, 0), Y.scale(-1), () => {
-      quarryBand(0, -0.13, 3.176, r, 1.482, 0.205, 0.28, duplicate(soft), true);
-      quarryBand(0, -0.158, 3.176, r - 0.02, 1.445, 0.079, 0.32, duplicate(quarryTrim), true);
-      for (let s of [-1, 1]) {
-        B(s * r, -0.132, 0.138, s * (r + 0.33), 0.151, 3.19, duplicate(soft));
-        for (let z of [0.24, 0.503, 3.048]) {
-          B(s * (r - 0.031), -0.201, z, s * (r + 0.388), 0.21, z + 0.141, duplicate(bone));
-        }
-      }
-    });
-  }
-  for (let s of [-1, 1]) {
-    let inner = 368.071 + s * 2.341;
-    B(1116.355, inner, 0.112, 1121.428, inner + s * 1.412, 4.786, duplicate(quarryField));
-    B(1116.361, inner - s * 0.102, 0.078, 1121.442, inner + s * 0.21, 0.542, duplicate(soft));
-    B(1116.363, inner - s * 0.112, 3.127, 1121.448, inner + s * 0.22, 3.218, duplicate(quarryTrim));
-    let y = 368.27 + s * 2.973;
-    B(1121.36, y, 0.114, 1134.19, y + 0.213 * s, 0.485, duplicate(deep));
-    B(1121.36, y - 0.038 * s, 0.47, 1134.2, y + 0.229 * s, 0.589, duplicate(quarryTrim));
-    B(1121.36, y - 0.026 * s, 3.074, 1134.2, y + 0.235 * s, 3.188, duplicate(soft));
-  }
+  coveredPassage();
   for (let x of [1118.73, 1127.17, 1131.71]) {
     let c = new V(x, 368.16, 4.075);
     rod(c.add(Z.scale(0.204)), c.add(Z.scale(0.737)), 0.018, duplicate(quarryLead), 6);

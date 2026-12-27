@@ -1,3 +1,10 @@
+import { westSurveyRoof } from '../src/world/campus/buildings/quad/west/mask.js';
+import { coreSurveyRoof } from '../src/world/campus/buildings/quad/core/mask.js';
+import { footprints } from './bloor-outlines.js';
+import { bloorFront } from '../src/world/campus/buildings/bloor/sites.js';
+import { westOffset, cols, rows } from '../src/simulation/campus/grid.js';
+import { parkPlantings } from '../src/world/campus/landscape/queens/plan.js';
+import { yorkvilleLot } from '../src/world/campus/buildings/yorkville/sites.js';
 // One metre in both districts. Keep source rings in metres. Quantize only
 // at the packet boundary. The guide and terrain have independent resolutions.
 import fs from 'node:fs';
@@ -13,6 +20,38 @@ import { links } from '../src/world/campus/streets/walk-links.js';
 // Existing paving in streets/access.js. These map rings connect the
 // entrances without adding a duplicate rendered surface.
 const entries = [
+  { points: [[219.63,-99.496],[219.63,-91.591]], width: 1.591 },
+  { points: [[204.918,-99.548],[201.111,-98.429],[192.41,-98.429]], width: 2.516 },
+  { points: [[289.58,-99.073],[287.384,-88.368],[282.943,-88.368]], width: 1.51 },
+  { points: [[235.38,-99.624],[235.38,-89.915]], width: 4.39 },
+  { points: [[270.975,-99.211],[270.975,-89.825]], width: 1.97 },
+  { points: [[254.43,-99.236],[254.43,-106.994]], width: 3.35 },
+  { points: [[267.661,-99.662],[267.661,-104.524],[258.676,-104.524],[258.676,-106.195],[254.43,-106.195]], width: 1.12 },
+  { points: [[438.623,-117.5],[438.623,-107.53],[434.79,-107.48]], width: 4.18 },
+  { points: [[453.976,-46.88],[437.242,-47.16],[430.792,-46.947],[425.61,-46.483],[407.482,-46.482]], width: 1.83 },
+  { points: [[416.29,-184.14],[416.29,-176.54]], width: 2.72 },
+  { points: [[454.69,-163.251],[448.36,-163.251]], width: 2.24 },
+  { points: [[360.95,-184.35],[360.95,-157.07]], width: 5.968 },
+  { points: [[325.51,-130.47],[364.98,-130.47]], width: 5.95 },
+  { points: [[330.92,-126.87],[330.92,-172.84],[361.44,-172.84]], width: 1.69 },
+  { points: [[390.02,-184.64],[390.02,-138.933],[394.11,-133.62]], width: 1.88 },
+  { points: [[394.05,-183.27],[394.05,-143.18]], width: 4.77 },
+  { points: [[311.1,-240.19],[354.67,-240.19],[369.63,-240.19]], width: 4.483 },
+  { points: [[346.69,-241.07],[346.69,-197.66]], width: 3.247 },
+  { points: [[442.06,-217.299],[454.23,-217.299]], width: 1.66 },
+  { points: [[320.91,-196.43],[320.91,-201.9]], width: 3.83 },
+  { points: [[335.22,-196.43],[335.22,-201.9]], width: 3.83 },
+  { points: [[335.28,-201.26],[345.06,-201.26]], width: 1.42 },
+  { points: [[442.29,-383.4],[442.29,-369.13]], width: 6.27 },
+  { points: [[399.15,-383.41],[399.15,-368.68]], width: 3.22 },
+  { points: [[449.68,-307.21],[457.02,-307.21]], width: 4.62 },
+  { points: [[390.12,-382.93],[390.12,-321.02]], width: 2.41 },
+  { points: [[253.73,-210.11],[253.73,-198.76]], width: 4.81 },
+  { points: [[284.23,-246.5],[298.93,-246.5]], width: 4.62 },
+  { points: [[208.48,-375.43],[208.48,-381.68]], width: 2.99 },
+  { points: [[248.37,-277.56],[248.12,-284.55],[257.5,-292.82],[257.36,-300.44]], width: 2.13 },
+  { points: [[390, 448.2], [445, 448.2]], width: 2.1 }, // Innis north walk
+  { points: [[396.03, 191.39], [405.46, 191.39]], width: 3.01 }, // Ramsay Wright
   {
     points: [
       [5.3, 198.93],
@@ -92,8 +131,6 @@ const entries = [
   },
 ];
 const read = (key) => JSON.parse(fs.readFileSync('assets/Campus/survey/' + key + '.json'));
-const cols = 2880,
-  rows = 2340;
 const out = '.cache/survey/';
 function triangulate(polygon) {
   const rings = polygon.map((ring) => ring.map(([x, y]) => new Vector2(x, y)));
@@ -148,7 +185,18 @@ export function campus() {
   // The survey roof has no ID. Match its boundary to the same civic walls
   // as the new building, leaving the original survey and map rings intact.
   const walls = read('facades');
-  const replacedRoof = bloorRoofs();
+  // Keep the civic outlines, while omitting only the former flat caps
+  // where a measured replacement roof has been assembled.
+  const parkWestRoof = id =>
+    (id >= 138533 && id <= 138539) || // St Hilda’s
+    (id >= 138544 && id <= 138546) || // Devonshire House
+    (id >= 138554 && id <= 138555) || // Varsity Pavilion
+    (id >= 138563 && id <= 138570) || // Edward Johnson
+    (id >= 359582 && id <= 359584) || // Station canopy and York Club
+    [138541, 138572, 137748, 139291, 137699, 138593, 137741, 360520, 360521, 356905].includes(id);
+  const replacedRoof = bloorRoofs(id =>
+    westSurveyRoof(id) || coreSurveyRoof(id) || bloorFront(id) || bloorLot(id) || [137725,137728,137738].includes(id) || id === 138673 || id === 138671 || yorkvilleLot(id) || parkWestRoof(id),
+  );
   const keyXY = (x, y) => x.toFixed(2) + ',' + y.toFixed(2);
   const parliament = new Set(walls.filter(r => r[8] === 137696).map(r => keyXY(r[0],r[1])));
   for (const key of layers) {
@@ -177,7 +225,8 @@ export function campus() {
       for (const i of indices) w.int(i);
     } else {
       const kind = kinds.indexOf(key),
-        features = key === 'facades' ? walls.filter(r => r[8] !== 137696 && !bloorLot(r[8])) : read(key);
+        features = key === 'planting' ? parkPlantings(read(key)) : key === 'steps' ? read(key).filter(([x,y]) => Math.hypot(x-293.2,y+176.33)>.05 && Math.hypot(x-441.2,y+112.61)>.05 && Math.hypot(x-360.91,y+182.78)>.05 && Math.hypot(x-450.51,y+274.2)>.05 && Math.hypot(x-928.07,y+373.84)>.05 && Math.hypot(x-951.3,y-441)>.05) :
+        key === 'facades' ? walls.filter(r => r[8] !== 137696 && !bloorLot(r[8]) && !bloorFront(r[8])) : read(key);
       if (kind < 2) throw Error('Unknown layer ' + key);
       w.u8(kind);
       w.int(features.length);
@@ -187,6 +236,95 @@ export function campus() {
         // are shifted onto the nearest verge, retaining the same specimen.
         if (key === 'planting' && row[0] < 17) {
           const [tag, x, y] = row;
+          if(tag===10&&Math.hypot(x-196.603,y+100.84)<0.026)row.splice(1,2,198.719,-102.638);
+          if(tag===4&&Math.hypot(x-192.92,y+97.21)<0.04)row.splice(1,2,193.599,-94.024);
+          // Trees in the Koffler service lane stay together on the west
+          // island, leaving room for the loading apron and its approach.
+          if(tag===1&&Math.hypot(x-201.09,y+74.08)<0.05)row.splice(1,2,198.598,-73.476);
+          if(tag===1&&Math.hypot(x-202.09,y+82.73)<0.05)row.splice(1,2,199.612,-78.862);
+          if(tag===1&&Math.hypot(x-204.63,y+60.33)<0.05)row.splice(1,2,196.762,-65.446);
+          if(tag===1&&Math.hypot(x-194.39,y+59.58)<0.05)row.splice(1,2,194.064,-64.475);
+          if(x>329&&x<365.56&&y> -177.5&&y< -68.16){
+            // Clear the two flights and the slatted passage under Burton Tower.
+            if(tag===1&&y> -139&&y< -124){
+              const side=x<338? -87.56:x<346? -104.9:x<353? -119.3: -158.67;
+              row.splice(1,3,328.051,side,0.095);
+            }else if(tag===1&&Math.hypot(x-356.93,y+170.07)<0.04)row.splice(1,3,350.29,-181.47,0.095);
+            else row[3]=1.635;
+          }
+          if(tag===2&&Math.hypot(x-327.35,y+124.8)<0.05)row[2]=-121.523;
+          if(tag===7&&Math.hypot(x-363.316,y+181.52)<0.05)row[1]=364.91;
+          if(tag===1&&Math.hypot(x-348.76,y+241.2)<0.047) row.splice(1,3,309.769,-234.942,0.136);
+          // Film 171 at 04:39 shows a low tree behind the hedge beside
+          // Flavelle's service stair, beneath the eaves.
+          if(tag===1&&Math.hypot(x-871.37,y-370.97)<.035){
+            row.splice(1,2,869.582,370.733);
+            row[6]=6.767;
+          }
+          // Retain the two mature Devonshire specimens on the verge.
+          // The Larkin and Ignatieff approaches separate them in the photos.
+          if(tag===1&&Math.hypot(x-596.56,y-358.5)<.04)row.splice(1,2,598.227,364.991);
+          if(tag===1&&Math.hypot(x-596.41,y-384.45)<.04)row.splice(1,2,598.24,380.031);
+          if(tag===1&&Math.hypot(x-598.81,y-399.26)<.04)row.splice(1,2,598.612,394.715);
+          if(tag===1&&Math.hypot(x-597.05,y-419.06)<.04)row.splice(1,2,597.152,422.54);
+          // Trinity's new east garden, photographed at completion. The
+          // compact nursery stock is substantially lower than in the old
+          // planting layer. Preserve counts and species, opening the paths.
+          if(tag===1&&x>675&&x<754&&y>364&&y<396){
+            row[6]=Math.min(row[6]*.454,5.127);
+            if(Math.hypot(x-698.33,y-371.80)<.04)row.splice(1,2,695.46,376.448);
+            if(Math.hypot(x-684.17,y-380.16)<.04)row.splice(1,2,685.64,384.749);
+            if(Math.hypot(x-678.51,y-377.21)<.04)row.splice(1,2,680.171,381.833);
+            if(Math.hypot(x-713.11,y-380.80)<.04)row.splice(1,2,708.743,378.726);
+            if(Math.hypot(x-718.88,y-392.44)<.04)row.splice(1,2,722.167,393.178);
+            if(Math.hypot(x-703.00,y-380.72)<.04)row.splice(1,2,701.71,381.851);
+          }
+          // The four lawns at Hart House have open sightlines through
+          // the quadrangle, matching the university photo and the 2024
+          // orthophoto. Keep those trees on the adjacent Wycliffe lawns.
+          if(tag===1&&x>735&&x<766&&y>116&&y<133) {
+            if(Math.hypot(x-758.44,y-127.47)<.04)row.splice(1,2,796.92,211.04);
+            if(Math.hypot(x-741.15,y-128.31)<.04)row.splice(1,2,702.84,216.47);
+            if(Math.hypot(x-760.65,y-121.72)<.04)row.splice(1,2,799.64,169.07);
+            if(Math.hypot(x-743.34,y-120.8)<.04)row.splice(1,2,761.45,167.84);
+            if(Math.hypot(x-754.89,y-117.91)<.04)row.splice(1,2,780.14,217.033);
+          }
+          if(tag===5&&Math.hypot(x-724.95,y-213.08)<.04)row.splice(1,2,721.91,215.576);
+          if(tag===1&&Math.hypot(x-776.58,y-88.28)<.04)row.splice(1,2,780.643,86.643);
+          if(tag===1&&Math.hypot(x-792.54,y-83.55)<.04)row.splice(1,2,785.364,82.54);
+          // The restored Koffler doors are in the two end pavilions.
+          // Keep the mature trees along the edges of the stair courts.
+          if (tag <= 2 && y < -368 && y > -384 && x > 390 && x < 450) {
+            if (Math.hypot(x-441.895, y+382.86)<0.04) row.splice(1,3,449.96,-382.59,0.152);
+            if (Math.hypot(x-397.504, y+373.13)<0.04) row.splice(1,3,392.35,-373.44,0.149);
+            if (Math.hypot(x-398.717, y+382.61)<0.04) row.splice(1,3,393.41,-381.62,0.162);
+            if (Math.hypot(x-436.38, y+373.76)<0.04) row.splice(1,3,434.44,-372.85,0.236);
+          }
+          // Retain every tree, but respect the raised music ramp and the
+          // open, planted roof in #171, 04:50–05:40. One tree occupied
+          // the library skylight, the others were along the old paved axis.
+          if (tag === 1 && x > 817 && x < 852 && y > 341 && y < 371.05) {
+            const west = x < 836;
+            row[1] = west ? 797.61 + (x - 818) * .646 : 800.11 + (x - 836) * .768;
+            row[2] = west ? 355.31 + (y - 342) * .88 : 365.1 + (y - 342) * .78;
+          }
+          if (tag === 1 && Math.hypot(x - 863.322, y - 399.607) < .03) row.splice(1, 2, 873.21, 412.89);
+          // Preserve the stock on the verge beside the station railings.
+          if (x>924 && x<930 && y>429 && y<467) row[1]=tag===10?930.46:922.08;
+          if (x>948 && x<954 && y>422 && y<450) row[1]=tag===10?949.29:955.02;
+          if (x>925 && x<931 && y>-384 && y<-365) row[1]=924.15;
+          if (x>936 && x<944 && y>291 && y<306) row[1]=931.9;
+          if (x>925 && x<932 && y>358 && y<421 && tag===1) row[1]=922.39;
+          if (x>946 && x<950 && y>460 && y<613 && tag<=2) row[1]=950.54;
+          if (x>946 && x<951 && y>365 && y<413 && tag<=2) row[1]=954.84;
+          // #171, 01:08–01:30. The uninterrupted Ionic stair runs
+          // through two of the old evenly spaced boulevard tree pits.
+          if (tag===1 && Math.hypot(x-948.19,y-576.13)<.04) row.splice(1,2,956.42,562.28);
+          if (tag===1 && Math.hypot(x-947.12,y-584.79)<.04) row.splice(1,2,954.266,590.063);
+          // Keep the gate and the open centre of Falconer's lawn clear.
+          if (tag===1 && Math.hypot(x-912.325,y-413.155)<.04) row.splice(1,2,912.319,397.63);
+          if (tag===1 && Math.hypot(x-916.191,y-404.855)<.04) row.splice(1,2,915.358,400.218);
+          if (tag===1 && Math.hypot(x-920.976,y-413.226)<.04) row.splice(1,2,920.29,417.72);
           if (tag === 1 && y > 612 && y < 620 && x > 734 && x < 759) {
             const target = bloorTrees.get(Math.round(x));
             if (target) [row[1], row[2]] = target;
@@ -233,6 +371,23 @@ export function campus() {
           // doorway axis. Keep it in the retained bed east of the paving.
           if (tag === 1 && Math.abs(x - 539.586426) < 0.016 && Math.abs(y + 134.657089) < 0.016)
             row.splice(1, 3, 543.182, -133.738, 0.095);
+          // Preserve the Gerstein lamp and hedge outside the new stairs.
+          // The former random scatter overlapped the risers and door axis.
+          // Keep the tower threshold, the basement sash and the grass
+          // slope at Senate House clear. Retain every crown on its verge.
+          if (tag === 1 && Math.hypot(x - 734.51, y + 105.74) < .06) row[2] = -112.31;
+          if (tag === 1 && Math.hypot(x - 726.54, y + 108.26) < .06) row[2] = -113.76;
+          if (tag === 1 && Math.hypot(x - 755.74, y + 21.8) < .06) row[1] = 745.28;
+          if (tag === 1 && Math.hypot(x - 765.46, y + 20.47) < .06) row[1] = 774.62;
+          if (tag === 1 && x > 691.8 && x < 693.4 && y > 34 && y < 64) {
+            row[1] = y < 45 || y > 60 ? 702.79 : 703.38;
+            row[2] += y < 50 ? -3.3 : 2.16;
+          }
+          if (tag === 10 && Math.hypot(x - 728.02, y + 70.81) < 0.06) row[2] = -77.52;
+          if (tag === 4 && Math.hypot(x - 735.07, y + 73.5) < 0.06) row[2] = -79.54;
+          if (tag === 5 && Math.hypot(x - 729.61, y + 67.72) < 0.06) row[2] = -65.1;
+          if (tag === 10 && Math.hypot(x-551.34375, y+21.43236) < .035) row.splice(1, 2, 549.34, -26.42);
+          if (tag === 4 && Math.hypot(x-479.4, y+92.26) < .03) row[2] = -94.75;
           // Keep the Odette entrance lintel clear of the crown at eye level.
           if (tag === 1 && Math.abs(x - 1276.99988) < 0.016 && Math.abs(y - 244.459412) < 0.016) row[1] += 0.55;
           if (tag === 4 && Math.abs(x - 818.869) < 0.03 && Math.abs(y - 15.87) < 0.03)
@@ -276,7 +431,7 @@ function stroke(grid, resolution, { points, width }, tag) {
   for (let j = 1; j < points.length; j++) {
     const [[x, y], [u, v]] = points
       .slice(j - 1, j + 1)
-      .map(([x, y]) => [(x + 40) * resolution, (y + 460) * resolution]);
+      .map(([x, y]) => [(x + westOffset) * resolution, (y + 460) * resolution]);
     const dx = u - x,
       dy = v - y,
       l = dx * dx + dy * dy;
@@ -291,10 +446,11 @@ function stroke(grid, resolution, { points, width }, tag) {
 }
 function expand(key, stride) {
   const bands = read(key),
-    grid = new Uint8Array(bands.length * stride);
+    grid = new Uint8Array(rows * stride / cols * stride);
+  const shift = (westOffset - 40) * 2 * stride / cols;
   for (let y = 0; y < bands.length; y++) {
     const row = bands[y];
-    for (let i = 0; i < row.length; i += 3) grid.fill(row[i + 2], y * stride + row[i], y * stride + row[i + 1] + 1);
+    for (let i = 0; i < row.length; i += 3) grid.fill(row[i + 2], y * stride + shift + row[i], y * stride + shift + row[i + 1] + 1);
   }
   return grid;
 }
@@ -334,8 +490,8 @@ function freeEdges(data, free, edges, delta) {
       if (!code || i < 1 || j < 1 || i >= cols - 1 || j >= rows - 1) free[p] = 0;
       else {
         if (!free[p]) free[p] = 4;
-        if (j >= 2150 && j <= 2206 && i >= 1036 && i <= 2038) {
-          const x = i * 0.5 - 40,
+        if (j >= 2150 && j <= 2206 && i > 0) {
+          const x = i * 0.5 - westOffset,
             y = j * 0.5 - 460;
           if (north(x, y) && Math.abs(y - siteAxis(x)) < 7.13) free[p] |= 64;
         }
@@ -381,7 +537,7 @@ function reachable(free, edges, delta, stops) {
     free[i] |= 128;
     queue[n++] = i;
   }
-  for (const { pose: p } of stops) visit(Math.round((p.y + 460) * 2) * cols + Math.round((p.x + 40) * 2));
+  for (const { pose: p } of stops) visit(Math.round((p.y + 460) * 2) * cols + Math.round((p.x + westOffset) * 2));
   while (read < n) {
     const k = queue[read++],
       mask = edges[k];
@@ -407,11 +563,12 @@ export function guide(data, filename = 'guide', stops = []) {
       edges[i] = bits;
     }
   // Junction survey holds exceptions for steep ledges and narrow corners.
-  for (const [x, y, mask] of read('junctions')) edges[y * cols + x] &= mask;
+  for (const [x, y, mask] of read('junctions')) edges[y * cols + x + (westOffset - 40) * 2] &= mask;
   if (data && stops.length) reachable(free, edges, delta, stops);
   w.append(free);
   w.append(edges);
   const outlines = read('outlines');
+  outlines[1].push(...footprints);
   for (const link of [...links, ...entries, ...approaches])
     for (let i = 1; i < link.points.length; i++) {
       const [x, y] = link.points[i - 1],
@@ -431,7 +588,7 @@ export function guide(data, filename = 'guide', stops = []) {
     for (const loop of layer) {
       w.int(loop.length);
       for (const [x, y] of loop) {
-        w.u16(Math.round((x + 40) * 2));
+        w.u16(Math.round((x + westOffset) * 2));
         w.u16(Math.round((y + 460) * 2));
       }
     }

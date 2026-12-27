@@ -1,0 +1,406 @@
+x,y,osm,address,name,level,floors,material,type,status
+-581.89,660.58,node/387456577,635 Markham Street,Canadian Centre For Language And Cultural Studies,1,,,tutoring,待核实可见性、日期及楼层
+-581.61,641.32,node/387456107,580 Bloor St W,Village Market,,,,supermarket,待核实可见性、日期及楼层
+-578.61,614.46,node/12044125439,,BMO,,,,bank,待核实可见性、日期及楼层
+-567.85,642.93,node/62574888,574 Bloor St W,TD,,,,bank,待核实可见性、日期及楼层
+-563.93,640.34,node/8880300685,,TD Canada Trust,,,,atm,待核实可见性、日期及楼层
+-559.85,642.74,node/6352795879,,Annex Naturopathic Clinic,1,,,doctors,待核实可见性、日期及楼层
+-556.11,643.16,node/12716264492,,Antisocial Pinball,,,,,待核实可见性、日期及楼层
+-555.06,641.37,node/6352795880,,Qi Natural,,,,health_food,待核实可见性、日期及楼层
+-528.58,642.61,node/388328438,564 Bloor St W,Price War,,,,variety_store,待核实可见性、日期及楼层
+-522.18,643.84,node/388328439,562 Bloor St W,Pizzeria Forno,,,,fast_food,待核实可见性、日期及楼层
+-518.32,643.56,node/4466316496,560 Bloor St W,Secrets From Your Sister,,,,clothes,待核实可见性、日期及楼层
+-514.84,681.58,node/409184326,800 Bathurst Street,Bathurst Medical Dental Centre,,,,clinic,待核实可见性、日期及楼层
+-514.14,663.49,node/5155596525,794 Bathurst Street,CODA,,,,bar,待核实可见性、日期及楼层
+-511.64,677.66,node/13915520587,800 Bathurst Street,Bathurst Bloor Clinic Walk-In & Family Practice,,,,doctors,待核实可见性、日期及楼层
+-510.16,593.24,node/11034687298,,LCBO,,,,alcohol,待核实可见性、日期及楼层
+-509.87,643.94,node/62574874,558 Bloor St W,Pizza Pizza,,,,fast_food,待核实可见性、日期及楼层
+-509.52,674.77,node/409184324,,I.D.A.,,,,pharmacy,待核实可见性、日期及楼层
+-507.62,659.15,node/409183194,792 Bathurst Street,Jjin Toast,,,,cafe,待核实可见性、日期及楼层
+-483.84,592.09,node/6551628748,,The Barber Shop,,,,hairdresser,待核实可见性、日期及楼层
+-483.8,597.87,node/6551628747,793 Bathurst Street,Aki Donburi,,,,restaurant,待核实可见性、日期及楼层
+-483.68,603.11,node/2796374569,,George's Deli & B.B.Q.,,,,fast_food,待核实可见性、日期及楼层
+-483.11,583.19,node/6551628746,,Panago,,,,fast_food,待核实可见性、日期及楼层
+-480.97,644.1,node/62574880,532 Bloor St W,CIBC,,,,bank,待核实可见性、日期及楼层
+-480.79,616.48,node/575254650,565 Bloor St W,Fresh Burger,,,,fast_food,待核实可见性、日期及楼层
+-480.35,677.86,node/338515204,807 Bathurst Street,Vive Fitness,,,,,待核实可见性、日期及楼层
+-474.36,616.23,node/11034675422,,Vape World,,,,e-cigarette,待核实可见性、日期及楼层
+-471.25,615.61,node/13290063160,565 Bloor St W,LaView Photography & Flower,,,,photo_booth,待核实可见性、日期及楼层
+-470.05,643.94,node/6336529569,526 Bloor St W,Tim Hortons,,,,cafe,待核实可见性、日期及楼层
+-465.9,614.78,node/575254646,563 Bloor St W,Insomnia,,,,restaurant,待核实可见性、日期及楼层
+-465.14,643.8,node/6336529570,524 Bloor St W,The Fry,,,,restaurant,待核实可见性、日期及楼层
+-460.12,643.8,node/6336529571,522 Bloor St W,The Jerk King,0,,,fast_food,待核实可见性、日期及楼层
+-455.28,643.81,node/6336529572,520 Bloor St W,Tonkatsu,,,,restaurant,待核实可见性、日期及楼层
+-452.65,612.77,node/13115501696,559 Bloor St W,Drop the Ink,1,,,tattoo,待核实可见性、日期及楼层
+-451.13,616.02,node/303252636,559 Bloor St W,Big Way Hot Pot,,,,restaurant,待核实可见性、日期及楼层
+-443.03,644.11,node/336141537,512 Bloor St W,Dollarama,,,,variety_store,待核实可见性、日期及楼层
+-436.39,614.43,node/2321073227,555 Bloor St W,Midoco Art & Office Supplies,0,,,stationery,待核实可见性、日期及楼层
+-435.91,612.53,node/12817266840,555 Bloor St W,FORTE Massage Therapy,1,,,massage,待核实可见性、日期及楼层
+-425.16,645.26,node/6354886586,506 Bloor St W,Hot Docs Ted Rogers Cinema,,,,cinema,待核实可见性、日期及楼层
+-420.95,616.05,node/575254652,551 Bloor St W,Shelby's,,,,fast_food,待核实可见性、日期及楼层
+-415.42,615.68,node/575254662,549 Bloor St W,Kibo Sushi,,,,restaurant,待核实可见性、日期及楼层
+-413.37,642.49,node/6336529573,500 Bloor St W,A&W,,,,fast_food,待核实可见性、日期及楼层
+-408.14,616.11,node/303251580,547 Bloor St W,Paupers Pub,,,,pub,待核实可见性、日期及楼层
+-405.19,643.01,node/313440504,500 Bloor St W,Value Buds,,,,cannabis,待核实可见性、日期及楼层
+-397.43,649.55,node/11916555741,,Albany Ave / Bloor St W,,,,bicycle_rental,待核实可见性、日期及楼层
+-379.92,642.71,node/303251890,494 Bloor St W,Nadege,,,,bakery,待核实可见性、日期及楼层
+-375.71,614.37,node/339423484,,Altima Dental,1,,,dentist,待核实可见性、日期及楼层
+-370.26,614.88,node/339423490,535 Bloor St W,Mr. Mart,,,,convenience,待核实可见性、日期及楼层
+-369.68,642.64,node/4697780116,490 Bloor St W,Top Gun Burger,,,,restaurant,待核实可见性、日期及楼层
+-364.84,643.13,node/6336090362,488 Bloor St W,Waxbar Fuzz,,,,beauty,待核实可见性、日期及楼层
+-364.36,615.03,node/339423902,533 Bloor St W,Barber Shisha,,,,hairdresser,待核实可见性、日期及楼层
+-359.65,643.32,node/4697780117,486 Bloor St W,Tenon Vegan Sushi,,,,restaurant,待核实可见性、日期及楼层
+-354.52,643.19,node/4697780118,482 Bloor St W,Japan Sushi,,,,restaurant,待核实可见性、日期及楼层
+-353.83,619.51,node/13115501698,529 Bloor St W,Zabardast Biryanis,,,,fast_food,待核实可见性、日期及楼层
+-352.62,619.77,node/6359437464,,Bombay Roti,,,,fast_food,待核实可见性、日期及楼层
+-352.39,609.79,node/575254670,,Lee's Palace,,,,music_venue,待核实可见性、日期及楼层
+-349.06,642.83,node/4697780119,480 Bloor St W,Repair and Run,,,,bicycle,待核实可见性、日期及楼层
+-345.73,614.87,node/6359437466,527 Bloor St W,Ghost Bureau,2,,,,待核实可见性、日期及楼层
+-344.63,643.21,node/4697780120,476 Bloor St W,Inti Crafts,,,,,待核实可见性、日期及楼层
+-342.84,617.67,node/4697780129,527 Bloor St W,Penguin Pickup,,,,vacant,待核实可见性、日期及楼层
+-342.75,614.92,node/6359437465,527 Bloor St W,Dance Annex,1,,,,待核实可见性、日期及楼层
+-339.88,643.02,node/4697780121,474 Bloor St W,Alternative Arts,,,,interior_decoration,待核实可见性、日期及楼层
+-335.06,643.91,node/4697780122,468 Bloor St W,XBow Barbers Lounge,,,,hairdresser,待核实可见性、日期及楼层
+-329.61,615.81,node/575248146,525 Bloor St W,Sushi on Bloor,,,,restaurant,待核实可见性、日期及楼层
+-329.53,642.82,node/5335713621,464 Bloor St W,Bloor Dental,,,,dentist,待核实可见性、日期及楼层
+-325.87,616.35,node/575248145,523 Bloor St W,easy financials,,,,bank,待核实可见性、日期及楼层
+-319.71,613.8,node/12817266842,521 Bloor St W,Toronto Beauty Room,1,,,beauty,待核实可见性、日期及楼层
+-319.54,617.05,node/575248144,521 Bloor St W,Gully,,,,restaurant,待核实可见性、日期及楼层
+-318.48,643.01,node/1290812906,456 Bloor St W,Sushi Coulture,,,,fast_food,待核实可见性、日期及楼层
+-315.91,613.68,node/6359437463,519 Bloor St W,Academy of Music,1,,,music_school,待核实可见性、日期及楼层
+-314.59,648.37,node/6354886587,454 Bloor St W,Glo On Annex,1,,,beauty,待核实可见性、日期及楼层
+-314.51,616.5,node/575248143,519 Bloor St W,Glass Monocle,,,,optician,待核实可见性、日期及楼层
+-313.37,643.24,node/4919963798,454 Bloor St W,Eva's Original Chimneys,,,,ice_cream,待核实可见性、日期及楼层
+-309.36,616.82,node/575248142,517 Bloor St W,Knifewear,,,,knives,待核实可见性、日期及楼层
+-307.83,643.49,node/6354886588,450 Bloor St W,Nang Saigon,,,,restaurant,待核实可见性、日期及楼层
+-305.01,616.06,node/575248141,515 Bloor St W,Red Lantern,,,,restaurant,待核实可见性、日期及楼层
+-303.09,614.03,node/339423478,,Presse Internationale,1,,,newsagent,待核实可见性、日期及楼层
+-299.45,616.53,node/575248140,,EAT BKK,,,,restaurant,待核实可见性、日期及楼层
+-293.3,642.89,node/4697780123,442 Bloor St W,Slanted Door,,,,cafe,待核实可见性、日期及楼层
+-293.1,616.92,node/575248139,511 Bloor St W,Crafty Coyote,,,,restaurant,待核实可见性、日期及楼层
+-270.2,595.31,node/10157484961,509 Bloor St W,Wildhearts Cafe,,,,cafe,待核实可见性、日期及楼层
+-269.27,614.13,node/575245033,509 Bloor St W,Mezcalero,0.5,,,restaurant,待核实可见性、日期及楼层
+-268.98,642.91,node/4697780124,440 Bloor St W,Victory Cafe,,,,restaurant,待核实可见性、日期及楼层
+-267.0,624.38,node/7575846302,,Canada Post,,,,post_box,待核实可见性、日期及楼层
+-266.92,610.77,node/7575846299,509 Bloor St W,Seekers Books,-1,,,books,待核实可见性、日期及楼层
+-266.56,652.37,node/6354886589,440 Bloor St W,mosaic,1,,,,待核实可见性、日期及楼层
+-262.47,576.1,node/7804018886,,Murale,,,,,待核实可见性、日期及楼层
+-258.91,642.64,node/4697780125,432 Bloor St W,Wiener's Home Hardware,,,,hardware,待核实可见性、日期及楼层
+-255.15,618.81,node/310146977,503 Bloor St W,Bulk Barn,,,,supermarket,待核实可见性、日期及楼层
+-255.05,604.82,node/575245031,507 Bloor St W,Annex Billiard Club,2,,,pub,待核实可见性、日期及楼层
+-251.03,642.73,node/4697780126,430 Bloor St W,Juxtapose Cards & Gifts,,,,gift,待核实可见性、日期及楼层
+-245.98,642.2,node/2812081959,424 Bloor St W,Cong Caphe,,,,cafe,待核实可见性、日期及楼层
+-243.77,618.63,node/575245026,,Ahmetzade,,,,cafe,待核实可见性、日期及楼层
+-240.67,643.28,node/6337090042,418 Bloor St W,Piya's Boutique,,,,gift,待核实可见性、日期及楼层
+-238.32,619.04,node/8319644285,499 Bloor St W,Relocation,,,,clothes,待核实可见性、日期及楼层
+-235.37,618.88,node/5424748621,499 Bloor St W,420 Zone,,,,cannabis,待核实可见性、日期及楼层
+-235.04,643.04,node/6337090043,416 Bloor St W,Pizzaiolo,,,,fast_food,待核实可见性、日期及楼层
+-232.27,618.83,node/7575846294,,FunGuyz,,,,smartshop,待核实可见性、日期及楼层
+-232.21,588.63,node/14077049219,296 Brunswick Avenue,The Annex Hotel,,,,,待核实可见性、日期及楼层
+-230.16,648.86,node/8880300684,,sphinx,,,,,待核实可见性、日期及楼层
+-230.14,618.77,node/14287934466,,Blaze District,,,,cannabis,待核实可见性、日期及楼层
+-228.64,642.19,node/252334755,412 Bloor St W,Curbside Cycle,,,,bicycle,待核实可见性、日期及楼层
+-225.41,618.32,node/575245019,495 Bloor St W,Souvlaki Place,,,,restaurant,待核实可见性、日期及楼层
+-221.1,642.92,node/4697780127,410 Bloor St W,El Furniture Warehouse,,,,restaurant,待核实可见性、日期及楼层
+-220.08,617.84,node/575245017,,Monkey Sushi,,,,restaurant,待核实可见性、日期及楼层
+-215.57,644.55,node/6354886590,408 Bloor St W,New Leaf Spa,1,,,spa,待核实可见性、日期及楼层
+-214.62,641.84,node/5268236421,408 Bloor St W,Fuwa Fuwa Japanese Pancakes,,,,restaurant,待核实可见性、日期及楼层
+-214.26,617.46,node/575245041,491 Bloor St W,M Chá Bar,,,,cafe,待核实可见性、日期及楼层
+-209.22,641.96,node/6336090364,406 Bloor St W,Burger's Priest,,,,fast_food,待核实可见性、日期及楼层
+-207.11,617.15,node/575245039,487 Bloor St W,Brown Donkatsu,,,,restaurant,待核实可见性、日期及楼层
+-206.41,641.81,node/5424662423,404 Bloor St W,Ollie Quinn,,,,optician,待核实可见性、日期及楼层
+-201.41,643.06,node/5126398700,402 Bloor St W,Scotty Bons,,,,restaurant,待核实可见性、日期及楼层
+-198.98,615.68,node/575245038,483 Bloor St W,Future Bistro,,,,restaurant,待核实可见性、日期及楼层
+-198.1,599.09,node/7575846291,,The lab,,,,restaurant,待核实可见性、日期及楼层
+-196.32,586.55,node/7575846310,296 Brunswick Avenue,Raffaella,,,,restaurant,待核实可见性、日期及楼层
+-156.62,644.89,node/6336090365,394 Bloor St W,The Chulo,,,,restaurant,待核实可见性、日期及楼层
+-154.48,618.15,node/261714581,481 Bloor St W,Value Village Boutique,,,,second_hand,待核实可见性、日期及楼层
+-150.55,643.52,node/5126398629,,Casa Lugo,,,,vacant,待核实可见性、日期及楼层
+-150.44,647.36,node/6354886592,,Sunshine Health & Spa,-1,,,spa,待核实可见性、日期及楼层
+-142.98,642.62,node/6354886593,390 Bloor St W,Triton,,,,beauty,待核实可见性、日期及楼层
+-140.46,644.87,node/6354886594,390 Bloor St W,Esu Massage Therapy,1,,,massage,待核实可见性、日期及楼层
+-135.49,618.14,node/336141536,471 Bloor St W,BMV Books,,,,books,待核实可见性、日期及楼层
+-128.7,646.79,node/6354886595,,Thunderstruck Books,,,,books,待核实可见性、日期及楼层
+-126.58,646.73,node/5126396386,386 Bloor St W,Alex Cuts,1,,,hairdresser,待核实可见性、日期及楼层
+-124.76,618.34,node/575245048,469 Bloor St W,Indian Desire,,,,restaurant,待核实可见性、日期及楼层
+-124.71,644.77,node/2320967676,386 Bloor St W,Fresh Kitchen + Juice Bar,,,,restaurant,待核实可见性、日期及楼层
+-120.11,618.32,node/575245047,467 Bloor St W,Myeongdong Gyoza Kalguksu,,,,restaurant,待核实可见性、日期及楼层
+-113.74,618.37,node/575245045,463 Bloor St W,Knob Hill Cleaners,,,,dry_cleaning,待核实可见性、日期及楼层
+-110.79,650.1,node/7575289074,,Dalton Rd / Bloor St W,,,,bicycle_rental,待核实可见性、日期及楼层
+-106.95,618.65,node/575245044,461 Bloor St W,Chronic Collective Cannabis,,,,cannabis,待核实可见性、日期及楼层
+-101.46,618.7,node/12559166955,459 Bloor St W,Spirit of Math,,,,prep_school,待核实可见性、日期及楼层
+-98.82,643.45,node/803149998,384 Bloor St W,Blanco Cantina,,,,restaurant,待核实可见性、日期及楼层
+-93.38,618.59,node/575245043,459 Bloor St W,Sleep Country,,,,bed,待核实可见性、日期及楼层
+-90.59,643.25,node/803182823,380 Bloor St W,Freshii,,,,restaurant,待核实可见性、日期及楼层
+-86.03,643.06,node/6354886596,380 Bloor St W,Belly Buster,,,,restaurant,待核实可见性、日期及楼层
+-77.7,641.67,node/2286832921,378 Bloor St W,Vietnam Lovely Noodle,,,,restaurant,待核实可见性、日期及楼层
+-70.75,641.55,node/2286832909,376 Bloor St W,St. Louis Bar & Grill,,,,restaurant,待核实可见性、日期及楼层
+-65.48,641.76,node/6335841664,374 Bloor St W,Runners Shop,,,,clothes,待核实可见性、日期及楼层
+-60.56,641.59,node/9176691555,372 Bloor St W,Palgong Tea,,,,cafe,待核实可见性、日期及楼层
+-58.04,590.62,node/7598252895,,Annex Montessori School,,,,kindergarten,待核实可见性、日期及楼层
+-57.91,641.72,node/6335841665,372 Bloor St W,Kenzo Ramen,,,,restaurant,待核实可见性、日期及楼层
+-52.71,642.33,node/2286832910,368 Bloor St W,COBS Bread,,,,bakery,待核实可见性、日期及楼层
+-46.86,642.33,node/2286832915,366 Bloor St W,So Famous,,,,restaurant,待核实可见性、日期及楼层
+-42.43,601.1,way/30454611,427 Bloor St W,Trinity-St. Paul's United Church,,,,place_of_worship,待核实可见性、日期及楼层
+-40.81,642.2,node/2286832899,362 Bloor St W,Sushi Maido,,,,restaurant,待核实可见性、日期及楼层
+-39.8,601.3,node/13438140202,427 Bloor St W,Jeanne Lamon Hal,,,,theatre,待核实可见性、日期及楼层
+-34.23,641.77,node/6354886597,362 Bloor St W,Annex Photo,,,,photo,待核实可见性、日期及楼层
+-30.12,663.72,node/729443832,,Burrito Bandidos,,,,fast_food,待核实可见性、日期及楼层
+-28.36,656.09,node/12515333320,,Ghazale,,,,fast_food,待核实可见性、日期及楼层
+-27.52,643.03,node/575245055,,H&R Block,1,,,,待核实可见性、日期及楼层
+-23.75,643.45,node/575245059,362 Bloor St W,Wild Wing,0,,,restaurant,待核实可见性、日期及楼层
+20.47,648.57,node/238726675,360 Bloor St W,Shoppers Drug Mart,,,,pharmacy,待核实可见性、日期及楼层
+25.68,599.39,way/22199522,425 Bloor St W,Metro,,1,stucco,supermarket,待核实可见性、日期及楼层
+30.26,679.19,way/150904798,7 Walmer Road,Walmer Place,,19,,,待核实可见性、日期及楼层
+45.22,611.63,node/13117130717,,Climax Heat & Air Conditioning,,,,,待核实可见性、日期及楼层
+46.83,613.32,node/13117130716,,WooJoo Bunsik,,,,restaurant,待核实可见性、日期及楼层
+56.18,612.66,node/575245066,415 Bloor St W,Lawrence Freedman,,,,dentist,待核实可见性、日期及楼层
+60.11,617.71,node/575245069,415 Bloor St W,glossix,0,,,beauty,待核实可见性、日期及楼层
+64.47,642.54,node/2286832904,348 Bloor St W,Zaad,,,,fast_food,待核实可见性、日期及楼层
+70.14,642.39,node/2286832898,346A Bloor St W,La La Bakeshop,,,,bakery,待核实可见性、日期及楼层
+73.24,612.43,node/575245090,,Daily Dumpling,,,,fast_food,待核实可见性、日期及楼层
+79.33,643.39,node/5353571921,344 Bloor St W,Freedom Mobile,,,,mobile_phone,待核实可见性、日期及楼层
+80.24,611.22,node/575245087,,Majestic Shawarma,,,,fast_food,待核实可见性、日期及楼层
+81.0,583.33,way/8103399,750 Spadina Avenue,Miles Nadal Jewish Community Centre,,5,,community_centre,待核实可见性、日期及楼层
+85.85,611.45,node/575245085,,Duke,,,,hairdresser,待核实可见性、日期及楼层
+91.24,643.85,node/4526107577,344 Bloor St W,Centre For Psychotherapy & Emotional Bodywork,,,,,待核实可见性、日期及楼层
+93.0,610.69,node/575245083,,Nice Cleaners,,,,dry_cleaning,待核实可见性、日期及楼层
+97.58,641.44,node/304899718,334 Bloor St W,Tim Hortons,,,,cafe,待核实可见性、日期及楼层
+101.09,601.97,node/575245081,,Al Green Theatre,,,,theatre,待核实可见性、日期及楼层
+140.18,645.59,node/13021914277,332 Bloor St W,Scotiabank,,,,bank,待核实可见性、日期及楼层
+144.63,609.09,node/339576646,,Dominoes,,,,,待核实可见性、日期及楼层
+151.89,685.73,node/29658573,,Spadina Station,,,,,待核实可见性、日期及楼层
+156.56,574.96,way/27765437,725 Spadina Avenue,Matt Cohen Park,,,,,待核实可见性、日期及楼层
+169.68,642.43,node/1868025038,,JJ Elite Spa,1,,,spa,待核实可见性、日期及楼层
+213.95,648.38,way/683025412,,Madison Ave / Bloor St W,,,,bicycle_rental,待核实可见性、日期及楼层
+237.36,571.75,way/1227003245,,University of Toronto Schools,,,,school,待核实可见性、日期及楼层
+247.21,658.59,way/27991228,310 Bloor St W,Tartu College,,17,concrete,,待核实可见性、日期及楼层
+252.32,659.53,node/14499341396,310 Bloor St W,MIkal,,,,bar,待核实可见性、日期及楼层
+255.96,646.25,node/388327987,310 Bloor St W,Master's Buffeteria Catering,,,,restaurant,待核实可见性、日期及楼层
+285.52,664.43,way/43808595,300 Bloor St W,Bloor Street United Church / Cielo Condos,,,,,待核实可见性、日期及楼层
+290.2,620.79,node/7576041058,,Bloor St W / Huron St,,,,bicycle_rental,待核实可见性、日期及楼层
+334.21,611.66,node/10300812666,,The Unknown Student,,,,,待核实可见性、日期及楼层
+343.09,662.83,way/81049223,288 Bloor St W,Toronto Bahá'í Centre,,2,brick,place_of_worship,待核实可见性、日期及楼层
+345.61,591.85,node/214312005,351 Bloor St W,Galleria The Kitchen Express,0,,,supermarket,待核实可见性、日期及楼层
+365.26,592.88,way/27765374,341 Bloor St W,Senator David A. Croll Apartments,,18,,,待核实可见性、日期及楼层
+368.02,645.67,node/250601335,280 Bloor St W,The Fortunate Fox,,,,pub,待核实可见性、日期及楼层
+371.13,606.75,node/1199479866,,St. George 1hr. Cleaner,,,,dry_cleaning,待核实可见性、日期及楼层
+374.48,672.18,way/33893041,280 Bloor St W,Kimpton Saint George Hotel,,13,brick,,待核实可见性、日期及楼层
+379.66,606.29,node/1199478672,337 Bloor St W,Chatime,,,,cafe,待核实可见性、日期及楼层
+385.38,606.2,node/307368387,335 Bloor St W,Gyubee Japanese Grill,,,,restaurant,待核实可见性、日期及楼层
+394.17,601.02,node/1199481886,,T&T Copy Center,,,,stationery,待核实可见性、日期及楼层
+401.61,603.44,node/13117181662,333 Bloor St W,Alternity,,,,cafe,待核实可见性、日期及楼层
+408.65,647.3,node/388327957,,International News Plus,,,,convenience,待核实可见性、日期及楼层
+418.49,646.78,node/388327955,270 Bloor St W,Bar Mercurio,,,,restaurant,待核实可见性、日期及楼层
+423.6,664.61,way/23201562,170 St George Street,Jackman Humanities Building,,10,brick,,待核实可见性、日期及楼层
+425.07,646.78,node/2295927126,268 Bloor St W,Specs On Bloor,,,,optician,待核实可见性、日期及楼层
+427.1,608.62,way/22372216,327 Bloor St W,Bata Shoe Museum,,,,,待核实可见性、日期及楼层
+429.37,587.58,way/22372214,162 St George Street,162 St. George Street,,3,,,待核实可见性、日期及楼层
+432.08,645.79,node/250942267,284 Bloor St W,Snowdon Pharmacy (Guardian),,,,pharmacy,待核实可见性、日期及楼层
+439.66,647.71,node/1658605555,262 Bloor St W,Dentistry at St. George,,,,dentist,待核实可见性、日期及楼层
+469.06,580.84,way/813660516,,St. George St / Bloor St W,,,,bicycle_rental,待核实可见性、日期及楼层
+474.18,608.0,node/773000486,,University of Toronto - St. George Campus,,,,,待核实可见性、日期及楼层
+489.01,588.78,way/10336057,321 Bloor St W,Woodsworth College Residence,,,,,待核实可见性、日期及楼层
+503.38,601.32,node/860764215,321 Bloor St W,L'Espresso Bar Mercurio,,,,cafe,待核实可见性、日期及楼层
+504.42,677.23,way/23201569,135 St George Street,The York Club,,,,private_club,待核实可见性、日期及楼层
+580.84,685.36,node/862559309,252 Bloor St W,OISE Library,,,,library,待核实可见性、日期及楼层
+581.13,643.26,node/5262723001,,OISE Entrance,,,,,待核实可见性、日期及楼层
+617.41,659.2,way/72654470,248 Bloor St W,Bloor-Bedford Parkette,,,,,待核实可见性、日期及楼层
+643.5,659.34,way/22372218,246 Bloor St W,Factor-Inwentash Faculty of Social Work,,7,,,待核实可见性、日期及楼层
+650.59,645.56,node/60930953,246 Bloor St W,Tim Hortons,,,,cafe,待核实可见性、日期及楼层
+653.39,637.32,node/2806087901,,"Toronto Star, Toronto Sun",,,,vending_machine,待核实可见性、日期及楼层
+684.0,648.16,node/871501524,242 Bloor St W,BMO,,,,bank,待核实可见性、日期及楼层
+713.0,668.17,way/7975096,1 Bedford Road,One Bedford,,32,glass,,待核实可见性、日期及楼层
+715.63,646.89,node/1314233495,236 Bloor St W,Shoppers Drug Mart,,,,pharmacy,待核实可见性、日期及楼层
+742.49,579.15,way/20251223,273 Bloor St W,TELUS Centre for Performance and Learning,,,,,待核实可见性、日期及楼层
+749.73,647.65,node/595495532,,Proof,,,,bar,待核实可见性、日期及楼层
+767.28,646.74,node/862551697,,tmpt(d),,,,beauty,待核实可见性、日期及楼层
+768.82,667.85,node/5064671521,220 Bloor St W,The Yorkville Royal Sonesta Hotel Toronto,,,,,待核实可见性、日期及楼层
+802.85,597.77,node/2852911788,,Queen Alexandra Gateway,,,,,待核实可见性、日期及楼层
+810.76,645.25,node/2039121572,206 Bloor St W,Museum Dental,,,,dentist,待核实可见性、日期及楼层
+815.02,661.04,way/108533702,206 Bloor St W,Museum House,,,,,待核实可见性、日期及楼层
+832.62,649.51,node/9074912801,202 Bloor St W,Circle K,,,,convenience,待核实可见性、日期及楼层
+837.2,648.91,node/13872336623,,Sweat Private Gym,,,,,待核实可见性、日期及楼层
+840.58,665.19,way/106472078,196-200 Bloor St W,Exhibit Residences,,,,,待核实可见性、日期及楼层
+841.61,647.03,node/9587699016,202A Bloor St W,Sweat Private Gym,,,,,待核实可见性、日期及楼层
+845.08,582.08,node/9180055310,,ROM Boutique,0,,,gift,待核实可见性、日期及楼层
+848.38,646.23,node/5442981294,196 Bloor St W,McDonald's,,,,fast_food,待核实可见性、日期及楼层
+850.32,593.24,node/214312074,,Michael Lee-Chin Crystal,,,,,待核实可见性、日期及楼层
+864.45,671.71,node/1601687352,,GM Smoke & Snack,,,,vacant,待核实可见性、日期及楼层
+864.74,666.31,node/1601688156,,The Runner's Shop,,,,sports,待核实可见性、日期及楼层
+868.55,647.75,node/1142872979,180 Bloor St W,McMaster University Toronto Campus,,,,university,待核实可见性、日期及楼层
+874.01,671.37,node/1601686428,,Hospitality Tours Travel Agent P & F Travel World Club,,,,travel_agency,待核实可见性、日期及楼层
+874.07,665.27,node/1584172812,180 Bloor St W,Young Drivers of Canada,,,,driving_school,待核实可见性、日期及楼层
+874.47,658.17,node/1601690654,180 Bloor St W,Print City,,,,copyshop,待核实可见性、日期及楼层
+876.79,653.88,node/5424638521,180 Bloor St W,Arcturus Realty Corp,,,,,待核实可见性、日期及楼层
+877.15,663.0,way/41950525,180 Bloor St W,180 Bloor Street West,,15,concrete,,待核实可见性、日期及楼层
+886.66,647.69,node/1224821626,,Pico,,,,fast_food,待核实可见性、日期及楼层
+893.87,645.11,node/1595603458,,RBC Wealth Management,,,,,待核实可见性、日期及楼层
+901.23,650.17,node/595418842,170 Bloor St W,Roger Debuis,,,,watches,待核实可见性、日期及楼层
+913.38,664.94,node/1240464193,4 Avenue Road,Stillwater A Park Hyatt Spa,,,,massage,待核实可见性、日期及楼层
+915.04,648.68,node/12248976655,,L’Oro,,,,jewelry,待核实可见性、日期及楼层
+918.29,684.48,node/2514365111,,Stillwater A Park Hyatt Spa,,,,beauty,待核实可见性、日期及楼层
+922.41,657.0,node/14319376526,,Panerai,,,,watches,待核实可见性、日期及楼层
+922.61,648.38,node/2039118674,,IWC Schaffhausen,,,,watches,待核实可见性、日期及楼层
+943.36,572.37,way/550878800,,Lower Bay,,,,,待核实可见性、日期及楼层
+961.53,666.87,way/41950569,162 Bloor St W,Church of the Redeemer,,1,stone,place_of_worship,待核实可见性、日期及楼层
+962.36,584.12,way/20252184,125 Queen's Park,Lillian Massey Building,,3,stone,,待核实可见性、日期及楼层
+965.1,575.66,node/7578203377,,Centre for Medieval Studies,,,,research_institute,待核实可见性、日期及楼层
+988.96,687.89,node/13876872216,150 Bloor St W,Herzig Eye Institute,,,,doctors,待核实可见性、日期及楼层
+992.54,647.69,node/2039120648,,Louis Vuitton,,,,clothes,待核实可见性、日期及楼层
+1001.54,687.5,way/58558676,150 Bloor St W,Renaissance Plaza,,26,concrete,,待核实可见性、日期及楼层
+1006.11,647.91,node/2439305378,,Tiffany & Company,,,,jewelry,待核实可见性、日期及楼层
+1008.46,609.4,node/1150206033,,Mont Blanc,,,,jewelry,待核实可见性、日期及楼层
+1015.95,610.41,node/4595506452,,Bonpoint,,,,clothes,待核实可见性、日期及楼层
+1022.4,610.11,node/4595506451,,Max Mara,,,,clothes,待核实可见性、日期及楼层
+1022.4,652.01,node/4572092699,144 Bloor St W,Ink Entertainment,,,,,待核实可见性、日期及楼层
+1023.99,594.53,node/938008305,131 Bloor St W,Dynasty Chinese Cuisine,,,,restaurant,待核实可见性、日期及楼层
+1039.0,646.34,node/1410604576,,Lafayette 148 New York,,,,clothes,待核实可见性、日期及楼层
+1040.1,610.59,node/4595506450,,Bvlgari,,,,fashion_accessories,待核实可见性、日期及楼层
+1048.18,646.95,node/1224705130,,Luca Faloni,,,,clothes,待核实可见性、日期及楼层
+1055.62,671.45,way/61010245,,155 Cumberland,,21,,,待核实可见性、日期及楼层
+1059.17,646.98,node/1224740487,,Gucci,,,,clothes,待核实可见性、日期及楼层
+1061.28,588.41,node/12301643201,131 Bloor St W,Amal (Toronto),2,,,restaurant,待核实可见性、日期及楼层
+1078.42,646.67,node/9579438570,,Alexander Wang,,,,clothes,待核实可见性、日期及楼层
+1079.79,586.84,node/938006976,131 Bloor St W,Japan Foundation,,,,,待核实可见性、日期及楼层
+1080.14,657.05,way/35977203,,Line 2 Bloor-Danforth,,,,,待核实可见性、日期及楼层
+1081.73,591.09,node/6616076708,131 Bloor St W,Hestyreps Inc,,,,,待核实可见性、日期及楼层
+1083.61,592.94,way/43805966,131 Bloor St W,Colonnade,,,,,待核实可见性、日期及楼层
+1087.54,590.79,node/828418105,,Cartier,,,,jewelry,待核实可见性、日期及楼层
+1087.62,649.16,way/35977204,,Line 2 Bloor-Danforth,,,,,待核实可见性、日期及楼层
+1088.36,682.48,node/1197874791,,Lululemon,,,,clothes,待核实可见性、日期及楼层
+1088.94,647.82,node/1224703878,110 Bloor St W,Winners,1,,,department_store,待核实可见性、日期及楼层
+1095.92,590.47,node/1150208608,,Prada,,,,clothes,待核实可见性、日期及楼层
+1104.04,648.8,node/4540106144,110 Bloor St W,HomeSense,1,,,interior_decoration,待核实可见性、日期及楼层
+1105.68,671.65,way/61010240,110 Bloor St W,110 Bloor West,,21,,,待核实可见性、日期及楼层
+1107.31,591.59,node/1150209257,,Lacoste,,,,clothes,待核实可见性、日期及楼层
+1108.61,644.07,node/11357007509,,80 Bloor Street West,,,,,待核实可见性、日期及楼层
+1110.02,684.18,node/14319359684,,Jaybird,,,,,待核实可见性、日期及楼层
+1115.36,591.43,node/1150209608,,Coach,,,,bag,待核实可见性、日期及楼层
+1117.23,646.8,node/11483868892,110 Bloor St W,Othership Yorkville,,,,,待核实可见性、日期及楼层
+1118.15,645.96,node/13571161719,110 Bloor St W,Paris Baguette,,,,bakery,待核实可见性、日期及楼层
+1118.37,685.01,node/14319359683,,Mandy’s,,,,restaurant,待核实可见性、日期及楼层
+1120.95,573.65,node/2495309252,,Colonnade Self serve Car Wash,,,,car_wash,待核实可见性、日期及楼层
+1125.9,590.49,node/1150210042,,Chanel,,,,clothes,待核实可见性、日期及楼层
+1126.08,685.45,node/4503147233,110 Bloor St W,Starbucks,,,,cafe,待核实可见性、日期及楼层
+1127.97,646.19,node/2727015535,,Saint Laurent,,,,clothes,待核实可见性、日期及楼层
+1138.71,646.35,node/418971292,,L'Occitane,,,,cosmetics,待核实可见性、日期及楼层
+1146.13,614.73,node/2495291179,,Dolce & Gabbana,,,,clothes,待核实可见性、日期及楼层
+1146.78,671.74,way/106454840,102 Bloor St W,102 bloor,,16,,,待核实可见性、日期及楼层
+1151.91,646.61,node/1224693079,102 Bloor St W,Eleventy,,,,clothes,待核实可见性、日期及楼层
+1167.77,681.99,way/550878810,,Line 2 Bloor-Danforth,,,,,待核实可见性、日期及楼层
+1170.24,613.09,node/1150210912,,Royal de Versailles,,,,jewelry,待核实可见性、日期及楼层
+1177.77,653.06,node/9579406209,100 Bloor St W,Burberry,,,,clothes,待核实可见性、日期及楼层
+1185.21,616.59,node/2457605965,,Ontario College of Teachers,,,,,待核实可见性、日期及楼层
+1187.44,613.46,node/1150211290,101 Bloor St W,Rolex,,,,watches,待核实可见性、日期及楼层
+1188.21,594.47,node/1123647044,,Rimowa,,,,bag,待核实可见性、日期及楼层
+1193.21,648.09,node/14319464656,,Van Cleef & Arpels,,,,jewelry,待核实可见性、日期及楼层
+1194.98,669.16,way/368706005,10 Bellair Street,No. 10 Bellair,,26,,,待核实可见性、日期及楼层
+1209.24,647.35,node/5682126288,,Hermès,,,,clothes,待核实可见性、日期及楼层
+1213.26,616.47,node/7659205047,,moomoo Trade,,,,,待核实可见性、日期及楼层
+1240.15,612.86,node/2481907634,,Lilliane's Fine Jewellery,1,,,jewelry,待核实可见性、日期及楼层
+1240.31,614.36,node/2473979575,89 Bloor St W,Natural Blossom Bloor,,,,beauty,待核实可见性、日期及楼层
+1248.31,611.53,node/9579438567,89 Bloor St W,Apm Monaco,,,,clothes,待核实可见性、日期及楼层
+1260.96,612.44,node/1601696873,,COS,,,,clothes,待核实可见性、日期及楼层
+1274.04,610.44,node/1150212285,,Guess,,,,vacant,待核实可见性、日期及楼层
+1280.66,648.75,node/691142637,100 Bloor St W,GoodLife Fitness,,,,,待核实可见性、日期及楼层
+1281.5,665.81,node/5035466222,,ILSC Campus,,,,,待核实可见性、日期及楼层
+1283.36,649.65,node/11357007510,,80 Bloor Street West,,,,,待核实可见性、日期及楼层
+1283.69,608.48,node/2398841892,77 Bloor St W,Sephora,,,,cosmetics,待核实可见性、日期及楼层
+1292.95,649.21,node/691142635,80 Bloor St W,Roots,,,,clothes,待核实可见性、日期及楼层
+1297.97,588.61,way/43805112,77 Bloor St W,TD Waterhouse,,19,,,待核实可见性、日期及楼层
+1299.27,598.02,node/10832127190,77 Bloor St W,Brazilian General Consulate in Toronto,,,,,待核实可见性、日期及楼层
+1306.24,664.03,way/80378604,1200 Bay Street,eBSEG,,12,,,待核实可见性、日期及楼层
+1311.91,680.73,node/1231092550,,Flight Centre,,,,travel_agency,待核实可见性、日期及楼层
+1312.71,666.39,node/1231092658,,Sandwich Box,,,,fast_food,待核实可见性、日期及楼层
+1314.55,610.49,node/308696704,77 Bloor St W,TD,,,,bank,待核实可见性、日期及楼层
+1321.45,575.26,node/11986409418,,Bay St / Bloor St W (West Side),,,,bicycle_rental,待核实可见性、日期及楼层
+1339.98,594.21,node/11961139909,,Bay St / Bloor St W (East Side),,,,bicycle_rental,待核实可见性、日期及楼层
+1346.41,648.25,node/308696769,60 Bloor St W,Alo,,,,clothes,待核实可见性、日期及楼层
+1353.95,683.92,node/13374538650,,Tim Hortons,-1,,,cafe,待核实可见性、日期及楼层
+1354.74,674.0,node/13374536954,,Stitch It,-1,,,tailor,待核实可见性、日期及楼层
+1360.44,599.19,node/538343115,55 Bloor St W,Maison Birks,1,,,jewelry,待核实可见性、日期及楼层
+1361.02,583.9,node/1145429433,,Hallmark,,,,gift,待核实可见性、日期及楼层
+1364.93,667.21,node/1145610007,,Concepts Salon & Spa,-1,,,hairdresser,待核实可见性、日期及楼层
+1366.57,667.09,way/34121938,60 Bloor St W,60 Bloor West,,14,,,待核实可见性、日期及楼层
+1378.46,662.6,node/1134238596,,One,,,,shoes,待核实可见性、日期及楼层
+1379.87,579.37,node/1126761605,,BMO,,,,atm,待核实可见性、日期及楼层
+1382.81,652.73,node/1128474637,,Personal Edge,,,,electronics,待核实可见性、日期及楼层
+1384.21,610.43,node/7084246550,55 Bloor St W,Eataly Toronto,1,,,grocery,待核实可见性、日期及楼层
+1385.36,603.87,node/4544996851,55 Bloor St W,Cineplex Cinemas Varsity and VIP,,,,cinema,待核实可见性、日期及楼层
+1386.96,645.56,node/1145609392,,Arcteryx,,,,clothes,待核实可见性、日期及楼层
+1389.01,592.68,node/1128475953,,Bonny,,,,department_store,待核实可见性、日期及楼层
+1393.04,573.24,node/1137828125,,Eitelbach,,,,gift,待核实可见性、日期及楼层
+1394.11,600.6,node/828418092,55 Bloor St W,independent City market,,,,supermarket,待核实可见性、日期及楼层
+1395.02,664.97,node/595418853,,Holts Café,,,,cafe,待核实可见性、日期及楼层
+1395.44,594.86,node/1142656727,55 Bloor St W,André Pierre,,,,hairdresser,待核实可见性、日期及楼层
+1395.9,651.52,node/13374550990,,Maska,-1,,,clothes,待核实可见性、日期及楼层
+1399.62,580.58,node/1126761163,,GRATiAE,,,,cosmetics,待核实可见性、日期及楼层
+1408.14,647.77,node/335831142,,Holt Renfrew,,,,department_store,待核实可见性、日期及楼层
+1408.14,663.93,node/13374539506,,Chanel,-1,,,clothes,待核实可见性、日期及楼层
+1412.69,586.28,node/1134240938,,nirVana Home Collection,,,,vacant,待核实可见性、日期及楼层
+1413.57,611.87,node/308696746,,BMO,,,,bank,待核实可见性、日期及楼层
+1430.9,610.9,node/9579423547,,LCBO,1,,,alcohol,待核实可见性、日期及楼层
+1434.21,651.51,node/2194331115,50 Bloor St W,Bell,,,,telecommunication,待核实可见性、日期及楼层
+1434.58,665.96,node/2129800834,,Pandora,,,,jewelry,待核实可见性、日期及楼层
+1435.85,675.05,node/584718478,50 Bloor St W,Tim Hortons,,,,cafe,待核实可见性、日期及楼层
+1435.9,635.08,node/4036609207,50 Bloor St W,ME by Meliá,,,,,待核实可见性、日期及楼层
+1435.97,673.5,node/14045769153,50 Bloor St W,Marry Me Mochi,,,,fast_food,待核实可见性、日期及楼层
+1444.02,667.29,way/34121937,,Holt Renfrew Centre,,,,mall,待核实可见性、日期及楼层
+1444.09,650.29,node/1137827716,,Sunglass Hut,,,,optician,待核实可见性、日期及楼层
+1449.62,664.87,node/13374539505,,Flight Centre,-1,,,travel_agency,待核实可见性、日期及楼层
+1451.73,649.61,node/992382804,,Zara,,,,clothes,待核实可见性、日期及楼层
+1464.19,649.33,node/992382794,,Aldo,,,,shoes,待核实可见性、日期及楼层
+1467.66,605.91,way/758562476,,Vacant Building,,2,,,待核实可见性、日期及楼层
+1473.95,647.85,node/10671895841,50 Bloor St W,A-ok Cafe,,,,cafe,待核实可见性、日期及楼层
+1474.7,656.64,node/7240908768,50 Bloor St W,GTA Door Repair,,,,,待核实可见性、日期及楼层
+1474.78,649.32,node/992382793,,Aritzia,,,,clothes,待核实可见性、日期及楼层
+1475.96,596.77,node/11275920887,,1 Bloor Street East Entrance,,,,,待核实可见性、日期及楼层
+1478.66,617.86,node/5031386552,,Bloor St W / Balmuto St,,,,bicycle_rental,待核实可见性、日期及楼层
+1492.29,650.55,node/1145428162,,Möcelle Edan,,,,chemist,待核实可见性、日期及楼层
+1499.63,641.71,node/1151567429,,Trade Secrets,,,,chemist,待核实可见性、日期及楼层
+1501.75,596.55,way/204494331,15 Bloor St W,Fabricland,,2,,fabric,待核实可见性、日期及楼层
+1515.52,652.49,node/1142644299,,FashionBiz,,,,clothes,待核实可见性、日期及楼层
+1516.74,668.15,node/7147206768,2 Bloor St W,Game and Hobby Zone,,,,hobby,待核实可见性、日期及楼层
+1522.29,672.38,node/1762212797,2 Bloor St W,MasterCard Canada,,,,,待核实可见性、日期及楼层
+1525.07,662.06,way/27991582,2 Bloor St W,Two Bloor West,,34,glass,,待核实可见性、日期及楼层
+1525.95,583.93,way/1384489351,1 Bloor St W,One Bloor West,,85,,,待核实可见性、日期及楼层
+1526.07,665.6,node/13374441197,,Mobile One,,,,mobile_phone,待核实可见性、日期及楼层
+1528.2,647.81,node/11152508443,2 Bloor St W,FIRPTA CANADA,,,,,待核实可见性、日期及楼层
+1531.98,663.1,node/13374441196,,Onirak Fashions,,,,clothes,待核实可见性、日期及楼层
+1532.77,651.38,node/12791164072,2 Bloor St W,Lululemon,,,,clothes,待核实可见性、日期及楼层
+1533.87,671.73,node/5493947047,2 Bloor St W,Consulate General of the Czech Republic,,,,,待核实可见性、日期及楼层
+1536.74,663.11,node/1366136397,2 Bloor St W,CIBC,,,,bank,待核实可见性、日期及楼层
+1546.28,683.92,node/12687143492,,Full Moon,,,,,待核实可见性、日期及楼层
+1562.26,663.93,node/1126754995,,Moneysworth & Best,,,,hardware,待核实可见性、日期及楼层
+1563.22,593.22,node/7815577133,,Yonge St / Bloor St,,,,bicycle_rental,待核实可见性、日期及楼层
+1569.45,685.7,node/207652186,,Yonge St Entrance,,,,,待核实可见性、日期及楼层
+1575.03,671.75,way/550878799,,Line 2 Bloor-Danforth,,,,,待核实可见性、日期及楼层
+1575.16,669.47,node/3072638768,,Enterprise,-1,,,car_rental,待核实可见性、日期及楼层
+1575.37,603.7,node/6777164495,1 Bloor St E,Scotiabank,,,,bank,待核实可见性、日期及楼层
+1582.07,654.11,node/1126752963,,Best Buy Express,-1,,,electronics,待核实可见性、日期及楼层
+1586.68,646.28,node/296784683,2 Bloor St E,RBC Royal Bank,,,,bank,待核实可见性、日期及楼层
+1587.55,665.74,node/1126753239,,Purdys Chocolatier,-1,,,chocolate,待核实可见性、日期及楼层
+1589.78,652.64,node/1126752611,,Ardene,-1,,,clothes,待核实可见性、日期及楼层
+1593.87,571.14,way/303709935,1 Bloor St E,One Bloor East,,,glass,,待核实可见性、日期及楼层
+1597.48,662.68,node/13374551001,,Obsessions,-1,,,clothes,待核实可见性、日期及楼层
+1598.22,651.97,node/595418854,2 Bloor St E,Starbucks,-1,,,cafe,待核实可见性、日期及楼层
+1609.08,663.21,node/1126753729,,Tucci,,,,shoes,待核实可见性、日期及楼层
+1612.34,600.5,node/13374523234,,Mango,,,,clothes,待核实可见性、日期及楼层
+1618.62,663.71,node/5320293115,,Bloor-Yonge,,,,,待核实可见性、日期及楼层
+1620.83,673.97,node/5320293116,,Bloor-Yonge,,,,,待核实可见性、日期及楼层
+1622.78,645.16,node/11275920884,,20 Bloor Street Entrance,-1,,,,待核实可见性、日期及楼层
+1623.78,602.69,node/13374523233,,Nike,,,,clothes,待核实可见性、日期及楼层
+1629.76,653.37,node/1126750756,,INS Market,-1,,,convenience,待核实可见性、日期及楼层
+1630.81,663.73,node/14499252298,2 Bloor St E,Green Press,,,,cafe,待核实可见性、日期及楼层
+1633.15,646.51,node/1126751944,,The Eye Exam Place,,,,optician,待核实可见性、日期及楼层
+1638.77,655.14,node/1126749686,,Nutrition House,,,,health_food,待核实可见性、日期及楼层
+1640.54,666.11,node/391178894,20 Bloor St E,Shoppers Drug Mart,-1,,,pharmacy,待核实可见性、日期及楼层
+1645.1,581.13,node/14312522893,33 Bloor St E,AHS Pool & Landscaping Design,,,,,待核实可见性、日期及楼层
+1650.05,608.3,node/11275920885,,33 Bloor Street Entrance,,,,,待核实可见性、日期及楼层
+1651.37,640.69,node/5320046330,,Bloor-Yonge,,,,,待核实可见性、日期及楼层
+1651.65,655.92,node/1126747413,,Mobile Klinik,,,,,待核实可见性、日期及楼层
+1654.17,661.47,node/1134194493,,Stylessence Fine Jewellery,,,,jewelry,待核实可见性、日期及楼层
+1655.48,639.71,node/5320046329,,Bloor-Yonge,,,,,待核实可见性、日期及楼层
+1656.17,605.77,node/11541798116,,Cafe Landwer,,,,restaurant,待核实可见性、日期及楼层
+1656.18,660.48,node/1157217363,2 Bloor St E,Bloor-Yonge,-1;-2,,,,待核实可见性、日期及楼层

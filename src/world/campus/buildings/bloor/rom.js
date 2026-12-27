@@ -1,7 +1,13 @@
 // ROM • the 1914 west range, 1933 Queen's Park range and the Crystal have
 // separate roof profiles and entrances. OIDs 139739–77, north is +Y.
-import { queensPark as entrance, threshold } from '../../../../simulation/campus/bloor.js';
+import { queensPark as entrance } from '../../../../simulation/campus/bloor.js';
+import { romGardens } from './rom-court.js';
+import { weston } from './rom-portal.js';
+import { eastRange, endPavilion } from './rom-stone.js';
+import { walkFacade, bloorReturn, curatorial } from './rom-1914.js';
+import { oldTerraces, eastRoof } from './rom-terraces.js';
 import { crystal } from './crystal.js';
+import { romServiceRoof } from './rom-roof.js';
 import {
   B,
   M,
@@ -10,14 +16,12 @@ import {
   Z,
   v,
   place,
-  face,
   quad,
   tri,
   rod,
   group,
   panel,
   span,
-  arch,
   row,
   lip,
   curtain,
@@ -28,120 +32,21 @@ import {
   brass,
   lamp,
   cream,
-  basalt,
   slate,
   lead,
   glazing,
   emitter,
   inscription,
-  door,
   pair,
-  steps,
   pavement,
 } from './detail.js';
 
 const limestone = new M(0xb1a28e, 0.0216),
   stone = new M(0xbdac94, 0.0212);
-const copper = new M(0x639788, 0.36),
-  patina = new M(0x48756e, 0.34);
-const dark = new M(0x57483e, 0.33),
-  blue = new M(0x176375, 0.27);
+const blue = new M(0x176375, 0.27);
 
-function greenRoof(x, y, end, z, r, rise) {
-  const n = Math.ceil((end - y) / 0.77);
-  for (const s of pair) {
-    const p = v(x + s * r, y, z),
-      q = v(x, y, z + rise),
-      d = Y.scale(end - y);
-    if (s > 0) face(p, d, q.sub(p), copper);
-    else face(p, q.sub(p), d, copper);
-    for (let i = 0; i <= n; i++) {
-      const t = d.scale(i / n);
-      rod(p.add(t), q.add(t), 0.041, patina, 5);
-    }
-  }
-  tri(v(x - r, y, z), v(x + r, y, z), v(x, y, z + rise), limestone);
-  tri(v(x + r, end, z), v(x - r, end, z), v(x, end, z + rise), limestone);
-  rod(v(x, y, z + rise), v(x, end, z + rise), 0.127, copper);
-}
-function relief(x, y, z, r) {
-  const p = v(x, y, z);
-  for (let i = 0; i < 8; i++) {
-    const t = (Math.PI * i) / 4;
-    rod(p, p.add(v(Math.cos(t) * r, -0.039, Math.sin(t) * r)), r * 0.13, i % 2 ? brass : stone, 5, r * 0.048);
-  }
-  rod(p, p.add(Y.scale(-0.106)), r * 0.27, brass, 8);
-}
 function greatDoors() {
-  const h = threshold(entrance);
-  steps(entrance);
-  for (const s of pair) {
-    const x = s * 6.47;
-    B(x - 3.11, 0, -0.14, x + 3.11, 5.84, 22.46, limestone);
-    B(x - 3.08, -0.26, 0.12, x + 3.08, 0.03, 1.16, stone);
-    for (const z of [1.18, 4.77, 22.47]) lip(x - 3.11, x + 3.11, 0, z, 0.43, cream);
-    for (let i = 0; i < 4; i++) {
-      const t = x - 1.7 + i * 1.16;
-      B(t - 0.34, -0.13, 20.56, t + 0.34, 0.04, 21.53, stone);
-      relief(t, -0.156, 21.06, 0.315);
-    }
-    // Geometric exhibition standards on the pylons. No image assets.
-    B(x - 1.74, -0.43, 5.87, x + 1.74, -0.35, 18.88, blue);
-    for (const z of [5.84, 18.84]) B(x - 1.88, -0.48, z, x + 1.88, 0.02, z + 0.087, lead);
-    inscription('ROM', x - 1.39, -0.46, 16.64, 2.78, 1.22, cream);
-    for (let i = 0; i < 6; i++) {
-      const p = v(x - 1.6, -0.489, 7.23 + i * 1.03);
-      tri(p, p.add(v(3.2, 0, 1.42)), p.add(v(0.65, 0, 2.97)), i % 2 ? brass : copper);
-    }
-  }
-  const r = 3.37,
-    z = 14.53;
-  panel(-r, r, 0.93, h, z, glazing());
-  panel(-r, r, 3.68, h, z + 3.51, dark);
-  for (const s of pair) face(v(s * r, s < 0 ? 0 : 3.71, h), Y.scale(-s * 3.71), Z.scale(z - h), stone);
-  for (let i = 0; i < 32; i++) {
-    const p = (j, t) => v(r * Math.cos((j * Math.PI) / 32), t, z + r * Math.sin((j * Math.PI) / 32));
-    const a = p(i, -0.21),
-      b = p(i + 1, -0.21);
-    quad(b, a, v(a.x, -0.21, 23.32), v(b.x, -0.21, 23.32), limestone);
-    quad(a, b, p(i + 1, 0.87), p(i, 0.87), basalt);
-    tri(v(0, 0.87, z), p(i, 0.87), p(i + 1, 0.87), stone);
-    if (i % 2 === 0) rod(v(0, 0.81, z), p(i, 0.81), 0.066, cream, 5);
-  }
-  for (let i = 0; i < 4; i++) arch(0, -0.238, z, r + i * 0.176, 0.182, 0.186 + 0.077 * i, i % 2 ? stone : cream, 31);
-  B(-4.92, -0.221, 18.74, 4.92, 0.51, 23.34, limestone);
-  lip(-4.99, 4.99, -0.18, 23.39, 0.27, cream);
-  B(-9.65, 0.01, 22.31, 9.65, 5.37, 22.49, stone);
-  B(-4.89, 0.02, 18.71, 4.89, 5.52, 23.29, limestone);
-  for (let i = -1; i <= 1; i++) {
-    const x = 2.244 * i;
-    B(x - 1.064, 0.19, h, x + 1.064, 0.75, 4.88, oak);
-    for (const k of [-1, 1]) {
-      const t = x + k * 0.51;
-      B(t - 0.474, 0.13, h + 0.061, t + 0.474, 0.194, 3.74, dark);
-      for (let j = 0; j < 4; j++) B(t - 0.39, 0.083, h + 0.18 + j * 0.649, t + 0.39, 0.17, h + 0.69 + j * 0.649, oak);
-      rod(v(x + 0.14 * k, -0.011, h + 0.91), v(x + 0.14 * k, -0.011, h + 1.44), 0.039, brass, 7);
-    }
-    panel(x - 1, x + 1, 0.079, 3.81, 4.47, glazing());
-    for (let j = 0; j < 6; j++) {
-      const level = 5.72 + j * 1.5;
-      relief(x, 0.161, level, 0.62);
-      for (const k of pair)
-        B(x + k * 0.81 - 0.059, 0.066, level - 0.77, x + k * 0.81 + 0.059, 0.2, level + 0.77, brass);
-      B(x - 0.81, 0.034, level + 0.69, x + 0.81, 0.33, level + 0.781, brass);
-    }
-  }
-  for (let j = -1.5; j <= 1.5; j++) {
-    const x = j * 2.245;
-    B(x - 0.093, -0.092, h, x + 0.093, 0.95, 14.63, cream);
-    B(x - 0.243, -0.183, h, x + 0.243, 0.64, 1.249, stone);
-  }
-  for (const q of [4.93, z]) lip(-3.52, 3.52, 0.03, q, 0.299, cream);
-  inscription('ROYAL ONTARIO MUSEUM', -4.59, -0.294, 20.2, 9.18, 0.49, dark);
-  for (const x of [-2.24, 0, 2.24]) {
-    B(x - 0.56, -0.2, 4.59, x + 0.56, -0.09, 4.673, lamp);
-    emitter(v(x, -0.45, 4.42), 5, 7, 0xffde9d, 2);
-  }
+  weston();
   rod(v(0, 1, 23.29), v(0, 1, 28.51), 0.053, zinc, 7);
   const p = (j) => v(j * 0.28, 1 - j * 0.066 + Math.sin(j * 0.92) * 0.146, 28.22 - j * 0.033);
   for (let i = 0; i < 9; i++) {
@@ -192,28 +97,10 @@ function greatDoors() {
       }
     }
 }
-function eastFace(w) {
-  const n = 8,
-    bay = w / n;
-  for (let i = 0; i < n; i++) {
-    const a = i * bay,
-      b = a + bay,
-      x = a + bay / 2;
-    panel(a, b, 0, -0.12, 1.72, limestone);
-    row(a, b, 0, 1.72, 6.78, 1, 3.58, 2.12, 5.91, limestone, stone, false, 3);
-    row(a, b, 0, 6.78, 12.58, 1, 3.58, 7.96, 11.98, limestone, stone, false, 3);
-    row(a + 0.94, b - 0.94, 0, 12.58, 17.52, 3, 0.84, 14, 16.33, limestone, cream, true);
-    for (const t of [a, b - 0.94]) panel(t, t + 0.94, 0, 12.58, 17.52, limestone);
-    for (let k = -1; k <= 1; k++) relief(x + k * 1.18, -0.081, 6.93, 0.42);
-    for (const t of [x - 1.94, x + 1.94]) B(t - 0.087, -0.123, 1.88, t + 0.087, 0.138, 12.36, stone);
-    B(a + 0.045, -0.13, 0.19, a + 0.29, 0.162, 17.42, stone);
-  }
-  for (const h of [1.7, 12.54, 17.52]) lip(0, w, 0, h, 0.31, stone);
-}
 function heritage() {
   place(v(entrance.x, entrance.y), Y, greatDoors);
-  span([910.91, 462.04], [909.92, 522.07], eastFace);
-  span([909.97, 541.15], [909.53, 601.49], eastFace);
+  span([910.91, 462.04], [909.92, 522.07], (w) => eastRange(w, false));
+  span([909.97, 541.15], [909.53, 601.49], (w) => eastRange(w, true));
   for (const [y, u, s] of [
     [462.04, 522.15, 1],
     [541.11, 601.49, -1],
@@ -222,27 +109,19 @@ function heritage() {
     const e = s === 1 ? 910.91 : 909.97,
       f = s === 1 ? 909.92 : 909.53;
     quad(v(909.57, y, 17.52), v(e, y, 17.52), v(f, u, 17.52), v(909.57, u, 17.52), lead);
-    greenRoof(899.58, y + 0.74, u - 0.69, 17.59, 7.91, 4.79);
-    span([889.12, u], [889.12, y], (d) => row(0, d, 0, -0.12, 17.49, 10, 3.45, 4.27, 13.06, limestone, cream, true, 3));
+    eastRoof(y, u, s === 1);
+    span([889.12, u], [889.12, y], (d) =>
+      row(0, d, 0, -0.12, 17.49, 10, 3.45, 4.27, 13.06, limestone, cream, true, 3),
+    );
     const t = s === 1 ? y : u;
     place(v(899.51, t), X.scale(s), () => {
       const l = s === 1 ? -10.49 : -10.04,
         r = s === 1 ? 11.45 : 10.41;
-      panel(l, -4.18, 0, -0.09, 17.52, limestone);
-      panel(4.18, r, 0, -0.09, 17.52, limestone);
-      row(-4.18, 4.18, 0, -0.11, 5.31, 3, 1.65, 1.25, 3.95, limestone, stone);
-      row(-4.18, 4.18, 0, 5.31, 17.52, 1, 5.72, 6.46, 15.68, limestone, cream, true, 3);
-      tri(v(l, 0, 17.52), v(r, 0, 17.52), v(0, 0, 21), limestone);
-      for (const k of pair) {
-        rod(v(k * 10.22, -0.025, 17.52), v(0, -0.025, 21), 0.177, stone, 6);
-        row(6.18 * k - 1, 6.18 * k + 1, -0.04, 12.14, 15.89, 1, 1.03, 12.58, 15.22, limestone, cream, true);
-      }
-      lip(l, r, 0, 17.53, 0.23, stone);
+      endPavilion(l, r, s < 0);
     });
     B(889.04, s === 1 ? u - 0.31 : y, -0.12, 910.11, s === 1 ? u : y + 0.31, 17.51, limestone);
   }
   B(890.57, 521.72, 0.01, 909.97, 541.54, 22.23, limestone);
-  rod(v(900.12, 531.45, 22.22), v(900.12, 531.45, 23.05), 8, copper, 8, 4.65);
   // North, west and south ranges, including the three projecting bays
   // along Philosopher's Walk and the taller service roof behind the gallery.
   const edges = [
@@ -274,7 +153,9 @@ function heritage() {
     const a = edges[i - 1],
       b = edges[i];
     span(a, b, (d) => {
-      const high = i >= 20 ? 24.62 : 21.39;
+      if (i <= 13) return walkFacade(i,d);
+      if (i === 20) return curatorial(d);
+      const high = 24.62;
       if (d < 3.8) panel(0, d, 0, -0.14, high, limestone);
       else {
         const n = Math.max(1, Math.round(d / 6.07)),
@@ -285,7 +166,10 @@ function heritage() {
       }
       lip(0, d, 0, 5.67, 0.342, stone);
       lip(0, d, 0, high, 0.316, cream);
-      B(0, 0, high - 0.17, d, 4.3, high, slate);
+      // The short eastern return turns back along the south offices.
+      // A full-depth rectangular cap would project through their cladding.
+      if (i === 21) quad(v(0,0,high),v(d,0,high),v(d,4.3,high),v(0.412,4.3,high),slate);
+      else B(0, 0, high - 0.17, d, 4.3, high, slate);
     });
   }
   B(812.13, 471.65, 21.16, 840.07, 579.63, 21.34, slate);
@@ -293,14 +177,65 @@ function heritage() {
   B(810.39, 463.31, 21.17, 833.07, 476.06, 21.37, slate);
   B(839.93, 460.71, 21.34, 840.24, 511.81, 24.56, limestone);
   B(839.79, 464.23, 24.41, 884.51, 512.05, 24.62, lead);
-  B(843.12, 465.98, 24.5, 881.46, 508.87, 28.3, ash);
-  B(846.91, 473.18, 28.3, 877.1, 505.64, 34.2, lead);
+  romServiceRoof();
   B(836, 511.27, 1.61, 890.58, 541.98, 21.57, limestone);
   B(839.7, 511.57, 0.06, 890.79, 541.81, 2.1, stone);
   B(884.52, 461.96, -0.11, 889.15, 512.01, 17.49, limestone);
   B(884.39, 461.49, 17.43, 884.63, 512.27, 24.62, limestone);
-  B(812.07, 579.15, -0.107, 836.41, 579.8, 21.36, limestone);
-  greenRoof(825.41, 478.11, 577.34, 21.37, 8.42, 3.82);
+  bloorReturn();
+  oldTerraces();
+  B(807.45,460.45,24.438,834.57,476.141,24.612,slate);
+}
+
+// The Bloor doors are shown in their pre-construction state. The dark
+// lintel turns down both sloping jambs. Keep the four double leaves and
+// both display cases clear under the aluminium centre fold.
+function bloorDoors() {
+  const light = new M(0xcac9c1,0.44), trim = new M(0x403d3b,0.37);
+  B(-7.124,-1.12,3.113,7.216,0.512,3.582,charcoal);
+  B(-6.992,-0.816,3.068,7.08,-0.759,3.132,lamp);
+  inscription('ROM', -5.757,-1.138,3.218,1.153,0.259,cream);
+  inscription('MAIN ENTRANCE', -2.981,-1.138,3.263,3.833,0.166,cream);
+  inscription('ENTREE PRINCIPALE', 1.262,-1.138,3.263,4.201,0.166,cream);
+  rod(v(2.341,-1.138,3.456),v(2.412,-1.138,3.508),0.01,cream,5);
+  B(1.043,-1.138,3.208,1.064,-1.106,3.484,light);
+  for (let j=-22;j<=22;j++) {
+    const x=j*0.302;
+    B(x-0.033,-1.084,3.054,x+0.033,0.135,3.129,zinc);
+  }
+  for (const s of pair) {
+    const a = v(s*8.219,-1.397,0.165), b = v(s*7.014,-1.13,3.552);
+    const p = v(s*10.669,-1.365,0.166), q=v(s*10.618,-1.49,5.191);
+    const u = v(s*5.412,-1.547,5.136);
+    for (const pts of [[a,p,q,b],[b,q,u]]) {
+      if (s<0) pts.reverse();
+      if (pts.length===4) quad(...pts,light); else tri(...pts,light);
+    }
+    rod(a,b.sub(b.sub(a).scale(0.04)),0.154,trim,6);
+    const d=Y.scale(1.53);
+    quad(a,b,b.add(d),a.add(d),trim);
+    for (let j=1;j<11;j++) {
+      const t=j/11;
+      rod(a.add(b.sub(a).scale(t)),p.add(q.sub(p).scale(t*0.655)),0.029,zinc,4);
+    }
+  }
+  quad(v(-7.108,-1.126,3.545),v(7.109,-1.126,3.545),v(5.454,-1.553,5.187),v(-5.454,-1.553,5.187),light);
+  for (let j=1;j<6;j++) {
+    const t=j/6, x=7.086-1.667*t;
+    rod(v(-x,-1.133-0.434*t,3.544+1.642*t),v(x,-1.133-0.434*t,3.544+1.642*t),0.022,zinc,4);
+  }
+  for (let i=0;i<4;i++) {
+    const x=-4.455+2.105*i;
+    for (const u of [x+0.046,x+1.053,x+2.059])
+      B(u-0.056,-0.126,0.173,u+0.056,-0.054,2.642,light);
+    B(x,-0.132,0.165,x+2.105,-0.048,0.254,light);
+    B(x,-0.132,2.491,x+2.105,-0.048,2.653,light);
+    for (const s of pair) {
+      const u=x+1.053+0.178*s;
+      B(u-0.161,-0.018,1.41,u+0.161,0.026,1.439,cream);
+      for (const h of [0.924,1.646]) B(u-0.032,-0.204,h,u+0.032,-0.108,h+0.061,trim);
+    }
+  }
 }
 
 function forecourt() {
@@ -308,16 +243,29 @@ function forecourt() {
   // closes the space on either side without spanning the doors.
   place(v(855.9, 597.68), v(-0.999, -0.044).unit(), () => {
     curtain(-10.77, 10.28, 0, 0.05, 6.92, 10, 1, [3, 4, 5, 6], 4.16);
-    B(-10.62, -1.12, 3.84, 10.2, 0.58, 4.27, charcoal);
-    B(-10.42, -0.89, 3.79, 10.17, -0.83, 3.846, lamp);
-    inscription('ROYAL ONTARIO MUSEUM', -5.41, -1.164, 3.91, 10.82, 0.291, cream);
-    for (const x of [-6, 0, 6]) emitter(v(x, -0.53, 3.66), 6.49, 9.7, 0xffdda9, 2);
+    bloorDoors();
+    // Soffit fins and two warm exhibition alcoves behind the vestibule glass.
+    for (const s of pair) {
+      const x = s * 5.613;
+      B(x - 0.88, 0.812, 0.176, x + 0.88, 1.537, 0.889, oak);
+      B(x - 0.922, 0.766, 0.882, x + 0.922, 1.579, 0.947, brass);
+      B(x - 0.88, 0.87, 0.958, x + 0.88, 0.906, 2.533, glazing(-6));
+      for (let j = -1; j <= 1; j++) {
+        const a = x + 0.484 * j;
+        rod(v(a, 1.24, 0.95), v(a, 1.24, 1.252), 0.076, stone, 8, 0.146);
+        rod(v(a, 1.24, 1.252), v(a, 1.24, 1.578 + 0.146 * j), 0.146, brass, 8, 0.038);
+      }
+      B(x - 0.812, 0.968, 2.642, x + 0.812, 1.337, 2.718, lamp);
+      emitter(v(x, 1.14, 2.53), 4.8, 17, 0xffd8ae, 2);
+    }
+    for (const x of [-6, 0, 6]) emitter(v(x, -0.53, 2.952), 6.49, 9.7, 0xffdda9, 2);
     for (const s of pair) {
       B(s * 10.38 - 0.25, -1.43, 0.13, s * 10.38 + 0.25, 8.01, 5.66, charcoal);
-      rod(v(s * 8, -0.36, 0.18), v(s * 5, -0.36, 4.23), 0.169, zinc, 7);
     }
   });
-  pavement(813.54, 580.03, 909.51, 617.15, 0.169);
+  // Underlap the south edge of Bloor's sloping sidewalk so no grass
+  // shows between the stone courses and the granite footway.
+  pavement(813.54, 580.03, 910.35, 617.81, 0.169);
   pavement(910.31, 502.98, 925.12, 561.1, 0.175);
   for (const x of [816.42, 822.2, 829.4, 836.6, 843.8, 851, 858.2, 865.4, 872.6]) {
     rod(v(x, 615.57, 0.161), v(x, 615.57, 1.01), 0.113, zinc, 10);
@@ -361,5 +309,6 @@ export function royalOntarioMuseum() {
   heritage();
   crystal();
   forecourt();
+  romGardens();
   workSite();
 }

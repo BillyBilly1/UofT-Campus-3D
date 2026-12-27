@@ -8,7 +8,7 @@ import { tri, polar } from '../buildings/botany.js';
 import { quarryBand, quarryWindow, quarryGable, finial } from '../buildings/trail-stone.js';
 import { label, place, Dice } from '../buildings/design.js';
 import { glazing, upperPane } from '../buildings/interiors.js';
-import { objects, ObjectValue } from '../../../simulation/campus/trail-grade.js';
+import { brennanGarden } from '../buildings/park-east/brennan-garden.js';
 
 export const michaelBuff = new M(0xb19871, 0.0215);
 
@@ -240,53 +240,6 @@ export function michaelEntry(x, y, base, width, spring, carved) {
   B(x - r - 0.252, y - 0.531, base - 0.071, x + r + 0.252, y, base, duplicate(michaelStone));
 }
 
-export function churchFront(width) {
-  let x = width * 0.5;
-  buttress(0.419, 11.676, 0.398);
-  buttress(width - 0.411, 11.676, 0.388);
-  for (let s of [-1, 1]) {
-    lancet(x + s * 3.834, 2.083, 5.286, 0.483, 1.163);
-    buttress(x + s * 2.591, 6.117, 0.253);
-  }
-  michaelEntry(x, 0, 0.409, 2.806, 3.514, true);
-  quarryGable(x, -0.72, 5.061, 0.816, 4.808, 6.481, duplicate(michaelBuff));
-  cross(new V(x, -0.631, 6.382), 0.612, duplicate(michaelEdge));
-  rose(new V(x, -0.157, 9.453), 2.181, 12, false);
-  B(0.037, -0.286, 12.061, width - 0.037, -0.026, 12.214, duplicate(michaelTrim));
-  B(x - 2.073, -0.794, 5.108, x + 2.073, -0.698, 5.478, duplicate(michaelBronze));
-  label("St. Basil's Church", new V(x, -0.805, 5.288), X.clone(), 3.581, 0.231, 0.015, duplicate(michaelTrim));
-  for (let i = 0; i < 3; i++) {
-    let h = 0.421 - 0.091 * i;
-    B(x - 2.479, -0.511 - i * 0.356 - 0.36, 0.062, x + 2.479, -0.454 - i * 0.356, h, duplicate(michaelStone));
-  }
-  B(x - 2.55, -3.247, 0.069, x + 2.55, -1.363, 0.171, new M(0xad9f8b, 0.0221));
-}
-
-export function towerWall(w, z) {
-  if (z < 0.24) {
-    lancet(w * 0.5, 5.447, 8.742, 0.756, 1.364);
-    for (let x of [0.343, w - 0.343]) {
-      buttress(x, 13.971, 0.326);
-    }
-  }
-  for (let h of [13.292, 13.628, 19.331, 20.932, 21.167]) {
-    B(-0.162, -0.242, h, w + 0.162, 0.011, h + 0.166, duplicate(michaelTrim));
-  }
-  for (let x of [0.36, w - 0.36]) {
-    B(x - 0.226, -0.225, 13.584, x + 0.226, -0.048, 21.057, duplicate(ash));
-  }
-  for (let s of [-1, 1]) {
-    let x = w * 0.5 + s * 0.832;
-    quarryWindow(x, 0, 14.773, 17.646, 0.596, 1.139, 0.129, true);
-    for (let k = 0; k < 12; k++) {
-      let h = 14.872 + k * 0.223;
-      let q = new V(x - 0.512, -0.271, h);
-      face(q.clone(), X.scale(1.022), new V(0, 0.119, 0.071), new M(0x3e3931, 0.234));
-      face(q.clone(), X.scale(1.022), Z.scale(0.033), new M(0x272727, 0.167));
-    }
-  }
-}
-
 export function collegiate(width, z, levels) {
   let count = Math.max(1, Math.trunc(Math.round(width / 3.224)));
   let step = width / count;
@@ -423,20 +376,12 @@ export function michaelMasonry(a, b, z, h, oid) {
     B(0, -0.094, 0.061, w, 0.01, 0.812, duplicate(rough));
     B(-0.019, -0.206, 0.812, w + 0.014, 0.032, 0.986, duplicate(michaelStone));
   }
-  if (oid == 139198) {
-    towerWall(w, z);
-    return;
-  }
   if (oid == 139197) {
     if (w > 4.1) {
       for (let x = 1.32; x < w - 0.809; x += 2.688) {
         lancet(x, 1.104, 2.581, 0.523, 0.647);
       }
     }
-    return;
-  }
-  if (Math.abs(a.x - 1240.95) < 0.05) {
-    churchFront(w);
     return;
   }
   if (w > 48 || Math.abs(a.x - 1257.86) < 0.04 || Math.abs(a.x - 1266.48) < 0.04) {
@@ -480,14 +425,6 @@ export function michaelDormer() {
 export function steeple() {
   B(-2.941, -3.03, 21.323, 2.941, 3.029, 21.641, duplicate(ash));
   B(-2.915, -3.001, 21.615, 2.915, 3.004, 21.831, duplicate(michaelStone));
-  for (let x of [-2.561, 2.561]) {
-    for (let y of [-2.647, 2.647]) {
-      B(x - 0.312, y - 0.311, 21.062, x + 0.312, y + 0.311, 22.664, duplicate(michaelBuff));
-      B(x - 0.394, y - 0.394, 22.424, x + 0.394, y + 0.394, 22.668, duplicate(michaelTrim));
-      rod(new V(x, y, 22.684), new V(x, y, 24.393), 0.467, duplicate(copper), 4, 0.041);
-      finial(x, y, 24.275, 0.291);
-    }
-  }
   for (let j = 0; j < 8; j++) {
     let pt = (k, r, z) => {
       return polar((k + 0.5) * PI * 0.25)
@@ -508,12 +445,22 @@ export function steeple() {
       let r = 2.159 - (z - 24.189) * 0.149;
       rod(pt(j, r, z), pt(j + 1, r, z), 0.026, duplicate(michaelEdge), 5);
     }
-    if (j % 2 == 0) {
+    if (j % 2 === 1) {
       let middle = a.add(b).scale(0.5);
       place(middle.clone(), b.sub(a).unit(), () => {
-        B(-0.412, -0.033, 0, 0.412, 0.843, 1.242, duplicate(michaelBuff));
-        quarryGable(0, -0.068, 0.919, 1.153, 1.221, 2.164, duplicate(michaelStone));
-        quarryWindow(0, -0.061, 0.14, 1.027, 0.233, 0.48, 0.054, true);
+        B(-0.534, -0.033, 0, 0.534, 1.123, 2.112, duplicate(michaelBuff));
+        quarryGable(0, -0.068, 1.169, 2.094, 1.721, 3.134, duplicate(michaelStone));
+        quarryWindow(0, -0.061, 0.14, 1.648, 0.299, 0.56, 0.083, true);
+        for (const s of [-1, 1]) {
+          const end = new V(s * 0.592, -0.129, 2.06);
+          const peak = new V(0, -0.126, 3.178);
+          rod(end, peak, 0.082, duplicate(michaelEdge), 6);
+          const back = Y.scale(1.615);
+          if (s > 0) quad(end, end.add(back), peak.add(back), peak, duplicate(michaelEdge));
+          else quad(peak, peak.add(back), end.add(back), end, duplicate(michaelEdge));
+        }
+        B(-0.391, 1.811, 9.276, 0.391, 2.45, 10.227, duplicate(michaelEdge));
+        for (let i = 0; i < 4; i++) B(-0.368, 1.742, 9.336 + i * 0.212, 0.368, 1.839, 9.467 + i * 0.212, new M(0x20262a, 0.351));
       });
     }
   }
@@ -524,39 +471,7 @@ export function steeple() {
 
 export function roofs() {
   group("St Michael's College / shaded court and raised gardens");
-  let wood = new M(0x514235, 0.192);
-  for (let x of [1197.4, 1200.7, 1204, 1207.3]) {
-    for (let y of [254.1, 256.7]) {
-      B(x - 0.107, y - 0.107, 0.091, x + 0.107, y + 0.107, 2.819, duplicate(wood));
-      B(x - 0.163, y - 0.163, 0.094, x + 0.163, y + 0.163, 0.362, duplicate(ash));
-    }
-  }
-  for (let y of [254.1, 256.7]) {
-    B(1197.1, y - 0.113, 2.738, 1207.61, y + 0.113, 2.914, duplicate(wood));
-  }
-  for (let j = 0; j < 24; j++) {
-    let x = 1197.24 + j * 0.445;
-    B(x - 0.052, 253.789, 2.91, x + 0.052, 257.037, 3.069, duplicate(wood));
-  }
-  for (let k = 0; k < 3; k++) {
-    let x = 1197.56 + k * 3.3;
-    B(x, 255.69, 0.067, x + 2.97, 256.67, 0.492, duplicate(ash));
-    B(x - 0.057, 255.628, 0.476, x + 3.025, 256.731, 0.563, duplicate(michaelStone));
-    B(x + 0.053, 255.793, 0.563, x + 2.913, 256.583, 0.577, new M(0x503b2c, 0.0217));
-    for (let j = 0; j < 8; j++) {
-      objects.push(new ObjectValue(6, x + 0.132 + j * 0.341, 255.813, 0.577, 0, 0.296, 0.512));
-    }
-  }
-  B(1197.62, 253.927, 0.092, 1200.45, 254.134, 1.027, duplicate(rough));
-  label(
-    "St. Michael's College",
-    new V(1199.035, 253.902, 0.702),
-    X.clone(),
-    2.546,
-    0.196,
-    0.013,
-    duplicate(michaelTrim),
-  );
+  brennanGarden();
   basil();
   odette();
 }

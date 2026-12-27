@@ -1,3 +1,4 @@
+import { flue } from './flues.js';
 import { housesWall, Random, housesTone, turned, sash } from './house-joinery.js';
 import { V, duplicate } from '../../../engine/geometry/math.js';
 import { Y, X, Z } from '../../../simulation/campus/coordinates.js';
@@ -157,8 +158,8 @@ export function chimney(w, left, d, base, top, brick) {
   w.slab(left - 0.081, left + 0.604, d - 0.096, d + 0.916, top - 0.165, top - 0.082, new M(0x995745));
   w.slab(left - 0.102, left + 0.621, d - 0.114, d + 0.934, top - 0.088, top + 0.018, new M(0x8a7c72));
   for (let t of [d + 0.197, d + 0.603]) {
-    w.wallEdge(left + 0.27, t, top, top + 0.27, 0.166, new M(0x894a36), 8);
-    w.wallEdge(left + 0.27, t, top + 0.27, top + 0.281, 0.132, new M(0x2c2826), 8);
+    const p = w.at(left + 0.27, t, top + 0.014);
+    flue(p.x, p.y, p.z, 0.282, 0.159, { compact: true });
   }
 }
 

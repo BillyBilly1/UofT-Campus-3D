@@ -125,6 +125,7 @@ export function fleetNumber(map, width, height, mat) {
 let destinationFont;
 export function destination(pos, pitch, shortSign) {
   let font = (destinationFont ??= Object.fromEntries([
+    ['Q', [14, 17, 17, 17, 21, 18, 13]],
     ['6', [14, 16, 16, 30, 17, 17, 14]],
     ['C', [15, 16, 16, 16, 16, 16, 15]],
     ['R', [30, 17, 17, 30, 20, 18, 17]],
@@ -145,7 +146,7 @@ export function destination(pos, pitch, shortSign) {
     ['E', [31, 16, 16, 30, 16, 16, 31]],
     ['T', [31, 4, 4, 4, 4, 4, 4]],
   ]));
-  let word = scene.carltonRun ? (shortSign ? '506' : '506 CARLTON') : shortSign ? '510' : '510 SPADINA';
+  let word = scene.dundasRun ? (shortSign ? '505' : '505 DUNDAS') : scene.queenRun ? (shortSign ? '501' : '501 QUEEN') : scene.carltonRun ? (shortSign ? '506' : '506 CARLTON') : shortSign ? '510' : '510 SPADINA';
   let left = -0.5 * (word.length * 6 - 1) * pitch;
   for (let letter of word) {
     let rows = font[letter];
@@ -1099,7 +1100,7 @@ export function module(i) {
 }
 
 export function tram() {
-  group('TTC / 510 Spadina - unit 4642');
+  group(scene.dundasRun ? 'TTC / 505 Dundas at Yonge' : scene.carltonRun && scene.stopped ? 'TTC / 506 College at Yonge' : scene.queenRun ? 'TTC / 501 Queen' : 'TTC / 510 Spadina - unit 4642');
   let rig = (car, bellows, build) => {
     let start = scene.v.length;
     build();

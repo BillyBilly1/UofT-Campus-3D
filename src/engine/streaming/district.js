@@ -1,15 +1,20 @@
+import { siteIndex } from './sites.js';
+import { retireSubset } from './view-instances.js';
+import { retireHorizon } from '../renderer/horizon-cells.js';
+import { scramblePhase } from '../../simulation/campus/bloor-road.js';
+import { westOffset, cols, rows } from '../../simulation/campus/grid.js';
 import { junctionLamp } from '../../simulation/chinatown/spadina-stop.js';
 import { canopyBands } from '../materials/canopy.js';
 import { GroundCover } from '../renderer/ground-cover.js';
 import { readLightField } from '../renderer/lanterns.js';
-import { releaseGeometry } from '../geometry/lifetime.js';
+import { primeGeometry, releaseGeometry } from '../geometry/lifetime.js';
 import { geometry } from '../geometry/renderable.js';
 import { Controller } from '../../simulation/controller.js';
 import * as T from 'three/webgpu';
 
 import { Reflectors } from './panes.js';
 import { Reader } from './packet.js';
-import { loadPacket } from './loader.js';
+import { loadPacket, loadWidth } from './loader.js';
 
 async function parallel(list, limit, action) {
   let cursor = 0;
@@ -29,6 +34,14 @@ const digits = [63, 6, 91, 79, 102, 109, 125, 7, 127, 111];
 
 function lampOn(channel, seconds) {
   const blink = seconds % 1 < 0.568;
+  if (seconds >= 59) {
+    if (channel === 400 || channel === 410) return true;
+    if (channel === 420 || channel === 422) return seconds < 65;
+    if (channel === 421 || channel === 423) return seconds >= 74 || (seconds >= 65 && blink);
+    if (channel < 440 || seconds >= 74) return false;
+    // Both pedestrian countdowns end together.
+    seconds = (channel >= 460 ? 28 : 57) - (74 - seconds);
+  }
   switch (channel) {
     case 200:
       return seconds < 25;
@@ -81,10 +94,14 @@ export class District {
     this.walkers = [];
     this.hours = new Map(this.meta.visitors);
     this.generation = 0;
+    this.batches = new Set();
+    this.casterRevision = 0;
     this.lastUpdate = new T.Vector2(Infinity, Infinity);
+    this.lastAltitude = Infinity;
     this.lastCells = new T.Vector2(Infinity, Infinity);
     this.lastTreeUpdate = new T.Vector2(Infinity, Infinity);
     this.busy = new Map();
+    this.uploads = new Set();
     const width = this.meta.width;
     this.tiles = this.meta.cells.map(([a, b]) => ({
       key: a + '_' + b,
@@ -93,52 +110,60 @@ export class District {
     }));
   }
 
-  async open(report) {
-    const fetch = (key) => loadPacket(this.zone, key);
-    const sites = await fetch('sites');
+  async openSites() {
+    const [sites, paths] = await Promise.all([
+      loadPacket(this.zone, 'sites'),
+      this.campus && loadPacket(this.zone, 'paths'),
+    ]);
     const w = (this.w = new Controller(this.zone));
-    const reader = new Reader(sites);
+    const reader = new Reader(sites.raw ?? sites);
     const count = reader.number();
     if (count !== this.meta.boxes) throw new Error('碰撞数据版本不匹配');
     w.colliders(reader.array(Float32Array, count * 4));
     this.sites = reader.array(Float32Array, reader.number() * 9);
     reader.check();
-    this.indexSites();
-    if (this.campus) {
-      const paths = await fetch('paths');
-      this.install(paths, 1);
-    }
+    this.indexSites(sites.index);
+    if (this.campus) this.install(paths, 1);
+  }
+
+  async open(report) {
+    const fetch = (key) => loadPacket(this.zone, key);
     let finished = 0;
     // Read the sparse light volume in the same queue as the permanent
     // models so its inflate work overlaps disk and JS parsing.
     const queue = [...this.meta.packs];
-    if (this.meta.outline) queue.unshift('outline');
     if (this.meta.lawn) queue.unshift('lawn');
     if (this.meta.illumination) queue.unshift('lighting');
-    await parallel(queue, 3, async (key) => {
-      if (key === 'outline') {
-        const buffer = await fetch(key);
-        if (!this.disposed) this.outline = buffer;
+    if (this.meta.outline) queue.unshift('outline');
+    // Site transforms and paths are independent of the immutable model
+    // prototypes and light field. Join before binding the reflector grid.
+    await Promise.all([
+      this.openSites(),
+      parallel(queue, Math.max(1, loadWidth() - 2), async (key) => {
+        if (key === 'outline') {
+          const buffer = await fetch(key);
+          if (!this.disposed) this.outline = buffer;
+          report(++finished / queue.length);
+          return;
+        }
+        if (key === 'lawn') {
+          const buffer = await fetch(key);
+          if (!this.disposed) this.grass = new GroundCover(buffer, this.group, this.materials.undergrowth);
+          report(++finished / queue.length);
+          return;
+        }
+        if (key === 'lighting') {
+          const buffer = await fetch(key);
+          if (!this.disposed) this.irradiance = readLightField(buffer);
+          report(++finished / queue.length);
+          return;
+        }
+        const packet = await loadPacket(this.zone, key, this.layout);
+        if (this.disposed) return;
+        this.decode(packet, this.group);
         report(++finished / queue.length);
-        return;
-      }
-      if (key === 'lawn') {
-        const buffer = await fetch(key);
-        if (!this.disposed) this.grass = new GroundCover(buffer, this.group, this.materials.undergrowth);
-        report(++finished / queue.length);
-        return;
-      }
-      if (key === 'lighting') {
-        const buffer = await fetch(key);
-        if (!this.disposed) this.irradiance = readLightField(buffer);
-        report(++finished / queue.length);
-        return;
-      }
-      const packet = await loadPacket(this.zone, key, this.layout);
-      if (this.disposed) return;
-      this.decode(packet, this.group);
-      report(++finished / queue.length);
-    });
+      }),
+    ]);
     this.reflectors.instances(this.group, this.sites, this.windows);
     this.windows.clear();
   }
@@ -156,7 +181,7 @@ export class District {
     const guide = await loadPacket(this.zone, 'guide');
     this.install(guide, 0);
     const input = new Reader(guide);
-    input.offset = 4 + 2880 * 2340 * 2;
+    input.offset = 4 + cols * rows * 2;
     this.layers = [];
     for (let i = 0; i < 5; ++i) {
       const path = new Path2D();
@@ -164,7 +189,7 @@ export class District {
       for (let r = 0; r < rings; ++r) {
         const points = input.array(Uint16Array, 2 * input.number());
         for (let j = 0; j < points.length; j += 2) {
-          const x = points[j] * 0.5 - 40,
+          const x = points[j] * 0.5 - westOffset,
             y = points[j + 1] * 0.5 - 460;
           if (j === 0) path.moveTo(x, y);
           else path.lineTo(x, y);
@@ -229,63 +254,54 @@ export class District {
         mesh = new T.Mesh(geo, material);
         if (tag > 0) this.actors.push({ mesh, tag });
       }
-      this.attach(mesh, group, pane);
+      this.attach(mesh, group, pane, tag === 0);
+      if (tag === 0) {
+        // Fountain jets deform in the glass vertex shader.
+        const box = part.bounds;
+        if (pane) {
+          box[0] -= 0.25;
+          box[1] -= 0.25;
+          box[2] -= 3;
+          box[3] += 0.25;
+          box[4] += 0.25;
+        }
+        mesh.userData = { bounds: box, screens: part.screens, pane };
+      }
     }
   }
 
-  attach(mesh, group, pane) {
+  attach(mesh, group, pane, fixed = false) {
     mesh.matrixAutoUpdate = false;
     mesh.castShadow = mesh.receiveShadow = !pane;
     if (pane) mesh.layers.set(1);
+    else {
+      mesh.layers.enable(fixed ? 2 : 3);
+      mesh.layers.enable(5);
+    }
     group.add(mesh);
   }
 
-  indexSites() {
-    const data = this.sites,
-      grid = new Map(),
-      color = new T.Color();
-    this.placements = new Float32Array((data.length / 9) * 10);
-    this.levels = new Uint8Array(data.length / 9);
-    this.trees = [];
-    this.capacity = new Uint32Array(this.meta.models);
-    for (let i = 0; i < data.length; i += 9) {
-      const tree = this.campus && data[i + 7] < this.meta.far;
-      if (tree) this.trees.push(i);
-      else {
-        const a = Math.floor(data[i] / 32),
-          b = Math.floor(data[i + 1] / 32);
-        const key = a + '_' + b;
-        if (!grid.has(key)) grid.set(key, { cx: a * 32 + 16, cy: b * 32 + 16, offsets: [] });
-        grid.get(key).offsets.push(i);
-      }
-      const k = (i / 9) * 10,
-        placement = this.placements;
-      this.capacity[data[i + 7]]++;
-      placement[k] = data[i];
-      placement[k + 1] = data[i + 1];
-      placement[k + 2] = data[i + 2];
-      placement[k + 3] = data[i + 5];
-      placement[k + 4] = Math.cos(data[i + 3]);
-      placement[k + 5] = Math.sin(data[i + 3]);
-      placement[k + 6] = data[i + 4];
-      if (tree) {
-        const mark = data[i + 8];
-        placement[k + 7] = mark ? (mark & 16 ? 0.564 : 1) : 0;
-        placement[k + 8] = (mark & 15) * 0.113;
-        placement[k + 9] = 0.085 * Math.sin(data[i] * 5.18 + data[i + 1] * 3.742);
-      } else color.setHex(this.campus ? 0xffffff : data[i + 8]).toArray(placement, k + 7);
-    }
-    this.blocks = [...grid.values()];
+  indexSites(index) {
+    const { models, far } = this.meta;
+    const prepared = index ?? siteIndex(this.sites, models, this.campus ? far : 0, this.campus ? null : new T.Color());
+    this.placements = prepared.placements;
+    this.capacity = prepared.capacity;
+    this.trees = prepared.trees;
+    this.blocks = prepared.blocks;
+    this.levels = new Uint8Array(this.sites.length / 9);
     this.bins = this.meta.prototypes.map(() => []);
   }
 
-  updateInstances(x, y, range) {
+  updateInstances(x, y, range, z = 0) {
     this.grass?.update(x, y, range);
     const eye = this.eye.set(x, y);
-    const full = this.lastUpdate.distanceToSquared(eye) >= nearbyStep ** 2 || range !== this.range;
+    // Tree bands use the ground footprint. A balcony, window or roof fitting
+    // must also pick up a camera moving vertically at an unchanged XY.
+    const full = this.lastUpdate.distanceToSquared(eye) + (z - this.lastAltitude) ** 2 >= nearbyStep ** 2 || range !== this.range;
     if (!full && (!this.trees.length || this.lastTreeUpdate.distanceToSquared(eye) < treeStep ** 2)) return;
     if (full) {
       this.lastUpdate.set(x, y);
+      this.lastAltitude = z;
       this.range = range;
       for (const list of this.bins) list.length = 0;
     } else {
@@ -293,7 +309,7 @@ export class District {
     }
     this.lastTreeUpdate.set(x, y);
     if (this.trees.length) this.selectTrees(x, y, range);
-    if (full) this.selectProps(x, y, range);
+    if (full) this.selectProps(x, y, range, z);
     this.writeInstances(full ? this.prototypes : this.canopyParts);
   }
 
@@ -318,7 +334,7 @@ export class District {
     }
   }
 
-  selectProps(x, y, range) {
+  selectProps(x, y, range, z = 0) {
     const data = this.sites,
       bins = this.bins;
     for (const block of this.blocks) {
@@ -333,7 +349,7 @@ export class District {
         const model = data[i + 7],
           detail = data[i + 6];
         if (flat > (range + nearbyStep + this.reach[model] * Math.abs(data[i + 4])) ** 2) continue;
-        const d2 = flat + data[i + 2] ** 2;
+        const d2 = flat + (data[i + 2] - z) ** 2;
         const was = this.levels[i / 9];
         const near = detail <= 0 ? Infinity : Math.min(detail, detail >= 60 ? (range > 200 ? 40 : 28.5) : 18.5);
         // Use different inbound/outbound radii so pausing or pacing at a
@@ -351,77 +367,130 @@ export class District {
   }
 
   writeInstances(prototypes) {
-    const data = this.sites,
-      bins = this.bins,
-      bound = this.bound,
-      values = this.placements;
     for (const [id, parts] of prototypes) {
       const tree = this.campus && id % this.meta.models < this.meta.far;
-      const list = bins[id];
-      const previous = (parts.previous ??= []);
-      let first = 0;
-      while (first < list.length && previous[first] === list[first]) first++;
-      if (first === list.length && previous.length === list.length) continue;
-      previous.length = list.length;
-      for (let i = first; i < list.length; i++) previous[i] = list[i];
-      for (const part of parts) {
-        if (!list.length) {
-          if (part.mesh) part.mesh.visible = false;
-          continue;
-        }
-        const { geo, sphere, pane } = part;
-        const stride = tree && id < 2 * this.meta.models ? 11 : 10;
-        if (!part.mesh) {
-          const capacity = this.capacity[id % this.meta.models];
-          const buffer = (part.buffer = new T.InstancedInterleavedBuffer(new Float32Array(capacity * stride), stride));
-          geo.setAttribute('siteOffset', new T.InterleavedBufferAttribute(buffer, 4, 0));
-          geo.setAttribute('siteBasis', new T.InterleavedBufferAttribute(buffer, 3, 4));
-          geo.setAttribute('siteTint', new T.InterleavedBufferAttribute(buffer, 3, 7));
-          if (stride === 11) geo.setAttribute('siteTier', new T.InterleavedBufferAttribute(buffer, 1, 10));
-          const material = tree
-            ? id >= this.meta.models * 2
-              ? this.materials.sprays
-              : this.materials.crown
-            : pane
-              ? this.materials.modelGlass
-              : this.materials.model;
-          part.mesh = new T.Mesh(geo, material);
-          this.attach(part.mesh, this.group, pane);
-        }
-        part.mesh.visible = true;
-        part.cold = false;
-        geo.instanceCount = list.length;
-        geo.boundingSphere.makeEmpty();
-        const center = sphere.center;
-        for (let j = 0; j < list.length; j++) {
-          const k = (list[j] / 9) * 10;
-          const target = part.buffer.array;
-          const start = j * stride;
-          if (j >= first) {
-            for (let c = 0; c < 10; c++) target[start + c] = values[k + c];
-            if (stride === 11) target[start + 10] = id >= this.meta.models ? 1 : data[list[j] + 6] <= 0 ? 0 : -1;
-          }
-          const c = values[k + 4],
-            s = values[k + 5],
-            xy = values[k + 6],
-            z = values[k + 3];
-          bound.center.set(
-            values[k] + xy * (c * center.x - s * center.y),
-            values[k + 1] + xy * (s * center.x + c * center.y),
-            values[k + 2] + z * center.z,
+      const list = this.bins[id];
+      // Detailed parked vehicles can share one paint finish across several
+      // neighbourhoods. A single union sphere then encloses the entire eye
+      // position. Partition expensive, small opaque instances by location
+      // so the main, reflection and shadow frusta can each reject a batch.
+      if (parts.spatial === undefined) {
+        parts.spatial =
+          !tree &&
+          id < this.meta.models &&
+          this.capacity[id] >= 8 &&
+          this.meta.prototypes[id] >= 40000 &&
+          this.reach[id] < 5 &&
+          parts.every((p) => !p.pane && !this.signals.has(p.geo));
+      }
+      if (!parts.spatial) {
+        this.writeBatch(id, parts, list, tree);
+        continue;
+      }
+      const tiles = new Map();
+      for (const i of list) {
+        const key = Math.floor(this.sites[i] / 36) + 65536 * Math.floor(this.sites[i + 1] / 36);
+        if (!tiles.has(key)) tiles.set(key, []);
+        tiles.get(key).push(i);
+      }
+      // Only instance transforms and bounds are batch-specific. Immutable
+      // vertex streams and indices live until this whole district retires.
+      const batches = (parts.batches ??= [parts]);
+      let n = 0;
+      for (const sites of tiles.values()) {
+        if (n === batches.length) {
+          batches.push(
+            parts.map(({ geo: source, sphere, pane }) => {
+              const geo = new T.InstancedBufferGeometry();
+              for (const [name, attr] of Object.entries(source.attributes))
+                if (!attr.isInterleavedBufferAttribute) geo.setAttribute(name, attr);
+              geo.setIndex(source.index);
+              geo.boundingSphere = sphere.clone();
+              return { geo, sphere, pane };
+            }),
           );
-          bound.radius = sphere.radius * Math.max(Math.abs(xy), Math.abs(z));
-          geo.boundingSphere.union(bound);
         }
-        if (tree) geo.boundingSphere.radius += windMargin;
-        if (first < list.length) {
-          // A previously culled mesh might still have pending ranges.
-          // Preserve the earliest dirty slot until Three consumes it.
-          const begin = Math.min(part.buffer.updateRanges[0]?.start ?? Infinity, first * stride);
-          part.buffer.clearUpdateRanges();
-          part.buffer.addUpdateRange(begin, list.length * stride - begin);
-          part.buffer.needsUpdate = true;
+        this.writeBatch(id, batches[n++], sites, false);
+      }
+      while (n < batches.length) this.writeBatch(id, batches[n++], [], false);
+    }
+  }
+
+  writeBatch(id, parts, list, tree) {
+    const data = this.sites,
+      bound = this.bound,
+      values = this.placements;
+    const previous = (parts.previous ??= []);
+    let first = 0;
+    while (first < list.length && previous[first] === list[first]) first++;
+    if (first === list.length && previous.length === list.length) return;
+    previous.length = list.length;
+    for (let i = first; i < list.length; i++) previous[i] = list[i];
+    for (const part of parts) {
+      if (!list.length) {
+        if (part.mesh) part.mesh.visible = false;
+        if (part.subset) part.subset.mesh.visible = false;
+        this.batches.delete(part);
+        continue;
+      }
+      const { geo, sphere, pane } = part;
+      const stride = tree && id < 2 * this.meta.models ? 11 : 10;
+      if (!part.mesh) {
+        const capacity = this.capacity[id % this.meta.models];
+        const buffer = (part.buffer = new T.InstancedInterleavedBuffer(new Float32Array(capacity * stride), stride));
+        geo.setAttribute('siteOffset', new T.InterleavedBufferAttribute(buffer, 4, 0));
+        geo.setAttribute('siteBasis', new T.InterleavedBufferAttribute(buffer, 3, 4));
+        geo.setAttribute('siteTint', new T.InterleavedBufferAttribute(buffer, 3, 7));
+        if (stride === 11) geo.setAttribute('siteTier', new T.InterleavedBufferAttribute(buffer, 1, 10));
+        const material = tree
+          ? id >= this.meta.models * 2
+            ? this.materials.sprays
+            : this.materials.crown
+          : pane
+            ? this.materials.modelGlass
+            : this.materials.model;
+        part.mesh = new T.Mesh(geo, material);
+        this.attach(part.mesh, this.group, pane);
+      }
+      if (!pane && list.length >= 2 && geo.index.count * list.length >= 54000) this.batches.add(part);
+      else if (this.batches.delete(part)) {
+        part.mesh.layers.enable(0);
+        if (part.subset) part.subset.mesh.visible = false;
+      }
+      part.mesh.visible = true;
+      part.mesh.layers.enable(0);
+      part.cold = false;
+      geo.instanceCount = list.length;
+      geo.boundingSphere.makeEmpty();
+      const center = sphere.center;
+      for (let j = 0; j < list.length; j++) {
+        const k = (list[j] / 9) * 10;
+        const target = part.buffer.array;
+        const start = j * stride;
+        if (j >= first) {
+          for (let c = 0; c < 10; c++) target[start + c] = values[k + c];
+          if (stride === 11) target[start + 10] = id >= this.meta.models ? 1 : data[list[j] + 6] <= 0 ? 0 : -1;
         }
+        const c = values[k + 4],
+          s = values[k + 5],
+          xy = values[k + 6],
+          z = values[k + 3];
+        bound.center.set(
+          values[k] + xy * (c * center.x - s * center.y),
+          values[k + 1] + xy * (s * center.x + c * center.y),
+          values[k + 2] + z * center.z,
+        );
+        bound.radius = sphere.radius * Math.max(Math.abs(xy), Math.abs(z));
+        geo.boundingSphere.union(bound);
+      }
+      if (tree) geo.boundingSphere.radius += windMargin;
+      if (first < list.length) {
+        // A previously culled mesh might still have pending ranges.
+        // Preserve the earliest dirty slot until Three consumes it.
+        const begin = Math.min(part.buffer.updateRanges[0]?.start ?? Infinity, first * stride);
+        part.buffer.clearUpdateRanges();
+        part.buffer.addUpdateRange(begin, list.length * stride - begin);
+        part.buffer.needsUpdate = true;
       }
     }
   }
@@ -437,6 +506,7 @@ export class District {
           part.cold = true;
           continue;
         }
+        retireSubset(part);
         part.mesh.removeFromParent();
         releaseGeometry(part.geo);
         // A fresh wrapper matters. Backend caches are keyed by geometry
@@ -477,9 +547,11 @@ export class District {
     }
     desired.sort((a, b) => a.distance - b.distance);
     let done = 0;
-    // During play, stagger script parsing and let the worker finish a packet
-    // before scheduling the next. Reuse in-flight jobs across refreshes.
-    return parallel(desired, progress ? 3 : 1, async ({ key, distance }) => {
+    // Let independent tiles decompress concurrently. Limit file:// script
+    // bursts during play, reuse inflight jobs across refreshes, and yield
+    // between expensive scene attachments when the origin is still live.
+    const live = !progress || this.entering;
+    return parallel(desired, loadWidth(live), async ({ key, distance }) => {
       if (generation !== this.generation) return;
       let job = this.busy.get(key);
       if (!job) {
@@ -494,24 +566,88 @@ export class District {
         throw error;
       }
       if (generation !== this.generation) return;
+      if (live && this.attachMs >= 1.3 && typeof requestAnimationFrame === 'function') {
+        await new Promise(requestAnimationFrame);
+        if (generation !== this.generation) return;
+      }
+      const begin = performance.now();
       const tile = new T.Group();
       tile.matrixAutoUpdate = false;
       tile.visible = distance <= range + 26;
       tile.userData.bytes = parts[0]?.positions.buffer.byteLength ?? 0;
       this.decode(parts, tile);
       this.group.add(tile);
+      if (!progress || this.entering) this.uploads.add(tile);
+      if (distance < 110) this.casterRevision++;
       this.cells.set(key, tile);
       progress?.(++done / desired.length);
+      if (live) {
+        if (!this.attachPending && typeof requestAnimationFrame === 'function') {
+          this.attachPending = true;
+          requestAnimationFrame(() => {
+            this.attachPending = false;
+            this.attachMs = 0;
+          });
+        }
+        this.attachMs = (this.attachMs || 0) + performance.now() - begin;
+      }
     });
   }
 
-  suspend() {
+  // Run while the origin is still being drawn. The distant survey and the
+  // shared vehicle prototypes are much larger than individual street tiles.
+  // None of these steps switches active cameras, lighting or uniforms.
+  async stage(view) {
+    if (this.background) return;
+    const { renderer, city } = view;
+    const next = () => new Promise(requestAnimationFrame);
+    if (this.irradiance) {
+      renderer.initTexture(this.irradiance.index);
+      renderer.initTexture(this.irradiance.bricks);
+      await next();
+    }
+    city.stage(this);
+    await next();
+    const group = this.background.group;
+    // Each facade block shares the very same position, colour and index
+    // streams. Prime the first one only.
+    const pieces = [group.children[0], group.children[1], ...this.group.children];
+    let end = performance.now() + 2;
+    for (const m of pieces) {
+      if (!m?.visible || !m.geometry || m === this.grass?.mesh) continue;
+      primeGeometry(renderer, m.geometry);
+      if (performance.now() >= end) {
+        await next();
+        end = performance.now() + 2;
+      }
+    }
+    if (view.gpu) await view.primeArrival(this);
+  }
+
+  prewarm(renderer, enter = false) {
+    if (!this.uploads.size) return;
+    const end = performance.now() + (enter ? 2.5 : 0.48);
+    let budget = (enter ? 16384 : 1536) * 1024;
+    for (const tile of this.uploads) {
+      const state = tile.userData;
+      state.cursor ??= 0;
+      while (state.cursor < tile.children.length) {
+        const mesh = tile.children[state.cursor++];
+        if (mesh.userData.bounds) budget -= primeGeometry(renderer, mesh.geometry);
+        if (budget <= 0 || performance.now() >= end) return;
+      }
+      this.uploads.delete(tile);
+    }
+  }
+
+  suspend(keepMiB = 16) {
+    this.uploads.clear();
     this.generation++;
     this.group.removeFromParent();
     this.trimCrowns(true);
-    // Inactive district retains its common models, plus at most 16 MiB
+    // Inactive district retains its common models and a bounded cache
     // of nearby cell buffers. No additional streaming runs while parked.
-    let budget = 16 * 1024 * 1024;
+    let budget = keepMiB * 1024 * 1024;
     const nearest = this.tiles.filter((t) => this.cells.has(t.key)).sort((a, b) => a.distance - b.distance);
     for (const { key } of nearest) {
       const group = this.cells.get(key);
@@ -541,9 +677,13 @@ export class District {
     }
     for (const [geo, lights] of this.signals) {
       const color = geo.attributes.color;
+      let first = Infinity,
+        end = 0;
       for (const lamp of lights) {
         const { pixels, side, channel } = lamp;
-        const lit = this.campus ? lampOn(channel, state[side]) : junctionLamp(channel, state[side], state[5]);
+        const lit = this.campus
+          ? lampOn(channel, side === 5 ? scramblePhase(state[5]) : state[side])
+          : junctionLamp(channel, state[side], state[5]);
         if (lamp.lit === lit) continue;
         lamp.lit = lit;
         const intensity = lit ? 1 : 0.025;
@@ -553,6 +693,18 @@ export class District {
           color.array[a + 1] = pixels[i + 2] * intensity;
           color.array[a + 2] = pixels[i + 3] * intensity;
         }
+        // Each lamp's offsets are in vertex order, in 4-byte RGBA units.
+        first = Math.min(first, pixels[0]);
+        end = Math.max(end, pixels[pixels.length - 4] + 4);
+      }
+      if (end) {
+        // A culled batch can change again before its last update is uploaded.
+        for (const range of color.updateRanges) {
+          first = Math.min(first, range.start);
+          end = Math.max(end, range.start + range.count);
+        }
+        color.clearUpdateRanges();
+        color.addUpdateRange(first, end - first);
         color.needsUpdate = true;
       }
     }
@@ -560,6 +712,7 @@ export class District {
   }
 
   release(group) {
+    this.uploads.delete(group);
     group.removeFromParent();
     this.reflectors.remove(group);
     group.traverse((mesh) => {
@@ -574,11 +727,15 @@ export class District {
   dispose() {
     this.disposed = true;
     this.generation++;
+    this.uploads.clear();
+    if (this.background) retireHorizon(this.background);
+    this.background = null;
     this.release(this.group);
     this.cells.clear();
     this.reflectors.grid.clear();
     for (const mesh of this.walkers) mesh.skeleton.dispose();
     this.irradiance?.dispose();
+    this.batches.clear();
     this.prototypes.clear();
     this.canopyParts.clear();
     this.signals.clear();

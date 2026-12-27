@@ -116,11 +116,14 @@ export function westWingBuild() {
   let edge = spadina + 16;
   B(edge, 14.986, 0.064, 175.23, 29.225, 0.122, new M(0x54672e, -0.693));
   B(edge, 29.225, 0.063, 172.61, 68.001, 0.122, new M(0x4c5f2d, -0.693));
-  B(edge, -68.02, 0.06, 166.52, -23.42, 0.121, new M(0x536530, -0.693));
+  // #93, 63–80 s. The raised grass meets the Spadina sidewalk, and
+  // covers a remnant of the old north–south paving in the survey.
+  B(edge, -64.734, 0.06, 166.52, -23.42, 0.178, new M(0x536530, -0.693));
+  B(edge, -66.943, 0.06, 163.529, -64.725, 0.141, new M(0x536530, -0.693));
   campusLawn(edge, 170.836, 14.99 - axis(edge), 50.745 - axis(170.836), 0.135);
   campusLawn(170.836, 173.464, 14.99 - axis(edge), 29.032 - axis(173.464), 0.135);
   campusLawn(edge, 170.836, 53.75 - axis(edge), 63.782 - axis(edge), 0.135);
-  campusLawn(edge, 165.3, -63.14 - axis(165.3), -23.51 - axis(edge), 0.134);
+  campusLawn(edge, 165.3, -63.14 - axis(165.3), -23.51 - axis(edge), 0.189);
   B(edge, -23.42, 0.058, 160.749, -8.54, 0.132, tile('sidewalk', 2.1, 0xb8b5ad));
   for (let y of [15.601, 23.17, 32.648, 41.283, 56.971, 62.2]) {
     let x = y > 29 ? 171.673 : 174.273;

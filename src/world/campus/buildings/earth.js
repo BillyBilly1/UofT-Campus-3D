@@ -589,7 +589,9 @@ export function earthCourt() {
   group('Huron Street / planters, notice board and exposed aggregate');
   slabs(291.411, 311.068, -32.59, -10.294, 0.144, 3.062, 3.641, 0xe1d7c9, 0.013);
   slabs(291.414, 298.02, -26.371, -17.54, 0.153, 1.096, 1.125, 0xb3b1a7, 0.007);
-  slabs(308.62, 311.068, -83.18, -32.59, 0.144, 1.72, 1.901, 0xdbd3cd);
+  // #166, 228 s. The pavement stops before the row of young trees.
+  B(308.227,-91.427,0.091,311.108,-32.596,0.171,new M(0x577435,0.0217));
+  B(311.079,-91.427,0.114,311.175,-32.596,0.177,new M(0x928274,0.0214));
   for (let k = 0; k < 8; k++) {
     let p = new V(294.078 + 1.82 * k, -13.044 - 1.279 * k, 0.144);
     tub(p.clone(), k % 2 ? 0.691 : 0.504, k % 2 == 0);

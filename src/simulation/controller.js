@@ -1,3 +1,4 @@
+import { stationRoute } from './campus/museum-guide.js';
 import { aboveStand, upperFloor, stackedFlight } from './campus/grandstand.js';
 import { indexBarriers } from './barriers.js';
 import { World as Campus } from './campus/world.js';
@@ -56,7 +57,8 @@ export class Controller {
     // A named stop selects the intended surface at both stacked
     // locations. A free map click stays on the current floor.
     if (this.campus && targetUpper !== undefined) to.upper = targetUpper;
-    if (!this.guide.path(from, to, this.preview)) {
+    const station = this.campus ? stationRoute(this.guide, this.preview, p, from, to) : null;
+    if (!(station ?? this.guide.path(from, to, this.preview))) {
       this.preview.reset();
       return 0;
     }
@@ -87,8 +89,8 @@ export class Controller {
     if (!this.preview.active()) return 0;
     // The guide keeps the selected level on the route node. The 2D map
     // polyline alone cannot distinguish the bridge and grandstand decks.
-    const { x, y, upper } = this.preview.points.at(-1);
-    const floor = this.campus ? surface(x, y, upper ? 4.5 : undefined) : undefined;
+    const { x, y, upper, floor: target } = this.preview.points.at(-1);
+    const floor = this.campus ? surface(x, y, upper ? 4.5 : target) : undefined;
     return this.land({ x, y, floor, yaw: this.player.p.yaw, pitch: 0 });
   }
   land(pose, eye, preset = false) {

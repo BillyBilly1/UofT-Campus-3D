@@ -1,3 +1,5 @@
+import { inscription } from '../buildings/bloor/detail.js';
+import { stationBase } from '../buildings/site-ground.js';
 import { B, quad, face, pole, rod, PI, steel, iron2, cream } from '../core/geometry.js';
 import { M, group, scene, block } from '../../../engine/geometry/context.js';
 import { links, ramps } from '../../../simulation/campus/plan.js';
@@ -93,7 +95,8 @@ export function southPavement() {
     B(220.01, -195.87 + j * 1.191, 0.137, 222.932, -195.34 + j * 1.191, 0.141, new M(0xd5cdbd));
   }
   for (let a of [94, 260, 426]) {
-    face(new V(a, -446, -0.051), X.scale(166), Y.scale(392), new M(0x606e42, 0.0217));
+    if (a === 260) stationBase(a, -446, a + 166, -54, -0.051, new M(0x606e42, 0.0217));
+    else face(new V(a, -446, -0.051), X.scale(166), Y.scale(392), new M(0x606e42, 0.0217));
   }
   face(new V(592, -446, -0.051), X.scale(57), Y.scale(145), new M(0x606e42, 0.0217));
   face(new V(96, -429, -0.044), X.scale(550), Y.scale(64), new M(0xa09a90, 0.0214));
@@ -102,11 +105,12 @@ export function southPavement() {
   }
 }
 
-export function southMast(p, dir, name, controlled = true) {
+export function southMast(p, dir, name, controlled = true, bloor = false, grade = 0) {
   p.z = kerb(p.x, p.y) - 0.155;
   if (_edge(p.x, p.y) < 0.01) {
     p.z = -0.134;
   }
+  if (bloor) p.z = .063 + grade;
   block(p.x - 0.108, p.y - 0.108, p.x + 0.108, p.y + 0.108);
   _place(p.clone(), dir.clone(), () => {
     pole(0, 0, 0.095, controlled ? 6.936 : 3.794, 0.093, new M(0x505854));
@@ -114,9 +118,11 @@ export function southMast(p, dir, name, controlled = true) {
     let w = name.length > 13 ? 2.591 : 1.84;
     B(-w * 0.5, -0.142, 2.98, w * 0.5, -0.099, 3.416, new M(0x194268));
     B(-w * 0.5, -0.153, 2.98, w * 0.5, -0.148, 3.016, new M(0xbec4c2));
-    label(name, new V(0, -0.155, 3.211), X.clone(), w - 0.164, 0.223, 0.018, new M(0xe1e5e4));
+    if (bloor) inscription(name,-w*.5+.084,-.158,3.102,w-.168,.202,new M(0xf0f3ec));
+    else label(name, new V(0, -0.155, 3.211), X.clone(), w - 0.164, 0.223, 0.018, new M(0xe1e5e4));
     B(-w * 0.5, 0.099, 2.98, w * 0.5, 0.142, 3.416, new M(0x194268));
-    label(name, new V(0, 0.156, 3.211), X.scale(-1), w - 0.164, 0.223, 0.018, new M(0xe1e5e4));
+    if (bloor) _place(new V(),X.scale(-1),()=>inscription(name,-w*.5+.084,-.158,3.102,w-.168,.202,new M(0xf0f3ec)));
+    else label(name, new V(0, 0.156, 3.211), X.scale(-1), w - 0.164, 0.223, 0.018, new M(0xe1e5e4));
     for (let t of [3.012, 3.337]) {
       pole(0, 0, t, t + 0.052, 0.117, new M(0x989995, 0.57), 12);
       for (let s of [-1, 1]) {
@@ -294,6 +300,7 @@ export function streetwork() {
         if (s == -1 && kind > 1) {
           continue;
         }
+        if (Math.hypot(p.x-360.39,p.y+185.71)<0.05) p=station(q-6.941,(r+0.685)*s,0.143);
         block(p.x - 0.1, p.y - 0.1, p.x + 0.1, p.y + 0.1);
         rod(p.clone(), p.add(Z.scale(8.886)), 0.154, new M(0x676863, 0.23), 8, 0.07);
         rod(p.clone(), p.add(Z.scale(0.623)), 0.223, new M(0x494944));
@@ -306,6 +313,7 @@ export function streetwork() {
         }
         if (s > 0 && d.sample() < 0.44) {
           let f = p.add(u.scale(1.494));
+          if(Math.hypot(f.x-415.59,f.y+185.45)<0.054) f=f.add(u.scale(4.897));
           waterPlug(f.clone(), u.clone());
           block(f.x - 0.157, f.y - 0.157, f.x + 0.157, f.y + 0.157);
         }
@@ -348,6 +356,8 @@ export function streetwork() {
             d.next();
             continue;
           }
+          if (Math.hypot(p.x-361.04,p.y+185.68)<0.05) p=p.add(u.scale(-5.043));
+          if (Math.hypot(p.x-390.27,p.y+185.54)<0.05) p=p.add(u.scale(-6.128));
           let l = p.sub(u.scale(0.453)),
             m = p.add(u.scale(0.453));
           postAndRing(p.clone(), u.clone());
@@ -402,12 +412,12 @@ export function furnish() {
     new V(346, -187.912),
     new V(413, -187.521),
     new V(371, -192.93),
-    new V(324, -133),
+    new V(322.257, -145.51),
     new V(461, -254),
     new V(469, -297),
     new V(468, -152),
   ]) {
-    let north = q.y > -374 && (Math.abs(q.x - 300) < 6 || q.x > 440 || q.x == 324);
+    let north = q.y > -374 && (Math.abs(q.x - 300) < 6 || q.x > 440 || q.x == 322.257);
     let dir = (north ? Y : X).clone();
     let orient = north ? PI * 0.5 : 0;
     if (north ? q.x < 300 || Math.abs(q.x - 461) < 0.4 : (q.y > -398 && q.y < -365) || q.y > -191) {

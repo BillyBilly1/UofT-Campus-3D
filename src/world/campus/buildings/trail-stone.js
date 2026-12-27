@@ -1,3 +1,4 @@
+import { openPot } from './flues.js';
 import { M } from '../../../engine/geometry/context.js';
 import { Dice } from './design.js';
 import { V, duplicate } from '../../../engine/geometry/math.js';
@@ -201,7 +202,11 @@ export function quarryChimney(x, y, bottom, height, pipes) {
   B(x - 0.476, y - 0.829, height - 1.48, x + 0.476, y + 0.829, height - 1.277, duplicate(quarryTrim));
   for (let j = 0; j < pipes; j++) {
     let b = y - 0.676 + ((j + 0.5) * 1.352) / pipes;
-    B(x - 0.253, b - 0.207, height - 1.34, x + 0.253, b + 0.207, height, duplicate(soft));
-    B(x - 0.279, b - 0.225, height - 0.146, x + 0.279, b + 0.225, height + 0.027, duplicate(quarryLead));
+    B(x - 0.253, b - 0.207, height - 1.34, x + 0.253, b + 0.207, height - 0.331, soft);
+    for (let i = 0; i < 4; i++) {
+      const h = height - 1.273 + i * 0.227;
+      B(x - 0.258, b - 0.212, h, x + 0.258, b + 0.212, h + 0.218, i === 0 ? quarryTrim : soft);
+    }
+    openPot(x, b, height - 0.372, 0.399, 0.257, 0.207, soft, quarryLead);
   }
 }

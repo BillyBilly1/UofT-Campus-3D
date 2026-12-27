@@ -1,3 +1,5 @@
+import { laidlaw } from './circle-north-laidlaw.js';
+import { memorialClock, memorialLights, dialWall, vaultRibs } from './circle-north-soldiers.js';
 import { group, M } from '../../../engine/geometry/context.js';
 import { place, Dice, label } from './design.js';
 import { V, duplicate } from '../../../engine/geometry/math.js';
@@ -28,7 +30,7 @@ export function soldiers() {
       stone = new M(0xa0917c, 0.0216);
     for (let s of [-1, 1]) {
       place(new V(), X.scale(s), () => {
-        blocks(-2.58, 2.58, -3.55, 8.47, 24.581, 0x726962, s + 15, 0.243);
+        dialWall(s);
         for (let d of [-1, 1]) {
           for (let j = 0; j < 5; j++) {
             let outer = 4.692 - j * 0.125,
@@ -136,85 +138,8 @@ export function soldiers() {
             }
           }
         }
-        let c = new V(0, -3.757, 21.408);
-        rod(c.clone(), c.sub(Y.scale(0.089)), 1.965, new M(0x675c4e, 0.0216), 44);
-        for (let r of [0.221, 1.299, 1.905]) {
-          ring(c.sub(Y.scale(0.116)), X.clone(), Z.clone(), r, 0.033, metal, 48);
-        }
-        for (let i = 0; i < 60; i++) {
-          let n = X.scale(Math.sin((PI * i) / 30)).add(Z.scale(Math.cos((PI * i) / 30))),
-            u = n.cross(Y);
-          let p = c.sub(Y.scale(0.128));
-          rod(p.add(n.scale(1.211)), p.add(n.scale(1.302)), 0.016, metal, 5);
-          if (i % 5) {
-            continue;
-          }
-          for (let d of [-1, 1]) {
-            rod(
-              p.add(n.scale(1.428)).add(u.scale(d * 0.071)),
-              p.add(n.scale(1.793)).add(u.scale(d * 0.071)),
-              0.033,
-              metal,
-              6,
-            );
-          }
-          for (let r of [1.42, 1.806]) {
-            rod(p.add(n.scale(r)).sub(u.scale(0.13)), p.add(n.scale(r)).add(u.scale(0.13)), 0.026, metal, 5);
-          }
-        }
-        for (let a of [-0.862, 1.735]) {
-          let n = X.scale(Math.sin(a)).add(Z.scale(Math.cos(a))),
-            u = n.cross(Y),
-            p = c.sub(Y.scale(a < 0 ? 0.204 : 0.273));
-          let r = a < 0 ? 1.02 : 1.552;
-          rod(p.sub(n.scale(0.36)), p.add(n.scale(r)), 0.069, duplicate(black), 5);
-          rod(
-            p.sub(Y.scale(0.065)).sub(n.scale(0.36)),
-            p.sub(Y.scale(0.065)).add(n.scale(r)),
-            0.047,
-            duplicate(bone),
-            5,
-            0.033,
-          );
-          ring(p.add(n.scale(r * 0.716)).sub(Y.scale(0.081)), u.clone(), n.clone(), 0.121, 0.021, metal, 12);
-        }
-        for (let v of [-1, 1]) {
-          let x = v * 1.817;
-          for (let z of [18.904, 23.684]) {
-            let p = new V(x, -3.807, z);
-            ring(p.clone(), X.clone(), Z.clone(), 0.306, 0.046, stone, 12);
-            for (let j = 0; j < 4; j++) {
-              ring(
-                p.add(X.scale(0.139 * Math.sin(j * PI * 0.5))).add(Z.scale(0.139 * Math.cos(j * PI * 0.5))),
-                X.clone(),
-                Z.clone(),
-                0.106,
-                0.033,
-                duplicate(bone),
-                10,
-              );
-            }
-          }
-        }
-        quarryBand(0, -3.917, 14.103, 1.881, 3.065, 0.187, 0.428, stone, true);
-        for (let j = -1; j <= 1; j++) {
-          let x = j * 1.187;
-          quarryWindow(x, -3.813, 10.038, 14.111, 0.494, 1.121, 0.106, true);
-          B(x - 0.035, -4.08, 10.042, x + 0.035, -3.93, 14.952, stone);
-          B(x - 0.503, -4.074, 12.172, x + 0.503, -3.918, 12.341, stone);
-          ring(
-            new V(x * 0.738, -4.021, 15.982 - Math.abs(j) * 0.392),
-            X.clone(),
-            Z.clone(),
-            0.269,
-            0.053,
-            duplicate(quarryTrim),
-            15,
-          );
-        }
-        for (let x of [-1.832, -0.583, 0.583, 1.832]) {
-          mullion(x, -4.051, 10.029, 14.126, 0.081, duplicate(quarryTrim));
-        }
+        memorialClock();
+        memorialLights(-3.552, true);
         for (let x of [-2.5, 2.5]) {
           B(x - 0.141, -4.088, 8.469, x + 0.146, -3.66, 24.279, stone);
           for (let z of [9.984, 17.693, 24.154]) {
@@ -222,17 +147,11 @@ export function soldiers() {
             rod(new V(x, -3.944, z + 0.157), new V(x, -3.944, z + 0.854), 0.217, stone, 6, 0.036);
           }
         }
-        for (let j = -2; j <= 2; j++) {
-          let x = 0.885 * j;
-          B(x - 0.067, -3.899, 25.294, x + 0.084, -3.613, 29.361, duplicate(quarryTrim));
-          if (Math.abs(j) < 2) {
-            ring(new V(x, -3.89, 30.32 - 0.582 * Math.abs(j)), X.clone(), Z.clone(), 0.362, 0.074, stone, 15);
-          }
-        }
       });
     }
     quarryBand(0, -3.308, 4.387, 2.397, 3.437, 0.174, 6.616, duplicate(soft), true, 32, new M(0x90816c, 0.0216));
-    for (let y of [-3.06, -1.57, 0, 1.57, 3.06]) {
+    vaultRibs();
+    for (let y of [-3.06, 0, 3.06]) {
       quarryBand(0, y, 4.387, 2.28, 3.313, 0.145, 0.183, duplicate(quarryTrim), true, 32, duplicate(quarryTrim));
       for (let d of [-1, 1]) {
         B(d * 2.329, y, 0.123, d * 2.456, y + 0.183, 4.402, duplicate(soft));
@@ -244,7 +163,7 @@ export function soldiers() {
       B(d * 2.407, -3.34, 0.082, d * 3.273, 3.34, 4.549, duplicate(soft));
       for (let j = 0; j < 16; j++) {
         let h = 0.171 + 0.264 * j;
-        B(d * 2.394, -3.317, h, d * 2.449, 3.317, h + 0.252, new M(j % 3 ? 0x94836d : 0x8f806c, 0.0216));
+        B(d * 2.394, -3.317, h, d * 2.449, 3.317, h + 0.252, new M(j % 3 ? 0xb9ad99 : 0xc2b6a4, 0.0216));
       }
     }
     for (let s of [-1, 1]) {
@@ -270,8 +189,35 @@ export function soldiers() {
     quarryGable(-0.46, -0.191, 6.149, 13.972, 8.682, 11.112, duplicate(soft));
     quarryBand(-0.282, -0.566, 3.025, 1.567, 1.46, 0.169, 0.429, duplicate(soft), true);
   });
-  quarryHip(677.317, 89.118, 15.18, 4.711, 8.548, 10.113, 1);
+  // 137804 runs north-south. An east-west ridge used to project nine
+  // metres past the survey and float over the lane outside Laidlaw.
+  place(new V(682.624, 92.068, 0), Y, () => quarryHip(0, 0, 14.406, 7.892, 8.721, 10.352, 1.138));
+  // The southwest chamfer wraps back from the small corner window.
+  for (const [a, b, c, d] of [
+    [678.913, 85.862, 680.999, 84.711],
+    [680.999, 84.711, 682.142, 84.752],
+    [682.142, 84.752, 682.123, 86.232],
+    [681.316, 99.393, 678.791, 97.984],
+  ]) {
+    const axis = new V(c - a, d - b),
+      w = axis.len();
+    place(new V(a, b), axis.unit(), () => {
+      blocks(-0.103, w + 0.109, -0.119, 0.115, 8.714, 0x686055, 191712, 0.235);
+      for (const z of [0.521, 2.427, 6.936, 8.458]) B(-0.127, -0.228, z, w + 0.107, 0.21, z + 0.196, quarryTrim);
+      if (w > 1.78) quarryWindow(w * 0.5, -0.196, 3.217, 5.084, 0.442, 0.734, 0.146, true);
+    });
+  }
+  place(new V(678.791, 97.984, 0), new V(0.14, -12.104, 0).unit(), () => {
+    blocks(0, 12.173, -0.012, 0.129, 8.677, 0x685e51, 19093, 0.241);
+    for (let i = 0; i < 4; i++) {
+      const x = (i + 0.5) * 3.024;
+      quarryWindow(x, -0.079, 2.695, 4.918, 0.631, 1.142, 0.147, true);
+      mullion(x, -0.371, 2.658, 5.012, 0.064);
+    }
+    B(-0.078, -0.212, 8.369, 12.221, 0.183, 8.688, quarryTrim);
+  });
   place(new V(686.342, 86.249, 0), new V(-0.16, 13.11, 0).unit(), () => {
+    B(0.018, 0, 0.105, 13.067, 0.271, 8.611, quarryField);
     blocks(0.018, 13.067, -0.025, 0.233, 8.696, 0x695c55, 171, 0.197);
     B(-0.119, -0.198, 0.197, 13.181, 0.034, 0.83, duplicate(soft));
     B(-0.068, -0.249, 0.782, 13.141, 0.066, 0.939, duplicate(quarryTrim));
@@ -296,6 +242,7 @@ export function soldiers() {
     }
   });
   place(new V(682.058, 86.179, 0), new V(4.28, 0.05, 0).unit(), () => {
+    B(-0.019, 0, 0.124, 4.312, 0.271, 8.645, quarryField);
     blocks(-0.019, 4.312, -0.043, 0.137, 8.646, 0x675953, 888, 0.201);
     quarryGable(2.112, -0.184, 4.61, 11.97, 8.511, 10.241, duplicate(quarryField));
     B(-0.119, -0.294, 0.242, 4.384, 0.151, 0.968, duplicate(soft));
@@ -360,7 +307,7 @@ export function soldiers() {
     }
     label('Hart House', new V(x + 0.548, y + 0.033, 4.51), X.scale(-1), 0.802, 0.15, 0.011, new M(0xf4e3da));
   }
-  let aisle = (width, count, banners) => {
+  let aisle = (width, count) => {
     B(0, -0.203, -0.01, width, 0.294, 14.19, duplicate(quarryField));
     B(-0.116, -0.366, 1.73, width + 0.114, 0.087, 1.956, duplicate(quarryTrim));
     B(-0.099, -0.403, 0.132, width + 0.079, 0.164, 0.623, duplicate(soft));
@@ -380,23 +327,11 @@ export function soldiers() {
     for (let x = 0.26; x < width; x += 0.481) {
       B(x - 0.098, -0.416, 13.634, x + 0.119, -0.232, 13.878, duplicate(bone));
     }
-    if (banners) {
-      for (let s of [-1, 1]) {
-        let x = 0.5 * width + s * (0.5 * width - 1.48);
-        B(x - 0.749, -0.787, 5.268, x + 0.748, -0.74, 13.092, new M(s < 0 ? 0xaa2350 : 0x873d7a));
-        B(x - 0.682, -0.801, 6.087, x + 0.674, -0.771, 6.271, new M(0xe8c7bd));
-        B(x - 0.714, -0.785, 13.054, x + 0.748, -0.314, 13.146, duplicate(quarryLead));
-      }
-    }
   };
-  place(new V(668.694, 88.37, 0), new V(-58, -1, 0).unit(), () => {
-    aisle(58.13, 16, false);
-  });
-  place(new V(685.083, 18.991, 0), new V(-2.46, 61.1, 0).unit(), () => {
-    aisle(61.198, 17, false);
-  });
+  laidlaw();
+  // East frontage and Senate entrance are continuous in circle-north-flanks.js.
   place(new V(679.471, 80.372, 0), X.scale(-1), () => {
-    aisle(11.104, 3, true);
+    aisle(11.104, 3);
     quarryGable(5.55, -0.349, 11.522, 12.128, 14.173, 18.719, duplicate(quarryField));
   });
   for (let j = 0; j < 46; j++) {
