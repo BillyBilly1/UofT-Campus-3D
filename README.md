@@ -1,6 +1,6 @@
 # UofT Campus 3D
 
-**[Download the offline game](https://github.com/BillyBilly1/UofT-Campus-3D/releases/latest/download/Toronto-Walk.zip) · [下载离线游戏](https://github.com/BillyBilly1/UofT-Campus-3D/releases/latest/download/Toronto-Walk.zip)**  ·  [中文说明](#多伦多大学-3d-校园)
+**[Download the offline game](https://github.com/BillyBilly1/UofT-Campus-3D/releases/latest/download/UofT-Campus-3D.zip) · [下载离线游戏](https://github.com/BillyBilly1/UofT-Campus-3D/releases/latest/download/UofT-Campus-3D.zip)**  ·  [中文说明](#多伦多大学-3d-校园)
 
 A browser-based, interactive 3D reconstruction of the University of Toronto’s St. George campus and surrounding streets.
 
@@ -17,9 +17,9 @@ The project was developed with OpenAI Codex by a member of the University of Tor
 
 See the [modeling API](docs/modeling.md) and [world index](docs/world.md) for development details.
 
-## Offline Play · 9.1.0
+## Offline Play · 9.1.1
 
-Download **Toronto-Walk.zip** from [Releases](https://github.com/BillyBilly1/UofT-Campus-3D/releases/latest). Extract the entire archive and double-click `Toronto Walk.html`. Keep the `data` folder beside it. GitHub’s source archives require a build. No server or internet connection is required. The game prefers WebGPU. Append `?webgl` to the page URL to select WebGL 2 manually.
+Download **UofT-Campus-3D.zip** from [Releases](https://github.com/BillyBilly1/UofT-Campus-3D/releases/latest). Extract the entire archive, open the **UofT Campus 3D** folder and double-click `UofT Campus 3D.html`. Keep the `data` folder beside it. GitHub’s source archives require a build. No server or internet connection is required. The game prefers WebGPU. Append `?webgl` to the page URL to select WebGL 2 manually.
 
 - Click the globe in the upper right to switch between English and Simplified Chinese at any time. The game starts in your browser’s language and remembers your choice when local storage is available. Both Chinese and English place names work in search.
 - Start at Front Campus (M107). Walk with WASD and hold Shift to sprint at 30 km/h. Look around with the mouse or arrow keys and press Z to toggle zoom. Press F to browse 523 campus destinations and 38 Chinatown destinations. Press Tab to switch districts.
@@ -47,7 +47,7 @@ npm run build
 npm test
 ```
 
-Open `Toronto Walk.html` after the build. Run `npm run release` to create the offline ZIP. The build also generates `docs/atlas.html`, a searchable map of the models.
+Open `UofT Campus 3D.html` after the build. Run `npm run release` to create the offline ZIP. The build also generates `docs/atlas.html`, a searchable map of the models.
 
 - Find a building with `node tools/index.js "Convocation Hall"`. Edit [campus](src/world/campus) or [Chinatown](src/world/chinatown) geometry. Try `node tools/preview.js examples/chapel.js --watch` for a standalone example.
 - For controls and movement, see [UI](src/ui) and [simulation](src/simulation). For rendering and streaming, see [engine](src/engine).
@@ -72,9 +72,9 @@ Open `Toronto Walk.html` after the build. Run `npm run release` to create the of
 
 开发文档见 [建模 API](docs/modeling.md) 和 [世界索引](docs/world.md)。
 
-## 离线游玩 · 9.1.0
+## 离线游玩 · 9.1.1
 
-从 [Releases](https://github.com/BillyBilly1/UofT-Campus-3D/releases/latest) 下载 **Toronto-Walk.zip**，完整解压，双击 `Toronto Walk.html`。保留旁边的 `data` 文件夹。GitHub 自动生成的 Source code 压缩包需要先构建。无需服务器或联网。WebGPU 优先，手动选择 WebGL 2 可用同一页面的 `?webgl` 参数。
+从 [Releases](https://github.com/BillyBilly1/UofT-Campus-3D/releases/latest) 下载 **UofT-Campus-3D.zip**，完整解压，进入 **UofT Campus 3D** 文件夹，双击 `UofT Campus 3D.html`。保留旁边的 `data` 文件夹。GitHub 自动生成的 Source code 压缩包需要先构建。无需服务器或联网。WebGPU 优先，手动选择 WebGL 2 可用同一页面的 `?webgl` 参数。
 
 - 点击右上角的地球图标，随时切换简体中文和英语。首次打开时跟随浏览器语言，浏览器允许本地存储时会记住选择。两种界面都支持用中英文地名搜索。
 - 从前校园（M107）出发。WASD 步行，按住 Shift 以 30 千米/小时疾跑。鼠标或方向键环视，Z 切换放大。F 查阅 523 个校园地点或 38 个唐人街地点，Tab 切换街区。
@@ -102,7 +102,7 @@ npm run build
 npm test
 ```
 
-构建后双击 `Toronto Walk.html` 即可游玩。`npm run release` 会生成离线游戏包。构建时还会生成可搜索的建模地图 `docs/atlas.html`。
+构建后双击 `UofT Campus 3D.html` 即可游玩。`npm run release` 会生成离线游戏包。构建时还会生成可搜索的建模地图 `docs/atlas.html`。
 
 - 用 `node tools/index.js "Convocation Hall"` 查找建筑，进入[校园](src/world/campus)或[唐人街](src/world/chinatown)修改模型。运行 `node tools/preview.js examples/chapel.js --watch` 可以单独预览示例。
 - 可运行 `node tests/bloor.mjs`、`node tests/axis.mjs` 和 `node tests/yonge.mjs` 检查三条街道的落点和通行。

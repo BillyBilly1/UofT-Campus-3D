@@ -12,7 +12,7 @@
 |assets/{Campus,Chinatown}/context.txt|项目原有市政体量与地址定位记录，按区域供周边街景建模。用 tools/parcels.js 检索|
 |assets/Campus/survey|由项目已有测绘图层与地面边界恢复的可编辑米制轮廓、墙段、台阶、植被和通行规则。保留现场校正。涉及 OSM 路网的部分沿用 ODbL|
 |assets/*/materials.txt、pbr/layers.tsv、Chinatown/tiles.lst、quality.cfg|原有材质名称、纹理层参考、尺度与街区配置。游戏材质由 JS 与本地 Three.js 着色器构造，材质名不代表需联网下载的纹理|
-|src/ui/TorontoWalkUI.woff2|界面、菜单和两区地图共用的 Noto Sans SC 可变字体子集，按 [SIL OFL 1.1](../assets/NotoSansSC-OFL.txt) 分发。制作时改名为 Toronto Walk UI，保留 100–900 字重。[上游版本](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosanssc)|
+|src/ui/UofTCampus3DUI.woff2|界面、菜单和两区地图共用的 Noto Sans SC 可变字体子集，按 [SIL OFL 1.1](../assets/NotoSansSC-OFL.txt) 分发。制作时改名为 UofT Campus 3D UI，保留 100–900 字重。[上游版本](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosanssc)|
 |assets/type.mesh|校园和唐人街共用的立体铭文库，全部由 SIL OFL 1.1 字体生成。[字体来源与许可](../assets/Lettering-OFL.txt) · [铭文和字体清单](lettering.csv)|
 |assets/autos.mesh|原有外部车壳模型，Honda civic 由 Aldios 制作，Lowpoly Generic SUV 由 mk2design 制作，CC BY 4.0。车辆细节、车灯、关节与运动由 JS 控制|
 |assets/skyline.json|多伦多市 [3D Massing](https://open.toronto.ca/dataset/3d-massing/) 2025 区域体量。记录两区各自的投影结果、分米高度和局部基准。随包署名与许可见 data/notices/credits.txt。|
@@ -22,7 +22,7 @@
 
 ## 项目许可与街道数据
 
-原创软件和文档采用 [MIT 许可证](../LICENSE)。游戏包在 `data/notices/Toronto-Walk-LICENSE.txt` 中附有全文。上表所列第三方资源保留各自的许可。
+原创软件和文档采用 [MIT 许可证](../LICENSE)。游戏包在 `data/notices/UofT-Campus-3D-LICENSE.txt` 中附有全文。上表所列第三方资源保留各自的许可。
 
 布洛尔街、大学大道和央街的坐标以校园为原点，单位为米。以下兴趣点摘录来自 [© OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。门牌、树木和建筑体量使用多伦多市开放数据，适用 [Open Government Licence – Toronto](https://open.toronto.ca/open-data-licence/)。投影和匹配脚本供复核数据来源，常规构建无需运行。实景未覆盖的楼层、内装和部分门面为推测。
 

@@ -94,7 +94,7 @@ export function entries(zone) {
 export async function index() {
   const records = zones.flatMap(entries);
   let text =
-    '# Toronto Walk 世界索引\n\nA 为 Campus，H 为 Chinatown。编号对应当前构建的生成顺序，修改分组顺序后用名称重新查找。点击推荐机位进入完整游戏，构件预览用 `node tools/preview.js A001`。坐标为米。\n';
+    '# UofT Campus 3D 世界索引\n\nA 为 Campus，H 为 Chinatown。编号对应当前构建的生成顺序，修改分组顺序后用名称重新查找。点击推荐机位进入完整游戏，构件预览用 `node tools/preview.js A001`。坐标为米。\n';
   const link = (file, title, line) => '[' + title + '](../' + file + (line ? '#L' + line : '') + ')';
   for (const zone of zones) {
     text += '\n## ' + zone + '\n\n编号 | 组名 | 源码 | 三角面 | 推荐机位\n---|---|---|---:|---\n';
@@ -110,7 +110,7 @@ export async function index() {
           (r.title && !r.name.startsWith(r.title + ' · ') ? r.title + ' · ' : '') + r.name.replaceAll('|', '/'),
           labels.join(' · '),
           r.triangles,
-          r.stop ? '[M' + r.stop + '](../Toronto%20Walk.html?zone=' + zone + '&stop=' + r.stop + ')' : '动态',
+          r.stop ? '[M' + r.stop + '](../UofT%20Campus%203D.html?zone=' + zone + '&stop=' + r.stop + ')' : '动态',
         ].join(' | ') + '\n';
     }
   }

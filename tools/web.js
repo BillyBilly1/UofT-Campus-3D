@@ -60,8 +60,8 @@ export async function bundle(input, defines = {}, alias = {}) {
 export async function web() {
   // file:// pages can block sibling font files. Keep the font in the stylesheet.
   const css = fs.readFileSync('src/ui/walk.css', 'utf8');
-  const font = fs.readFileSync('src/ui/TorontoWalkUI.woff2', 'base64');
-  fs.writeFileSync('data/walk.css', css.replace('TorontoWalkUI.woff2', 'data:font/woff2;base64,' + font));
+  const font = fs.readFileSync('src/ui/UofTCampus3DUI.woff2', 'base64');
+  fs.writeFileSync('data/walk.css', css.replace('UofTCampus3DUI.woff2', 'data:font/woff2;base64,' + font));
   const worker = await bundle('src/engine/streaming/worker.js');
   const code = await bundle('src/ui/main.js', { PACKET_WORKER: worker });
   fs.writeFileSync('data/walk.js', code);

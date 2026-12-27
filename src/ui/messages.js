@@ -1,7 +1,7 @@
 import { choose } from './language.js';
 
 const messages = {
-  app: ['多伦多步行', 'Toronto Walk'],
+  app: ['UofT Campus 3D', 'UofT Campus 3D'],
   streetView: ['多伦多街景', 'Toronto street view'],
   explore: ['漫游', 'Explore'],
   picker: ['地点', 'Places'],

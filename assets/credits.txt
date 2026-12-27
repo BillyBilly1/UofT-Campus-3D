@@ -1,7 +1,7 @@
-Toronto Walk
+UofT Campus 3D
 Copyright (c) 2026 BillyBilly1
 The original software and documentation are distributed under the MIT License.
-See Toronto-Walk-LICENSE.txt in this folder for the full text.
+See UofT-Campus-3D-LICENSE.txt in this folder for the full text.
 Third-party code, fonts, models and geographic data retain their own licenses.
 See the accompanying notices and the source repository for details.
 https://github.com/BillyBilly1/UofT-Campus-3D
@@ -41,7 +41,7 @@ https://www.openstreetmap.org/copyright
 Walk inventory derived from the OpenStreetMap database, available under ODbL 1.0.
 https://opendatacommons.org/licenses/odbl/1-0/
 The separate local vector subset and processing scripts accompany the source.
-Toronto Walk 6.2 • Campus paths, architectural and landscape references
+Campus paths, architectural and landscape references
 https://www.uc.utoronto.ca/uc-architecture
 https://www.utoronto.ca/news/convocation-hall-close-u-t-carpenters-share-iconic-building-s-quirks
 https://stmikes.utoronto.ca/news/delving-into-st-basils-rich-architectural-history
@@ -52,7 +52,7 @@ https://www.pharmacy.utoronto.ca/about-leslie-dan-faculty-pharmacy
 Some passageways and courtyard connections are simulated. Virtual routes are
 not instructions for physical access. Sidewalk grades and steps are simplified.
 
-Interface, menus and maps · Toronto Walk UI
+Interface, menus and maps · UofT Campus 3D UI
 This variable WOFF2 font is a renamed subset of Noto Sans SC.
 Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
 The subset is distributed under the SIL Open Font License 1.1.

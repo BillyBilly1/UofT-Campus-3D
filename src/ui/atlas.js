@@ -131,7 +131,7 @@ function select(g, pan = true) {
   if (g.stop) {
     const title = placeName(stops()[g.stop - 1][3]);
     add(el, 'a', choose('在游戏中打开', 'Open in game') + ' · M' + g.stop + ' · ' + title,
-      '../Toronto%20Walk.html?zone=' + g.zone + '&stop=' + g.stop);
+      '../UofT%20Campus%203D.html?zone=' + g.zone + '&stop=' + g.stop);
   }
   draw();
 }

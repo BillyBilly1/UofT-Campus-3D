@@ -4,7 +4,9 @@ import { districts, labelsFor, matches, placeName, placesFor } from '../src/ui/p
 import { t } from '../src/ui/messages.js';
 import { modelNames } from '../src/ui/model-names.js';
 
-const html = readFileSync('Toronto Walk.html', 'utf8');
+const html = readFileSync('UofT Campus 3D.html', 'utf8');
+assert.equal(t('app'), 'UofT Campus 3D');
+assert(html.includes(`<title data-text="app">${t('app')}</title>`));
 for (const [, key] of html.matchAll(/data-(?:text|label)="(\w+)"/g)) assert(t(key), key);
 const models = JSON.parse(readFileSync('docs/world.json', 'utf8'));
 for (const {name} of models) {

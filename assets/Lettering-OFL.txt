@@ -1,4 +1,4 @@
-Toronto Walk · 3D lettering
+UofT Campus 3D · 3D lettering
 
 The following typefaces were used to generate fixed 3D inscriptions.
 The font software, including converted glyph data in the source project's

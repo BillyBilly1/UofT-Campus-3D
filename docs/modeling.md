@@ -121,5 +121,5 @@ node tools/preview.js "Huron / east crossing" --fresh
 1. Willcocks 沿街地块查校园地址与 streets/paving.js，College 路口查 streets/college.js 与 junctions.js，Dundas 查唐人街 streets/china-street.js 与 paving.js。按地块添加独立模块。道路画线、铺装、步行与车辆线路分别检查。交通修改同时查 simulation 下对应的 traffic、线路和红绿灯逻辑。
 2. 小段校园连接路可在 [walk-links.js](../src/world/campus/streets/walk-links.js) 的 links 追加 `{name:'Court path',points:[[10,5],[14,5],[17,8]],width:2.4,z:0.166}`，点位须在可用范围内。重建后检查路面连续性与 guide。大面积变更见 [测绘说明](assets.md)。新街区要登记生成入口、控制器、地图范围、启动位置、分包、菜单与测试，不能只画道路。
 3. wall 的 collision:true 沿墙基分段留出落地门洞。也可手动调用 `b.collision({position:[2,1,0],width:3,depth:1})`。世界使用水平轴对齐包围盒，斜墙用多个小盒，勿封死拱廊。楼梯和架空通道同时更新 grade、surface 与通行判断。
-4. 在对应 simulation 街区的 locations.js 按已有格式追加 `new Stop(new Spawn(x,y,yaw,pitch),1.6,'编号  地名','街段')`。以米和角度表示，检查 M 跳转、N 校园地图、自动路线和门槛。用 `Toronto Walk.html?zone=Campus&stop=104&period=1` 复现机位，period 取 0、1、2。检查两个方向通过入口，避免从墙内出生。
+4. 在对应 simulation 街区的 locations.js 按已有格式追加 `new Stop(new Spawn(x,y,yaw,pitch),1.6,'编号  地名','街段')`。以米和角度表示，检查 M 跳转、N 校园地图、自动路线和门槛。用 `UofT Campus 3D.html?zone=Campus&stop=104&period=1` 复现机位，period 取 0、1、2。检查两个方向通过入口，避免从墙内出生。
 5. 按 [README](../README.md) 执行自动化检查，随后在游戏中复核。比较同一画质、时间与位置的近景和远景，尤其是门窗后方、反光边缘、夜景和转角接缝。检查切区、后退、返回时的缓存、闪烁与帧时间。

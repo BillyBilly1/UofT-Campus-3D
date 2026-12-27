@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import { deflateRawSync, crc32 } from 'node:zlib';
-const title = 'Toronto Walk.html';
+const game = 'UofT Campus 3D';
+const title = game + '.html';
+const slug = game.replaceAll(' ', '-');
 const files = (dir) =>
   fs
     .readdirSync(dir, { recursive: true })
@@ -11,7 +13,10 @@ function copy(source, dest) {
   fs.copyFileSync(source, dest);
 }
 export function notices() {
-  copy('LICENSE', 'data/notices/Toronto-Walk-LICENSE.txt');
+  const license = 'data/notices/' + slug + '-LICENSE.txt';
+  const previous = 'data/notices/Toronto-Walk-LICENSE.txt';
+  if (fs.existsSync(previous)) fs.renameSync(previous, license);
+  copy('LICENSE', license);
   for (const f of [
     'credits.txt',
     'NotoSansSC-OFL.txt',
@@ -29,7 +34,7 @@ export function notices() {
   for (const file of ['collect.js', 'geo.js', 'bloor.js']) copy('tools/' + file, 'data/notices/' + file);
   copy('node_modules/three/LICENSE', 'data/notices/Three-LICENSE.txt');
 }
-export function zip(root, list, destination, prefix = 'Toronto Walk/') {
+export function zip(root, list, destination, prefix = game + '/') {
   const fd = fs.openSync(destination + '.tmp', 'w');
   let offset = 0;
   const entries = [];
@@ -78,16 +83,15 @@ export function zip(root, list, destination, prefix = 'Toronto Walk/') {
   fs.renameSync(destination + '.tmp', destination);
   console.log(destination, offset, 'bytes');
 }
-// One streamable build. Every entry is taken from the tested root, including
-// its catalogue. Keep superseded deliverables outside the release directory.
-export function release(catalogue) {
+// Read every asset from the same tested build, even when working in another checkout.
+export function release(catalogue, root = '.') {
   fs.mkdirSync('release', { recursive: true });
   const entries = [
     title,
     'data/walk.css',
     'data/walk.js',
     'data/catalogue.js',
-    ...files('data/notices').map((f) => 'data/notices/' + f),
+    ...files(root + '/data/notices').map((f) => 'data/notices/' + f),
   ];
   for (const [zone, meta] of Object.entries(catalogue)) {
     const special = zone === 'Campus' ? ['sites', 'guide', 'paths'] : ['sites'];
@@ -97,15 +101,14 @@ export function release(catalogue) {
     for (const key of [...special, ...meta.packs, ...meta.cells.map((p) => p.join('_'))])
       entries.push('data/' + zone + '/' + key + '.js');
   }
-  const old = ['compact', 'Toronto Walk Fast.zip', 'Toronto Walk Source.zip'].filter((f) =>
+  zip(root, entries, 'release/' + slug + '.zip');
+  const old = ['compact', 'Toronto Walk.zip', 'Toronto Walk Fast.zip', 'Toronto Walk Source.zip'].filter((f) =>
     fs.existsSync('release/' + f),
   );
   if (old.length) {
-    // Preserve the former compact game and its associated files together.
-    if (fs.existsSync('release/Toronto Walk.zip')) old.push('Toronto Walk.zip');
+    // Preserve older downloads outside the current release directory.
     const archive = fs.mkdtempSync('.cache/legacy-delivery-');
     for (const file of old) fs.renameSync('release/' + file, archive + '/' + file);
     console.log('Archived previous release', archive);
   }
-  zip('.', entries, 'release/Toronto Walk.zip');
 }

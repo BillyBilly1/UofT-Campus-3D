@@ -7,8 +7,9 @@ import { list as campusStops } from '../src/simulation/campus/locations.js';
 import { list as chinatownStops } from '../src/simulation/chinatown/locations.js';
 
 const directory = process.argv[2];
-if (!directory) throw Error('node tests/archive.mjs <extracted Toronto Walk folder>');
-const delivery = 'release/Toronto Walk.zip';
+if (!directory) throw Error('node tests/archive.mjs <extracted UofT Campus 3D folder>');
+assert.equal(path.basename(path.resolve(directory)), 'UofT Campus 3D');
+const delivery = 'release/UofT-Campus-3D.zip';
 const list = (base) =>
   fs
     .readdirSync(base, { recursive: true })
@@ -19,7 +20,7 @@ const list = (base) =>
     })
     .sort();
 const visible = (file) => !file.split('/').some((p) => p.startsWith('.'));
-const game = 'Toronto Walk.html';
+const game = 'UofT Campus 3D.html';
 const required = [
   game,
   ...list('data')
@@ -27,8 +28,8 @@ const required = [
     .map((name) => 'data/' + name),
 ].sort();
 assert.deepEqual(list(directory), required);
-assert.deepEqual(list('release').filter(visible), ['Toronto Walk.zip']);
-assert.deepEqual(fs.readFileSync(path.join(directory, 'data/notices/Toronto-Walk-LICENSE.txt')), fs.readFileSync('LICENSE'));
+assert.deepEqual(list('release').filter(visible), ['UofT-Campus-3D.zip']);
+assert.deepEqual(fs.readFileSync(path.join(directory, 'data/notices/UofT-Campus-3D-LICENSE.txt')), fs.readFileSync('LICENSE'));
 const fileHash = (file) => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 let bytes = 0;
 const files = {};

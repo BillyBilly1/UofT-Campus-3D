@@ -1,7 +1,7 @@
-@font-face {font-family:"Toronto Walk UI";src:url("TorontoWalkUI.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face {font-family:"UofT Campus 3D UI";src:url("UofTCampus3DUI.woff2") format("woff2");font-weight:100 900;font-display:swap}
 * {box-sizing:border-box}
 :root {color-scheme:light;--paper:#f9f7f0;--ink:#182c31;--rust:#b74025;--line:#dbddd4}
-body {margin:0;overflow:hidden;font:15px/1.5 "Toronto Walk UI",sans-serif;background:#192e33;color:white}
+body {margin:0;overflow:hidden;font:15px/1.5 "UofT Campus 3D UI",sans-serif;background:#192e33;color:white}
 [hidden] {display:none!important}
 button,input {font:inherit;color:inherit;border:0}
 button {display:inline-flex;align-items:center;justify-content:center;cursor:pointer;background:#e8eae3;border-radius:8px;padding:8px 14px;white-space:nowrap}
