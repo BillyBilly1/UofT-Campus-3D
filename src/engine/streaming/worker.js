@@ -1,7 +1,7 @@
 import survey from '../../../assets/skyline.json';
 import { blocksFor, makeSkyData, outlineData } from '../renderer/horizon-data.js';
 import { siteIndex } from './sites.js';
-import { Reader, unpack } from './packet.js';
+import { Reader, unpack, packViews } from './packet.js';
 
 self.onmessage = async ({ data }) => {
   const { id, layout } = data;
@@ -39,6 +39,7 @@ self.onmessage = async ({ data }) => {
     const transfer = [];
     if (!layout) transfer.push(result);
     else if (result.length) {
+      packViews(result);
       // All non-skin attributes are views into one packet.
       transfer.push(result[0].positions.buffer);
       for (const mesh of result) if (mesh.ids) transfer.push(mesh.ids.buffer, mesh.weights.buffer);

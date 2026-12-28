@@ -188,6 +188,32 @@ function readMesh(input, { firstWalker, stride, campus }) {
   };
 }
 
+// The 16-bit index views above still pin the unused half of every
+// original 32-bit stream. Pack a single transferable buffer on the
+// worker for long-lived tiles. Keep the main-thread fallback zero-copy.
+export function packViews(meshes) {
+  if (!meshes.length) return;
+  const source = meshes[0].positions.buffer;
+  if (source.byteLength < 131072) return;
+  const keys = ['positions', 'normals', 'colors', 'finish', 'indices'];
+  let size = 0;
+  for (const mesh of meshes) {
+    for (const key of keys) size += (mesh[key].byteLength + 3) & ~3;
+  }
+  if (size > source.byteLength * 0.94) return;
+  const target = new ArrayBuffer(size);
+  let offset = 0;
+  for (const mesh of meshes) {
+    for (const key of keys) {
+      const a = mesh[key];
+      const dest = new a.constructor(target, offset, a.length);
+      dest.set(a);
+      mesh[key] = dest;
+      offset += (a.byteLength + 3) & ~3;
+    }
+  }
+}
+
 export async function unpack({ encoded, layout, raw }) {
   if (!raw) {
     const bytes = Uint8Array.fromBase64

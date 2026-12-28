@@ -314,7 +314,7 @@ export function cityscapePlant(grove) {
   }
   set(438.015, 130.821, 0.814, avenuesBroad, 0.13);
   set(426.141, 131.062, 0.732, Maple, 0.117);
-  set(440.547, 160.443, 1.11, avenuesBroad, 0.117);
+  set(440.547, 165.897, 1.11, avenuesBroad, 0.117);
   set(442.019, 175.826, 0.796, avenuesCrimson, 0.117);
   set(475.395, 151.482, 0.692, avenuesElm, 0.149);
   set(474.964, 173.041, 0.784, avenuesBroad, 0.149);

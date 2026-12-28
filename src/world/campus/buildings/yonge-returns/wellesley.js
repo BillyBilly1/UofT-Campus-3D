@@ -175,11 +175,16 @@ export function park() {
     [1462.4, -39.4],
     [1456, -56],
     [1447, -84],
-    [1427, -90],
-    [1427, -50],
-    [1411, -43],
-    [1408, -36],
-    [1423, -32],
+    // The west edge of the landscaped island follows the outside of the
+    // drive to T139453. Stop at the curved kerb to leave the asphalt open.
+    [1433.6, -90],
+    [1433.6, -48],
+    [1432.99, -45.58],
+    [1430.83, -41.43],
+    [1427.4, -38.35],
+    [1424.21, -37.02],
+    [1420.93, -36.42],
+    [1421.04, -31.84],
   ];
   plate(outline, 0.222, lawn);
   plate(

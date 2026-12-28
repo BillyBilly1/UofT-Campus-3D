@@ -1,5 +1,8 @@
+import { bayDrive, garageWorld } from '../../../simulation/campus/quad-wellesley.js';
 import { cutting } from '../../../simulation/campus/west.js';
+import { parkRamp, rampPoint, surreyCut } from '../../../simulation/campus/quad-park.js';
 import { shafts } from '../../../simulation/campus/museum.js';
+import { southStair, servicePoint } from '../../../simulation/campus/quad-planetarium.js';
 import { steps, side, bloor, hockeySurface } from '../../../simulation/campus/site-levels.js';
 import { append, V } from '../../../engine/geometry/math.js';
 import { Y } from '../../../simulation/campus/coordinates.js';
@@ -26,12 +29,33 @@ export class Opening {
 const stationHoles = shafts.map(([x, y, u, v]) =>
   new Opening(new V(x, y), new V(u, y), new V(u, v), new V(x, v)),
 );
+stationHoles.push(new Opening(
+  new V(...servicePoint(southStair.west,southStair.south)),new V(...servicePoint(southStair.east,southStair.south)),
+  new V(...servicePoint(southStair.east,southStair.north)),new V(...servicePoint(southStair.west,southStair.north)),
+));
 
 // The physics service ramp also pierces the backing layers. Keep the
 // cutting independent of the Museum station's six entrance outlines.
 stationHoles.push(new Opening(
   new V(cutting.west,cutting.south),new V(cutting.east,cutting.south),
   new V(cutting.east,cutting.north),new V(cutting.west,cutting.north),
+));
+// Keep the old surface and the lower backing out of the Wellesley ramp.
+stationHoles.push(new Opening(
+  new V(...rampPoint(.294,parkRamp.length-.24)),new V(...rampPoint(parkRamp.width-.294,parkRamp.length-.24)),
+  new V(...rampPoint(parkRamp.width-.294,.028)),new V(...rampPoint(.294,.028)),
+));
+// Bay-facing garage between Rolltation and the St Joseph building.
+// Clip in the same rotated frame as the retaining walls and road grade.
+stationHoles.push(new Opening(
+  new V(...garageWorld(bayDrive.length-.196,.187)),new V(...garageWorld(.012,.187)),
+  new V(...garageWorld(.012,bayDrive.width-.187)),new V(...garageWorld(bayDrive.length-.196,bayDrive.width-.187)),
+));
+// The former surface lane ends at the closed Grosvenor service gate.
+// The retaining walls overlap both long edges of this opening.
+stationHoles.push(new Opening(
+  new V(surreyCut.west,surreyCut.mouth),new V(surreyCut.east,surreyCut.mouth),
+  new V(surreyCut.east,surreyCut.back),new V(surreyCut.west,surreyCut.back),
 ));
 export function cutShaft(a, b, c, m) {
   cutEmit(a, b, c, m, 0, stationHoles);

@@ -36,7 +36,7 @@ import {
 } from './stone.js';
 import { glazing, upperPane } from '../interiors.js';
 import { tri } from '../botany.js';
-import { drain } from './skyline.js';
+import { drain, slatePlane } from './skyline.js';
 
 // Diamond quarries clipped to each light. The two families of lead strips
 // are slightly offset so they do not fight on the face of the glazing.
@@ -187,7 +187,7 @@ export function chapel() {
     const [x, y] = outline[i],
       [u, w] = outline[i + 1];
     along(x, y, u, w, (len) => place(v(len / 2, 0), X, () => bay(len, true, 4, false, i)));
-    tri(v(x, y, 15.541), v(u, w, 15.541), apex, slate);
+    slatePlane(v(x, y, 15.541), v(u, w, 15.541), apex);
     rod(v(x, y, 15.541), apex, 0.079, patina, 6);
   }
   const ridge = v(676.632, 282.639, 19.414);
@@ -196,7 +196,14 @@ export function chapel() {
     const x = s > 0 ? 682.23 : 671.017;
     const d = v(x, 249.041, 15.541),
       e = v(x, 282.639, 15.541);
-    quad(d, e, ridge, apex, slate);
+    slatePlane(d, e, ridge, apex);
+    for(let i=1;i<31;i++){
+      const a=d.add(apex.sub(d).scale(i/31));
+      const b=e.add(ridge.sub(e).scale(i/31));
+      rod(a,b,0.014,lead,4);
+    }
+    rod(e,ridge,0.069,patina,6);
+    B(x-0.171,279.791,0.097,x+0.17,282.638,15.555,grey);
     rod(d, e, 0.125, patina, 7);
     const pitch = 5.126;
     for (let j = 0; j < 6; j++) {
@@ -209,6 +216,8 @@ export function chapel() {
       drain(25.257, 0, 15.441);
     });
   }
+  tri(v(682.23,282.639,15.532),v(671.017,282.639,15.532),ridge,grey);
+  B(671.021,282.241,0.067,682.229,282.639,15.541,grey);
   // The projecting entrance interrupts the regular nave rhythm.
   place(v(684.489, 261.856), Y, () => {
     bay(5.622, false, 4, true, 19);
@@ -267,11 +276,34 @@ export function chapel() {
     B(-2.752,-0.54,4.84,2.752,-0.075,4.976,bed);
     merlons(5.462,-0.491,5.099,6,0.354);
     B(-1.268,-0.486,0.069,1.268,0.06,0.143,ash);
-    B(-1.533,-0.714,0.041,1.533,-0.469,0.123,light);
+    B(-1.533,-0.714,0.041,1.533,-0.469,0.159,light);
+    // The approach meets the path between the boxwood bushes.
+    for(let j=0;j<4;j++){
+      const y=-0.699-j*0.489;
+      for(const s of sides)B(0.007*s,y-0.483,0.067,(j<2?1.124:0.889)*s,y,0.151,ash);
+    }
+    // Hood stones and carved label stops return into the buttresses.
+    for (const s of sides) {
+      for(let j=1;j<12;j++){
+        const a=j*Math.PI/24;
+        const P=(r)=>v(r*s*Math.sin(a),-0.407,3.071+(r-0.172)*Math.cos(a)*(1-0.51*Math.sin(a)));
+        rod(P(1.332),P(1.492),0.009,bed,4);
+      }
+      for(let j=0;j<8;j++){
+        const z=0.36+j*0.325;
+        B(1.188*s,-0.384,z,1.518*s,-0.202,z+0.311,(j+s)%3 ? ash:bed);
+      }
+      for(const z of [3.156,3.216,3.267])
+        B(1.422*s,-0.486,z,1.674*s,-0.114,z+0.052,z===3.216?ash:bed);
+      for(const z of [0.589,2.302]){
+        B(0.899*s,-0.193,z,1.062*s,-0.139,z+0.049,lead);
+        rod(v(1.034*s,-0.196,z-0.034),v(1.034*s,-0.196,z+0.086),0.021,iron,6);
+      }
+    }
     for (const s of sides)
-      tri(v(-2.911, 1.69 + s * 1.911, 15.839), v(2.911, 1.69 + s * 1.911, 15.839), v(0, 1.69, 18.183), slate);
+      slatePlane(v(-2.911, 1.69 + s * 1.911, 15.839), v(2.911, 1.69 + s * 1.911, 15.839), v(0, 1.69, 18.183));
     for (const s of sides)
-      tri(v(s * 2.911, -0.221, 15.839), v(s * 2.911, 3.601, 15.839), v(0, 1.69, 18.183), slate);
+      slatePlane(v(s * 2.911, -0.221, 15.839), v(s * 2.911, 3.601, 15.839), v(0, 1.69, 18.183));
     B(-2.899, -0.222, 15.657, 2.891, 3.694, 15.863, patina);
     pier(2.711);
   });

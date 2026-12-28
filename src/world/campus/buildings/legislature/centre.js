@@ -5,6 +5,7 @@ import { south } from '../../../../simulation/campus/legislature.js';
 import { B, quad, pole, rod } from '../../core/geometry.js';
 import { emitter, place } from '../design.js';
 import { glazing, upperPane } from '../interiors.js';
+import { chamberRoof } from './chamber-roof.js';
 import { southPorch } from './porch.js';
 import {
   stone,
@@ -30,50 +31,46 @@ import {
   shaft,
   cornice,
   gable,
-  hip,
 } from './stone.js';
 
 function dome(x, y, z, r) {
-  // Octagonal drum, convex copper panels, standing seams and a capped vent.
-  const p = (i, h, scale) =>
-    new V(
-      x + r * scale * Math.cos(((i - 0.5) * Math.PI) / 4),
-      y + r * scale * Math.sin(((i - 0.5) * Math.PI) / 4),
-      z + 1.128 * h * r,
-    );
-  const profile = [
-    [0, 1],
-    [0.084, 1.015],
-    [0.219, 0.998],
-    [0.437, 0.922],
-    [0.627, 0.79],
-    [0.776, 0.598],
-    [0.87, 0.354],
-    [0.89, 0.231],
+  // Copper above each octagon closes along a short north–south ridge.
+  // The ventilator has a length of pierced screen and two rounded ends.
+  const point=(i,a,b,h)=>{
+    const u=(i-.5)*Math.PI/4, sy=Math.sign(Math.sin(u));
+    return new V(x+a*Math.cos(u),y+(a*Math.sin(u)+sy*b),z+h);
+  };
+  const profile=[
+    [r,0,0],[4.078,0,.177],[4.027,.097,.635],[3.686,.251,1.268],
+    [3.045,.512,1.922],[2.382,.797,2.293],[1.417,1.149,2.565],[.788,1.439,2.651],
+    [.716,1.453,2.741],[.639,1.46,3.237],[.698,1.451,3.324],[.592,1.44,3.457],
+    [.423,1.431,3.587],[.182,1.429,3.682],[.017,1.429,3.699],
   ];
-  const patina = [0x76938a,0x617f79,0x65837e,0x89a49a].map(c=>new M(c,.35));
-  for (let i = 0; i < 8; i++) {
-    for (let k = 1; k < profile.length; k++) {
-      const a = p(i, ...profile[k - 1]),
-        b = p(i + 1, ...profile[k - 1]),
-        c = p(i + 1, ...profile[k]),
-        d = p(i, ...profile[k]);
-      quad(a, b, c, d, k === 1 ? lead : patina[(i+Math.floor(k/4))%4]);
-      // Folded transverse laps between tapered copper courses.
-      if (k===2||k===4||k===6) {
+  const patina=[0x76938a,0x617f79,0x65837e,0x89a49a].map(c=>new M(c,.35));
+  const p=(i,n)=>point(i,...profile[n]);
+  for(let i=0;i<8;i++){
+    for(let k=1;k<profile.length;k++){
+      const a=p(i,k-1),b=p(i+1,k-1),c=p(i+1,k),d=p(i,k);
+      quad(a,b,c,d,k===1||k===8||k===10?lead:k===9?iron:patina[(i+Math.floor(k/4))%4]);
+      if(k===2||k===4||k===6){
         const n=b.sub(a).cross(d.sub(a)).unit().scale(.024);
         quad(d,c,c.add(n),d.add(n),lead);
         quad(d.add(n),c.add(n),c.add(b.sub(c).scale(.087)),d.add(a.sub(d).scale(.087)),patina[i%4]);
       }
-      for (let j = 0; j < 6; j++) {
-        const v = j / 6;
-        rod(a.add(b.sub(a).scale(v)), d.add(c.sub(d).scale(v)), j === 0 ? 0.043 : 0.021, lead, 4);
+      const num=k<8?6:i%4===0?9:2;
+      for(let j=0;j<num;j++){
+        const lower=u=>a.add(b.sub(a).scale(u/num)),
+          upper=u=>d.add(c.sub(d).scale(u/num));
+        rod(lower(j),upper(j),j===0?.038:.019,k===9?bronze:lead,4);
+        if(k===9){
+          const lo=lower(j+.5),hi=upper(j+.5),mid=lo.add(hi.sub(lo).scale(.5)),
+            left=mid.add(a.sub(b).scale(.391/num)),right=mid.add(b.sub(a).scale(.391/num));
+          for(const v of [lo,hi])for(const q of [left,right])rod(v,q,.023,trim,5);
+        }
       }
     }
-    quad(p(i, 0.89, 0.231), p(i + 1, 0.89, 0.231), p(i + 1, 1.092, 0.167), p(i, 1.092, 0.167), lead);
-    quad(p(i, 1.092, 0.167), p(i + 1, 1.092, 0.167), p(i + 1, 1.17, 0.096), p(i, 1.17, 0.096), copper);
-    quad(p(i, 1.17, 0.096), p(i + 1, 1.17, 0.096), p(i, 1.19, 0), p(i, 1.19, 0), copper);
   }
+  rod(new V(x,y-1.44,z+3.69),new V(x,y+1.44,z+3.69),.03,copper,6);
 }
 
 function turret(x, y, front) {
@@ -109,16 +106,15 @@ function turret(x, y, front) {
   dome(x, y, e + 0.295, 4.02);
   for(let j=0;j<8;j++){
     const a=(j+.5)*Math.PI/4, u=x+3.78*Math.cos(a), w=y+3.78*Math.sin(a);
-    shaft(u,w,34.71,39.71,.207,true);
+    shaft(u,w,34.12,39.71,.207,true);
     pole(u,w,39.716,40.36,.29,trim,8);
   }
-  pole(x,y,45.06,45.91,.499,lead,8);
-  pole(x,y,45.895,46.09,.601,copper,8);
-  rod(new V(x,y,46.08),new V(x,y,46.336),.53,lead,8,.066);
   for (const s of sides) {
-    const u = x + s * 3.39;
-    shaft(u, y + (front ? -3.46 : 3.46), 16.54, 38.56, 0.569, true);
-    pole(u, y + (front ? -3.46 : 3.46), 38.51, 38.76, 0.46, trim, 10);
+    const u=x+s*3.22,t=y+(front?-3.28:3.28);
+    shaft(u,t,16.54,38.411,.616,true);
+    rod(new V(u,t,38.36),new V(u,t,38.663),.701,stone,12,.554);
+    rod(new V(u,t,38.663),new V(u,t,38.922),.548,trim,12,.317);
+    rod(new V(u,t,38.922),new V(u,t,39.037),.316,stone,12,.056);
   }
 }
 
@@ -350,53 +346,22 @@ export function centre() {
   chamber();
   for (const s of sides) {
     tower(s * 13.49, 3.77, true);
-    tower(s * 13.49, 42.3, false);
-    elevation(s * 16.77, s > 0 ? 7.54 : 38.53, s > 0 ? 1 : 3, () => {
-      row(0, 30.99, 0, -0.13, 8.3, 7, 1.82, 2.76, 6.78, false, stone, 2);
-      row(0, 30.99, 0, 8.3, 16.54, 7, 1.82, 9.39, 13.78, true, stone, 2);
-      row(0, 30.99, 0, 16.54, 24.37, 7, 1.84, 18.01, 22.92, true, stone, 2);
-      row(0, 30.99, 0, 24.37, 33.19, 7, 1.68, 26.19, 29.37);
-      for (const h of [2.22, 8.3, 16.54, 24.37, 32.98]) cornice(0, 30.99, 0, h);
+    tower(s * 13.49, 28.717, false);
+    elevation(s * 16.77, s > 0 ? 7.54 : 24.947, s > 0 ? 1 : 3, () => {
+      row(0, 17.407, 0, -0.13, 8.3, 4, 1.82, 2.76, 6.78, false, stone, 2);
+      row(0, 17.407, 0, 8.3, 16.54, 4, 1.82, 9.39, 13.78, true, stone, 2);
+      row(0, 17.407, 0, 16.54, 24.37, 4, 1.84, 18.01, 22.92, true, stone, 2);
+      row(0, 17.407, 0, 24.37, 33.19, 4, 1.68, 26.19, 29.37);
+      for (const h of [2.22, 8.3, 16.54, 24.37, 32.98]) cornice(0, 17.407, 0, h);
     });
     B(s * 9.88 - 0.18, 0, -0.1, s * 9.88 + 0.18, 3.12, 33.2, stone);
     // Return the recessed chamber and the upper corners into the turrets.
     B(s * 16.96 - 0.28, 7.36, 0.05, s * 16.96 + 0.28, 7.54, 33.12, stone);
-    B(s * 16.96 - 0.28, 38.53, 0.05, s * 16.96 + 0.28, 38.71, 33.12, stone);
-    B(s * 16.96 - 0.28, 46.05, 0.05, s * 16.96 + 0.28, 46.24, 33.12, stone);
-    // Narrow raised chimneys flank the rear link to the library.
-    shaft(s * 7.55, 48.89, 26.03, 43.71, 1.62, true);
-    pole(s * 7.55, 48.89, 43.52, 44.12, 1.7, shadow, 14);
-    pole(s * 7.55, 48.89, 44.12, 44.42, 1.82, cut, 14);
+    B(s * 16.96 - 0.28, 24.947, 0.05, s * 16.96 + 0.28, 25.114, 33.12, stone);
+    B(s * 16.96 - 0.28, 32.466, 0.05, s * 16.96 + 0.28, 32.639, 33.12, stone);
     emitter(new V(s * 11.82, -1.6, 2.75), 13, 17, 0xffc187);
     emitter(new V(s * 13.49, -2.83, 12.1), 17.8, 38, 0xffd5a2);
     emitter(new V(s * 5.73, 0.02, 12.9), 13.94, 28, 0xffc487);
   }
-  elevation(0, 46.07, 2, () => {
-    row(-10, 10, 0, 23.47, 33.15, 5, 2.41, 25.6, 30.48, true, stone, 2);
-    cornice(-10, 10, 0, 32.91);
-  });
-  // Preserve the calibrated 55.5 m tip. The front roof was running
-  // almost to mid-depth before rising to the ridge, hiding it at eye level.
-  hip(-16.97, 16.97, 2.72, 46.23, 33.16, 53.84, 12.387, 6.88);
-  for(const s of sides) {
-    const a=new V(s*4.583,9.6,54.273), b=new V(s*4.583,39.35,54.273);
-    rod(a,b,.056,lead,5);
-    for(let j=0;j<54;j++){
-      const t=j*.551,p=new V(s*4.583,t+9.608,53.884);
-      rod(p,p.add(Z.scale(j%4?.453:.72)),.038,lead,5,.014);
-    }
-    rod(a.sub(Z.scale(.44)),a.add(Z.scale(1.227)),.172,lead,7,.024);
-  }
-  for(const y of [9.58,39.34]){
-    rod(new V(-4.59,y,54.28),new V(4.59,y,54.28),.061,lead,6);
-    for(let j=-10;j<=10;j++){
-      const x=j*.419;
-      rod(new V(x,y,53.89),new V(x,y,54.638),.053,lead,6,.021);
-    }
-  }
-  for (const x of [-4.583, 4.583])
-    for (const y of [9.6, 39.35]) {
-      rod(new V(x, y, 53.81), new V(x, y, 55.5), 0.24, lead, 7, 0.027);
-      pole(x, y, 54.16, 54.31, 0.25, copper, 8);
-    }
+  chamberRoof();
 }

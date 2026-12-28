@@ -4,7 +4,13 @@ import { axisSkyline } from './axis-skyline.js';
 // present in the regional survey would reappear on a distant flyby.
 // South of McArthur House the former drill hall and Fletcher House
 // have been taken down. The front tower and garden walk still stand.
-const removedSites = new Set([139129,139131,139132,139147,139148,139149,138513,138516,138517,138518,138519]);
+// At 90 Queen’s Park the circular projection hall has an open east face.
+// The generated Graduate House silhouette already contains its bridge,
+// staircase and cut-through. A duplicate solid closes the west portal.
+const removedSites = new Set([
+  139129, 139131, 139132, 139147, 139148, 139149, 138513, 138516, 138517, 138518, 138519,
+  139743, 139744, 139746, 138806, 138807, 138812, 138813,
+]);
 // Source geometry, including ground reference, is stored as decimetres.
 // Keep the city mesh separate from the high-detail near-field model.
 export function makeSkyData(zone, survey) {
@@ -32,7 +38,19 @@ export function makeSkyData(zone, survey) {
     [0.145, 0.187, 0.223],
     [0.26, 0.236, 0.194],
   ];
-  for (const row of rows) {
+  for (const source of rows) {
+    // Part 139753 is the union outline, from Bloor to the former dome.
+    // Keep the museum, close its south edge across the old link, and
+    // leave the service yard open. Survey input can serve other views.
+    let row=source;
+    if(zone==='Campus' && source[0]===139753){
+      row=source.slice(0,3);
+      for(let k=3;k<source.length;k+=2){
+        const x=source[k],y=source[k+1];
+        if(x>8650 && x<8970 && y<4600)continue;
+        row.push(x,y);
+      }
+    }
     const [id, h, s] = row;
     if (zone === 'Campus' && (axisSkyline.has(id) || removedSites.has(id))) continue;
     const z = (h + s - ground) * 0.1;

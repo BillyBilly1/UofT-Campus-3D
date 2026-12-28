@@ -282,6 +282,28 @@ export function fontbonneRoof() {
   const north = segment([1145.58, 42.51], [1161.44, 42.72]);
   returnBays(north, -0.116, 9.81, 4);
   plate(p.slice(1), 0.211, grass);
+  // T139176 lies over a tree court. The 2025 orthophoto shows the
+  // L-shaped low roof, not a continuous 3.29 m slab. Cap the inner edges.
+  for(let j=1;j<=3;j++){
+    const f=segment(p[j],p[j+1]),w=f.width;
+    const h=j===3?10.429:7.079;
+    f.ledge(0,w,h-.047,h+.143,-.038,.211,brown);
+    f.ledge(-.022,w+.022,h+.136,h+.208,-.071,.247,stone);
+    f.ledge(0,w,.199,.236,-.779,.034,mortar);
+    for(let x=1.572;x<w;x+=1.572)f.ledge(x,x+.021,.219,.242,-.776,.02,flint);
+    for(const u of [.689,w-.872]){
+      rod(f.at(u,.223,-.12),f.at(u,h-.127,-.12),.057,zinc,7);
+      for(const z of [1.536,3.717,5.147])f.ledge(u-.09,u+.093,z,z+.052,-.209,.025,frame);
+    }
+  }
+  for(const x of [1151.213,1159.664])for(const y of [43.624,54.721]){
+    B(x-.18,y-.186,.202,x+.183,y+.181,.246,zinc);
+    for(let i=0;i<7;i++)B(x-.14+i*.046,y-.158,.236,x-.116+i*.046,y+.155,.253,metal);
+  }
+  for(const [x,y] of [[1153.281,51.734],[1155.78,50.87]]){
+    pole(x,y,.207,.228,1.295,flint,14);
+    pole(x,y,.221,.232,1.214,brown,14);
+  }
   plate(
     [
       [1145.78, 61.94],

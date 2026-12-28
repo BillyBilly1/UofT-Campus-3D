@@ -164,6 +164,8 @@ export class View {
     this.mirror = this.cam.clone();
     this.mirror.far = 72;
     this.mirror.layers.set(5);
+    this.direction = new T.Vector3();
+    this.aim = new T.Vector3();
     this.visibility = new Visibility();
     this.mirrorReady = false;
     this.lastReflection = new WeakMap();
@@ -259,7 +261,9 @@ export class View {
   resize() {
     if (!innerWidth || !innerHeight) return;
     this.range = [98, 156, 226][this.quality];
-    const budget = [960000, 1584000, 3800000][this.quality];
+    // CSS pixels and DOM labels remain native. Limit just the 3D
+    // attachments, retaining the window aspect on non-16:9 displays.
+    const budget = [960000, 1584000, 1920 * 1080][this.quality];
     const ratio = Math.min(devicePixelRatio, Math.sqrt(budget / (innerWidth * innerHeight)));
     // Assigning canvas.width even to the same value discards the drawing
     // buffer, including a frame the browser compositor may still be using.
@@ -276,7 +280,7 @@ export class View {
       // samplers on a frame with no active plane, even with strength zero.
       this.renderer.initRenderTarget(target);
     };
-    for (const slot of this.wallImages) reflectionSize(slot.image, this.quality === 2 ? 0.75 : 0.5);
+    for (const slot of this.wallImages) reflectionSize(slot.image, this.quality === 2 ? 0.5625 : 0.5);
     reflectionSize(this.waterReflection, this.quality === 2 ? 0.6 : 0.4);
     this.reflectionsReady = true;
     this.cam.aspect = this.mirror.aspect = innerWidth / innerHeight;
@@ -442,10 +446,10 @@ export class View {
     this.elapsed.value = performance.now() * 0.001;
     const a = (yaw * Math.PI) / 180,
       b = (pitch * Math.PI) / 180;
-    const dir = new T.Vector3(Math.cos(a) * Math.cos(b), Math.sin(a) * Math.cos(b), Math.sin(b));
+    const dir = this.direction.set(Math.cos(a) * Math.cos(b), Math.sin(a) * Math.cos(b), Math.sin(b));
     const cam = this.cam;
     cam.position.set(x, y, z);
-    cam.lookAt(cam.position.clone().add(dir));
+    cam.lookAt(this.aim.copy(cam.position).add(dir));
     if (lens?.roll) cam.rotateZ(lens.roll);
     cam.zoom = this.mirror.zoom = lens?.zoom ?? (this.zoom ? 2 : 1);
     cam.updateProjectionMatrix();
@@ -457,7 +461,7 @@ export class View {
     this.city.draw(this, district);
     if (this.gpu && this.quality === 2) shift(cam, this);
     this.activeDistrict = district;
-    this.visibility.select(district, cam);
+    this.visibility.select(district, cam, false, this.range);
     this.cascades ??= new SunCache(this);
     const staticUpdate = this.cascades.update(this, district, x, y, z);
     this.lanterns.assign(district.irradiance);
@@ -502,6 +506,7 @@ export class View {
       entry.frame = this.frame;
     };
     const both = slots.every((s) => s.request);
+    let renderedWall = false;
     for (let i = 0; i < 2; i++) {
       const slot = slots[i],
         wall = this.wallImages[i],
@@ -509,21 +514,25 @@ export class View {
       const turn = both ? (this.frame & 1) === i : this.frame % 2 === 0;
       if (patch && (refresh || slot.fresh || moved || (turn && due(wall, this.quality === 2 ? 2 : 3)))) {
         this.reflect(dir, patch, wall);
+        renderedWall = true;
         record(wall);
         wall.plane.value.set(patch.nx, patch.ny, patch.nz, patch.d);
       }
       wall.strength.value = slot.strength;
     }
     this.wallPatch = glass;
-    if (
-      pool &&
-      (refresh || moved || !samePlane(this.wetPatch, pool) || (this.frame % 2 === 1 && due(this.waterReflection, 2)))
-    ) {
+    // Prefer separate frames for two costly reflections. Never delay
+    // a plane change, a rapid turn, or the water's age deadline.
+    const waterDue = () => {
+      const age = this.frame - (this.lastReflection.get(this.waterReflection)?.frame ?? -8);
+      return this.frame % 2 === 1 && (!renderedWall || age >= 6) && due(this.waterReflection, 2);
+    };
+    if (pool && (refresh || moved || !samePlane(this.wetPatch, pool) || waterDue())) {
       this.reflect(dir, pool);
       record(this.waterReflection);
       this.wetPatch = pool;
     } else if (!pool) this.wetPatch = null;
-    this.previousDir = dir;
+    (this.previousDir ??= new T.Vector3()).copy(dir);
     this.poolMirror.value = pool ? 1 : 0;
     this.shower.visible = !!this.rain.value;
     this.air.draw(this.renderer, this.scene, cam);

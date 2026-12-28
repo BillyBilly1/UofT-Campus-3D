@@ -141,7 +141,10 @@ export class Atmosphere {
     const hdr = texture(this.target.texture, screenUV);
     const optical = vec4(this.dust.resolve(visibility, this.viewport), visibility.w);
     let field = optical;
-    if (this.reduced) {
+    // Integrate the costly lighting kernel once for a 2x2 footprint on
+    // WebGPU High too. The history test below must read the *original*
+    // depth, without evaluating the contact kernel again at full size.
+    if (this.reduced || view.gpu) {
       const m = new T.MeshBasicNodeMaterial({ depthTest: false, depthWrite: false });
       m.fragmentNode = optical;
       this.integrate = new T.QuadMesh(m);
@@ -150,7 +153,11 @@ export class Atmosphere {
     const ambient = hdr.rgb.mul(mix(vec3(1), vec3(field.w), vec3(0.92, 1, 1)));
     let column = ambient.add(field.rgb);
     if (view.cascades && view.gpu && !this.reduced) {
-      this.history = new History(column, visibility);
+      const pixel = ivec2(screenUV.mul(this.viewport));
+      const depth = textureLoad(this.target.depthTexture, pixel).x;
+      const z = this.nearFar.x.add(depth.mul(this.nearFar.y)).reciprocal();
+      const ray = screenUV.mul(2).sub(1).mul(this.halfFov);
+      this.history = new History(column, vec3(ray, z));
       column = this.history.result.rgb;
     }
     // Compress highlights in proportion to scene luminance. A warm

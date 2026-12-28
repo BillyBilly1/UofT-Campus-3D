@@ -1,6 +1,5 @@
 import { centre, front, landing } from '../../../../simulation/campus/trinity.js';
 import {
-  M,
   B,
   v,
   X,
@@ -22,7 +21,6 @@ import {
   iron,
   patina,
   copper,
-  slate,
   sides,
   windowBay,
   opening as o,
@@ -32,16 +30,20 @@ import {
   stonework,
 } from './stone.js';
 import { portal, passage, arms } from './porch.js';
-import { lantern, turret, gable, chimney, pinnacle, drain, dormer } from './skyline.js';
+import { lantern, turret, gable, chimney, pinnacle, drain } from './skyline.js';
+import { pitch as slatePitch } from './pitched.js';
 
 function central() {
   const cuts = [
     o(0, 1.953, 0.07, 4.79, 0),
     o(-3.473, 0.658, landing, 4.171, 0),
     o(3.472, 0.694, 1.747, 4.024, 2),
-    o(0, 1.025, 10.997, 13.015, 3, 'transom'),
-    o(-3.19, 0.704, 10.997, 13.015, 2, 'transom'),
-    o(3.19, 0.704, 10.997, 13.015, 2, 'transom'),
+    o(0, 1.025, 10.414, 12.473, 3, 'transom'),
+    o(-3.19, 0.704, 10.414, 12.473, 2, 'transom'),
+    o(3.19, 0.704, 10.414, 12.473, 2, 'transom'),
+    // The sill of each attic pair lies below the spring of the raking mould.
+    o(-1.023, 0.633, 13.959, 14.782, 0),
+    o(1.023, 0.633, 13.959, 14.782, 0),
   ];
   elevation(-5.14, 5.14, 0.07, 14.566, 874, cuts);
   const x = -3.473;
@@ -66,10 +68,10 @@ function central() {
   B(-4.186, -0.526, 0.057, -2.728, 0.24, landing, bed);
   portal();
   for (const s of sides) {
-    turret(5.097 * s, -0.091, 21.698, true);
+    turret(5.097 * s, -0.091, 21.502, true);
     B(5.14 * s, 0, 0.066, 4.866 * s, 3.62, 14.577, grey);
     place(v(5.102 * s, s > 0 ? 0.123 : 3.126), Y.scale(s), () => stonework(0, 3.016, 0.139, 14.562, 2111 + s));
-    B(1.96 * s, 0.364, 0.078, 5.094 * s, 2.689, 4.801, grey);
+    B(1.96 * s, s > 0 ? 0.934 : 0.364, 0.078, 5.094 * s, 2.689, 4.801, grey);
     B(2.172 * s, 1.118, 4.803, 5.085 * s, 3.276, 14.568, grey);
     B(4.917 * s, 2.18, 12.432, 5.079 * s, 17.48, 14.568, grey);
   }
@@ -94,34 +96,61 @@ function battlement(a, b, y) {
     const x = w / 2;
     for (const s of sides) {
       B(x + s * 0.243, -0.208, 13.541, x + s * 0.392, 0.062, 14.311, bed);
-      const line = [[0,0.361],[0.146,0.357],[0.278,0.318],[0.392,0.194],[0.469,0.072],[0.597,0.018],[0.774,0]];
+      const line = [
+        [0, 0.361],
+        [0.146, 0.357],
+        [0.278, 0.318],
+        [0.392, 0.194],
+        [0.469, 0.072],
+        [0.597, 0.018],
+        [0.774, 0],
+      ];
       for (let i = 1; i < line.length; i++) {
-        const point = k => v(x+s*line[k][0],-0.19,14.256+line[k][1]);
-        rod(point(i-1),point(i),0.114,dark,7);
+        const point = (k) => v(x + s * line[k][0], -0.19, 14.256 + line[k][1]);
+        rod(point(i - 1), point(i), 0.114, dark, 7);
       }
       B(x + s * 0.458, -0.079, 14.19, x + s * 0.093, 0.396, 14.377, grey);
     }
     arch(x, -0.237, 13.91, 0.236, 0.324, 0.059, 0.238, ash, 10);
     for (let i = 0; i < 7; i++) {
-      const u = 0.258 + i * (w-0.484) / 6;
-      B(u-0.087,-0.249,12.185,u+0.087,-0.051,12.452,bed);
+      const u = 0.258 + (i * (w - 0.484)) / 6;
+      B(u - 0.087, -0.249, 12.185, u + 0.087, -0.051, 12.452, bed);
       for (let k = 0; k < 5; k++) {
-        const a = k*2*Math.PI/5;
-        rod(v(u,-0.269,12.316),v(u+0.075*Math.cos(a),-0.274,12.316+0.075*Math.sin(a)),0.036,ash,5,0.021);
+        const a = (k * 2 * Math.PI) / 5;
+        rod(
+          v(u, -0.269, 12.316),
+          v(u + 0.075 * Math.cos(a), -0.274, 12.316 + 0.075 * Math.sin(a)),
+          0.036,
+          ash,
+          5,
+          0.021,
+        );
       }
       if (i === 0 || i === 6 || i === 3) continue;
-      B(u-0.087,-0.209,13.867,u+0.087,0.062,14.224,dark);
-      B(u-0.124,-0.221,13.862,u+0.124,0.021,13.962,bed);
+      B(u - 0.087, -0.209, 13.867, u + 0.087, 0.062, 14.224, dark);
+      B(u - 0.124, -0.221, 13.862, u + 0.124, 0.021, 13.962, bed);
     }
     B(0, 0.261, 12.221, w, 2.152, 14.194, grey);
     const edge = a > centre ? w : 0;
-    pinnacle(edge, -0.069, 14.149, 3.086, dark);
+    // The crocketed finial springs from the stepped corner merlon.
+    const spire = edge + (west ? 0.131 : -0.131);
+    for (const h of [13.819, 14.108, 14.326]) {
+      B(spire - 0.319, -0.288, h, spire + 0.318, 0.259, h + 0.113, bed);
+      B(spire - 0.277, -0.243, h + 0.112, spire + 0.276, 0.217, h + 0.239, dark);
+    }
+    pinnacle(spire, -0.069, 14.256, 3.981, dark);
     for (let i = 0; i < 3; i++) {
-      const h = 4.297+i*4.103;
-      const d = 0.667-i*0.117;
-      B(edge-0.334,-d,0.127+i*4.103,edge+0.331,0.138,h,grey);
-      B(edge-0.377,-d-0.061,h-0.136,edge+0.375,0.171,h,bed);
-      quad(v(edge-0.374,-d-0.064,h),v(edge+0.374,-d-0.064,h),v(edge+0.374,-d+0.14,h+0.193),v(edge-0.374,-d+0.14,h+0.193),dark);
+      const h = 4.297 + i * 4.103;
+      const d = 0.667 - i * 0.117;
+      B(edge - 0.334, -d, 0.127 + i * 4.103, edge + 0.331, 0.138, h, grey);
+      B(edge - 0.377, -d - 0.061, h - 0.136, edge + 0.375, 0.171, h, bed);
+      quad(
+        v(edge - 0.374, -d - 0.064, h),
+        v(edge + 0.374, -d - 0.064, h),
+        v(edge + 0.374, -d + 0.14, h + 0.193),
+        v(edge - 0.374, -d + 0.14, h + 0.193),
+        dark,
+      );
     }
     B(edge - 0.177, -0.246, 0.088, edge + 0.181, 0.312, 14.334, grey);
     B(edge - 0.161, 0.17, 0.086, edge + 0.163, 2.273, 14.277, grey);
@@ -193,14 +222,12 @@ function range(a, b, y, bay) {
       B(x - 1.871, -0.351, 11.076, x + 1.871, 0.635, 12.692, grey);
       gablet(x);
       for (const s of sides) drain(x + s * 2.49, 0, 12.612);
-      if (a > centre) for (const dx of [-3.722, 3.782]) dormer(x + dx, 0.736);
     } else {
       const n = Math.max(1, Math.round(w / 3.367));
       for (let j = 0; j < n; j++) {
         const x = ((j + 0.5) * w) / n,
           r = Math.min(0.968, (w / n) * 0.298);
         for (let k = 0; k < 3; k++) lights.push(o(x, r, 1.566 + k * 3.579, 3.681 + k * 3.579, k === 0 ? 3 : 2));
-        if (j % 2 === 1) dormer(x, 0.775);
       }
       drain(w - 0.22, 0, 12.626);
     }
@@ -224,22 +251,52 @@ function gablet(x) {
 function slates() {
   const a = 681.36,
     b = 759.71;
-  for (const s of sides) {
-    const p = (x, t) => v(x, 281.29 + s * 6.845 * (1 - t), 12.645 + 4.31 * t);
-    for (let i = 0; i < 26; i++) {
-      const u = i / 26,
-        w = (i + 1) / 26;
-      quad(p(a, u), p(b, u), p(b, w), p(a, w), i % 4 === 1 ? cutSlate : slate);
-      rod(p(a, u), p(b, u), 0.018, lead, 4);
-    }
-    rod(p(a, 0), p(b, 0), 0.076, copper, 7);
-  }
-  B(a, 274.469, 12.406, b, 288.136, 12.644, lead);
+  // Only the two pitches have dormers. The east gable used to get
+  // another pair when the whole wall was turned through 90 degrees.
+  const frontLights = [729.1835, 736.6875, 753.704];
+  const gardenLights = [727.154, 750.636, 756.418];
+  place(v(a, 274.445, 12.645), X, () =>
+    slatePitch(
+      b - a,
+      6.845,
+      4.31,
+      0,
+      0,
+      frontLights.map((x) => x - a),
+      true,
+    ),
+  );
+  place(v(b, 288.135, 12.645), X.scale(-1), () =>
+    slatePitch(
+      b - a,
+      6.845,
+      4.31,
+      0,
+      0,
+      gardenLights.map((x) => b - x),
+      true,
+    ),
+  );
+  B(a, 274.469, 12.406, b, 288.131, 12.637, lead);
   rod(v(a, 281.29, 16.96), v(b, 281.29, 16.96), 0.119, copper);
-  for (const x of [683.516, 704.82, 725.791, 738.034, 748.489, 754.809])
-    chimney(x, 278.391, x < 706 ? 17.492 : 18.161);
+  // Read the individual stack centres against the 2022 and 2024
+  // orthos. One is tight to the chapel, two stand on the returns of
+  // the gatehouse, and the short stack at the elbow runs east-west.
+  const pitch = (x, y) =>
+    Math.max(
+      16.955 - (Math.abs(y - 281.29) * 4.31) / 6.845,
+      Math.abs(x - centre) <= 5.156 ? 20.115 - (Math.abs(x - centre) * 5.55) / 5.156 : 0,
+      Math.abs(x - 743.697) <= 4.212 ? 17.519 - (Math.abs(x - 743.697) * 4.101) / 4.212 : 0,
+      Math.abs(x - 688.512) <= 4.212 ? 17.519 - (Math.abs(x - 688.512) * 4.101) / 4.212 : 0,
+    );
+  chimney(683.116, 278.856, 17.951, pitch);
+  chimney(710.657, 275.579, 17.209, pitch);
+  chimney(725.597, 277.672, 18.363, pitch);
+  chimney(740.19, 278.127, 17.855, pitch);
+  chimney(720.927, 286.024, 17.477, pitch);
+  chimney(741.489, 286.109, 17.909, pitch, Y);
+  chimney(750.361, 283.527, 17.898, pitch);
 }
-const cutSlate = new M(0x646e77, slate.g);
 export function hoskin() {
   place(v(centre, front), X, central);
   passage();
@@ -254,10 +311,11 @@ export function hoskin() {
   slates();
   // The copper drum presents a flat louvred bay to Hoskin. Its ribs
   // are offset by half a facet from the octagonal corner turrets.
-  place(v(centre, 276.764), v(Math.cos(Math.PI/8),Math.sin(Math.PI/8)), () =>
-    lantern(0, 0, 28.599, 1.748, true));
-  lantern(688.525, 279.515, 23.352, 1.544, false);
-  lantern(743.667, 279.461, 23.402, 1.572, false);
+  place(v(centre, 279.814), v(Math.cos(Math.PI / 8), Math.sin(Math.PI / 8)), () =>
+    lantern(0, 0, 30.598, 1.816, true),
+  );
+  lantern(688.525, 280.911, 23.951, 1.626, false);
+  lantern(743.667, 280.864, 23.986, 1.648, false);
   place(v(759.757, 274.643), Y, () => {
     range(0, 13.833, 0, false);
   });

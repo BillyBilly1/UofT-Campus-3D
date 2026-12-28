@@ -1,3 +1,4 @@
+import { beginFittings } from '../buildings/quad/core/fittings.js';
 import { surveyedInstances } from '../buildings/quad/index.js';
 import {yongeTrees} from '../streets/yonge/road.js';
 import { streetTrees } from '../streets/axis/boulevard.js';
@@ -36,6 +37,8 @@ export function beginDistrict(observe) {
     detail: { seed: 517, bevel: 0.008, nearN: 44, midN: 14, farN: 4, nearLimit: 8.7, midLimit: 24, scale: 2.1 },
     grove: new Grove(),
   };
+  // Surveyed houses register their fittings before the additions pass.
+  beginFittings();
   scene.sourceDir = zone;
   scene.currentCity = mesh;
   scene.observe = observe;

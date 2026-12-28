@@ -14,6 +14,23 @@ export const parkEnvelope = (id) =>
   (id >= 139940 && id <= 139948);
 export function civicRoof(a, b, c, z) {
   const level = Math.round(z * 100);
+  // The south terrace contains a raised garden over T139235.
+  if(level===4714&&[a,b,c].every(p=>p.x>1319.9&&p.x<1326&&p.y>98.78&&p.y<103.14))return true;
+  if ([929, 846].includes(level) && [a,b,c].every(p=>p.x>1154 && p.x<1178.1 && p.y>170.9 && p.y<222.8))
+    return true;
+  // The Ross and Chalcraft houses have separate single-storey sun
+  // porches. Windle has a lower return and a pyramidal stair turret.
+  if ([941, 863, 728].includes(level) && [a,b,c].every(p=>p.x>1202.9&&p.x<1230.2&&p.y>167.3&&p.y<249.3))
+    return true;
+  // St Joseph’s two survey caps span the recessed light court and the
+  // smaller roof between the unequal north wings.
+  if ([1594, 2224].includes(level) && [a, b, c].every(p => p.x > 1187 && p.x < 1240.3 && p.y > 23 && p.y < 69.4))
+    return true;
+  // Survey parts 137700 and 139189 include the old flat platforms.
+  // Their parapets and raised machinery have independent finish levels.
+  if ([6725,7325].includes(level) && [a,b,c].every(p=>p.x>1302&&p.x<1331&&p.y>21.8&&p.y<71.9))return true;
+  // The 2024 garage shelter has its own scupper, curb and fan opening.
+  if (level === 461 && [a,b,c].every((p) => p.x>1149.82 && p.x<1160.81 && p.y> -46.31 && p.y< -6.87))return true;
   // The Regis survey's top spans the open court east of the Coach House
   // and covers the set-back upper lobby. Re-cap along the existing seams.
   if (

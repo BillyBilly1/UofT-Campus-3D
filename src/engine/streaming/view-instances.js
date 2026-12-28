@@ -34,12 +34,12 @@ export function retireSubset(part) {
 
 const selected = [],
   bound = new T.Sphere();
-export function selectInstances(part, frustum) {
+export function selectInstances(part, frustum, eye, range = Infinity) {
   const { geo, mesh, buffer, sphere } = part,
     count = geo.instanceCount;
   if (part.subset) part.subset.mesh.visible = false;
   mesh.layers.enable(0);
-  if (!mesh.visible || count < 2 || count * geo.index.count < 54000 || !frustum.intersectsSphere(geo.boundingSphere))
+  if (!mesh.visible || count < 2 || count * geo.index.count < 36000 || !frustum.intersectsSphere(geo.boundingSphere))
     return;
   const v = buffer.array,
     stride = buffer.stride,
@@ -52,13 +52,14 @@ export function selectInstances(part, frustum) {
       z = v[i + 3];
     bound.center.set(v[i] + xy * (cos * c.x - sin * c.y), v[i + 1] + xy * (sin * c.x + cos * c.y), v[i + 2] + z * c.z);
     bound.radius = sphere.radius * Math.max(Math.abs(xy), Math.abs(z)) + 0.12;
+    if (eye && (bound.center.x - eye[0]) ** 2 + (bound.center.y - eye[1]) ** 2 > (range + bound.radius) ** 2) continue;
     if (frustum.intersectsSphere(bound)) selected.push(i);
   }
   if (!selected.length) {
     mesh.layers.disable(0);
     return;
   }
-  if ((count - selected.length) * geo.index.count < 30000) return;
+  if ((count - selected.length) * geo.index.count < 18000) return;
   mesh.layers.disable(0);
   const visible = (part.subset ??= subset(part));
   const out = visible.buffer,

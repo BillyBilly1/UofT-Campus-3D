@@ -134,6 +134,19 @@ export function bloorTrees(g) {
   for(const [x,y,species,dbh] of armTrees)add(v(x,y,.159),species||'',dbh);
   for(const [x,y,species,dbh] of gardenTrees)add(v(x,y,.151),species||'',dbh);
   for(const [x,y] of crossTrees)add(v(x,y,.149),'',27);
+  // The five former west-side tree wells are under the Devonshire
+  // construction detour in May 2026. Keep the crowns on the Varsity
+  // verge visible at 12:46–13:16. The original survey remains intact.
+  for(const t of old){
+    const p=t.origin;
+    if(p.x<578.43||p.x>579.09||p.y<536.07||p.y>578.01)continue;
+    const at=[[536.09,594.051,498.812],[545.48,594.328,506.703],
+      [554.96,594.371,515.132],[563.85,594.49,523.218],[577.95,594.384,531.336]];
+    for(const [y,x1,y1] of at)if(Math.abs(p.y-y)<.021){
+      t.origin=v(x1,y1,.102);
+      break;
+    }
+  }
 }
 export function furniture() {
   group('Bloor / street trees and cast grilles');

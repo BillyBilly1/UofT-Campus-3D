@@ -5,6 +5,7 @@ import { rise } from '../../../../simulation/campus/yonge-profile.js';
 import { woodRise } from '../yonge-north/gardens.js';
 import { extra } from './plan.js';
 import { paving, edges, city, lawns } from './streets.js';
+import { yardTrees } from '../quad/east/yard-site.js';
 const road = new M(0x464649, 0.0219),
   concrete = new M(0x98928a, 0.0214),
   lane = new M(0xc6a35c, 0.0219);
@@ -173,7 +174,10 @@ export function backStreets() {
         if ((a[0] === 1415 && a[1] === -37.84) || (a[0] === 1419 && a[1] === -18.56)) continue;
         // A pole landed on the Century Plaza loading door. Keep its
         // mounting on the same kerb just beyond the loading clearance.
-        const u = a[0] === 1483.58 && a[1] === 19.74 && t > 23 && t < 24 ? 28.92 : t;
+        // The south door shown in ERA's 145 St Luke survey opened
+        // directly onto another sample. Shift to the party wall.
+        const stLuke = a[0] === 1512.71 && a[1] === 3.23 && t > 82 && t < 83;
+        const u = a[0] === 1483.58 && a[1] === 19.74 && t > 23 && t < 24 ? 28.92 : stLuke ? 84.20 : t;
         const g = pt(u, 0, 0.31),
           h = pt(u, 0, 6.8);
         rod(g, h, 0.066, zinc, 7);
@@ -185,6 +189,9 @@ export function backStreets() {
   }
 }
 export function backTrees(g) {
+  for (const [x,y,species,yaw,width,height] of yardTrees) {
+    g.placements.push(new Tree(species,v(x,y,rise(y)+.19),yaw,width,height,55,true));
+  }
   for (const [x, y, d, s, id] of city) {
     const f = Math.min(1.06, Math.max(0.29, d / 42));
     const species = s.startsWith('M')

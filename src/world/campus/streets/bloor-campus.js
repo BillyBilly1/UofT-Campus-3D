@@ -99,17 +99,24 @@ export function campusFrontage(){
     B(x-.165,615.443,.443,x+.164,616.09,2.88,buff);
     B(x-.192,615.391,2.847,x+.191,616.134,2.994,cream);
   }
-  for(let i=0;i<3;i++)flags(649.14+i*5.438,614.45,i);
-  for(let i=0;i<8;i++){
-    const x=632.77+2.348*i;
-    B(x-.06,611.17,3.381,x+.06,611.284,11.194,lead);
-    for(let k=0;k<3;k++){
-      const a=v(x,611.25,3.5+2.583*k),b=a.add(v(2.348,0,0));
-      rod(a,b,.045,zinc,5);
-      rod(a,b.add(Z.scale(2.53)),.037,lead,5);
-    }
+  // #170, seconds 875–896. Masonry continues below the screen.
+  // Its concealed bracing is built together with the new cabinet.
+  for(let i=0;i<3;i++)flags(652.481+i*3.666,614.32,i);
+  B(619.29,615.555,.113,646.634,615.993,.498,concrete);
+  B(619.346,615.572,.47,646.727,615.947,2.781,brick);
+  B(619.269,615.512,2.758,646.649,616.014,2.907,concrete);
+  for(let i=0;i<6;i++){
+    const x=619.52+4.531*i;
+    B(x-.183,615.467,.438,x+.169,616.063,2.833,buff);
+    B(x-.194,615.403,2.798,x+.18,616.094,2.946,cream);
   }
-  for(const [a,b] of [[590.4,613.8],[619.3,646.55],[669.81,686.73]]){
+  place(v(642.496,616.031,1.692),X.scale(-1),()=>{
+    B(-.226,-.021,0,.226,.083,.643,white);
+    B(-.213,-.025,.43,.209,-.018,.615,blue);
+    inscription('VARSITY',-.182,-.03,.481,.367,.071,white);
+    inscription('CENTRE',-.183,-.029,.334,.369,.083,blue);
+  });
+  for(const [a,b] of [[590.4,613.8],[669.81,672.158]]){
     const n=Math.ceil((b-a)/2);
     for(let i=0;i<=n;i++) {
       const x=a+(b-a)*i/n;

@@ -1,3 +1,4 @@
+import { faceBrick } from '../../../engine/materials/masonry.js';
 import { study } from './whitney-study.js';
 import { tile, quad, PI, rod, face, B, pole } from '../core/geometry.js';
 import { M, group } from '../../../engine/geometry/context.js';
@@ -18,7 +19,7 @@ export const courtStone = 0xc7bcab;
 export const casing = 0xccc9bf;
 
 export function courtBrick() {
-  return tile('wine', 3.1, 0x91d3db);
+  return new M(0x78483c, faceBrick);
 }
 
 export function courtLintel(w, c, half, z, r) {
@@ -64,7 +65,7 @@ export function courtSash(w, c, radius, low, top, d, room, small, relief) {
   let transom = low + (top - low) * (basement ? 0.5 : small ? 0.685 : 0.569);
   let warm = room.sample() < 0.142;
   study(w,a,b,low,top,d,.654);
-  w.panel(a, b, low, top, d - 0.654, warm ? new M(0xc69963, -1.214) : new M(0x1c1c20, 0.08));
+  w.panel(a, b, low, top, d - 0.654, warm ? new M(0xaa8664,0.37952) : new M(0x1c1c20, 0.08));
   if (room.sample() < (basement ? 0.67 : 0.38)) {
     let h = room.sample(low + 0.068, top - 0.174);
     let tint = room.pick([0x635f5a, 0x988d7b, 0x676560, 0x7f766b, 0x6d6a65]);
@@ -83,7 +84,8 @@ export function courtSash(w, c, radius, low, top, d, room, small, relief) {
     let x = c + sign * radius;
     let k = w.at(x, low, d),
       t = w.at(x, top, d);
-    quad(k.clone(), t.clone(), t.sub(w.n.scale(0.654)), k.sub(w.n.scale(0.654)), tile('grit', 2.2, 0xab998b));
+    const front=sign>0 ? t : k, end=sign>0 ? k : t;
+    quad(front, end, end.sub(w.n.scale(0.654)),front.sub(w.n.scale(0.654)),tile('grit', 2.2, 0xab998b));
     w.ledge(x - 0.043, x + 0.043, low - 0.004, top + 0.055, d - 0.148, d + 0.023, paint);
     if (close) {
       let p = x - sign * 0.047;
@@ -157,27 +159,6 @@ export function octagon(w, c, z) {
     w.panel(c + a - 0.015, c + a + 0.015, z - 0.294, z + 0.294, 0.098, new M(casing));
     w.panel(c - 0.318, c + 0.318, z + a - 0.015, z + a + 0.015, 0.094, new M(casing));
   }
-}
-
-export function dormer(w, c, r) {
-  let plane = -0.177,
-    low = 9.273,
-    top = 11.081,
-    half = 0.714;
-  let siding = new M(0x66605c, 0.194),
-    paint = new M(casing, -0.719);
-  for (let sign of [-1, 1]) {
-    let x = c + sign * half;
-    let a = w.at(x, low, plane),
-      b = w.at(x, top, plane);
-    quad(a.clone(), b.clone(), b.sub(w.n.scale(1.74)), a.sub(w.n.scale(1.74)), duplicate(siding));
-    w.panel(Math.min(x, x - sign * 0.194), Math.max(x, x - sign * 0.194), low, top, plane, paint);
-  }
-  w.panel(c - 0.544, c + 0.544, low, low + 0.16, plane, paint);
-  w.panel(c - 0.544, c + 0.544, top - 0.186, top, plane, paint);
-  w.ledge(c - half - 0.051, c + half + 0.051, top, top + 0.087, -1.851, plane + 0.055, paint);
-  w.ledge(c - half - 0.103, c + half + 0.103, top + 0.077, top + 0.146, -1.878, plane + 0.093, new M(0x515451, 0.287));
-  courtSash(w, c, 0.526, low + 0.165, top - 0.186, plane, r, true, false);
 }
 
 export function courtBelt(w, a, b) {
@@ -312,7 +293,7 @@ export function flight(w, count, r, gable = false, court = false, entry = -1, ba
         new Course(w.o.clone(), w.u.scale(-1), false).lay(-right, -left, z, h);
       } else {
         if (p.x > 515 && Math.abs(w.n.y) > 0.991) {
-          w.panel(left, right, z, h, 0, tile('wine', 3.1, 0xb4dbe1));
+          w.panel(left, right, z, h, 0, new M(0x7c4d3f, faceBrick));
         } else {
           w.panel(left, right, z, h, 0, courtBrick());
         }
@@ -344,59 +325,8 @@ export function flight(w, count, r, gable = false, court = false, entry = -1, ba
     } else {
       courtBelt(w, a, b);
     }
-    if (!gable && w.o.x > 520) {
-      dormer(w, c, r);
-    }
   }
-  frieze(w, !gable);
-  if (gable) {
-    let W = w.width;
-    quad(w.at(0, cornice), w.at(1.873, 12.351), w.at(W - 1.873, 12.351), w.at(W, cornice), courtBrick());
-    w.wedge(1.873, W - 1.873, 12.351, 13.692, 0, courtBrick());
-    let x = w.width * 0.5;
-    for (let s of [-1, 1]) {
-      let a = x + 2.179 * s;
-      w.panel(a - 0.65, a + 0.65, 9.54, 11.628, 0.091, new M(casing));
-      w.panel(a - 0.586, a + 0.586, 9.61, 11.56, 0.105, new M(0x364251, 0.42));
-      w.panel(a - 0.603, a + 0.603, 10.51, 10.589, 0.117, new M(casing));
-      let knee = s < 0 ? 1.873 : W - 1.873;
-      w.line(s < 0 ? -0.18 : W + 0.18, cornice, knee, 12.371, 0.07, s * 0.181, new M(0x79746d, 0.114));
-      w.line(knee, 12.371, x, 13.72, 0.07, s * 0.181, new M(0x79746d, 0.114));
-    }
-  }
-}
-
-export function gableRoof(w, r) {
-  let W = w.width;
-  for (let side of [-1, 1]) {
-    let at = (x, z, d) => {
-      return w.at(x, z, side < 0 ? d : -13.64 - d);
-    };
-    let a = at(-0.144, cornice + 0.103, 0.308),
-      b = at(W + 0.144, cornice + 0.103, 0.308);
-    let c = at(-0.144, 12.355, -1.873),
-      e = at(W + 0.144, 12.355, -1.873);
-    let p = w.at(-0.144, 13.692, -6.82),
-      q = w.at(W + 0.144, 13.692, -6.82);
-    let slate = new M(0x484853, 0.142);
-    quad(a.clone(), b.clone(), e.clone(), c.clone(), duplicate(slate));
-    quad(c.clone(), e.clone(), q.clone(), p.clone(), duplicate(slate));
-    for (let j = 0; j < 17; j++) {
-      let x = a.add(c.sub(a).scale((j + 0.481) / 17)),
-        y = b.add(e.sub(b).scale((j + 0.481) / 17));
-      let v = w.n.scale(side < 0 ? 0.017 : -0.017).add(Z.scale(0.016));
-      face(x.add(v), y.sub(x), c.sub(a).scale(0.0055), new M(r.tint(0x37373b, 0.056)));
-    }
-  }
-  for (let x of [W * 0.177, W * 0.746]) {
-    let p = w.at(x, 0, -5.41);
-    B(p.x - 0.476, p.y - 0.793, 11.82, p.x + 0.476, p.y + 0.793, 14.422, courtBrick());
-    B(p.x - 0.518, p.y - 0.835, 14.056, p.x + 0.518, p.y + 0.835, 14.266, courtBrick());
-    B(p.x - 0.561, p.y - 0.879, 14.251, p.x + 0.561, p.y + 0.879, 14.532, new M(0x93887c));
-    for (let y of [p.y - 0.381, p.y + 0.381]) {
-      pole(p.x, y, 14.53, 14.843, 0.211, new M(0x874738), 7);
-    }
-  }
+  if (!gable) frieze(w, true);
 }
 
 export function rainPipe(w, x) {
@@ -459,9 +389,14 @@ export function cantedBay(wall, c, r) {
     }
     u.ledge(u.width - 0.09, u.width + 0.071, 1.224, 4.094, -0.137, 0.039, new M(casing));
     u.ledge(-0.021, u.width + 0.018, 4.219, 4.331, -0.05, 0.211, new M(0xbcab94));
-    let p = u.at(0, 4.317, 0.232),
-      q = u.at(u.width, 4.317, 0.232);
-    quad(p.clone(), q.clone(), wall.at(c + b * 0.72, 4.943), wall.at(c + a * 0.72, 4.943), new M(0x464845, 0.267));
+    // Mitre the three hips so adjacent faces share their eave point.
+    const foot=x=>wall.at(c+x+Math.sign(x)*(Math.abs(x)>1.9 ? 0.263:0.106),4.317,Math.abs(x)>1.9 ? -0.024:1.263);
+    const p=foot(a), q=foot(b), l=wall.at(c+a*0.72,4.943,-0.037), right=wall.at(c+b*0.72,4.943,-0.037);
+    quad(q,p,l,right,new M(0x464845,0.267));
+    const seam=new M(0x65726f,0.319);
+    rod(p,q,0.036,seam,5);
+    rod(p,l,0.022,seam,5);
+    if(b>1.9)rod(q,right,0.022,seam,5);
   };
   seg(-2.117, 0.01, -1.201, 1.031, 1);
   seg(-1.201, 1.031, 1.201, 1.031, 2);
@@ -482,8 +417,6 @@ export function courtWings(p) {
   flight(returnS, 4, rng, true, false, 2);
   flight(new Front(v[13].clone(), v[14].clone()), 4, rng, true);
   flight(new Front(v[23].clone(), v[1].clone()), 4, rng, true);
-  gableRoof(north, rng);
-  gableRoof(south, rng);
   cantedBay(south, 3.537, rng);
   for (let wall of [north, south]) {
     let n = wall.o.y > 183 ? 8 : 9;
@@ -505,19 +438,6 @@ export function courtWings(p) {
     if (i == 18) {
       courtDoor(back, back.width * 0.5, rng);
     }
-    let a = back.at(0, cornice + 0.068, 0.31),
-      b = back.at(back.width, cornice + 0.068, 0.31);
-    // The quad cornice is 1.68 m lower than the outer hipped roof.
-    // Join the two eaves at the courtyard face, not behind the roofline.
-    // The previous deep slope exposed sky under the upper slate roof.
-    const rise = Z.scale(1.706).sub(back.n.scale(.364));
-    const edge = new M(0x555451,.289);
-    // Front.n is Z cross edge, so wind the slate towards the quad.
-    quad(b, a, a.add(rise), b.add(rise), new M(0x47484c, 0.158));
-    back.ledge(-.101, back.width+.101, 10.583, 10.704, -.161, .186, edge);
-    for(let x=.228; x<back.width-.125; x+=.492) {
-      const p=back.at(x,cornice+.094,.322);
-      rod(p,p.add(rise),.012,edge,5);
-    }
+
   }
 }

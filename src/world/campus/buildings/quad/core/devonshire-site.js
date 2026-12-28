@@ -1,7 +1,7 @@
 // 90 and 100 Devonshire Place, 17 May 2026. A staging yard and a stack
 // of narrow site offices share the west curb. The hall entrance between
 // them stays open. The service route is behind the temporary mesh gates.
-import { B, M, v, rod, segment, group, letters, emitter, reveal } from '../../park-east/common.js';
+import { B, M, v, rod, quad, segment, group, letters, emitter, reveal } from '../../park-east/common.js';
 import { iron, zinc, lead, sides, cutWall } from './joinery.js';
 import { fit } from './fittings.js';
 import { fenceRun } from './academic.js';
@@ -46,7 +46,39 @@ function warning(f,a,b,d){
   letters(f,'SITE ACCESS',x,1.806,b-a-.14,.113,d+.024,lead);
   letters(f,'GATE 1',x,1.564,b-a-.34,.144,d+.024,iron);
 }
+function loadingApron(){
+  // The service driveway interrupts the west verge. The short concrete
+  // ramp meets the road, with two small tree pockets outside the hoarding.
+  const asphalt=new M(0x656466,.0213);
+  B(573.917,465.204,.068,576.474,481.28,.167,ash);
+  B(573.916,487.363,.066,576.466,492.977,.168,ash);
+  B(573.915,496.003,.072,576.472,496.934,.169,ash);
+  B(575.006,481.279,.078,576.472,487.377,.181,ash);
+  for(const y of [470.136,475.062,478.133,481.271,484.384,487.36,490.204]){
+    B(574.018,y-.007,.149,576.351,y+.009,y>481.26&&y<487.364?.187:.172,road);
+  }
+  B(576.358,465.211,.065,582.582,497.868,.176,asphalt);
+  // Feather the temporary surface onto the existing southbound lane.
+  quad(v(582.578,465.214,.176),v(584.931,465.214,.039),
+    v(584.684,497.873,.039),v(582.578,497.873,.176),asphalt);
+  B(575.469,496.899,.073,576.384,551.124,.174,ash);
+  B(576.357,497.865,.074,580.426,551.123,.175,asphalt);
+  for(const y of [468.293,471.503,474.611,477.777]){
+    const x=576.942;
+    rod(v(x,y,.169),v(x,y,.24),.228,black,8);
+    rod(v(x,y,.24),v(x,y,.337),.095,red,8,.058);
+    rod(v(x,y,.316),v(x,y,1.288),.047,red,8);
+    for(const z of [.851,1.006])rod(v(x,y,z),v(x,y,z+.083),.05,paint,8);
+  }
+  for(const y of [491.973,493.858]){
+    rod(v(577.053,y,.173),v(577.053,y,.236),.284,lead,8);
+    rod(v(577.053,y,.236),v(577.053,y,1.184),.199,orange,9,.126);
+    for(const [z,r] of [[.415,.191],[.693,.169],[.995,.144]])
+      rod(v(577.053,y,z),v(577.053,y,z+.112),r,black,9,r-.008);
+  }
+}
 function staging(){
+  loadingApron();
   B(538.106,465.232,.065,573.932,496.721,.148,road);
   B(538.121,475.224,.135,573.895,496.709,.163,sand);
   B(538.128,481.282,.151,575.004,487.369,.183,ash);

@@ -24,6 +24,7 @@ import {
 } from '../park-east/common.js';
 import { archBand, chimney } from '../park-east/heritage.js';
 import { hildaDoor, stairTop } from '../../../../simulation/campus/park-west.js';
+import { mapleFlag } from '../heritage-willcocks.js';
 import { shrubs } from './music-yard.js';
 const brick = new M(0x8a463a, 0.0215),
   header = new M(0x994b38, 0.0215),
@@ -63,16 +64,86 @@ function opening(f, x, r, lo, hi, a, b, z, h, arc = false, jamb = false, depth =
     for (const s of pair)
       f.ledge(x + s * (r + 0.066) - 0.078, x + s * (r + 0.066) + 0.078, lo - 0.092, hi, -0.041, 0.087, light);
 }
-function attic(f, x, z, w) {
-  // The dormer caps are nearly flat, with copper drips. The sides meet
-  // the slate incline at different depths at the sill and at the head.
-  const q = shift(f, -0.397),
-    a = x - w / 2,
-    b = x + w / 2;
-  opening(q, x, w * 0.419, z + 0.15, z + 1.512, a, b, z, z + 1.641, false, true, 0.723);
-  for (const u of [a, b]) q.ledge(u - 0.069, u + 0.069, z, z + 1.617, -1.437, 0.031, trim);
-  q.ledge(a - 0.112, b + 0.112, z + 1.586, z + 1.714, -1.591, 0.084, trim);
-  q.ledge(a - 0.152, b + 0.152, z + 1.693, z + 1.752, -1.667, 0.12, oxide);
+// Anchors are individual centre lines read along the eaves on the 2025
+// orthophoto. The north return and the projecting south block differ.
+// Coordinates follow the long axis of each run (world X or Y).
+const dormers = [
+  [538.87, 542.22, 545.57],
+  [446.06, 442.98, 439.96, 436.96, 433.94, 430.86, 427.87, 424.61],
+  [550.86, 553.61, 556.67, 559.69, 562.72],
+  [417.99, 414.54, 411.14],
+  [],
+  [405.82, 402.65, 399.48, 386.96, 383.84, 380.75],
+  [],
+  [375.54, 372.11, 368.72],
+  [563.68, 560.18, 556.68, 552.98, 549.83, 546.86, 543.86, 540.79, 537.68],
+  [369.73, 373.42],
+  [534.96, 538.46, 541.69, 544.93, 548.32],
+  [381.42, 385.89, 391.12, 396.14, 401.51, 404.36],
+  [548.91, 545.92],
+  [413.41, 416.42, 419.48, 422.79, 426.07, 429.08, 431.97, 434.94, 437.9, 440.87, 443.94, 446.86],
+];
+const southDormers = [
+  [],
+  [359.41, 356.51, 353.61, 350.63, 347.62, 344.73, 341.87],
+  [],
+  [341.87, 344.73, 347.62, 350.63, 353.61, 356.51, 359.41],
+];
+
+function slateFace(f, u, t, z, h, centres) {
+  // Work in stations measured on the eave, not fractions of the top edge.
+  // The hip ends taper, and the top edge is shorter than the bottom.
+  const proj = (p, axis) => (p.x - f.o.x) * axis.x + (p.y - f.o.y) * axis.y;
+  const left = proj(u, f.u),
+    right = proj(t, f.u),
+    d1 = proj(u, f.n),
+    d2 = proj(t, f.n);
+  const level = (y) => (y - z) / (h - z);
+  const lo = (y) => left * level(y),
+    hi = (y) => f.width + (right - f.width) * level(y);
+  const depth = (x, y) => level(y) * (d1 + ((d2 - d1) * (x - lo(y))) / (hi(y) - lo(y)));
+  const at = (x, y) => f.at(x, y, depth(x, y));
+  function piece(a, b, l, r, bottom, top) {
+    if (b < a + 0.002 || r < l + 0.002) throw Error('Inverted slate on St Hilda ' + [a, b, l, r]);
+    quad(at(b, bottom), at(a, bottom), at(l, top), at(r, top), slate);
+  }
+  if (!centres.length) {
+    piece(0, f.width, left, right, z, h);
+    return;
+  }
+  const sill = z + 0.414,
+    head = sill + 1.689;
+  const xs = centres
+    .map((c) => (Math.abs(f.u.x) > 0.9 ? (c - f.o.x) / f.u.x : (c - f.o.y) / f.u.y))
+    .sort((a, b) => a - b);
+  piece(0, f.width, lo(sill), hi(sill), z, sill);
+  piece(lo(head), hi(head), left, right, head, h);
+  let a = lo(sill),
+    b = lo(head);
+  for (const x of xs) {
+    // The sill covers the lower cut edge. The cheeks and folded copper
+    // cover extend into the pitch, leaving the full sash clear of slate.
+    const l = x - 0.645,
+      r = x + 0.645;
+    piece(a, l, b, l, sill, head);
+    const front = Math.max(depth(l, sill), depth(r, sill)) + 0.068;
+    const q = shift(f, front);
+    opening(q, x, 0.54, sill + 0.143, sill + 1.504, l, r, sill, head, false, true, 1.182);
+    const back = Math.min(depth(l, head), depth(r, head)) - front - 0.086;
+    q.ledge(l - 0.087, r + 0.087, sill - 0.068, sill + 0.049, -0.465, 0.127, light);
+    for (const s of [l, r]) {
+      q.ledge(s - 0.072, s + 0.072, sill - 0.023, head, -0.214, 0.059, trim);
+      const side = Math.min(depth(s, head) - front - 0.074, -0.23);
+      q.ledge(s - 0.057, s + 0.057, sill - 0.018, head, side, -0.141, trim);
+      q.ledge(s - 0.082, s + 0.082, head - 0.163, head - 0.059, -0.194, 0.109, light);
+    }
+    q.ledge(l - 0.12, r + 0.12, head - 0.1, head + 0.016, back, 0.122, trim);
+    q.ledge(l - 0.139, r + 0.139, head + 0.015, head + 0.067, back - 0.04, 0.153, oxide);
+    for (const s of [l - 0.032, r + 0.032])
+      q.ledge(s - 0.012, s + 0.012, head + 0.064, head + 0.096, back, 0.116, oxide);
+    a = b = r;
+  }
+  piece(a, hi(sill), b, hi(head), sill, head);
 }
 function segmental(f, x, z, rise, w, d, m, fill) {
   const p = (i, h) => f.at(x + w * Math.cos((i * Math.PI) / 16), z + rise * Math.sin((i * Math.PI) / 16), h);
@@ -90,6 +161,10 @@ function portico(f) {
   f.ledge(x - 1.081, x + 1.081, top, 3.691, -0.413, -0.272, walnut);
   f.ledge(x - 1.123, x + 1.123, 3.688, 5.397, -0.412, 0.009, header);
   for (const d of pair) {
+    const k = x + d * 0.096;
+    for (const height of [1.783, 1.994, 2.67])
+      rod(f.at(k, height, -0.138), f.at(k, height, -0.046), 0.038, metal, 7);
+    rod(f.at(k, 1.763, -0.046), f.at(k, 2.024, -0.046), 0.022, new M(0xc19b54, 0.45), 7);
     const a = x + d * 0.507,
       b = x + d * 1.342;
     f.ledge(a - 0.489, a + 0.489, top + 0.01, 3.707, -0.304, -0.191, oak);
@@ -140,6 +215,18 @@ function portico(f) {
   rod(f.at(x, 4.629, 0.872), f.at(x, 4.945, 0.872), 0.107, lamp, 5, 0.181);
   rod(f.at(x, 4.929, 0.872), f.at(x, 5.039, 0.872), 0.223, iron, 5, 0.039);
   emitter(f.at(x, 4.793, 0.915), 6, 17, 0xffd39b, 3);
+  for (let k = 0; k < 6; k++) {
+    const p = (z, r) => f.at(x + Math.cos((k * Math.PI) / 3) * r, z, 0.872 + Math.sin((k * Math.PI) / 3) * r);
+    rod(p(4.597, 0.113), p(4.929, 0.183), 0.018, iron, 5);
+  }
+  rod(f.at(x, 4.566, 0.872), f.at(x, 4.641, 0.872), 0.054, iron, 7, 0.131);
+  for (const d of pair) {
+    const a = x + d * 1.342;
+    for (const h of [1.055, 3.827, 3.924, 4.094])
+      rod(f.at(a, h, 0.976), f.at(a, h + 0.031, 0.976), h < 3 ? 0.261 : h < 4 ? 0.231 : 0.309, ashlar, 15);
+    for (let j = 0; j < 5; j++)
+      f.ledge(a - 0.291 + j * 0.128, a - 0.238 + j * 0.128, 4.238, 4.369, 1.291, 1.342, pale);
+  }
   for (const d of pair) {
     const a = x + d * 1.346;
     opening(f, a, 0.419, 5.647, 7.444, d < 0 ? 0 : x + 0.612, d < 0 ? x - 0.612 : w, 5.376, 8.967, false, true);
@@ -179,7 +266,7 @@ export function hilda(f, z, h, p, id) {
   const w = f.width,
     x = f.o.x,
     y = f.o.y;
-  const garden = x < 550 && y > 386 && y < 400.5;
+  const garden = (x < 550 && y > 386 && y < 400.5) || (x > 551 && x < 552 && Math.abs(y - 399) < 0.02 && w > 12);
   const east = f.n.x > 0.94,
     south = y < 363 && x > 550,
     entry = east && x > 565 && x < 566 && y > 395 && y < 397;
@@ -203,8 +290,6 @@ export function hilda(f, z, h, p, id) {
         opening(f, c, r, 2.78, 4.687, a, b, 2.169, garden ? t : 5.487);
         if (!garden) opening(f, c, r, 6.069, 7.922, a, b, 5.487, t);
       }
-      if (!garden && w > 4.4 && c > (east ? 1.16 : 1.765) && c < w - (east ? 1.16 : 1.765))
-        attic(f, c, t + 0.427, 1.34);
     }
   f.ledge(0, w, 1.884, 2.063, -0.069, 0.166, ashlar);
   f.ledge(0, w, 2.061, 2.119, -0.058, 0.197, pale);
@@ -227,13 +312,106 @@ function slope(ring, cap, z, h) {
       b = v(...ring[j], z),
       u = v(...cap[i], h),
       t = v(...cap[j], h);
-    quad(b, a, u, t, slate);
+    slateFace(segment(ring[i], ring[j]), u, t, z, h, (h === apex ? dormers : southDormers)[i]);
     rod(a, u, 0.048, oxide, 5);
     rod(u, t, 0.091, oxide, 6);
   }
-  plate(cap, h, new M(0xbcb8ae, 0.0214));
+  plate(cap, h, new M(h === apex ? 0xbcb8ae : 0x8a8781, 0.0214));
 }
+// The upper strip on the court side bridges the lower dining roof.
+// The seven-part survey contains no perimeter segment along this joint.
+function upperCourt() {
+  const f = segment([551.816, 388.36], [551.793, 399.096]);
+  for (let i = 0; i < 3; i++) {
+    const k = f.width / 3;
+    opening(f, (i + 0.5) * k, 0.532, 6.821, 8.289, i * k, (i + 1) * k, 6.361, 9.235, false, true);
+  }
+  f.ledge(-0.04, f.width + 0.04, 8.86, 9.031, -0.09, 0.235, light);
+  f.ledge(-0.061, f.width + 0.062, 9.018, 9.262, -0.153, 0.353, oxide);
+  // Raised growing bed and service pavers, leaving the south-west duct bank clear.
+  for (const y of [388.42, 398.62]) B(538.48, y, 6.429, 551.74, y + 0.143, 6.795, ashlar);
+  for (const x of [538.52, 551.437]) B(x, 388.43, 6.492, x + 0.125, 398.723, 6.775, light);
+  for (const [x, y, u, w] of [
+    [538.88, 395.96, 548.88, 396.58],
+    [547.82, 390.27, 551.53, 391.02],
+    [548.26, 390.83, 548.92, 395.98],
+  ]) {
+    B(x, y, 6.497, u, w, 6.558, ash);
+    const horiz = u - x > w - y;
+    for (let j = (horiz ? x : y) + 0.572; j < (horiz ? u : w) - 0.05; j += 0.572)
+      B(horiz ? j : x, horiz ? y : j, 6.554, horiz ? j + 0.013 : u, horiz ? w : j + 0.013, 6.565, metal);
+  }
+}
+function plantDeck() {
+  // On the 2025 orthophoto the north and centre bars use pale membrane.
+  // The south bar has a darker finish. Keep the welded seams low.
+  const joint = new M(0x999691, 0.21);
+  for (const [x, y, u, w, z, spacing] of [
+    [537.95, 410.77, 546.13, 448.74, apex, 2.32],
+    [534.52, 368.03, 565.71, 376.38, apex, 2.04],
+    [553.61, 376.47, 561.93, 410.54, apex, 2.26],
+    [546.19, 410.82, 564.17, 419.05, apex, 2.21],
+    [554.17, 337.29, 563.48, 361.79, 11.45, 2.11],
+  ]) {
+    if (w - y > u - x)
+      for (let a = x + 1.19; a < u - 0.18; a += spacing) B(a, y, z - 0.018, a + 0.026, w, z + 0.009, joint);
+    else for (let a = y + 1.13; a < w - 0.18; a += spacing) B(x, a, z - 0.018, u, a + 0.026, z + 0.009, joint);
+  }
+  function unit(x, y, z, dx, dy, h) {
+    for (const s of pair)
+      B(
+        x + s * (dx * 0.5 - 0.11) - 0.081,
+        y - dy * 0.54,
+        z - 0.035,
+        x + s * (dx * 0.5 - 0.11) + 0.081,
+        y + dy * 0.54,
+        z + 0.16,
+        metal,
+      );
+    B(x - dx / 2, y - dy / 2, z + 0.129, x + dx / 2, y + dy / 2, z + h, ash);
+    B(
+      x - dx / 2 - 0.028,
+      y - dy / 2 - 0.032,
+      z + h - 0.03,
+      x + dx / 2 + 0.028,
+      y + dy / 2 + 0.032,
+      z + h + 0.041,
+      light,
+    );
+    for (const s of pair) {
+      const a = x + s * (dx * 0.5 + 0.004);
+      B(a - 0.014, y - dy * 0.385, z + 0.208, a + 0.014, y + dy * 0.385, z + h - 0.106, iron);
+      for (let t = z + 0.262; t < z + h - 0.15; t += 0.102)
+        B(a - 0.033, y - dy * 0.39, t, a + 0.033, y + dy * 0.39, t + 0.028, metal);
+    }
+  }
+  for (const [x, y, z, w, d, h] of [
+    [541.904, 416.61, apex, 1.486, 1.854, 0.894],
+    [541.987, 435.17, apex, 1.425, 1.386, 0.683],
+    [557.682, 401.53, apex, 1.179, 1.35, 0.886],
+    [557.842, 381.85, apex, 1.197, 1.59, 0.747],
+    [537.51, 375.23, apex, 2.567, 1.306, 1.061],
+    [558.42, 357.19, 11.45, 1.43, 1.365, 0.89],
+    [536.137, 396.32, 6.503, 2.343, 2.714, 1.02],
+    [536.825, 392.978, 6.503, 1.667, 1.354, 0.896],
+  ])
+    unit(x, y, z, w, d, h);
+  for (const [x, y, u, t, z] of [
+    [541.905, 416.45, 541.96, 435.53, apex],
+    [557.46, 381.66, 557.55, 401.43, apex],
+    [558.4, 357.02, 558.41, 361.93, 11.45],
+    [536.62, 393.04, 536.72, 396.83, 6.503],
+  ]) {
+    B(x - 0.151, y, z + 0.094, u + 0.163, t, z + 0.309, ash);
+    for (let k = y + 0.52; k < t; k += 2.031) B(x - 0.179, k, z + 0.045, u + 0.18, k + 0.046, z + 0.344, metal);
+  }
+  B(560.12, 392.78, 12.43, 561.191, 393.72, 12.838, ashlar);
+  place(v(560.647, 393.24, 12.818), v(0, 1), () => mapleFlag(0, 0, 0));
+}
+
 export function hildaRoof() {
+  upperCourt();
+  plantDeck();
   slope(
     [
       [535.83, 451.11],
@@ -367,7 +545,16 @@ export function hildaRoof() {
   for (const x of [0.052, 2.327]) board.ledge(x - 0.057, x + 0.057, 0.164, 1.916, -0.132, 0.058, iron);
   board.ledge(0.104, 2.27, 0.582, 1.906, -0.079, 0.032, iron);
   board.panel(0.158, 2.204, 0.666, 1.823, 0.049, light);
-  letters(board, 'ST HILDAS', 1.183, 1.118, 1.716, 0.282, 0.062, metal);
-  board.panel(0.504, 0.524, 1.352, 1.421, 0.089, metal);
+  const enamel = new M(0x353743, 0.26),
+    gold = new M(0xb9a079, 0.44);
+  board.ledge(0.269, 2.097, 0.976, 1.415, 0.042, 0.061, gold);
+  board.panel(0.281, 2.085, 0.991, 1.401, 0.065, enamel);
+  board.ledge(1.779, 2.012, 1.484, 1.717, 0.051, 0.068, gold);
+  board.panel(1.794, 1.997, 1.501, 1.701, 0.071, enamel);
+  for (let i = 0; i < 3; i++) board.panel(1.815 + i * 0.066, 1.841 + i * 0.066, 1.528, 1.675, 0.074, gold);
+  letters(board, 'UNIVERSITY OF TRINITY COLLEGE', 0.986, 1.631, 1.427, 0.059, 0.061, enamel);
+  letters(board, 'IN THE UNIVERSITY OF TORONTO', 0.99, 1.526, 1.349, 0.051, 0.061, enamel);
+  letters(board, 'ST. HILDAS', 1.183, 1.208, 1.496, 0.216, 0.078, gold);
+  board.panel(0.491, 0.509, 1.269, 1.342, 0.089, gold);
   letters(board, '44 DEVONSHIRE', 1.184, 0.836, 1.593, 0.108, 0.063, metal);
 }

@@ -1,3 +1,4 @@
+import { roofSlate } from '../../../engine/materials/masonry.js';
 // South side of Sir Daniel Wilson Residence, opposite Prichard House.
 // Two student floors and attic lights follow the University College
 // courtyard photographs. The bays along this service lane are inferred.
@@ -24,7 +25,7 @@ function housing(x, i) {
     const a = new V(u, 0.32, 8.169),
       b = new V(u, 1.326, 10.669),
       c = new V(u, 0.32, 10.669);
-    quad(a, b, c, c, deck);
+    if(s>0)quad(a,b,c,c,deck);else quad(a,c,b,b,deck);
     B(u - 0.037, 0.241, 8.281, u + 0.037, 0.44, 10.696, trim);
     B(u - 0.091, 0.206, 10.412, u + 0.091, 0.378, 10.653, buff);
   }
@@ -43,7 +44,7 @@ function slateRoof(w, bays) {
         b = point(r, i),
         u = b.sub(a);
       if (r - l < 0.002) return;
-      quad(a, b, point(r, i + 1), point(l, i + 1), new M(d.tint(0x555952, 0.053), 0.228));
+      quad(a, b, point(r, i + 1), point(l, i + 1), new M(d.tint(0x4b5058,0.053),roofSlate));
       face(a, u, Y.scale(0.057), underside);
     };
     let left = -h;

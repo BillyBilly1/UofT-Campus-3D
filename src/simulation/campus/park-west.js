@@ -37,6 +37,19 @@ export const wycliffeDoor = {
   count: 8,
 };
 export const falconerStairs = { x: 905.04, y: 415.45, half: 1.27, depth: 0.626, rise: 0.151, count: 7, tread: 0.302 };
+// The two lower risers are outside the column plinths. A broad flag
+// separates them from the five upper treads in the recessed portal.
+export const falconerEnds=[.714,1.016,1.318,1.62,1.922,2.611,2.94];
+export function falconerLevel(x,y){
+  const p=falconerStairs,s=x-p.x,t=y-p.y,d=Math.abs(t);
+  if(x<903.96||x>918.712||d>1.786)return null;
+  if(s<-.73||s<.653&&d>.78)return -1;
+  if(s<2.006&&(d>.864||t>.554&&t<.966))return -1;
+  if(s<3.027&&d>1.241)return -1;
+  if(s>=3.027&&d>1.056)return null;
+  const k=falconerEnds.findIndex(r=>s<r);
+  return k<0?.181:stairTop(p)-p.rise*k;
+}
 export const lawDoor = {
   x: 886.13,
   y: 328.08,
@@ -211,8 +224,10 @@ export function parkWestLevel(x, y) {
       along = p.dx * a + p.dy * b;
     if (along > -0.34 && Math.abs(a * p.dy - b * p.dx) <= p.half) return step(p, along - p.depth);
   }
-  const f = falconerStairs;
-  if (Math.abs(y - f.y) <= f.half && x > f.x - 1.15 && x < 909) return step(f, x - f.x - f.depth);
+  if (x>903.96 && x<918.713 && y>413.65 && y<417.25) {
+    const g=falconerLevel(x,y);
+    if(g!==null&&g>=0)return g;
+  }
   if (x > 858 && x < 865 && y > 381 && y < 407) {
     const p = musicDoor,
       a = x - p.x,

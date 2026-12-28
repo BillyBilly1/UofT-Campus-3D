@@ -1,3 +1,4 @@
+import { stationBase } from '../../buildings/site-ground.js';
 import { backTrees } from '../../buildings/yonge-returns/road.js';
 import { collegeTrees } from '../../buildings/yonge-park/grove.js';
 import { mcGillTrees } from '../../buildings/yonge-college/garden.js';
@@ -262,8 +263,12 @@ function foundation() {
   for (let y = -1528; y < 2164; y += 16) {
     if ((y + 1528) % 160 === 0) group('Yonge St / subgrade ' + y);
     const h = (y) => rise(y) - 0.072;
-    for (let x = 1316; x < 1800; x += 34)
-      top(v(x, y, h(y)), v(x + 34, y, h(y)), v(x + 34, y + 16, h(y + 16)), v(x, y + 16, h(y + 16)), base);
+    for (let x = 1316; x < 1800; x += 34) {
+      // The westernmost flat sheet extends under Bay. Reuse the rotated
+      // garage cut at 56 Wellesley, including the ground beneath the ramp.
+      if (x === 1316 && y === 72) stationBase(x, y, x + 34, y + 16, h(y), base);
+      else top(v(x, y, h(y)), v(x + 34, y, h(y)), v(x + 34, y + 16, h(y + 16)), v(x, y + 16, h(y + 16)), base);
+    }
   }
 }
 // 506 Carlton and 505 Dundas, including the departing easterly curves.

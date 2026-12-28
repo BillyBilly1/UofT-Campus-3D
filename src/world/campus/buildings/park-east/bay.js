@@ -20,6 +20,7 @@ import {
 import { band, rooms } from './heritage.js';
 const porcelain = new M(0xe3e3dd, 0.0214),
   coal = new M(0x343b43, 0.34),
+  frost = new M(0xdadedc,.32),
   rail = new M(0x526569, -6),
   glass = new M(0x5d7d82, -6),
   warm = new M(0xa59f90, 0.0216),
@@ -33,7 +34,7 @@ function plant(f, z, h) {
 }
 function guard(f, l, r, z, d, mat) {
   f.ledge(l, r, z, z + 0.184, -0.161, d, mat);
-  f.panel(l, r, z + 0.18, z + 1.146, d - 0.056, rail);
+  f.panel(l, r, z + 0.18, z + 1.146, d - 0.056, mat===porcelain?frost:rail);
   f.ledge(l, r, z + 1.137, z + 1.185, d - 0.111, d - 0.021, aluminium);
   const n = Math.max(1, Math.round((r - l) / 2.61));
   for (let j = 0; j <= n; j++) {
@@ -57,49 +58,23 @@ function curtain(f, l, r, a, h) {
 }
 export function thousand(f, z, h, pts, id) {
   const w = f.width,
-    street = f.n.y > 0.93,
     broad = w > 8;
+  if ([139235,139240,139241,139242].includes(id)) return;
   if (id === 139237 || h - z < 1.04) return plant(f, z, h);
   if (w < 0.89) return f.panel(0, w, z, h, 0.016, coal);
-  // Two thin surveyed returns on Bay share the retail mullion line.
-  if (id === 139241 || id === 139242) {
-    const edge = shift(f, -0.093);
-    if (w > 8) shop(edge, z, 4.32, pts, coal, 1.64);
-    else curtain(edge, 0, w, z, 4.32);
-    curtain(edge, 0, w, 4.32, h);
-    band(f, h - 0.31, 0.35, coal, 0.26);
-    f.ledge(0, w, 4.26, 4.43, -0.19, w > 8 ? 0.94 : 0.24, coal);
-    return;
-  }
-  if (id === 139240 || id === 139234 || id === 139238 || id === 139239) {
+  if (id === 139234 || id === 139238 || id === 139239) {
     if (z > 2) {
       curtain(f, 0, w, z, h);
       band(f, h - 0.34, 0.34, coal, 0.22);
       return;
     }
-    const lobby = street && w > 15;
     const g = shift(f, -0.33);
-    if (w > 2.63) shop(g, z, Math.min(h, 4.35), lobby ? [w * 0.512] : pts, coal, 1.62);
+    if (w > 2.63) shop(g, z, Math.min(h, 4.35), pts, coal, 1.62);
     else curtain(g, 0, w, z, Math.min(h, 4.35));
     if (h > 4.35) curtain(g, 0, w, 4.35, h);
     for (let i = 0; i <= Math.round(w / 3.49); i++) {
       const c = (w * i) / Math.max(1, Math.round(w / 3.49));
-      if (lobby && Math.abs(c - w * 0.512) < 1.37) continue;
       f.ledge(c - 0.096, c + 0.096, z, h, -0.36, 0.153, coal);
-    }
-    if (lobby) {
-      const c = w * 0.512;
-      f.ledge(c - 2.37, c + 2.37, 3.343, 3.87, -0.436, 1.06, coal);
-      f.ledge(c - 2.37, c + 2.37, 3.444, 3.87, 1.05, 2.33, coal);
-      f.ledge(c-1.88,c+1.88,3.398,3.45,0.01,2.07,warm);
-      letters(f, '57 ST JOSEPH', c, 3.49, 3.26, 0.278, 2.347, new M(0xf4d395,0.36));
-      for (const t of [c-1.89,c+1.89]) f.ledge(t-0.086,t+0.082,0.16,7.81,-0.37,0.212,coal);
-      f.ledge(c-1.984,c+1.971,7.68,7.83,-0.36,0.21,coal);
-      for (const s of [-1, 1]) {
-        const x = c + 4.1 * s;
-        f.ledge(x - 1.21, x + 1.21, 0.067, 0.764, 0, 1.531, warm);
-        f.ledge(x - 1.16, x + 1.16, 0.764, 0.974, 0.093, 1.429, new M(0x54602e, 0.22));
-      }
     }
     band(f, h - 0.28, 0.321, coal, 0.266);
     return;

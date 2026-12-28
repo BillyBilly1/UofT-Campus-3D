@@ -300,7 +300,7 @@ export function fit(f,w,h,room,base,entries){
   panel(.055,w-.055,d,.197,h,backing);
   B(.055,d-.123,.189,w-.055,d,.329,lead);
   for(const x of [.055,w-.055]) {
-    face(v(x,.169,.193),Y.scale(room),Z.scale(h-.193),backing);
+    if(!f.openRight||x<.1)face(v(x,.169,.193),Y.scale(room),Z.scale(h-.193),backing);
     B(x-.061,-.049,.187,x+.061,.297,base+.053,metal);
     B(x-.071,-.084,.187,x+.071,.269,spec.sill+.069,brushed);
     if(spec.mount==='ribs')for(const u of [-.039,.037])B(x+u-.012,-.074,spec.sill,x+u+.012,-.037,base,brushed);

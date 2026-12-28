@@ -1,3 +1,4 @@
+import { innisDirectory } from './innis-arch.js';
 // 111 St George. Retain the measured rear elevations, roof terraces and
 // curved entrance. The long west front is split by the municipal chords
 // of four projecting rooms, a stair slit and two recessed circulation bays.
@@ -15,7 +16,6 @@ import {
   entry,
   curtain,
   reveal,
-  sign,
   glazing,
   rod,
   lid,
@@ -95,12 +95,7 @@ function court() {
     }
   }
   const signWall = wall([472.48, 431.35], [472.47, 432.69]);
-  const navy = new M(0x173a60, 0.32);
-  for (const x of [0, 1.28]) signWall.ledge(x, x + 0.065, 0.111, 1.822, -0.062, 0.059, zinc);
-  signWall.ledge(0, 1.34, 0.481, 1.837, -0.041, 0.094, navy);
-  sign(signWall, 'INNIS', 0.765, 1.356, 0.741, 0.174, 0.113, stone);
-  sign(signWall, 'RESIDENCE', 0.689, 1.126, 1.096, 0.137, 0.113, stone);
-  sign(signWall, '111', 0.973, 0.627, 0.401, 0.161, 0.113, stone);
+  innisDirectory(signWall);
   lid(
     [
       [470.61, 432.33],
@@ -126,16 +121,25 @@ function bay(f, h, y) {
     const r = wide ? w - 0.063 : w - 0.31;
     f.ledge(0, 0.31, z, z + 1.78, -0.29, 0.067, clay);
     f.ledge(r, w, z, z + 1.78, -0.29, 0.067, clay);
+    const box = z > 9 && !wide;
+    const d = box ? 0.647 : 0.071;
+    if (box) {
+      for (const x of [0.154, w - 0.161]) f.ledge(x - 0.157, x + 0.156, z - 0.762, h, -0.173, d, rise);
+      f.ledge(0.003, w - 0.007, z - 0.789, z, -0.281, d, rise);
+      for (let k = 0; k < 5; k++)
+        f.panel(0.008, w - 0.012, z - 0.764 + 0.155 * k, z - 0.742 + 0.155 * k, d + 0.006, bronze);
+    }
     reveal(f, 0.31, r, z, z + 1.78, {
-      depth: 1.52,
-      plane: -0.06,
+      depth: 2.176,
+      plane: d - 0.153,
       frame,
-      transom: 0.81,
       divisions: 4,
       sill: false,
       blind: false,
     });
-    f.ledge(0, w, z + 1.773, Math.min(z + 2.92, h), -0.163, 0.067, clay);
+    f.ledge(0.31, r, z - 0.078, z + 0.011, d - 0.167, d + 0.041, zinc);
+    f.ledge(0, w, z + 1.773, Math.min(z + 2.92, h), -0.163, d, box ? rise : clay);
+    if (box) f.ledge(-0.022, w + 0.016, h - 0.058, h + 0.127, -0.14, d + 0.055, zinc);
   }
 }
 
@@ -143,6 +147,39 @@ function flat(f, h, y) {
   const w = f.width,
     a = 0.491,
     b = w - 0.487;
+  // The two narrow rooms adjoining the arch have a single paired
+  // casement and two small air grilles over a tall ground-floor light.
+  if (y > 428 && y < 437) {
+    for (const x of [0, w - 0.451]) plinth(f, x, x + 0.451, 1.51);
+    for (const x of [0, w - 0.451]) f.ledge(x, x + 0.451, 1.51, 3.373, -0.162, 0.071, clay);
+    curtain(f, 0.448, w - 0.447, 0.158, 3.301, 3, -0.17, 2.79, { frame, split: 0.766, light: false });
+    f.ledge(0, w, 3.301, 4.119, -0.21, 0.069, clay);
+    const c = w * 0.5 + (y < 432 ? 0.28 : -0.28);
+    for (const z of [4.117, 7.034, 9.968]) {
+      for (const [l, u] of [
+        [0, c - 0.793],
+        [c + 0.793, w],
+      ])
+        f.ledge(l, u, z, z + 1.776, -0.159, 0.067, clay);
+      reveal(f, c - 0.794, c + 0.794, z, z + 1.779, {
+        frame,
+        divisions: 2,
+        depth: 2.051,
+        sill: false,
+        blind: false,
+      });
+      f.ledge(c - 0.848, c + 0.848, z - 0.031, z + 0.022, -0.147, 0.14, bronze);
+      f.ledge(0, w, z + 1.776, Math.min(z + 2.944, h), -0.152, 0.065, clay);
+      const x = y < 432 ? 0.392 : w - 0.77;
+      for (const t of [x, x + 0.227]) {
+        f.panel(t, t + 0.198, z + 1.231, z + 1.398, 0.078, frame);
+        for (let j = 0; j < 3; j++)
+          f.panel(t, t + 0.198, z + 1.256 + j * 0.053, z + 1.269 + j * 0.053, 0.083, bronze);
+      }
+    }
+    f.ledge(0, w, 9.739, 9.857, -0.086, 0.204, stone);
+    return;
+  }
   plinth(f, 0, a, 1.51);
   plinth(f, b, w, 1.51);
   for (const [l, r] of [

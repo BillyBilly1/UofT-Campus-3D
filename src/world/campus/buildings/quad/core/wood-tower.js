@@ -28,7 +28,7 @@ function pedestal(fine){
   B(-.312,-.311,-.189,.312,.312,-.102,zinc);
 }
 function glulam(fine){
-  B(-.232,-.219,0,.231,.218,4.419,lumber);
+  B(-.237,-.226,4.016,.239,.223,4.221,metal);
   if(!fine)return;
   for(const s of sides){
     for(const u of [-.119,.001,.119]){
@@ -101,7 +101,11 @@ function floors(){
         const h=(high-z)/4.419;
         for(const [k,y] of yAxis.entries()){
           if(i===1&&k===2||i===5&&k===2)continue;
-          fit(glulam,v(x,y,z),0,i===0||i===6||k===0||k===5?1:.864,h,61);
+          const w=i===0||i===6||k===0||k===5?1:.864;
+          // The deck is visible beyond the detailed cell radius. Retain
+          // its load-bearing column in the distant outline as well.
+          B(x-.232*w,y-.219*w,z,x+.231*w,y+.218*w,high,lumber);
+          fit(glulam,v(x,y,z),0,w,h,61);
           fit(pedestal,v(x,y,z+.131),0,1,1,56);
         }
       }

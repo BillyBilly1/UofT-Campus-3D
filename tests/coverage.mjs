@@ -177,7 +177,13 @@ assert.equal(replacements.length, 43);
 assert.equal(survey.filter(row => bloorLot(row[8])).length, 363);
 const bloor = JSON.parse(read('.cache/Campus-groups.json')).filter(g => g.file.includes('/buildings/bloor/') && !g.file.endsWith('/returns.js'));
 assert.deepEqual(bloor.map(g => g.file.split('/').pop()), ['rom.js','conservatory.js','bata.js','arena.js']);
-for (const [i,top] of [35.5,28.92,18.52,14.73].entries()) {
+// ROM now includes the equipment supports above the curatorial roof.
+// The crystal tip is checked separately in quad-south. The arena now has
+// its measured raised ridge and two hipped ends (quad-rink). The old
+// Conservatory test ended at the brass tip in local coordinates. The
+// belfry is now on the higher crossing and the iron finial extends above it.
+const ihnatowyczFinial = 3.14 + 29.369;
+for (const [i,top] of [37.21,ihnatowyczFinial,18.52,19.4].entries()) {
   assert(Math.abs(bloor[i].bounds[5]-top)<.2, bloor[i].name + ' height ' + bloor[i].bounds[5]);
   assert(bloor[i].triangles>10000);
 }

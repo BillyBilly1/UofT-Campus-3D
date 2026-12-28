@@ -1,7 +1,7 @@
 import {displays} from "./displays.js";
 import {group,span,place,v,X} from './finishes.js';
 import {fronts} from './plan.js';
-import {cornerTowers,clockTower} from './towers.js';
+import {cornerTowers} from './towers.js';
 import {wellesley} from './transit.js';
 import {shop,head} from './storefronts.js';
 import {elevation} from './heritage.js';
@@ -10,6 +10,9 @@ import {rear} from './returns.js';
 
 export function yongeMid(){
   for (const f of fronts) {
+    // On the west side Wellesley through Grenville share party walls, raised
+    // roofs and different interior courts. See quad/east.
+    if(f.s===-1&&(f.id==='502A'||f.id>=470&&f.id<=568))continue;
     const who=f.name||'Frontage';
     group('央街 '+f.id+' 号 · '+f.id+' Yonge Street / '+who);
     span(f.ring[0],f.ring[1],w=>{
@@ -32,7 +35,6 @@ export function yongeMid(){
     });
     rear(f);
   }
-  clockTower();
   cornerTowers();
   skyline();
   wellesley();

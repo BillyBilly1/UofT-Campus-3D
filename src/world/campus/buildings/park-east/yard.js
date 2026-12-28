@@ -80,6 +80,21 @@ export function northRoof() {
     }
     B(-0.806, -0.795, 9.304, 0.818, 0.798, 9.896, metal);
     B(-0.923, -0.932, 9.887, 0.935, 0.931, 10.036, zinc);
+    // Cross-shaped ridges end at the square cap visible from above.
+    B(-.819,-.831,10.029,.813,.826,10.092,stone);
+    for(const s of [-1,1]){
+      for(let i=0;i<4;i++){
+        const t=i*.184;
+        if(s===1)B(-.772,-.774+t*2,10.091,.786,-.751+t*2,10.106,zinc);
+        rod(v(.81*s,.82,9.879-t),v(.81*s,-.79,9.879-t),.019,zinc,6);
+      }
+      for(const t of [-1,1]){
+        const x=s>0&&t<0?4.398:s*6.38,y=t*7.32;
+        rod(v(x,y,.272),v(x,y,5.992),.071,zinc,7);
+        rod(v(x,y,.311),v(x,y+t*.319,.188),.064,zinc,7);
+        for(let i=0;i<3;i++)B(x-.094,y-.093,.517+i*2.379,x+.096,y+.093,.592+i*2.379,metal);
+      }
+    }
   });
   stableLot();
 }

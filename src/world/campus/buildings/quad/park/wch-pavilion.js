@@ -7,7 +7,7 @@ import {
 } from '../../park-east/common.js';
 import { block } from '../../../../../engine/geometry/context.js';
 import { rubyFilm } from '../../../../../engine/materials/solar-control.js';
-import { curtain, stone, warm, clear, silver, lightbox, limestone, counter, lacquer, ceiling } from './wch-shell.js';
+import { curtain, closers, stone, warm, clear, silver, lightbox, limestone, counter, lacquer, ceiling } from './wch-shell.js';
 import { wordmark } from './wch-letters.js';
 import { fit,atriumChair } from './manufactured.js';
 const wine=new M(0x9b1453,rubyFilm),fuchsia=new M(0xea1d65,rubyFilm),
@@ -90,8 +90,9 @@ function ground() {
     curtain(f,0,w,n,lo);
     f.panel(0,w,1.318,1.974,-.256,shadow);
   }
+  closers(south,8.277,2.144,1.306,4.009,.113);
   wordmark(west,"WOMEN'S",6.954,2.238,12.444,1.786,.02,frit);
-  wordmark(south,'COLLEGE HOSPITAL',23.784,2.236,27.59,1.777,.021,frit);
+  wordmark(south,'COLLEGE HOSPITAL',24.631,2.236,25.919,1.777,.021,frit);
   B(1222.669,-299.961,1.146,1261.084,-281.422,1.294,sill);
   B(1222.768,-299.887,5.363,1261.074,-281.891,5.836,ceiling);
   B(1231.371,-294.02,1.182,1261.095,-290.26,5.541,shadow);
@@ -132,7 +133,8 @@ function ground() {
       }
     }
   }
-  B(1222.731,-299.887,12.634,1261.129,-275.727,13.013,linedRoof);
+  B(1222.731,-290.282,12.634,1232.718,-275.727,13.013,linedRoof);
+  B(1232.715,-299.887,12.634,1261.129,-275.727,13.013,linedRoof);
   block(1222.744,-299.947,1261.069,-281.907);
   block(1221.097,-281.917,1261.128,-272.46);
 }

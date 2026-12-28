@@ -30,7 +30,7 @@ import { southStair, fisherStair, northStair, terraces, terraceZ } from '../../.
 
 const finish = new M(0xaca395, 0.0224),
   cap = new M(0xb7bcbb, 0.41);
-export function flight(f, sides = true, centre = false) {
+export function flight(f, sides = true, centre = false, rails = true) {
   const { x, y, c, s, half, steps } = f;
   const pt = (u, t, z) => v(x + c * u - s * t, y + s * u + c * t, z);
   // The treads include the intermediate level section. Use one continuous
@@ -46,6 +46,7 @@ export function flight(f, sides = true, centre = false) {
     }
   }
   if (f === southStair) stairCheeks(f, pt);
+  if (!rails) return;
   for (const t of centre ? [-half + 0.225, 0, half - 0.225] : [-half + 0.225, half - 0.225]) {
     const balustrade = sides && t !== 0;
     const d = balustrade ? 0.072 : 0.029;
@@ -95,10 +96,27 @@ export function flight(f, sides = true, centre = false) {
   }
 }
 
+// At each pointed end the recess behind the windows is deeper than
+// the masonry returns. Terminate it on the adjacent wall, otherwise a
+// strip of the inner ceiling emerges through the opposite elevation.
+function endReturn(ring,index) {
+  const n=ring.length;
+  const vertex=v(...ring[index]);
+  const a=v(...ring[(index+n-1)%n]).sub(vertex);
+  const b=v(...ring[(index+1)%n]).sub(vertex);
+  return Math.max(0.298,2.811*(a.x*b.x+a.y*b.y)/Math.abs(a.x*b.y-b.x*a.y)+0.063);
+}
+
 function gallery(ring, north) {
   const t = terraceZ;
   edges(ring, (w, i) => {
     const W = w.width;
+    const first=endReturn(ring,i), last=W-endReturn(ring,(i+1)%ring.length);
+    for (const [a,b] of [[0,first],[last,W]]){
+      w.ledge(a,b,t,14.047,-0.265,0.102,stone);
+      bands(w,a,b,t,9.153,0.102);
+      bands(w,a,b,10.71,13.958,0.102);
+    }
     // The returns at the two buildings go just inside the enclosing wall.
     w.ledge(0, W, -0.166, t, -0.19, 0.026, stone);
     bands(w, 0, W, 0.11, t, 0.026);
@@ -106,13 +124,13 @@ function gallery(ring, north) {
       const cx = north ? 2.74 : i === 1 ? W * 0.545 : W * 0.497;
       const l = cx - 1.94,
         r = cx + 1.94;
-      curtain(w, 0, l, t, 9.17, Math.max(1, Math.round(l / 1.29)), -0.238, 2.52);
+      curtain(w, first, l, t, 9.17, Math.max(1, Math.round((l-first) / 1.29)), -0.238, 2.52);
       entry(w, cx, t, r - l, 8.52, north ? 'BISSELL BUILDING' : 'ROBARTS LIBRARY');
       libraryVestibule(w, l, r, t, 8.52, -0.15);
-      foyer(w, 0, l, t, 9.17, -0.238, 2.52, true);
-      foyer(w, r, W, t, 9.17, -0.238, 2.52, true);
-      curtain(w, r, W, t, 9.17, Math.max(2, Math.round((W - r) / 1.29)), -0.238, 2.52);
-    } else curtain(w, 0, W, t, 9.17, Math.max(2, Math.round(W / 1.24)), -0.25, 2.52);
+      foyer(w, first, l, t, 9.17, -0.238, 2.52, true);
+      foyer(w, r, last, t, 9.17, -0.238, 2.52, true);
+      curtain(w, r, last, t, 9.17, Math.max(2, Math.round((last - r) / 1.29)), -0.238, 2.52);
+    } else curtain(w, first, last, t, 9.17, Math.max(2, Math.round((last-first) / 1.24)), -0.25, 2.52);
     w.ledge(0, W, 9.17, 10.64, -0.38, 0.68, pebbles);
     fluting(w,0,W,9.217,10.553,0.685,0.157);
     w.ledge(0, W, 9.13, 9.27, -0.39, 0.781, warm);
@@ -128,10 +146,10 @@ function gallery(ring, north) {
       for (const x of [a, b]) rod(mid, w.at(x, 9.014, 0.676), 0.066, stone, 4);
       if (j % 3 === 1) rod(w.at(a + 0.5, 9.09, -0.025), w.at(a + 0.5, 8.926, -0.025), 0.102, black, 8);
     }
-    curtain(w, 0, W, 10.7, 13.97, Math.max(1, Math.round(W / 1.53)), -0.04, 2.07, { split: 0.79, frame: black });
+    curtain(w, first, last, 10.7, 13.97, Math.max(1, Math.round((last-first) / 1.53)), -0.04, 2.07, { split: 0.79, frame: black });
     w.ledge(0, W, 13.96, 15.27, -0.15, 0.389, pebbles);
     fluting(w,0,W,14.021,15.231,0.391,0.153);
-    for (let u=0.721;u<W-0.43;u+=1.46) {
+    for (let u=first+0.549;u<last-0.414;u+=1.46) {
       w.ledge(u-0.304,u+0.304,13.527,13.583,-1.615,-1.054,new M(0xffebc6,1.42));
       w.ledge(u-0.33,u+0.33,13.576,13.688,-1.652,-1.011,zinc);
       for (const t of [u-0.242,u+0.242]) rod(w.at(t,13.64,-1.298),w.at(t,13.987,-1.298),0.013,black,4);

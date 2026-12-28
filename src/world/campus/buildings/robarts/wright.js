@@ -2,7 +2,6 @@ import { westDeck, labFelt } from './wright-roof.js';
 import { faceBrick } from '../../../../engine/materials/masonry.js';
 import {
   westEntry,
-  stairRails,
   spandrels,
   workroom,
   sash,
@@ -36,8 +35,9 @@ import {
   reveal,
   rod,
 } from './cast.js';
-import { flight } from './connections.js';
-import { wrightStair } from '../../../../simulation/campus/robarts.js';
+import { eastConnector } from './wright-doors.js';
+import { harbordFront } from './wright-harbord.js';
+import { eastSteps, westSteps } from './wright-steps.js';
 import { stairwell, labsWing, labsEntrance, labsForecourt } from '../context-lab.js';
 
 const brick = () => new M(0x9d7d64, faceBrick);
@@ -216,7 +216,8 @@ export function wrightLabs() {
     [352.08, 133.41],
   ];
   edges(east, (f, i) => {
-    if (i === 0 || i === 8) longWing(f, 15, 22.43, true);
+    if (i === 0) harbordFront(f);
+    else if (i === 8) longWing(f, 15, 22.43, true);
     else if (i === 4) stairwell(f);
     else if (i === 2 || i === 6) longWing(f, 2, 23.73, false);
     else f.panel(0, f.width, -0.176, i === 9 ? 22.43 : 23.73, 0, brick());
@@ -240,6 +241,33 @@ export function wrightLabs() {
   labRoofs(p, east, head, plant);
   labsForecourt();
   labsEntrance();
+  // Glacial boulders along the west teaching wing, on the lab forecourt.
+  for (const [x, y, s] of [
+    [330.2, 175.7, 0.87],
+    [330, 183.37, 1.16],
+    [331.7, 186.23, 0.74],
+    [333.6, 187.44, 0.79],
+    [342.18, 193.1, 1.09],
+    [337.94, 190.11, 0.64],
+  ]) {
+    const a = Array.from({ length: 7 }, (_, i) => {
+      const theta = (i * -2 * Math.PI) / 7,
+        r = s * (0.78 + 0.23 * Math.sin(8.3 * x + i * 7));
+      return [x + r * Math.cos(theta), y + r * 0.72 * Math.sin(theta)];
+    });
+    const b = a.map(([u, w]) => [x + (u - x) * 0.73 + 0.16, y + (w - y) * 0.71]);
+    closed(b, 0.1, 0.63 * s, pebbles);
+    for (let i = 0; i < 7; i++) {
+      const k = (i + 1) % 7;
+      quad(
+        v(...a[k], 0.072),
+        v(...a[i], 0.072),
+        v(...b[i], s * 0.64),
+        v(...b[k], s * 0.64),
+        new M(i % 2 ? 0x928d8a : 0x796e66, 0.0213),
+      );
+    }
+  }
 }
 
 // The long blank north wall, copper coping and fan-shaped east wall belong
@@ -271,14 +299,28 @@ export function wrightTheatre() {
   edges(p, (f, i) => {
     const W = f.width;
     if (i === 1 || i === 3 || i === 15 || i === 17 || i === 19) {
-      f.ledge(0, W, -0.167, 1.58, -0.301, 0.15, stone);
-      if (i === 3) {
+      const sideDoor = i === 1 ? W / 7 : 0;
+      f.ledge(sideDoor, W, -0.167, i === 15 ? 1.6 : 1.58, -0.301, 0.15, stone);
+      if (i === 15) {
+        eastConnector(f);
+      } else if (i === 3) {
         westEntry(f);
       } else {
         const n = i === 1 ? 7 : Math.ceil(W / 3.42);
         for (let j = 0; j < n; j++) {
           const a = (W * j) / n,
             b = a + W / n;
+          if (i === 1 && j === 0) {
+            // OSM entrance 807336387, where the north lawn walk meets the west elevation.
+            f.ledge(a, a + 0.232, -0.084, 5.369, -0.271, 0.221, stone);
+            f.ledge(b - 0.227, b, -0.084, 5.369, -0.27, 0.205, stone);
+            entry(f, b * 0.5, 0.166, b - 0.454, 3.53);
+            foyer(f, 0.23, b - 0.226, 0.166, 3.53, -0.15, 3.41);
+            f.ledge(0.226, b - 0.228, 3.526, 3.808, -0.241, 1.12, aluminium);
+            curtain(f, 0.227, b - 0.226, 3.806, 5.364, 3, -0.137, 2.468, { split: 0, frame: aluminium });
+            B(400.139, 164.116, 0.039, 404.329, 168.108, 0.166, pebbles);
+            continue;
+          }
           f.ledge(a, a + 0.234, 1.58, 5.37, -0.137, 0.16, stone);
           f.ledge(a + 0.234, b, 1.58, 2.68, -0.27, -0.026, dark);
           spandrels(f, a + 0.234, b, 1.58, 2.68, -0.026);
@@ -290,7 +332,7 @@ export function wrightTheatre() {
           });
         }
       }
-      f.ledge(0, W, 5.36, 5.93, -0.31, 0.17, stone);
+      if (i !== 15) f.ledge(0, W, 5.36, 5.93, -0.31, 0.17, stone);
     } else {
       f.ledge(0, W, -0.155, 1.58, -0.286, 0.149, stone);
       f.panel(0, W, 1.58, 5.93, 0, brick());
@@ -301,37 +343,9 @@ export function wrightTheatre() {
     f.ledge(0, W, 6.19, 6.27, -0.34, 0.263, zinc);
   });
   lid(p, 6.09, new M(0xc4c2bb, 0.0214));
-  B(404, 189.88, 0.072, 405.563, 192.895, 1.6, pebbles);
-  flight(wrightStair, false);
-  stairRails();
+  eastSteps();
+  westSteps();
   lectureRoof(p);
-  for (const y of [189.99, 192.79]) rod(v(404.03, y, 2.543), v(405.42, y, 2.543), 0.033, charcoal, 6);
   B(396.03, 189.72, 0.033, 401.32, 193.01, 0.166, stone);
   for (let x = 396.11; x < 401; x += 1.13) B(x, 189.75, 0.166, x + 0.022, 192.87, 0.169, pebbles);
-  for (const [x, y, s] of [
-    [330.2, 175.7, 0.87],
-    [330, 183.37, 1.16],
-    [331.7, 186.23, 0.74],
-    [333.6, 187.44, 0.79],
-    [342.18, 193.1, 1.09],
-    [337.94, 190.11, 0.64],
-  ]) {
-    const a = Array.from({ length: 7 }, (_, i) => {
-      const theta = (i * -2 * Math.PI) / 7,
-        r = s * (0.78 + 0.23 * Math.sin(8.3 * x + i * 7));
-      return [x + r * Math.cos(theta), y + r * 0.72 * Math.sin(theta)];
-    });
-    const b = a.map(([u, w]) => [x + (u - x) * 0.73 + 0.16, y + (w - y) * 0.71]);
-    closed(b, 0.1, 0.63 * s, pebbles);
-    for (let i = 0; i < 7; i++) {
-      const k = (i + 1) % 7;
-      quad(
-        v(...a[k], 0.072),
-        v(...a[i], 0.072),
-        v(...b[i], s * 0.64),
-        v(...b[k], s * 0.64),
-        new M(i % 2 ? 0x928d8a : 0x796e66, 0.0213),
-      );
-    }
-  }
 }

@@ -1,11 +1,10 @@
+import { innisCourt } from '../robarts/innis-quad.js';
+import { innisWing, innisRoof } from '../robarts/innis-wings.js';
 import { innisStreet } from '../robarts/residence.js';
 export { studentCentre } from '../park-east/goldring.js';
 import { M, block } from '../../../../engine/geometry/context.js';
-import { V } from '../../../../engine/geometry/math.js';
-import { rod, quad } from '../../core/geometry.js';
-import { place } from '../design.js';
-import { quarryBand } from '../trail-stone.js';
-import { Front } from '../context-skin.js';
+import { innisArch } from '../robarts/innis-arch.js';
+import { rod } from '../../core/geometry.js';
 import { aluminium, bronze, limestone, precast, reveal } from '../reveals.js';
 import { black, zinc, ashlar, shop, base, masonry, cap, gable } from './components.js';
 
@@ -18,47 +17,14 @@ const grey = new M(0x91877a, 0.0216),
 const silver = new M(0xc9c9c4, 0.42),
   blue = new M(0x44616a, 0.37);
 
-// The St George entrance is under the cylindrical bay. Its footprint is
-// already present as short chords in the survey. Build the upper oriel on
-// those chords, but span the archway and entrance across their full width.
-function oriel() {
-  const x = 478.93,
-    y = 434.23;
-  const f = new Front(new V(x, y - 2.17), new V(x, y + 2.17));
-  shop(f, -0.1, 3.84, [2.17], bronze);
-  for (const u of [-0.03, 3.85]) {
-    f.ledge(u, u + 0.51, 0.04, 2.18, -0.41, 0.31, cream);
-    f.ledge(u - 0.05, u + 0.56, 2, 2.21, -0.43, 0.43, precast);
-  }
-  place(f.at(2.17, 0, 0.31), f.u.scale(-1), () => quarryBand(0, 0, 2.18, 1.68, 1.66, 0.51, 0.57, cream, false, 24));
-  for (let j = 0; j < 12; j++) {
-    const edge = (i) => new V(x - 2.17 * Math.sin((i * Math.PI) / 12), y - 2.17 * Math.cos((i * Math.PI) / 12));
-    const g = new Front(edge(j), edge(j + 1));
-    for (let k = 0; k < 3; k++) {
-      const a = 4.21 + k * 2.88;
-      g.ledge(0, g.width, a, a + 0.47, -0.66, 0.062, silver);
-      reveal(g, 0, g.width, a + 0.47, a + 2.88, {
-        frame: zinc,
-        transom: 0.69,
-        sill: false,
-        plane: -0.021,
-        tint: 0x54707b,
-        blind: false,
-      });
-    }
-    g.ledge(0, g.width, 12.77, 13.01, -0.86, 0.15, silver);
-    const center = new V(x, y, 4.21);
-    quad(center, g.at(0, 4.21), g.at(g.width, 4.21), center, grey);
-    const roof = new V(x, y, 13.24);
-    quad(roof, g.at(g.width, 13), g.at(0, 13), roof, zinc);
-  }
-}
-
 export function residence(f, z, h, p, id) {
-  if (innisStreet(f, z, h, id)) return;
+  if (innisStreet(f, z, h, id) || innisCourt(f, z, h, id) || innisWing(f, z, h, p, id)) return;
   const w = f.width;
   if (id === 138331 && f.o.x < 479.16 && f.o.y > 432.28 && f.o.y < 435.66) {
-    if (f.o.y < 433) oriel();
+    if (f.o.y < 433) {
+      innisArch();
+      innisRoof();
+    }
     return;
   }
   if (w < 1.26 || h - z < 2.1) return f.panel(0, w, z, h, 0, terracotta);
@@ -147,7 +113,7 @@ export function miles(f, z, h, p, id) {
   }
 }
 
-export {flahiff} from '../park-east/flahiff.js';
+export { flahiff } from '../park-east/flahiff.js';
 
 export function health(f, z, h, p) {
   const w = f.width;

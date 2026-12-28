@@ -1,7 +1,7 @@
 // ERA survey photographs 2–4, 13 and 16. Marble storage box, shadow
 // joint, exposed aggregate reading gallery and a separate exhaust shaft.
 import { honedMarble } from '../../../../engine/materials/masonry.js';
-import { M, bronze, black, warm, sill, shade, stone, glazing, sign, rod, quad } from './cast.js';
+import { M, bronze, black, warm, sill, shade, stone, glazing, sign, rod, quad, wall, edges, bands, grout, lid, closed, v, zinc } from './cast.js';
 
 const slabs = [0xd3cfc5, 0xc9c4bd, 0xcec8c2, 0xd6cfc6, 0xceccc7].map((c) => new M(c, honedMarble));
 const joint = new M(0x837867, 0.0213);
@@ -163,5 +163,67 @@ export function stairCheeks(stair, pt) {
         if (i % 4 === 0) rod(at(p, h + 0.074, 0.095), at(p, top, 0.095), 0.016, bronze, 4);
       }
     }
+  }
+}
+
+// The end-on view from Harbord shows daylight through both the mouth
+// and the back of the Fisher shaft. Pour the sidewalls individually and
+// connect them above the opening. The reveal follows the oblique rear
+// wall rather than ending in a painted or opaque grille.
+export function fisherCrown(head) {
+  const start=28.28, lintel=34.734, top=35.3;
+  const cut=(i,t)=>{
+    const a=head[i], b=head[i+1];
+    return [a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])];
+  };
+  const back=[cut(1,0.388),cut(1,0.734)];
+  const front=[cut(4,0.185),cut(4,0.574)];
+  const cheeks=[
+    [head[0],head[1],back[0],front[1],head[5]],
+    [head[2],head[3],head[4],front[0],back[1]]
+  ];
+  const lining=new M(0x665e55,0.0213);
+  lid(head,start+0.017,grout);
+  for(const [j,corners] of cheeks.entries()){
+    edges(corners,(w,i)=>{
+      const inside=i===(j?3:2);
+      const W=w.width;
+      w.panel(0,W,start,lintel,0,inside?lining:stone);
+      bands(w,0,W,start,lintel,0,0.697);
+      if(!inside) {
+        for(let x=0.636;x<W-0.28;x+=2.026)
+          w.panel(x,x+0.014,start+0.081,lintel-0.057,0.027,joint);
+        return;
+      }
+      // Small returns on the two open lips, bronze edging and a deep
+      // inclined rain baffle against each side wall, clear of the axis.
+      for(const u of [0,W-0.117])
+        w.ledge(u,u+0.117,start+0.041,lintel,-0.035,0.109,warm);
+      for(const u of [0.258,W-0.291])
+        w.ledge(u,u+0.041,start+0.061,lintel,0.011,0.081,bronze);
+      for(let k=0;k<12;k++){
+        const z=30.154+k*0.352;
+        const a=1.132, b=W-1.436;
+        quad(w.at(b,z,0.189),w.at(a,z,0.189),w.at(a,z+0.231,0.04),w.at(b,z+0.231,0.04),dark);
+        w.ledge(a,b,z-0.032,z+0.012,0.125,0.202,zinc);
+      }
+      for(const x of [1.084,W-1.45])w.ledge(x,x+0.054,30.073,34.49,0.022,0.237,bronze);
+    });
+  }
+  closed(head,lintel,top,stone,grout,true);
+  edges(head,w=>{
+    w.ledge(0,w.width,top-0.164,top-0.101,-0.008,0.059,warm);
+    w.panel(0,w.width,top-0.197,top-0.166,0.009,grout);
+  });
+  for(const [a,b] of [front,back]){
+    const w=wall(a,b);
+    w.ledge(-0.118,w.width+0.118,start,start+0.103,-0.249,0.079,sill);
+    w.ledge(-0.02,w.width+0.02,lintel-0.091,lintel+0.056,-0.71,0.034,bronze);
+  }
+  // Ribbed soffit under the cap. Nothing crosses the lower opening.
+  for(let i=1;i<14;i++){
+    const q=i/14;
+    const at=(j)=>v(...front[j],lintel-0.03).scale(1-q).add(v(...back[1-j],lintel-0.03).scale(q));
+    rod(at(0),at(1),0.053,dark,5);
   }
 }

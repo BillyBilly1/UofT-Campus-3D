@@ -21,6 +21,7 @@ import { frontageIndex } from './trail-frontage.js';
 import { Data } from '../../../engine/geometry/input.js';
 import { V, resize } from '../../../engine/geometry/math.js';
 import { oldEdging, rebuilt } from '../../../simulation/campus/site-levels.js';
+import { serviceLocal, southStair } from '../../../simulation/campus/quad-planetarium.js';
 import { cutEmit, cutShaft } from './site-ground.js';
 import { tri, repairInstances } from './botany.js';
 import { quad, face, rod } from '../core/geometry.js';
@@ -40,11 +41,21 @@ import { furniture } from './trail-furniture.js';
 
 // Steps in the survey are schematic strips. Each listed flight now has
 // modelled treads and a corresponding walking grade on the same alignment.
-const circleFlights = [
+const rebuiltFlights = [
   [432.06, 331.74], [398.58, 243.12], [434.83, 256.38], // Bissell and Fisher
   [737.62, -102.82], [834.64, -124.65], [721.89, -172.17],
+  [897.5,457.62], // ROM south passage, lowered to the surveyed service lane
   [545.87, -90.62], [472.32, -91.06], [815.75, -231.08],
 ];
+
+// UTW4 keeps the edges of the original 2.08 m flight in a separate
+// vertical kerb layer. They survive a planar cut and would float about
+// one metre above both the lower court and the first six treads.
+function replacedEdge(p){
+  if(p.x<897.2 || p.x>910.35 || p.y<455.41 || p.y>460.95)return false;
+  const [u,d]=serviceLocal(p.x,p.y);
+  return u>=southStair.west-.01 && u<=southStair.east && d>=southStair.south && d<=southStair.north;
+}
 
 export function trailsPigment(kind) {
   switch (kind) {
@@ -83,6 +94,17 @@ export function trailsPigment(kind) {
   }
 }
 
+// Both survey shells step forward under the Hoskin transoms. Recess
+// their two upper diaphragms with the wall. Moving just the wall leaves
+// two horizontal cuts at 10.70 and 12.16 m across the leaded lights.
+// Only the rendered backing moves. The gate and ground survey stay put.
+function hoskinBacking(point) {
+  if (point.y >= 271.41 && point.y <= 271.5 && point.x > 710.84 && point.x < 721.14) {
+    point.y += 0.557;
+  }
+  return point;
+}
+
 export function trailsBuild() {
   _group('UTSG / public path network, court joints and planted verges');
   const namedWalls = [];
@@ -112,6 +134,7 @@ export function trailsBuild() {
         p.x = inValue.i32() * 0.01;
         p.y = inValue.i32() * 0.01;
         p.z = surface == 13 ? terrace(p.x, p.y) : z;
+        if (surface === 9 && (Math.abs(z - 12.16) < 0.001 || Math.abs(z - 10.7) < 0.001)) hoskinBacking(p);
       }
       for (let i = 0; i < count; i++) {
         let a = points[inValue.u32()].clone(),
@@ -155,6 +178,7 @@ export function trailsBuild() {
           let z = k == 2 ? 0.166 : 0.1304;
           let a = new V(v[0], v[1], z),
             b = new V(v[2], v[3], z);
+          if (k === 2 && replacedEdge(a) && replacedEdge(b)) continue;
           if (k == 2 && oldEdging(a.clone()) && oldEdging(b.clone())) {
             continue;
           }
@@ -212,7 +236,7 @@ export function trailsBuild() {
               let d = b.sub(a).len();
               let steps = Math.trunc(Math.ceil(d / 0.418));
               let w = r[4];
-              if (circleFlights.some(([x, y]) => Math.hypot(a.x - x, a.y - y) < 0.02)) continue;
+              if (rebuiltFlights.some(([x, y]) => Math.hypot(a.x - x, a.y - y) < 0.02)) continue;
               if (northStair(a) || customSteps(a.clone(), b.clone())) {
                 continue;
               }
@@ -256,9 +280,14 @@ export function trailsBuild() {
                   namedWalls.push(r);
                   continue;
                 }
+                const a = new V(r[0], r[1], 0), b = new V(r[2], r[3], 0);
+                if ((r[8] === 138551 || r[8] === 138553) && r[4] > 4) {
+                  hoskinBacking(a);
+                  hoskinBacking(b);
+                }
                 trailsWall(
-                  new V(r[0], r[1], 0),
-                  new V(r[2], r[3], 0),
+                  a,
+                  b,
                   r[4],
                   r[5],
                   Math.trunc(r[6]),

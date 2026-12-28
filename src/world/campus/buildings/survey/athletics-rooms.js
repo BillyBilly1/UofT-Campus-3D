@@ -1,6 +1,7 @@
 // 55 Harbord. Side lights and transoms have independent panes. Deeper
-// rooms are confined to the long walls. The two short returns onto Classic
-// Avenue remain solid behind the recessed gallery doors.
+// rooms end behind the inner door line. The short, solid returns facing
+// Classic Avenue frame the fan of three glass double doors.
+import { vestibule } from './athletics-lobby.js';
 import { M, rod, quad, glazing, zinc, black, lamp, sign } from '../robarts/cast.js';
 import { emitter } from '../design.js';
 import { exposedAggregate } from '../../../../engine/materials/masonry.js';
@@ -64,10 +65,10 @@ export function gallery(f, a, b, z, h, d, depth, kind = 'pool', door) {
   const w = b - a;
   const p = (x, y, t) => f.at(x, y, t);
   const frame = upper || kind === 'sport' ? oxide : steel;
-  const finish = kind === 'cafe' ? maple : kind === 'pool' ? sky : wall;
+  const finish = kind === 'pool' ? sky : wall;
   const through = upper ? 0.63 : 0.697;
   const bar = z + (h - z) * through;
-  const glass = glazing(upper || kind === 'cafe' || kind === 'pool' ? -7 : -6);
+  const glass = glazing(upper || kind === 'office' || kind === 'pool' ? -7 : -6);
   // Rebates from the opening to the glass and a continuous lined room.
   quad(p(a, z, back), p(b, z, back), p(b, z, 0), p(a, z, 0), floor);
   quad(p(a, h, 0), p(b, h, 0), p(b, h, back), p(a, h, back), wall);
@@ -95,7 +96,7 @@ export function gallery(f, a, b, z, h, d, depth, kind = 'pool', door) {
       continue;
     }
     f.ledge(l, r, T - 0.037, T + 0.041, d - 0.088, d + 0.071, frame);
-    const count = Math.max(1, Math.round((r - l) / (upper ? 1.529 : kind === 'cafe' ? 1.462 : 1.33)));
+    const count = Math.max(1, Math.round((r - l) / (upper ? 1.529 : kind === 'office' ? 1.462 : 1.33)));
     for (let i = 0; i <= count; i++) {
       const x = l + (i * (r - l)) / count;
       f.ledge(x - 0.039, x + 0.039, z, h, d - 0.074, d + 0.061, frame);
@@ -109,6 +110,22 @@ export function gallery(f, a, b, z, h, d, depth, kind = 'pool', door) {
     }
   }
 
+  if (kind === 'harbord' || kind === 'classic') {
+    vestibule(f, a, b, door, z, h, d, back, kind === 'harbord');
+    const main = kind === 'harbord';
+    if (main) {
+      f.ledge(door - 1.33, door + 1.33, z + 2.423, z + 2.836, d + 0.001, d + 0.123, navy);
+      sign(f, 'ATHLETIC CENTRE', door, z + 2.544, 2.288, 0.158, d + 0.126, paper);
+    }
+    const u = door + (main ? -0.633 : 0.609);
+    f.ledge(u - 0.16, u + 0.16, z + 1.203, z + 1.534, d + 0.017, d + 0.033, main ? paper : navy);
+    for (let j = 0; j < 5; j++) {
+      const y = z + 1.254 + j * 0.049;
+      f.panel(u - 0.118, u + (j % 2 ? 0.082 : 0.121), y, y + 0.017, d + 0.038, main ? navy : paper);
+    }
+    emitter(p(door, h - 0.533, d - 1.114), 4.76, 61, 0xffefce);
+    return;
+  }
   const n = Math.max(1, Math.round(w / 3.32));
   for (let i = 0; i < n; i++) {
     const x = a + (w * (i + 0.5)) / n;
@@ -127,30 +144,32 @@ export function gallery(f, a, b, z, h, d, depth, kind = 'pool', door) {
       lamp,
     );
     if (door && Math.abs(door - x) < 2.258) continue;
-    if (kind === 'cafe') {
-      // Wood counter, cylindrical pedestal tables and bent seat shells.
-      f.ledge(x - 0.938, x + 0.938, z + 0.038, z + 0.894, back + 0.202, back + 0.935, maple);
-      f.ledge(x - 0.968, x + 0.968, z + 0.891, z + 0.958, back + 0.15, back + 1.043, paper);
-      for (let j = -3; j <= 3; j++)
-        f.panel(x + j * 0.245 - 0.021, x + j * 0.245 + 0.021, z + 0.052, z + 0.886, back + 0.939, steel);
-      f.ledge(x - 0.869, x + 0.869, z + 1.444, z + 2.116, back + 0.012, back + 0.109, dark);
-      for (let j = 0; j < 4; j++)
-        f.panel(
-          x - 0.688,
-          x + 0.42 + 0.18 * (j % 2),
-          z + 1.545 + j * 0.131,
-          z + 1.586 + j * 0.131,
-          back + 0.114,
-          paper,
+    if (kind === 'office') {
+      const height = z + 0.624;
+      f.ledge(x - 0.947, x + 0.969, height, height + 0.047, back + 0.114, back + 0.946, maple);
+      for (const dx of [-0.802, 0.812])
+        f.ledge(x + dx - 0.038, x + dx + 0.038, z, height, back + 0.181, back + 0.862, steel);
+      f.ledge(x - 0.639, x + 0.683, z + 1.981, z + 2.552, back - 0.017, back + 0.388, wall);
+      f.panel(x - 0.012, x + 0.013, z + 2.006, z + 2.491, back + 0.392, steel);
+      f.ledge(x - 0.286, x + 0.326, height + 0.206, height + 0.624, back + 0.221, back + 0.329, dark);
+      f.ledge(x - 0.034, x + 0.062, height + 0.038, height + 0.293, back + 0.215, back + 0.302, steel);
+      f.panel(x - 0.267, x + 0.307, height + 0.223, height + 0.607, back + 0.333, i % 3 ? navy : sky);
+      for (let k = 0; k < 5; k++) {
+        const l = x - 0.83 + k * 0.079;
+        f.ledge(
+          l,
+          l + 0.066,
+          height + 0.049,
+          height + 0.302 + k * 0.017,
+          back + 0.511,
+          back + 0.776,
+          k % 2 ? navy : oxide,
         );
-      for (const u of [x - 0.562, x + 0.562]) {
-        for (const [lo, hi, r, m] of [
-          [0, 0.048, 0.184, steel],
-          [0.043, 0.522, 0.039, zinc],
-          [0.512, 0.568, 0.21, maple],
-        ])
-          rod(p(u, z + lo, d - 0.81), p(u, z + hi, d - 0.81), r, m, 9);
+        f.panel(l + 0.008, l + 0.059, height + 0.145, height + 0.167, back + 0.782, paper);
       }
+      rod(p(x, z, back + 1.283), p(x, z + 0.325, back + 1.283), 0.051, zinc, 8);
+      f.ledge(x - 0.254, x + 0.254, z + 0.314, z + 0.393, back + 1.058, back + 1.551, pad);
+      f.ledge(x - 0.253, x + 0.253, z + 0.334, z + 0.941, back + 1.527, back + 1.609, pad);
     } else if (kind === 'pool' || kind === 'sport') {
       // Seating facing the pool and the blue acoustic panels behind it.
       for (let j = 0; j < 3; j++) {

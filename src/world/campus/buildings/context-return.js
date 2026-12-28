@@ -1,7 +1,7 @@
-import { tile, quad, B, rod } from '../core/geometry.js';
+import { unionDoors, playbills } from './playhouse-union.js';
+import { tile, B, rod } from '../core/geometry.js';
 import { M, group } from '../../../engine/geometry/context.js';
 import { duplicate, V } from '../../../engine/geometry/math.js';
-import { glazing, shopPane } from './interiors.js';
 import { Wall, Dice, place, rosette, slabs, hedge } from './design.js';
 import { playhouseSash, playhouseTrim } from './playhouse.js';
 import { Y as _Y, X, Z } from '../../../simulation/campus/coordinates.js';
@@ -15,43 +15,7 @@ export const theatreLimestone = 0xbaa993;
 export const wood = 0xc4bcb0;
 
 export function theatreClay() {
-  return tile('wine', 3.1, 0x657881);
-}
-
-export function lightCase(f, x) {
-  let cream = new M(0xd3c9b9, -0.719);
-  f.part(x - 0.587, x + 0.587, -0.187, -0.044, 0.91, 2.005, duplicate(cream));
-  f.frame(x - 0.583, x + 0.583, -0.269, -0.159, 0.926, 1.991, 0.066, duplicate(cream));
-  f.panel(x - 0.525, x + 0.525, -0.193, 1.008, 1.934, new M(0x312722));
-  f.frame(x - 0.517, x + 0.517, -0.202, -0.188, 1.013, 1.928, 0.066, new M(0x7e5a3a));
-  for (let c of [x - 0.199, x + 0.199]) {
-    f.frame(c - 0.177, c + 0.177, -0.215, -0.199, 1.292, 1.764, 0.011, new M(0x978778));
-    f.panel(c - 0.168, c + 0.168, -0.212, 1.304, 1.752, new M(0x211e20));
-    for (let s of [-1, 1]) {
-      let a = f.p(c + s * 0.143, -0.218, 1.68),
-        b = f.p(c + s * 0.086, -0.218, 1.451);
-      quad(a.clone(), b.clone(), f.p(c + s * 0.114, -0.218, 1.452), a.clone(), new M(0x79504a));
-      quad(a.clone(), f.p(c + s * 0.047, -0.218, 1.452), b.clone(), a.clone(), new M(0x9a6348));
-    }
-    for (let z of [1.386, 1.352, 1.716]) {
-      f.panel(c - 0.093, c + 0.093, -0.219, z, z + 0.009, new M(0xa48c73));
-    }
-  }
-  let lamp = new M(0xffc379, 5.494);
-  for (let j = 0; j < 9; j++) {
-    let z = 1.052 + 0.1037 * j;
-    for (let q of [x - 0.479, x + 0.479]) {
-      f.line(q, -0.201, z, q, -0.236, z, 0.022, duplicate(lamp), 7, 0.021);
-    }
-    if (j > 0) {
-      for (let h of [1.052, 1.882]) {
-        let q = x - 0.479 + 0.10643 * j;
-        f.line(q, -0.201, h, q, -0.236, h, 0.022, duplicate(lamp), 7, 0.021);
-      }
-    }
-  }
-  f.panel(x - 0.519, x + 0.519, -0.249, 1.002, 1.916, glazing(shopPane));
-  f.part(x - 0.611, x + 0.611, -0.291, -0.053, 0.901, 0.961, new M(0xc3bbad));
+  return tile('wine', 3.1, 0x86473c);
 }
 
 export function board() {
@@ -60,8 +24,10 @@ export function board() {
     right = 505.477,
     c = (left + right) * 0.5;
   let trim = new M(0xd5cfc2, -0.719);
-  f.part(left, right, 0.001, 7.13, 0.099, 12.264, theatreClay());
-  f.part(left + 0.072, right - 0.053, -0.031, 0.019, 0.131, 2.517, new M(0xbbb1a2));
+  f.part(left, right, 0.061, 7.13, 0.099, 9.087, theatreClay());
+  f.part(left + 0.072, right - 0.053, -0.031, 0.019, 0.131, 0.895, trim);
+  f.part(left + 0.072, right - 0.053, -0.031, 0.019, 1.998, 2.517, trim);
+  for (const u of [c-.694,c+.694]) f.frame(u-.695,u+.695,-.056,.019,.841,2.071,.179,trim);
   f.part(left + 0.022, right - 0.028, -0.096, 0.043, 0.108, 0.358, new M(theatreLimestone));
   for (let x of [left + 0.121, c, right - 0.121]) {
     f.part(x - 0.084, x + 0.084, -0.153, 0.081, 0.247, 2.443, trim);
@@ -75,38 +41,37 @@ export function board() {
   for (let x of [c - 1.073, c + 1.073]) {
     f.line(x, -0.129, 2.368, x, -0.161, 2.368, 0.026, new M(0x393431), 8);
   }
-  lightCase(f, c - 0.694);
-  lightCase(f, c + 0.694);
-  for (let z of [2.971, 5.963, 9.161]) {
+  playbills(f, c);
+  for (let z of [2.971, 5.185, 8.781]) {
     f.part(left, right, -0.032, 0.114, z, z + 0.054, new M(0x714e43));
   }
-  f.part(left, right, -0.077, 0.121, 12.231, 12.508, new M(0x716a66));
+  f.part(left, right, -0.077, 0.121, 9.029, 9.279, new M(0x716a66));
+  f.part(left, right, 0.114, 7.117, 9.068, 9.19, new M(0x605c5a, .367));
+  for (let d = .617; d < 7; d += .786) {
+    f.part(left + .129, right, d, d + .027, 9.189, 9.204, new M(0x453e38, .391));
+  }
   let r = new Dice(2918347);
-  playhouseSash(f, c, 7.337, 3.946, 1.324, -0.053, r);
-  f.line(right - 0.093, -0.172, 0.354, right - 0.093, -0.172, 12.338, 0.068, new M(0x343333, 0.198), 8);
+  playhouseSash(f, c, 5.371, 2.435, 1.324, -0.053, r);
+  f.line(right - 0.093, -0.172, 0.354, right - 0.093, -0.172, 9.223, 0.068, new M(0x343333, 0.198), 8);
   f.line(right - 0.093, -0.172, 0.363, right - 0.093, -0.446, 0.149, 0.071, new M(0x343333, 0.221), 8);
   place(new V(left, 0, 0), _Y.clone(), () => {
     let f = new Wall(0, -1);
-    f.part(126.038, 133.121, -0.026, 0.094, 0.14, 12.248, theatreClay());
-    f.part(126.043, 133.087, -0.081, 0.063, 12.221, 12.469, new M(0x77726c));
+    f.part(126.038, 133.121, -0.026, 0.094, 0.14, 9.197, theatreClay());
+    f.part(126.043, 133.087, -0.081, 0.063, 9.176, 9.31, new M(0x77726c));
     f.line(128.577, -0.016, 2.547, 128.577, -0.166, 2.547, 0.178, new M(0x93918c, 0.38), 12);
     f.part(128.386, 128.772, -0.217, -0.127, 2.352, 2.569, new M(0x898884, 0.379));
     f.panel(128.421, 128.74, -0.224, 2.366, 2.469, new M(0x343635));
-    f.line(126.652, -0.019, 9.964, 130.87, -0.019, 10.036, 0.013, new M(0x23231f), 6);
-    playhouseSash(f, 130.389, 7.375, 3.811, 1.398, -0.061, r);
+    f.line(126.652, -0.019, 8.564, 130.87, -0.019, 8.636, 0.013, new M(0x23231f), 6);
+    playhouseSash(f, 130.389, 5.385, 2.413, 1.398, -0.061, r);
   });
   let returnWall = new Wall(133.021, 1);
-  returnWall.part(497.085, left, -0.023, 0.151, 0.125, 13.58, theatreClay());
+  returnWall.part(497.085, left, -0.023, 0.151, 0.125, 9.58, theatreClay());
   for (let x of [498.115, 501.223]) {
     playhouseSash(returnWall, x, 1.279, 2.39, 1.213, -0.047, r);
     playhouseSash(returnWall, x, 5.586, 2.27, 1.213, -0.047, r);
-    playhouseSash(returnWall, x, 9.255, 2.512, 1.213, -0.047, r);
   }
-  returnWall.part(498.688, 500.693, -0.084, 0.107, 0.133, 3.216, new M(0x4a413a));
-  returnWall.doors(499.69, -0.213, 0.148, 0.921, 2.558, 0x443733);
-  returnWall.part(498.466, 500.826, -0.613, 0.067, 3.146, 3.337, new M(0xa59d94));
-  returnWall.part(498.563, 500.751, -0.521, -0.193, 3.091, 3.151, new M(0xfce2b2, 2.139));
-  returnWall.part(497.041, 505.113, -0.121, 0.523, 13.492, 13.772, new M(0x605e5b));
+  unionDoors(returnWall);
+  returnWall.part(497.041, 505.113, -0.121, 0.523, 9.492, 9.772, new M(0x605e5b));
   place(new V(497.139, 0, 0), _Y.clone(), () => {
     let f = new Wall(0, 1);
     for (let y of [128.637, 131.515]) {
@@ -121,27 +86,27 @@ export function board() {
 export function returnNorth() {
   let r = new Dice(812265);
   let f = new Wall(144.297, -1);
-  f.part(497.156, 532.812, 0.031, 0.281, 0.079, 13.587, theatreClay());
+  f.part(497.156, 532.812, 0.031, 0.281, 0.079, 7.998, theatreClay());
   f.part(497.16, 532.81, -0.066, 0.054, 0.083, 0.91, tile('grit', 2.2, 0x95877a));
   f.part(497.16, 532.82, -0.131, 0.064, 0.897, 1.015, new M(theatreLimestone));
   for (let i = 0; i < 10; i++) {
     let x = 498.883 + 3.565 * i;
     if (i != 1) {
-      playhouseSash(f, x, 1.348, 4.138, 1.501, -0.054, r, true);
+      playhouseSash(f, x, 1.148, 2.464, 1.501, -0.054, r, true);
     }
-    playhouseSash(f, x, 7.753, 3.918, 1.44, -0.054, r);
+    playhouseSash(f, x, 4.909, 2.341, 1.44, -0.054, r);
   }
   f.part(501.09, 503.786, -0.173, 0.064, 0.128, 3.56, new M(0x524640));
   f.doors(502.438, -0.249, 0.152, 1.082, 2.828, 0xab9d8a);
   f.part(501.01, 503.867, -0.72, 0.16, 3.494, 3.732, new M(0x7b756b, 0.193));
   for (let x of [499.919, 504.993, 518.671, 531.984]) {
-    f.line(x, -0.153, 0.33, x, -0.153, 13.53, 0.072, new M(0x433a35, 0.183), 9);
+    f.line(x, -0.153, 0.33, x, -0.153, 7.998, 0.072, new M(0x433a35, 0.183), 9);
     f.line(x, -0.153, 0.356, x, -0.338, 0.158, 0.076, new M(0x4a413c, 0.198), 9);
   }
-  for (let z of [6.974, 12.487]) {
+  for (let z of [4.197, 7.487]) {
     f.part(497.173, 532.786, -0.062, 0.089, z, z + 0.061, new M(0x6b4941));
   }
-  playhouseTrim(f, 497.113, 532.859, 13.138);
+  playhouseTrim(f, 497.113, 532.859, 7.642);
   let low = new Wall(142.064, -1);
   low.part(483.248, 497.129, 0.028, 0.414, 0.093, 8.483, tile('wine', 3.1, 0x795851));
   for (let x of [484.773, 487.516, 490.294, 493.09, 495.78]) {
@@ -150,7 +115,7 @@ export function returnNorth() {
     }
   }
   playhouseTrim(low, 483.315, 497.129, 8.235);
-  B(497.037, 142.064, 8.057, 497.218, 144.297, 13.671, theatreClay());
+  B(497.037, 142.064, 7.944, 497.218, 144.297, 9.61, theatreClay());
 }
 
 export function theatreGarden() {

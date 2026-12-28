@@ -31,6 +31,8 @@ import {
   windowRun,
   equipment,
 } from './frame.js';
+import { irwinGables,irwinCaps } from '../quad/east/irwin-west.js';
+import { irwinCourt,irwinReturns } from '../quad/east/irwin-row.js';
 import { archBand } from '../park-east/heritage.js';
 import { hedge } from '../design.js';
 const brick = new M(0x955039, 0.0215),
@@ -150,67 +152,6 @@ function inkerman(f, z, h, pts, id) {
     }
   }
   flat(f, h, light, 0.59);
-}
-function irwinCourt(f, z, h) {
-  const w = f.width;
-  if (f.n.y > -0.94 || w < 3.2) {
-    back(f, z, h, red, 3);
-    return flat(f, h, ash);
-  }
-  const c = w * 0.637,
-    x = w * 0.272;
-  f.panel(0, c - 0.839, z, 3.27, 0, brick);
-  f.panel(c + 0.839, w, z, 3.27, 0, brick);
-  f.panel(c - 0.839, c + 0.839, 3.018, 3.271, 0, brick);
-  door(f, c, 0.617, 3.031, 0.839, metal);
-  stair(f, c, 1.796, 3);
-  for (let j = 0; j < 2; j++) {
-    const l = 3.268 + ((h - 3.268) * j) / 2,
-      t = 3.268 + ((h - 3.268) * (j + 1)) / 2;
-    sash(f, 0, w * 0.483, l, t, l + 0.512, t - 0.71, brick, pale, {
-      ratio: 0.478,
-      frame: light,
-      divisions: 1,
-      head: true,
-    });
-    sash(f, w * 0.483, w, l, t, l + 0.542, t - 0.69, brick, light, { ratio: 0.78, frame: light, divisions: 3 });
-  }
-  bow(f, x, 1.035, 1.171, 2.821, light, brick);
-  bow(f, x, 1.112, 3.811, 5.715, light, brick);
-  f.ledge(x - 1.147, x + 1.146, 5.89, 6.521, -0.098, 0.849, pale);
-  f.ledge(c - 1.627, c + 1.487, 3.077, 3.316, -0.136, 1.882, pale);
-  for (const t of [c - 1.376, c + 1.319]) {
-    rod(f.at(t, 0.457, 1.59), f.at(t, 3.135, 1.59), 0.116, light, 8);
-    f.ledge(t - 0.256, t + 0.256, 0.124, 0.571, 1.31, 1.885, red);
-  }
-  flat(f, h, light, 0.611);
-}
-function irwinGables(f, z, h) {
-  h = Math.min(h, 8.193);
-  const w = f.width;
-  if (f.n.y < 0.94 || w < 3.28) {
-    back(f, z, h, brick, 3);
-    return flat(f, h, iron);
-  }
-  const x = w * 0.665,
-    r = w * 0.305,
-    d = w * 0.155;
-  f.panel(0, w, z, h, 0, brick);
-  f.ledge(x - r, x + r, 0.13, 2.136, -0.157, 0.214, copper);
-  for (let i = 1; i < 8; i++) f.panel(x - r, x + r, 0.14 + 0.247 * i, 0.178 + 0.247 * i, 0.227, iron);
-  f.ledge(d - 0.676, d + 0.676, 1.874, 4.571, 0, 0.164, bronze);
-  archBand(f, d, 4.211, 0.65, 0.153, 0.213, light);
-  stair(f, d, 1.353, 11);
-  bow(f, x, r, 2.94, 4.741, pale, iron);
-  f.ledge(x - r, x + r, 2.123, 2.896, -0.181, 0.76, copper);
-  f.ledge(x - r - 0.079, x + r + 0.079, 5.012, 5.259, -0.067, 0.916, iron);
-  const g = shift(f, 0.238);
-  for (const c of [x - 0.583, x + 0.583, d]) {
-    windowRun(g, c - 0.448, c + 0.448, 5.851, 7.436, clear, porcelain, 0.921, 0.103, 0.76);
-    archBand(f, c, 7.166, 0.48, 0.106, 0.239, light);
-  }
-  gable(f, x, 8.167, 11.459, r + 0.183, 4.649, copper);
-  windowRun(shift(f, 0.449), x - 0.481, x + 0.481, 8.534, 9.929, clear, light, 0.53, 0.126);
 }
 function cloverhill(f, z, h, pts, id) {
   const w = f.width;
@@ -429,19 +370,6 @@ function joseph22(f, z, h) {
   gable(f, w / 2, 8.263, 11.784, w / 2 + 0.123, 7.788, shingle);
   windowRun(g, w * 0.5 - 0.99, w * 0.5 + 0.99, 8.821, 10.139, clear, pale, 0.859, 0.061);
 }
-function irwinCaps() {
-  for (const [x, y, u, t] of [
-    [1437.2, 204.81, 1443.54, 220.11],
-    [1443.53, 203.98, 1448.57, 217.93],
-    [1448.55, 202.11, 1453.94, 215.89],
-    [1453.83, 202.09, 1458.44, 213.07],
-  ]) {
-    B(x, y, 8.07, u, t, 8.226, iron);
-    const a = (x + u) / 2;
-    B(a - 0.628, y + 3.14, 8.211, a + 0.706, y + 4.589, 8.437, ash);
-    B(a - 0.58, y + 3.18, 8.44, a + 0.655, y + 4.51, 8.471, clear);
-  }
-}
 function josephCap() {
   B(1436.985, 170.711, 8.096, 1444.106, 186.01, 8.331, shingle);
   B(1438.104, 179.482, 8.257, 1438.721, 180.555, 11.079, brick);
@@ -529,7 +457,7 @@ export const lanes = [
   ['圣约瑟夫街二十一号 · 21 St Joseph / curved west corner and gallery', rose, [139411, 139412]],
   ['圣约瑟夫街十八至二十号 · 18–20 St Joseph / turret and terrace', turret, [137728], turretRoof],
   ['圣约瑟夫街二十二号 · 22 St Joseph / brick gable and oriel', joseph22, [137738], josephCap],
-  ['欧文大道北侧 · Irwin Avenue / stepped townhouses', irwinCourt, [137716]],
+  ['欧文大道北侧 · Irwin Avenue / stepped townhouses', irwinReturns, [137716], irwinCourt],
   ['欧文大道南侧 · 23–29 Irwin / gables over garages', irwinGables, [137725], irwinCaps],
   ['英克曼街五至七号 · 5–7 Inkerman Street / arched entries', inkerman, [137711]],
   ['圣玛丽街二十五号 · La Place Marie / two balcony wings', marie, [139383, 139384], marieGarden],

@@ -1,4 +1,5 @@
-import { flue, headers, flashing } from './flues.js';
+import { whitneyRoof } from './whitney-roof.js';
+import { faceBrick } from '../../../engine/materials/masonry.js';
 import { tile, quad, face, B, pole, PI, rod } from '../core/geometry.js';
 import { M, group } from '../../../engine/geometry/context.js';
 import { glazing, upperPane } from './interiors.js';
@@ -8,15 +9,13 @@ import { slabs, label, Dice } from './design.js';
 import { Front } from './context-skin.js';
 import { cityscapeRoof } from './context.js';
 import { study } from './whitney-study.js';
-import { cornice, courtWings, flight } from './context-quad.js';
+import { courtBelt, courtLintel, frieze, courtWings, flight } from './context-quad.js';
 
 export const whitneySill = 1.252;
 
-export const storey = 3.099;
+export const storey = 3.83;
 
-export const eaves = 10.549;
-
-export const ridge = 13.74;
+export const eaves = 8.912;
 
 export const whitneySlate = 0x48484f;
 
@@ -25,7 +24,7 @@ export const ironwork = 0x242629;
 export const whitneyLimestone = 0xc6b8a1;
 
 export function redBrick() {
-  return tile('wine', 3.1, 0x9ccfce);
+  return new M(0x78483d, faceBrick);
 }
 
 export function casement(w, c, radius, z, high, plane, d, dormer = false, longSash = true) {
@@ -35,9 +34,12 @@ export function casement(w, c, radius, z, high, plane, d, dormer = false, longSa
     frame = new M(0xaea597, -0.719);
   const depth = dormer ? 0.381 : 0.858;
   if (!dormer) study(w, a, b, z, high, plane, depth);
-  w.panel(a, b, z, high, plane - depth, d.sample() < 0.137 ? new M(0xb99d6d, -1.352) : new M(0x23252a, 0.059));
+  w.panel(a, b, z, high, plane - depth, d.sample() < 0.137 ? new M(0x927960, 0.37946) : new M(0x23252a, 0.059));
   if (d.sample() < 0.753) {
-    let u = d.sample(z + 0.081, high - 0.144);
+    // The tall ground floor blinds hang from the upper sash. Keep
+    // the lower lights clear to the study desks on the sunny returns.
+    const tall = high-z>2.4;
+    let u = d.sample(tall && w.n.y < -0.9 ? z+(high-z)*0.56 : z+0.081, high-0.144);
     let col = d.pick([0x968671, 0x8b8379, 0xa69a87, 0x817e80, 0xbab0a4]);
     w.panel(a, b, u, high, plane - 0.349, new M(col));
     w.panel(a, b, u, u + 0.044, plane - 0.333, new M(0x524f4d));
@@ -45,14 +47,19 @@ export function casement(w, c, radius, z, high, plane, d, dormer = false, longSa
   w.panel(a, b, z, high, plane - 0.123, glazing(upperPane));
   for (let side of [-1, 1]) {
     let p = c + side * radius;
-    quad(w.at(p, z, plane), w.at(p, high, plane), w.at(p, high, plane - depth), w.at(p, z, plane - depth), stone);
+    const [lo,hi]=side<0 ? [z,high] : [high,z];
+    quad(w.at(p, lo, plane), w.at(p, hi, plane), w.at(p, hi, plane - depth), w.at(p, lo, plane - depth), stone);
     w.panel(p - 0.042, p + 0.042, z, high, plane - 0.089, duplicate(frame));
   }
-  let mid = (z + high) * 0.5;
+  let mid = z + (high-z) * (high-z>2.4 ? 0.567 : 0.5);
   w.panel(a, b, mid - 0.034, mid + 0.034, plane - 0.066, duplicate(frame));
-  w.panel(c - 0.018, c + 0.018, z, high, plane - 0.058, duplicate(frame));
+  const bar = (radius-0.053)/3;
+  for(const x of longSash?[c-bar,c+bar]:[c]){
+    w.ledge(x-0.013,x+0.013,z,high,plane-0.117,plane-0.069,frame);
+    w.panel(x-0.008,x+0.008,z,high,plane-0.067,new M(0xd7d1be,-0.719));
+  }
   if (longSash) {
-    for (let h of [(z + mid) * 0.5, (mid + high) * 0.5]) {
+    for (let h of [z+(mid-z)/3,z+2*(mid-z)/3,mid+(high-mid)/3,mid+2*(high-mid)/3]) {
       w.panel(a, b, h - 0.012, h + 0.012, plane - 0.079, duplicate(frame));
     }
     for (let side of [-1, 1]) {
@@ -73,53 +80,45 @@ export function casement(w, c, radius, z, high, plane, d, dormer = false, longSa
   }
 }
 
-export function whitneyDormer(w, c, dates) {
-  let a = 0.693,
-    b = 0.517,
-    sole = 10.907,
-    cap = 12.621,
-    peak = 13.148;
-  let plane = -0.203;
-  let trim = new M(0xbdb6ae, -0.719),
-    cladding = new M(0x545158, 0.123);
-  for (let sign of [-1, 1]) {
-    let u = c + sign * a;
-    quad(w.at(u, sole, plane), w.at(u, cap, plane), w.at(u, cap, -1.86), w.at(u, sole, -1.86), duplicate(cladding));
-    let x = c + sign * b;
-    w.panel(Math.min(x, u), Math.max(x, u), sole, cap, plane, trim);
-    let edge = w.at(c + sign * (a + 0.122), cap, -0.026),
-      top = w.at(c, peak, -0.026);
-    quad(edge.clone(), top.clone(), top.sub(w.n.scale(2.651)), edge.sub(w.n.scale(2.651)), new M(whitneySlate, 0.257));
-    face(edge.clone(), top.sub(edge), Z.scale(0.106), trim);
+// Shallow balconies sit on pairs of carved consoles. The centre one
+// spans the width of the entrance entablature. Narrower returns have a
+// cast stone rail under the semi-circular dormer crown.
+function balcony(w,c,r,z,stoneRail){
+  const limestone=new M(0xbaa98e,0.0212), pale=new M(0xd6c7ab,0.0212), wrought=new M(0x373836,0.32);
+  const curb=new M(0x706861,0.23);
+  for(const side of [-1,1]){
+    const x=c+side*(r-0.203);
+    for(let i=0;i<5;i++){
+      const h=z-0.451+0.078*i;
+      w.ledge(x-0.098-i*0.012,x+0.098+i*0.012,h,h+0.081,-0.014,0.156+i*0.087,i===3?curb:limestone);
+    }
+    w.ledge(x-0.156,x+0.156,z-0.106,z+0.028,0.119,0.597,pale);
   }
-  w.panel(c - a, c + a, sole, sole + 0.213, plane, trim);
-  w.panel(c - a, c + a, cap - 0.164, cap, plane, trim);
-  w.wedge(c - a, c + a, cap, peak, plane, trim);
-  w.wedge(c - 0.47, c + 0.47, cap + 0.073, peak - 0.113, plane + 0.041, new M(0x89857e));
-  casement(w, c, b, sole + 0.213, cap - 0.164, plane, dates, true, false);
-}
-
-export function roofHip(w, run) {
-  let half = (depth, z, taper) => {
-    let a = Math.min(taper, w.width * 0.4999);
-    return [w.at(a, z, depth), w.at(w.width - a, z, depth)];
-  };
-  let [a, b] = half(0.15, eaves + 0.114, -0.15);
-  let [c, d] = half(-1.517, 13.211, 1.517);
-  let [e, f] = half(-run, ridge, run);
-  quad(b.clone(), a.clone(), c.clone(), d.clone(), new M(whitneySlate, 0.158));
-  quad(d.clone(), c.clone(), e.clone(), f.clone(), new M(0x535154, 0.234));
-}
-
-export function whitneyChimney(w, x, d) {
-  let p = w.at(x, 0, d);
-  B(p.x - 0.37, p.y - 0.77, 11.341, p.x + 0.37, p.y + 0.77, 14.85, redBrick());
-  B(p.x - 0.417, p.y - 0.815, 14.63, p.x + 0.417, p.y + 0.815, 14.823, redBrick());
-  B(p.x - 0.476, p.y - 0.844, 14.824, p.x + 0.476, p.y + 0.844, 14.976, new M(0x878076));
-  headers(p.x, p.y, 14.483, 0.37, 0.77, new M(0x823f31));
-  flashing(p.x, p.y, 12.781, 0.37, 0.77);
-  for (const y of [p.y - 0.433, p.y, p.y + 0.433]) {
-    flue(p.x, y, 14.968, 0.43, 0.164, { material: new M(0x875343), rim: new M(0x674843), sides: 10 });
+  w.ledge(c-r,c+r,z,z+0.121,0.023,0.712,limestone);
+  w.ledge(c-r-0.038,c+r+0.038,z+0.113,z+0.154,0.03,0.768,curb);
+  const n=stoneRail?9:17;
+  for(let i=0;i<=n;i++){
+    const x=c-r+0.074+(2*r-0.148)*i/n;
+    const post=i===0 || i===n;
+    const mat=stoneRail?limestone:wrought;
+    const t=post?0.059:stoneRail?0.033:0.014;
+    w.ledge(x-t,x+t,z+0.146,z+0.837,0.647-t,0.652+t,mat);
+    if(stoneRail||post){
+      const foot=w.at(x,z+0.229,0.65);
+      rod(foot,foot.add(Z.scale(0.173)),t*1.817,mat,7,t*1.343);
+      rod(foot.add(Z.scale(0.173)),foot.add(Z.scale(0.497)),t*1.343,mat,7,t*0.917);
+    }else if(i%2===0){
+      for(const s of [-1,1]){
+        rod(w.at(x,z+0.436,0.656),w.at(x+0.083*s,z+0.316,0.656),0.012,mat,4);
+        rod(w.at(x,z+0.436,0.656),w.at(x+0.083*s,z+0.59,0.656),0.012,mat,4);
+      }
+    }
+  }
+  const mat=stoneRail?pale:wrought;
+  for(const h of [z+0.217,z+0.821,z+0.886]){
+    w.ledge(c-r,c+r,h,h+(stoneRail?0.088:0.031),stoneRail?0.55:0.616,stoneRail?0.739:0.69,mat);
+    for(const x of [c-r+0.071,c+r-0.071])
+      w.ledge(x-0.036,x+0.036,h,h+0.038,0.018,0.667,mat);
   }
 }
 
@@ -214,36 +213,34 @@ export function elevation(w, count, entry, random) {
       whitneyArch(w, c);
       w.panel(a, b, -0.02, whitneySill + storey, -0.442, redBrick());
     }
-    for (let floor = 0; floor < 3; floor++) {
+    for (let floor = 0; floor < 2; floor++) {
       if (door && !floor) {
         continue;
       }
       let z = whitneySill + floor * storey;
       let start = z + 0.587,
-        top = z + 2.518;
+        top = z + (floor?2.681:3.213);
       let r = door ? 0.811 : floor == 0 ? 0.688 : 0.634;
       w.panel(a, c - r, z, z + storey, 0, redBrick());
       w.panel(c + r, b, z, z + storey, 0, redBrick());
       w.panel(c - r, c + r, z, start, 0, redBrick());
       w.panel(c - r, c + r, top, z + storey, 0, redBrick());
       casement(w, c, r, start, top, 0, random);
+      courtLintel(w,c,r,top+0.071,new Dice((i+count*floor+301)*17));
     }
-    if ((i + 1) % 3 || door) {
-      whitneyDormer(w, c, random);
-    }
+    courtBelt(w,a,b);
+    if(door) balcony(w,c,1.384,4.876,true);
+    if(entry && [4,8,16,20].includes(i)) balcony(w,c,0.964,4.924,false);
   }
   let W = w.width;
-  w.ledge(0, W, eaves - 0.283, eaves - 0.177, -0.13, 0.093, new M(whitneyLimestone));
-  w.ledge(-0.135, W + 0.135, eaves - 0.177, eaves + 0.024, -0.098, 0.19, stone);
-  w.ledge(-0.208, W + 0.208, eaves + 0.025, eaves + 0.164, -0.325, 0.212, new M(0x635c5a, 0.376));
+  if(count>5)frieze(w,true);
+  else w.ledge(0,W,eaves-0.149,eaves+0.075,-0.036,0.051,redBrick());
   if (entry) {
     for (let x of [0.438, pitch * 6, pitch * 10, pitch * 15, pitch * 19, W - 0.43]) {
       rod(w.at(x, 0.22, 0.097), w.at(x, eaves + 0.064, 0.097), 0.064, new M(0x584c43, 0.279), 7);
       rod(w.at(x, 0.25, 0.097), w.at(x, 0.153, 0.272), 0.069, new M(0x584c43, 0.279), 6);
     }
-    for (let x of [pitch * 2, pitch * 7, pitch * 11, pitch * 14, pitch * 18, pitch * 23]) {
-      whitneyChimney(w, x, -3.99);
-    }
+
   }
 }
 
@@ -306,31 +303,13 @@ export function whitneyBuild(p) {
     }
     if (i === 16 || i === 20) {
       flight(w, 4, drawings);
-      w.panel(0, W, cornice, eaves, -0.106, redBrick());
+
     } else {
       elevation(w, Math.max(1, Math.round(W / 3.063)), false, drawings);
     }
   }
-  cityscapeRoof(duplicate(p.p), cornice - 0.074, new M(whitneySlate, 0.226));
-  let cover = (a, b, c, d) => {
-    let r = Math.min(a.sub(b).len(), b.sub(c).len()) * 0.5;
-    for (let edge of [
-      new Front(a.clone(), b.clone()),
-      new Front(b.clone(), c.clone()),
-      new Front(c.clone(), d.clone()),
-      new Front(d.clone(), a.clone()),
-    ]) {
-      roofHip(edge, r);
-    }
-  };
-  cover(p.p[6].clone(), p.p[8].clone(), p.p[10].clone(), p.p[5].clone());
-  cover(
-    p.p[5].sub(X.scale(3.619)).add(Y.scale(4.219)),
-    p.p[19].sub(X.scale(3.619)),
-    p.p[20].add(X.scale(3.61)),
-    p.p[3].add(X.scale(3.61)),
-  );
-  cover(p.p[18].sub(X.scale(3.59)), p.p[11].sub(X.scale(3.59)), p.p[12].add(X.scale(3.61)), p.p[17].add(X.scale(3.61)));
+  cityscapeRoof(duplicate(p.p), eaves - 0.074, new M(whitneySlate, 0.226));
+  whitneyRoof(p.p);
   courtWings(p);
   whitneyGrounds(longWall.at(0.5 * longWall.width, 0).y);
 }

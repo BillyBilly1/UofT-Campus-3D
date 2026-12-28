@@ -1,3 +1,4 @@
+import { inscription } from '../../chinatown/buildings/dundas-inscriptions.js';
 import { tile, rod, B, pole, quad, PI } from '../core/geometry.js';
 import { Dice, label, place, Wall, slabs, hedge } from './design.js';
 import { M } from '../../../engine/geometry/context.js';
@@ -119,12 +120,14 @@ export function labsEntrance() {
   B(441.51, 140.245, 3.272, 445.898, 140.283, 3.895, new M(0x2f3336, 0.274));
   B(441.51, 148.723, 3.272, 445.898, 148.754, 3.895, new M(0x2f3336, 0.274));
   B(441.51, 140.245, 3.862, 445.95, 148.755, 3.942, new M(0x8c8883, 0.279));
+  // Keep the legacy accessible approach to the stair tower as a
+  // secondary entrance. The named vestibule is on the north court.
   label(
     'Ramsay Wright Zoological Laboratories',
     new V(445.947, doorY, 3.576),
     Y.clone(),
-    6.887,
-    0.248,
+    5.493,
+    0.192,
     0.018,
     new M(0xeee9e0),
   );
@@ -192,7 +195,7 @@ export function labsEntrance() {
   slabs(436.264, 452.519, 127.032, 129.243, 0.145, 1.546, 1.193, 0xb6aca5);
   B(450.21, 139.071, 0.107, 450.33, 139.233, 1.817, new M(0x534d49));
   B(450.295, 138.598, 1.081, 450.464, 139.724, 1.883, new M(0x1a3656));
-  label('110', new V(450.47, 139.154, 1.611), Y.clone(), 0.463, 0.252, 0.023, new M(0xebe5cd));
+  place(new V(450.47,139.154,1.515),Y.clone(),()=>inscription('RW',-.198,0,0,.396,.207,new M(0xebe5cd)));
   label('University of Toronto', new V(450.47, 139.154, 1.312), Y.clone(), 0.989, 0.099, 0.017, new M(0xe7dfcd));
 }
 

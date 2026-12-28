@@ -9,19 +9,14 @@ import {
   glowing,
   black,
   enamel,
-  cooler,
   label,
   quad,
   oak,
-  ruby,
   panel,
   emitter,
   snow,
   brass,
   stone,
-  lead,
-  saffron,
-  table,
   door,
   glazing,
 } from './finishes.js';
@@ -62,92 +57,10 @@ function onion(w, h) {
   for (const d of [-1, 1]) rod(v(a + 0.126 * d, -0.643, 2.321), v(a + 0.162 * d, -0.643, 2.321), 0.322, m, 24);
   emitter(v(x, -0.59, 2.56), 5.16, 29, 0xffebd8);
 }
-function hotpot(w, h) {
-  B(0, 0, 0.062, w, 5.5, 0.194, lead);
-  B(0, 5.4, 0.181, w, 5.51, h, oak);
-  B(0, 0, h - 0.14, w, 5.44, h, black);
-  for (let x of [0.123, 1.682, w - 0.12]) B(x - 0.097, -0.02, 0.19, x + 0.097, 1.161, h, black);
-  door(0.893, 0.681, 0.19, 1.338, 2.387, black);
-  panel(1.723, w - 0.118, 0.061, 0.297, 2.6, glazing());
-  B(1.77, 0.03, 0.16, w, 0.23, 0.323, black);
-  B(0.086, -0.204, 2.577, w - 0.057, 0.269, h, black);
-  const x = w * 0.52;
-  label('SOUPER', x, -0.264, 3.536, 3.286, 0.52, saffron);
-  label('HOT POT & TEA', x, -0.272, 2.943, 2.167, 0.198, saffron);
-  label('HAVE A SOUPER DAY', x, -0.269, 2.713, 1.61, 0.096, glowing);
-  for (const dir of [-1, 1]) {
-    const p = (i) => v(x + dir * (0.87 + 0.886 * Math.sin(i * 0.161)), -0.264, 3.414 - 0.624 * Math.cos(i * 0.161));
-    for (let k = 0; k < 10; k++) rod(p(k), p(k + 1), 0.025, saffron, 5);
-    rod(p(10), v(x + dir * 2.206, -0.264, 3.433), 0.026, saffron, 5);
-  }
-  // Three separate raised Chinese characters on the black fascia.
-  const strokes = [
-    [
-      [0, 5, 10, 5],
-      [5, 9, 5, 5, 4, 3, 2, 1, 0, 0],
-      [5, 5, 7, 2, 10, 0],
-    ],
-    [
-      [2, 10, 0, 7],
-      [1, 8, 4, 8],
-      [1, 6, 4, 6],
-      [0, 4, 4, 4],
-      [2, 6, 2, 0, 4, 2],
-      [5, 0, 5, 9, 10, 9, 10, 0, 9, 0],
-      [6, 7, 9, 7],
-      [6, 2, 6, 5, 9, 5, 9, 2, 6, 2],
-    ],
-    [
-      [2, 10, 0, 7],
-      [1, 8, 4, 8],
-      [1, 6, 4, 6],
-      [0, 4, 4, 4],
-      [2, 6, 2, 0, 4, 2],
-      [5, 7, 5, 9, 9, 9, 9, 7, 5, 7],
-      [5, 0, 5, 5, 10, 5, 10, 0, 9, 0],
-      [7, 7, 7, 4, 6, 2],
-      [7, 4, 9, 2],
-    ],
-  ];
-  for (const [i, set] of strokes.entries())
-    for (const path of set) {
-      const pt = (k) => v(x + (i - 1) * 0.626 + (path[k] - 5) * 0.0331, -0.258, 3.187 + 0.0311 * path[k + 1]);
-      for (let j = 0; j + 3 < path.length; j += 2) rod(pt(j), pt(j + 2), 0.029, saffron, 5);
-    }
-  // Display the refrigerated trays visible in the storefront glass.
-  for (let j = 0; j < 2; j++) {
-    const a = 1.957 + j * 2.004;
-    B(a, 1.15, 0.211, a + 1.922, 2.306, 2.341, black);
-    B(a, 0.998, 2.042, a + 1.92, 1.223, 2.309, enamel.pine);
-    label('SOUPER', a + 0.956, 0.977, 2.136, 0.822, 0.109, saffron);
-    for (let k = 0; k < 4; k++) {
-      const z = 0.528 + k * 0.369;
-      B(a, 0.723, z, a + 1.903, 1.31, z + 0.056, zinc);
-      B(a, 0.766, z + 0.327, a + 1.891, 1.136, z + 0.345, cooler);
-      for (let q = 0; q < 5; q++) {
-        const l = a + 0.074 + q * 0.351;
-        B(l, 0.761, z + 0.059, l + 0.32, 1.18, z + 0.131, stone);
-        B(
-          l + 0.024,
-          0.789,
-          z + 0.126,
-          l + 0.285,
-          1.132,
-          z + 0.206,
-          [ivory, oak, ruby, enamel.green, enamel.amber][(j + k + q) % 5],
-        );
-      }
-    }
-  }
-  emitter(v(x, 0.31, 2.788), 7.4, 38, 0xffe49c);
-}
+// 476 Yonge now occupies its surveyed storefront in quad/east/grenville-souper.js.
 export function kitchen(f, w, h) {
   if (f.id === 762) {
     onion(w, h);
-    return true;
-  }
-  if (f.id === 476) {
-    hotpot(w, h);
     return true;
   }
   return false;

@@ -7,11 +7,11 @@ import { gunzipSync } from 'node:zlib';
 // street trees along the two sides of the forecourt, outside the doorways.
 export const bloorTrees = new Map([
   [735, [732.84, 603.01]],
-  [737, [727.7, 605.8]],
+  [737, [733.842, 609.535]], // clear the glazed return of the 273 vestibule
   [739, [731.2, 610.24]],
   [743, [727.7, 613.16]],
   [746, [730.85, 616]],
-  [752, [764.15, 605.55]], // clear the Mazzoleni passage and its stone surround
+  [752, [763.258, 609.431]], // north of the Castle Memorial stair and court
   [754, [764.25, 612.58]],
   [758, [766.22, 618.8]],
 ]);

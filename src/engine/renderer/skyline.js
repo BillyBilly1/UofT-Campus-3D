@@ -1,3 +1,4 @@
+import { SurveyView } from './survey-view.js';
 import { makeSkyData } from './horizon-data.js';
 import { silhouette, silhouetteMaterial, woodlands, woodMaterial } from './distance.js';
 import { buildings, forest } from './horizon-cells.js';
@@ -24,6 +25,7 @@ import {
   uniform,
   vec2,
   vec3,
+  vec4,
 } from 'three/tsl';
 import survey from '../../../assets/skyline.json';
 import { patina } from '../materials/surfaces.js';
@@ -108,7 +110,14 @@ export class Skyline {
     this.landscape = skylineMaterial(view, this.range);
     this.branches = woodMaterial(view, this.range);
     this.nearby = silhouetteMaterial(view, this.range);
-    const background = texture(this.target.texture, screenUV).rgb;
+    // Reproject a slightly wider survey into the current view. All
+    // coordinates here precede the main camera's temporal jitter.
+    this.survey = new SurveyView(this.camera);
+    this.warp = uniform(this.survey.matrix);
+    const clip = screenUV.mul(vec2(2, -2)).add(vec2(-1, 1));
+    const projected = this.warp.mul(vec4(clip, 0.5, 1));
+    const uv = projected.xy.div(projected.w.max(0.00001)).mul(vec2(0.5, -0.5)).add(0.5);
+    const background = texture(this.target.texture, uv).rgb;
     const dist = positionWorld.xy.sub(cameraPosition.xy).length();
     const fraction = dist.div(this.range);
     // A block seen from 75 metres away should have the same air column
@@ -160,21 +169,17 @@ export class Skyline {
     }
     view.sky.material = this.screen;
     this.local.value = 1;
-    if (
-      !this.dirty &&
-      this.time === view.time &&
-      c.position.equals(cam.position) &&
-      c.quaternion.equals(cam.quaternion) &&
-      c.zoom === cam.zoom
-    )
-      return;
+    if (!this.dirty && this.time === view.time && this.survey.reuse(cam, this.range.value)) return;
+    const guard = view.gpu && view.quality === 2 ? 1.09 : 1;
+    this.survey.reset(cam, view.canvas.height, guard);
     for (const tree of this.trees) {
       const { center, radius } = tree.geometry.boundingSphere;
       tree.visible = (center.x - cam.position.x) ** 2 + (center.y - cam.position.y) ** 2 < (538 + radius) ** 2;
     }
     c.position.copy(cam.position);
     c.quaternion.copy(cam.quaternion);
-    c.zoom = cam.zoom;
+    c.zoom = cam.zoom / guard;
+    c.fov = cam.fov;
     c.aspect = cam.aspect;
     c.updateProjectionMatrix();
     this.sky.position.copy(c.position);

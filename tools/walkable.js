@@ -1,8 +1,10 @@
+import { westLevel } from '../src/simulation/campus/quad-west.js';
 import { axisAt } from '../src/simulation/campus/bloor-road.js';
 import { westOffset } from '../src/simulation/campus/grid.js';
-import { trinityLevel } from '../src/simulation/campus/trinity.js';
+import { nearTrinity, trinityLevel } from '../src/simulation/campus/trinity.js';
 import { civicLevel } from '../src/simulation/campus/civic-stairs.js';
 import { parkWestLevel } from '../src/simulation/campus/park-west.js';
+import { eastLevel } from '../src/simulation/campus/quad-east.js';
 import { collegeWestLevel } from '../src/simulation/campus/west.js';
 import { robartsLevel } from '../src/simulation/campus/robarts.js';
 import { prattLevel, annesleyLevel, masonLevel, oldVicLevel, vicLandingLevel } from '../src/simulation/campus/park-steps.js';
@@ -52,6 +54,8 @@ const clamp = (x, a, b) => Math.max(a, Math.min(x, b));
 // around the curbs and municipal survey polygons.
 function floors(mesh) {
   const floor = new Uint8Array(W * H);
+  const verges = [];
+  const vergeWest = (478 + westOffset) * R, vergeEast = (611 + westOffset) * R;
   triangles(mesh, (x, y, z, u, v, w, m, n, h) => {
     // Wilson Hall's terrace is explicit geometry. Its sloping grass
     // strips and the stone ledge share exact elevations on all bays.
@@ -63,8 +67,11 @@ function floors(mesh) {
       Math.abs(Math.max(z, w, h) - 1.502) < 0.001 &&
       (Math.abs(Math.min(z, w, h) - 0.79) < 0.001 || Math.abs(Math.min(z, w, h) - 1.502) < 0.001);
     if (!terrace && (Math.min(z, w, h) > 0.31 || Math.max(z, w, h) < -0.15)) return;
-    // The lower, distant skirt behind the surveyed campus is scenery.
-    if (Math.abs(z - 0.054) < 1e-5 && z === w && w === h) return;
+    // Most of the 54 mm skirt is distant scenery. At the two survey
+    // ends south of College it is also the visible shoulder beside the
+    // footway. Keep its actual triangles just where the base is walkable.
+    const verge = Math.abs(z - 0.054) < 1e-5 && z === w && w === h;
+    if (verge && (Math.min(y,v,n) > -431 || Math.max(x,u,m) < 478 || Math.min(x,u,m) > 611)) return;
     const twice = (u - x) * (n - y) - (m - x) * (v - y);
     if (terrace ? Math.abs(twice) < 0.002 : twice < 0.002) return;
     const sx = ((w - z) * (n - y) - (h - z) * (v - y)) / twice;
@@ -93,8 +100,13 @@ function floors(mesh) {
       const other = q < v || v === n ? x + (u - x) * ((q - y) / (v - y)) : u + (m - u) * ((q - v) / (n - v));
       const l = Math.max(1, Math.ceil((Math.min(edge, other) + westOffset) * R - 1e-6));
       const r = Math.min(W - 2, Math.floor((Math.max(edge, other) + westOffset) * R + 1e-6));
-      let a = Math.round((z + sy * (q - y)) * 200) + 76;
       const offset = j * W;
+      if (verge) {
+        if (q <= -431 && r >= vergeWest && l <= vergeEast)
+          verges.push([offset + Math.max(l, vergeWest), offset + Math.min(r, vergeEast)]);
+        continue;
+      }
+      let a = Math.round((z + sy * (q - y)) * 200) + 76;
       for (let i = l; i <= r; i++) {
         if (sx) a = Math.round((z + sy * (q - y) + sx * (i / R - westOffset - x)) * 200) + 76;
         if (terrace) {
@@ -104,6 +116,11 @@ function floors(mesh) {
       }
     }
   });
+  // Keep the original footprint. A zero cell is outside the playable
+  // surface even if the background polygon extends across it.
+  const shoulder = Math.round(0.054 * 200) + 76;
+  for (const [a,b] of verges)
+    for (let i=a; i<=b; i++) if (floor[i] && floor[i]<shoulder) floor[i]=shoulder;
   return floor;
 }
 
@@ -211,8 +228,15 @@ function markOriginal(floor, paths) {
     for (let i = 1; i < W - 1; i++) {
       const index = i + k;
       const x = i / R - westOffset;
+      // The six steps at 25 Grosvenor reach the same landing as the
+      // parallel ramp. The floor pass only sees the sidewalk underneath.
+      if (y > -230.7 && y < -217.6 && x > 1449.5 && x < 1461.4 && eastLevel(x, y) !== null) {
+        floor[index] = authored;
+        continue;
+      }
       if (x < -40 || x >= 1400 || y > 710 || (y > 614 && y < 644 && Math.abs(y - axisAt(x)) < 8)) continue;
-      if ((x > 711 && x < 720 && trinityLevel(x, y) !== null) ||
+      if ((x >= 163 && x <= 261.5 && y >= 213 && y <= 291 && westLevel(x,y) !== null) ||
+          (nearTrinity(x,y) && trinityLevel(x, y) !== null) ||
           (civicLevel(x,y) !== null) ||
           (x > 775 && x < 816 && y > 394 && y < 408 && walkLevel(x, y) !== null) ||
           (vicLandingLevel(x, y) !== null) ||

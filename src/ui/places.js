@@ -1,6 +1,7 @@
 import { civicByName } from './yonge-civic.js';
 import {shopNames} from './yonge-search.js';
 import { yongeStops } from '../simulation/campus/yonge.js';
+import { collegeViews } from '../simulation/campus/college-views.js';
 import {frontageKeywords} from './axis-search.js';
 import { bloorFirst, bloorViews } from '../simulation/campus/bloor-views.js';
 import { axisStops } from '../simulation/campus/axis.js';
@@ -311,14 +312,18 @@ const axisBase = Math.max(...Object.keys(Campus).map(Number));
 axisStops.forEach(([zh,en],i)=>{ Campus[axisBase+i+1]=zh+' · '+en; });
 const yongeBase=axisBase+axisStops.length;
 yongeStops.forEach(([zh,en],i)=>{Campus[yongeBase+i+1]=zh+' · '+en;});
+const collegeBase = yongeBase + yongeStops.length;
+collegeViews.forEach(([en,zh],i)=>{Campus[collegeBase+i+1]=zh+' · '+en.replaceAll(' · ', ' / ');});
 const titles = { Campus, Chinatown };
 const aliases = {
   Campus: {
+    ...Object.fromEntries(collegeViews.map((q,i)=>[collegeBase+i+1, q[6]])),
     ...Object.fromEntries(yongeStops.map((q,i)=>[yongeBase+i+1,'央街 Yonge Street '+shopNames[i].join(' ')+' '+(q[6]||'')])),
     ...Object.fromEntries(frontageKeywords.map((q,i)=>[axisBase+i+1,q+(i<13?' Avenue Road':' University Avenue 大学大道')])),
     ...Object.fromEntries(bloorViews.map((view, i) => [bloorFirst + i, view[6] + ' Bloor 布洛尔'])),
     ...Object.fromEntries(queensViews.map((view, i) => [queensFirst + i, view[7]])),
     ...Object.fromEntries(robartsViews.map((view, i) => [robartsFirst + i, view[7]])),
+    288: 'Mowat Bay Street Entrance 莫厄特临湾街入口 900 Bay Street',
     395: '4 Devonshire Place 梅西书院 马西学院',
     396: 'Devonshire House Graham Library Munk Centre 1 Devonshire Place 蒙克中心',
     397: '5 Hoskin Avenue 威克里夫学院',
@@ -433,6 +438,8 @@ const landmarks = {
 };
 export function labelsFor(zone, places) {
   const extra = zone === 'Campus' ? [
+    ...collegeViews.flatMap(([en,zh,,,,,,pin],i)=>pin ?
+      [[...pin,collegeBase+i+1,zh.replace(/[东西南北]门$/, '')+' · '+en.split(' · ')[0]]] : []),
     ...yongeStops.map((q,i)=>[q[2],q[3],yongeBase+i+1]),
     ...axisStops.map((q,i)=>[q[2],q[3],axisBase+i+1]),
     ...bloorViews.map(([x,y],i)=>[x,y,bloorFirst+i]),

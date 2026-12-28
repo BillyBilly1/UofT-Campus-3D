@@ -49,7 +49,7 @@ function roundRoof(bottom, top, r0, r1, n, curve) {
   for (let i = 0; i < n; i++) {
     const a = i / n,
       b = (i + 1) / n;
-    const color = new M(dice.tint(0x87888b, 0.083), 0.18);
+    const color = new M(dice.tint(0x797d80, 0.046), slate.g);
     for (let j = 0; j < 48; j++) {
       const u = j / 48,
         v = (j + 1) / 48;

@@ -1,4 +1,5 @@
 import { yongeStops } from './yonge.js';
+import { collegeViews } from './college-views.js';
 import { bloorFirst, bloorViews } from './bloor-views.js';
 import { axisStops } from './axis.js';
 import { queensFirst, queensViews } from './queens-views.js';
@@ -315,6 +316,12 @@ for(const [i,[zh,en,x,y,yaw,pitch]] of yongeStops.entries()){
     (yongeBase+i+1)+'   '+en+' · '+zh, i===0?'Yonge Street　央街':null));
 }
 
+export const collegeBase = list.length;
+for (const [i,[en,zh,x,y,yaw,pitch]] of collegeViews.entries()) {
+  list.push(new Stop(new Spawn(x,y,yaw,pitch),1.625,
+    (collegeBase+i+1)+'   '+en+' · '+zh, i===0?'Athletic Centre & University College　体育中心与大学学院':null));
+}
+
 // Only off-line stills start at a chosen instant. The in-game menu
 // preserves the live clock and avoids occupied camera marks.
 export const stillAt = [
@@ -343,6 +350,7 @@ export const stillAt = [
   ...bloorViews.map(() => 1.3),
   ...axisStops.map(()=>1.3),
   ...yongeStops.map(()=>1.3),
+  ...collegeViews.map(()=>1.3),
 ];
 
 export function locationsLanding(wanted, boxes, fixed, traffic) {

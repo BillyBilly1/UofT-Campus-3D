@@ -1,8 +1,11 @@
+import { larkinPlant } from './larkin-plant.js';
 // Gerald Larkin Building and George Ignatieff Theatre. The west door to
 // the undercroft and the theatre entrance are at different levels.
 // Existing municipal walls remain the datum for the upper floors.
 import {
   B,
+  plate,
+  zinc,
   M,
   v,
   Z,
@@ -39,7 +42,14 @@ const terrace = stairTop(larkinDoor),
   glass = glazing(-6);
 function bed(f, a, b, z, h) {
   f.panel(a, b, z, h, 0, rough);
-  for (let t = z + 0.186; t < h - 0.05; t += 0.211) f.panel(a, b, t, t + 0.018, 0.006, paleRock);
+  let row = 0;
+  for (let t = z; t < h - 0.04; t += 0.144, row++) {
+    f.panel(a, b, t, t + 0.012, 0.009, paleRock);
+    const run = [0.691, 0.534, 0.752, 0.612, 0.441];
+    let i = row;
+    for (let x = a + run[row % 5] * (row % 2 ? 0.41 : 0.94); x < b - 0.024; x += run[i++ % 5])
+      f.panel(x, x + 0.012, t + 0.012, Math.min(t + 0.144, h), 0.01, deep);
+  }
 }
 function relief(f, x, z) {
   // A green bronze wall relief with a slotted perimeter above the stair.
@@ -75,7 +85,8 @@ function west(f, h) {
   });
   bed(f, b, c, 10.771, h);
   f.ledge(b, c, 9.224, 9.373, -0.237, 0.119, light);
-  for (const x of [0.14, b, c, w - 0.135]) f.ledge(x - 0.154, x + 0.156, soffit - 0.117, h, -0.156, 0.098, limestone);
+  for (const x of [0.14, b, c, w - 0.135])
+    f.ledge(x - 0.154, x + 0.156, soffit - 0.117, h, -0.156, 0.098, limestone);
   relief(f, 6.885, 5.981);
   f.panel(a, w, -0.161, 0.427, 0, rough);
   reveal(f, a, w, 0.427, soffit, { frame: metal, plane: -0.142, depth: 2.721, divisions: 18, transom: 0.872 });
@@ -94,6 +105,16 @@ function west(f, h) {
     sill: false,
   });
   doors.panel(0, a, -0.167, terrace, 0, rough);
+  for (const x of [a * 0.25, a * 0.5, a * 0.75])
+    doors.ledge(x - 0.041, x + 0.041, terrace, 3.863, -0.306, -0.174, dark);
+  for (const z of [terrace + 0.192, terrace + 1.025])
+    doors.ledge(a * 0.25, a * 0.75, z - 0.054, z + 0.048, -0.307, -0.157, dark);
+  for (const s of pair)
+    for (const z of [terrace + 0.829, terrace + 1.392])
+      rod(doors.at(a / 2 + s * 0.148, z, -0.291), doors.at(a / 2 + s * 0.148, z, -0.087), 0.021, metal, 6);
+  doors.ledge(a * 0.199, a * 0.802, terrace + 0.025, terrace + 0.037, -2.325, -0.476, rail);
+  doors.ledge(0.629, a - 0.621, 3.723, 3.754, -2.571, -2.31, lamp);
+  emitter(doors.at(2.411, 3.624, -1.377), 3.277, 18.597, 0xffebcc, 3);
   for (const s of pair)
     rod(
       doors.at(a / 2 + s * 0.148, terrace + 0.757, -0.091),
@@ -112,8 +133,20 @@ function west(f, h) {
     sill: false,
   });
   side.panel(0, side.width, -0.148, terrace, 0, light);
+  // Coffered soffit and twin rows of downlights above the sheltered
+  // approach. The threshold remains on the stair landing.
+  for (let i = 0; i < 6; i++) {
+    for (let j = 0; j < 7; j++) {
+      const x = 0.089 + i * 0.815,
+        d = -5.967 + j * 0.843;
+      f.ledge(x, x + 0.791, 3.746, 3.807, d, d + 0.821, pale);
+      if ((i === 1 || i === 4) && j % 2 === 0) {
+        rod(f.at(x + 0.397, 3.727, d + 0.41), f.at(x + 0.397, 3.753, d + 0.41), 0.116, rail, 10);
+        rod(f.at(x + 0.397, 3.719, d + 0.41), f.at(x + 0.397, 3.731, d + 0.41), 0.082, lamp, 10);
+      }
+    }
+  }
   for (const d of [1.239, 3.884]) {
-    f.ledge(2.244, 2.767, 3.713, 3.826, -d - 0.218, -d, lamp);
     emitter(f.at(2.486, 3.685, -d), 3.943, 2.671, 0xffedc2, 3);
   }
 }
@@ -131,7 +164,10 @@ function south(f, h) {
     } else {
       f.ledge(a, b, soffit - 0.177, soffit + 0.104, -4.273, 0.067, ash);
       f.panel(a, b - 5.661, -0.174, soffit, 0, rough);
-      B(610.432, 353.031, -0.017, 610.679, 358.23, soffit, rough);
+      // The west vestibule closes this end of the undercroft. The old
+      // brick return across the full stair width filled its door glazing.
+      B(610.432, 353.031, -0.017, 610.679, 353.216, soffit, rough);
+      B(610.432, 358.121, -0.017, 610.679, 358.23, soffit, rough);
     }
     f.ledge(a - 0.12, a + 0.24, -0.179, h, -0.601, 0.21, limestone);
     for (let m = 0; m < 6; m++) {
@@ -142,11 +178,20 @@ function south(f, h) {
         [8.122, 10.918],
       ]) {
         reveal(f, l, r, z, t, { frame: dark, plane: -0.459, depth: 1.457, transom: 0.286, blind: false });
+        f.ledge(l + 0.073, r - 0.088, z - 0.018, z + 0.049, -0.482, -0.196, metal);
+        f.ledge(l + 0.089, r - 0.082, t - 0.062, t, -0.492, -0.303, rail);
+        // Convectors are set back from the glass. Preserve the tall clear light.
+        f.ledge(l + 0.173, r - 0.128, z + 0.072, z + 0.392, -1.084, -0.877, ash);
+        f.ledge(l + 0.142, r - 0.135, z + 0.392, z + 0.414, -1.101, -0.862, zinc);
       }
       f.panel(l, r, soffit, 4.126, -0.327, spandrel);
       f.panel(l, r, 6.734, 8.161, -0.328, spandrel);
       f.panel(l, r, 10.886, h, -0.326, spandrel);
       f.ledge(l - 0.113, l + 0.112, soffit - 0.025, h, -0.471, 0.127, limestone);
+      f.ledge(l - 0.093, l + 0.091, h - 0.071, h + 0.044, -0.424, 0.154, light);
+      for (const t of [5.398, 6.746, 8.117, 9.529, 10.904]) {
+        f.panel(l - 0.111, l + 0.111, t, t + 0.019, 0.132, paleRock);
+      }
     }
     f.ledge(a, b, soffit - 0.183, soffit + 0.139, -0.478, 0.04, paleRock);
     if (!opening) f.ledge(a, b, 0.072, 0.453, -0.138, 0.016, rough);
@@ -179,42 +224,120 @@ function common(f, h) {
     f.ledge(a - 0.101, a + 0.137, 3.836, h, -0.286, 0.057, paleRock);
   }
 }
+// The entry and corner lights look into the same room. Toronto Fringe's
+// venue guide, pp. 5, 9–11, shows the angled corner, timber doors and desk.
+// Do not box each glazed bay into its own dark pocket.
+const mullion = new M(0x262c2c, 0.395),
+  walnut = new M(0x75432e, 0.0218),
+  maple = new M(0xb88155, 0.0218);
+function theatreLight(f, a, b, d, n, doors = false) {
+  const dz = 0.174,
+    top = 3.105;
+  f.panel(a, b, dz, top, d, glass);
+  for (let j = 0; j <= n; j++) {
+    const x = a + ((b - a) * j) / n;
+    const r = doors ? 0.044 : 0.036;
+    f.ledge(x - r, x + r, dz, top, d - 0.064, d + 0.051, mullion);
+    f.panel(x - r + 0.007, x - r + 0.015, dz, top, d + 0.055, rail);
+  }
+  f.ledge(a, b, 3.02, top, d - 0.045, d + 0.054, mullion);
+  f.ledge(a, b, 0.163, 0.251, d - 0.078, d + 0.148, metal);
+  if (!doors) return;
+  for (const t of [0.286, 1.039, 2.507]) f.ledge(a, b, t - 0.061, t + 0.059, d - 0.066, d + 0.064, mullion);
+  for (const s of pair) {
+    const x = (a + b) * 0.5 + 0.142 * s;
+    for (const z of [1.073, 1.642]) rod(f.at(x, z, d + 0.032), f.at(x, z, d + 0.201), 0.021, metal, 7);
+    rod(f.at(x, 1.071, d + 0.201), f.at(x, 1.643, d + 0.201), 0.024, light, 7);
+    const u = (a + b) * 0.5 + 0.52 * s;
+    f.ledge(u - 0.333, u + 0.333, 2.416, 2.492, d - 0.154, d - 0.031, rail);
+    f.ledge(u - 0.336, u + 0.336, 0.18, 0.339, d + 0.009, d + 0.063, metal);
+  }
+  f.ledge(a, b, 0.124, 0.174, d - 0.108, 0.017, ash);
+  f.ledge(a, b, 3.098, 3.164, d - 0.037, 0.072, pale);
+}
+function lobby(f, z, h) {
+  const a = 2.702,
+    b = 6.744;
+  theatreLight(f, 0.13, a, -0.165, 2);
+  theatreLight(f, a + 0.121, b - 0.13, -0.644, 4, true);
+  theatreLight(f, b, f.width - 0.072, -0.161, 4);
+  f.ledge(0, f.width, z, 0.164, -0.719, 0.011, deep);
+  for (const x of [0.105, a, b, f.width - 0.081]) {
+    f.ledge(x - 0.131, x + 0.131, 0.151, 3.212, -0.746, 0.042, limestone);
+    for (let t = 0.616; t < 3; t += 0.573) f.panel(x - 0.133, x + 0.132, t, t + 0.014, 0.046, paleRock);
+  }
+  f.ledge(0, f.width, 3.098, 3.224, -0.612, 0.087, limestone);
+  bed(f, 0, f.width, 3.224, h);
+  f.ledge(a + 0.68, a + 0.854, 3.375, 3.681, 0.014, 0.174, rail);
+  f.ledge(a + 0.691, a + 0.843, 3.343, 3.385, 0.062, 0.166, lamp);
+  f.ledge(b + 0.091, b + 0.239, 1.055, 1.314, -0.202, 0.061, rail);
+  rod(f.at(b + 0.166, 1.187, 0.057), f.at(b + 0.166, 1.187, 0.079), 0.056, light, 10);
+  const plan = [
+    [607.992, 381.237],
+    [607.99, 392.935],
+    [613.503, 398.628],
+    [614.293, 398.624],
+    [614.293, 381.237],
+  ];
+  plate(plan, 0.172, new M(0x595253, 0.0227));
+  plate(plan, 3.117, pale, true);
+  for (let y = 381.855; y < 393.1; y += 0.751) B(608.235, y, 0.169, 614.246, y + 0.015, 0.178, paleRock);
+  for (let x = 608.703; x < 614.029; x += 0.751)
+    B(x, 381.25, 0.167, x + 0.015, 392.932 + (x - 608) * 1.027, 0.178, paleRock);
+  B(608.626, 383.918, 0.178, 610.872, 387.716, 0.196, mullion);
+  B(614.217, 381.209, 0.158, 614.371, 398.692, 3.124, limestone);
+  B(614.153, 391.15, 0.172, 614.228, 398.605, 3.112, walnut);
+  for (let j = 0; j < 6; j++) {
+    const t = 0.231 + j * 0.159;
+    B(613.267, 387.572, t, 614.097, 390.737, t + 0.16, j % 2 ? maple : metal);
+  }
+  B(613.196, 387.495, 1.18, 614.156, 390.791, 1.294, walnut);
+  for (const y of [387.826, 390.552]) rod(v(613.375, y, 0.174), v(613.375, y, 0.255), 0.054, metal, 6);
+  for (const y of [383.146, 386.886, 390.615, 393.753])
+    for (const x of [609.376, 612.412]) {
+      rod(v(x, y, 3.077), v(x, y, 3.127), 0.114, metal, 10);
+      rod(v(x, y, 3.067), v(x, y, 3.082), 0.084, lamp, 10);
+    }
+  emitter(f.at(4.735, 2.847, -1.327), 3.646, 2.978, 0xffebc6, 4);
+  emitter(f.at(9.653, 2.865, -3.914), 4.384, 2.318, 0xffe2be, 4);
+}
+function corner(f, z, h) {
+  const a = 4.336;
+  theatreLight(f, 0.021, a, -0.117, 4);
+  f.ledge(0, a, z, 0.172, -0.229, 0.037, deep);
+  f.ledge(0, a, 3.087, 3.228, -0.272, 0.061, ash);
+  bed(f, 0, a, 3.219, h);
+  bed(f, a, f.width, z, h);
+  f.ledge(a - 0.119, a + 0.121, z, h, -0.172, 0.056, light);
+  const c = (a + f.width) / 2;
+  f.ledge(a + 0.159, f.width - 0.078, 0.148, 3.112, -0.241, -0.106, walnut);
+  f.panel(c - 1.312, c + 1.312, 0.18, 2.806, -0.259, mullion);
+  // Interior-facing doors. The auditorium itself remains beyond the lobby.
+  const inside = segment([613.48, 398.77], [607.92, 392.97]);
+  for (const s of pair) {
+    const x = f.width - c + 0.639 * s;
+    inside.ledge(x - 0.618, x + 0.618, 0.181, 2.744, 0.268, 0.349, walnut);
+    for (const h of [0.72, 1.31, 1.91, 2.498]) inside.panel(x - 0.616, x + 0.616, h, h + 0.016, 0.355, deep);
+    rod(inside.at(x - s * 0.466, 1.218, 0.351), inside.at(x + s * 0.466, 1.218, 0.397), 0.029, light, 6);
+  }
+}
 function ignatieff(f, z, h) {
   const w = f.width;
-  // The inherited marker 929627699 leads to these doors from Devonshire.
-  if (f.n.x < -0.9 && w > 10) {
-    const a = 2.616,
-      b = 7.748;
-    reveal(f, 0, a, 0.351, 3.129, { frame: metal, plane: -0.224, divisions: 2, depth: 2.778 });
-    f.panel(0, a, z, 0.35, 0, rough);
-    reveal(f, a, b, 0.168, 3.129, {
-      frame: dark,
-      plane: -0.449,
-      depth: 4.017,
-      divisions: 4,
-      transom: 0.758,
-      glass,
-      sill: false,
-      blind: false,
-    });
-    reveal(f, b, w, 0.351, 3.129, { frame: metal, plane: -0.22, divisions: 4, depth: 2.714 });
-    f.panel(b, w, z, 0.351, 0, rough);
-    for (const x of [a, b, w - 0.156]) f.ledge(x - 0.123, x + 0.123, z, 3.194, -0.451, 0.09, limestone);
-    f.ledge(a, b, 0.291, 0.447, -0.475, -0.36, dark);
-    f.ledge(a, b, 1.111, 1.212, -0.48, -0.361, dark);
-    for (const x of [a + 1.231, a + 3.887]) rod(f.at(x, 0.991, -0.284), f.at(x, 1.476, -0.284), 0.031, light, 6);
-    f.ledge(0, w, 3.107, 3.191, -0.271, 0.071, limestone);
-    bed(f, 0, w, 3.191, h);
-    emitter(f.at(4.735, 2.772, -0.728), 3.646, 2.978, 0xffebc6, 4);
-  } else if (w > 7.354 && f.n.x < -0.61) {
-    bed(f, 0, w, z, 0.429);
-    reveal(f, 0, w, 0.421, 3.163, { frame: dark, plane: -0.183, divisions: 7, transom: 0.873 });
-    bed(f, 0, w, 3.153, h);
-  } else {
+  if (f.n.x < -0.9 && w > 10) lobby(f, z, h);
+  else if (w > 7.354 && f.n.x < -0.61) corner(f, z, h);
+  else {
     bed(f, 0, w, z, h);
     f.ledge(0, w, 0.197, 0.391, -0.031, 0.074, deep);
+    f.ledge(0, w, 0.128, 0.206, -0.018, 0.082, paleRock);
+    if (w > 3.77) {
+      const x = w - 0.364;
+      rod(f.at(x, 0.298, 0.136), f.at(x, h - 0.092, 0.136), 0.061, zinc, 7);
+      for (let t = 0.721; t < h; t += 1.772) f.ledge(x - 0.076, x + 0.076, t, t + 0.052, 0.014, 0.21, rail);
+      rod(f.at(x, 0.319, 0.136), f.at(x, 0.197, 0.315), 0.061, zinc, 7);
+    }
   }
   f.ledge(-0.075, w + 0.073, h - 0.143, h + 0.138, -0.176, 0.137, limestone);
+  f.ledge(-0.077, w + 0.077, h + 0.134, h + 0.176, -0.194, 0.147, zinc);
 }
 export function larkin(f, z, h, p, id) {
   if (id === 138548) return ignatieff(f, z, h);
@@ -342,31 +465,23 @@ export function larkinRoof() {
   sign.panel(0.057, sign.width - 0.057, 0.408, 0.984, 0.092, pale);
   for (const x of [0.035, sign.width - 0.05]) sign.ledge(x - 0.035, x + 0.035, 0.079, 1.052, -0.067, 0.066, metal);
   letters(sign, 'GEORGE IGNATIEFF THEATRE', 1.661, 0.582, 2.974, 0.166, 0.107, dark);
-  B(599.54, 389.957, 0.096, 605.146, 390.41, 0.493, ash);
-  B(606.158, 381.91, 0.066, 607.973, 393.1, 0.167, limestone);
-  // The 2026 aerial shows two photovoltaic fields with an aisle through
-  // the middle. The pointed north shoulder of the theatre remains low.
-  for (const [y, rows] of [
-    [353.627, 6],
-    [367.416, 2],
-    [375.083, 2],
-  ]) {
-    for (let j = 0; j < rows; j++) {
-      const a = y + j * 1.777,
-        x = 605.313,
-        u = y === 367.416 ? 625.213 : 648.706;
-      const p = (t) => v(t, a, 12.09),
-        q = (t) => v(t, a + 1.617, 12.639);
-      quad(p(x), p(u), q(u), q(x), new M(0x314e6a, 0.417));
-      quad(q(x), q(u), p(u), p(x), metal);
-      for (let i = 0; i <= 27; i++) {
-        const x = 605.313 + ((u - 605.313) * i) / 27;
-        const t = Z.scale(0.019);
-        rod(p(x).add(t), q(x).add(t), 0.02, light, 4);
-      }
-      B(x, a + 1.551, 11.815, u, a + 1.667, 12.581, metal);
-    }
+  letters(sign, 'TRINITY COLLEGE', 1.661, 0.823, 1.442, 0.087, 0.11, deep);
+  for (const z of [0.446, 0.942]) sign.panel(0.114, sign.width - 0.117, z, z + 0.021, 0.104, dark);
+  for (const x of [600.122, 604.631]) B(x - 0.184, 390.017, 0.096, x + 0.184, 390.45, 0.452, ash);
+  B(599.54, 389.956, 0.426, 605.146, 390.531, 0.566, limestone);
+  rod(v(600.344, 391.363, 0.094), v(600.344, 391.363, 3.064), 0.051, rail, 8);
+  rod(v(600.344, 391.363, 0.098), v(600.344, 391.363, 0.445), 0.105, metal, 8);
+  for (let j = 0; j < 8; j++) {
+    const r = (i) => Math.max(0.018, 0.206 * Math.sin((i * Math.PI) / 8));
+    rod(
+      v(600.344, 391.363, 3.05 - 0.206 * Math.cos((j * Math.PI) / 8)),
+      v(600.344, 391.363, 3.05 - 0.206 * Math.cos(((j + 1) * Math.PI) / 8)),
+      r(j),
+      lamp,
+      10,
+      r(j + 1),
+    );
   }
-  B(630.136, 364.103, 11.782, 638.881, 366.873, 12.842, light);
-  B(630.057, 364.06, 12.789, 638.962, 366.932, 13.049, ash);
+  B(606.158, 381.91, 0.066, 607.973, 393.1, 0.167, limestone);
+  larkinPlant();
 }

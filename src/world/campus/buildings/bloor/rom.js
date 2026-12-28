@@ -4,9 +4,12 @@ import { queensPark as entrance } from '../../../../simulation/campus/bloor.js';
 import { romGardens } from './rom-court.js';
 import { weston } from './rom-portal.js';
 import { eastRange, endPavilion } from './rom-stone.js';
-import { walkFacade, bloorReturn, curatorial } from './rom-1914.js';
+import { southPavilion } from './rom-south.js';
+import { walkFacade, bloorReturn, curatorial, innerGallery, lightWell } from './rom-1914.js';
 import { oldTerraces, eastRoof } from './rom-terraces.js';
 import { crystal } from './crystal.js';
+import { officeBuilding, serviceStair } from './rom-office.js';
+import { officeRoof } from './rom-plant.js';
 import { romServiceRoof } from './rom-roof.js';
 import {
   B,
@@ -20,10 +23,7 @@ import {
   tri,
   rod,
   group,
-  panel,
   span,
-  row,
-  lip,
   curtain,
   charcoal,
   zinc,
@@ -110,14 +110,13 @@ function heritage() {
       f = s === 1 ? 909.92 : 909.53;
     quad(v(909.57, y, 17.52), v(e, y, 17.52), v(f, u, 17.52), v(909.57, u, 17.52), lead);
     eastRoof(y, u, s === 1);
-    span([889.12, u], [889.12, y], (d) =>
-      row(0, d, 0, -0.12, 17.49, 10, 3.45, 4.27, 13.06, limestone, cream, true, 3),
-    );
+    span([889.12,u],[889.12,y],w=>innerGallery(w,s===1));
     const t = s === 1 ? y : u;
     place(v(899.51, t), X.scale(s), () => {
       const l = s === 1 ? -10.49 : -10.04,
         r = s === 1 ? 11.45 : 10.41;
-      endPavilion(l, r, s < 0);
+      if (s === 1) southPavilion(l,r);
+      else endPavilion(l,r,true);
     });
     B(889.04, s === 1 ? u - 0.31 : y, -0.12, 910.11, s === 1 ? u : y + 0.31, 17.51, limestone);
   }
@@ -139,52 +138,27 @@ function heritage() {
     [810.34, 495.88],
     [813, 494.86],
     [813.08, 476.18],
-    [807.3, 476.18],
-    [807.43, 460.26],
-    [834.62, 461.15],
-    [834.58, 466.75],
-    [840.06, 466.77],
-    [840.13, 460.53],
-    [884.62, 461.03],
-    [884.54, 461.88],
-    [889.14, 462.04],
   ];
-  for (let i = 1; i < edges.length; i++) {
-    const a = edges[i - 1],
-      b = edges[i];
-    span(a, b, (d) => {
-      if (i <= 13) return walkFacade(i,d);
-      if (i === 20) return curatorial(d);
-      const high = 24.62;
-      if (d < 3.8) panel(0, d, 0, -0.14, high, limestone);
-      else {
-        const n = Math.max(1, Math.round(d / 6.07)),
-          width = (d / n) * 0.58;
-        row(0, d, 0, -0.13, 5.61, n, width, 1.12, 4.56, limestone, stone, false, 2);
-        row(0, d, 0, 5.61, high - 3.52, n, width, 6.3, high - 4.19, limestone, cream, true, 3);
-        row(0, d, 0, high - 3.52, high, n * 3, 0.77, high - 2.86, high - 1.22, limestone, stone, true);
-      }
-      lip(0, d, 0, 5.67, 0.342, stone);
-      lip(0, d, 0, high, 0.316, cream);
-      // The short eastern return turns back along the south offices.
-      // A full-depth rectangular cap would project through their cladding.
-      if (i === 21) quad(v(0,0,high),v(d,0,high),v(d,4.3,high),v(0.412,4.3,high),slate);
-      else B(0, 0, high - 0.17, d, 4.3, high, slate);
-    });
-  }
+  for(let i=1;i<edges.length;i++)span(edges[i-1],edges[i],w=>walkFacade(i,w));
+  officeBuilding();
+  serviceStair();
+  span([840.13,460.53],[884.62,461.03],curatorial);
   B(812.13, 471.65, 21.16, 840.07, 579.63, 21.34, slate);
   B(815.19, 469.37, 21.19, 843, 579.54, 21.38, slate);
   B(810.39, 463.31, 21.17, 833.07, 476.06, 21.37, slate);
-  B(839.93, 460.71, 21.34, 840.24, 511.81, 24.56, limestone);
-  B(839.79, 464.23, 24.41, 884.51, 512.05, 24.62, lead);
+  // The cast cores follow the recess behind the sloping drain channels.
+  // Keep all of the wall thickness behind the exposed side cladding.
+  B(840.108, 460.758, 21.34, 840.419, 511.81, 24.56, limestone);
+  B(839.987, 464.23, 24.41, 884.026, 511.919, 24.62, lead);
   romServiceRoof();
   B(836, 511.27, 1.61, 890.58, 541.98, 21.57, limestone);
   B(839.7, 511.57, 0.06, 890.79, 541.81, 2.1, stone);
-  B(884.52, 461.96, -0.11, 889.15, 512.01, 17.49, limestone);
-  B(884.39, 461.49, 17.43, 884.63, 512.27, 24.62, limestone);
+  B(884.52, 467.511, -0.11, 889.15, 512.01, 17.49, limestone);
+  B(883.749, 467.49, 17.43, 883.989, 512.011, 24.62, limestone);
   bloorReturn();
   oldTerraces();
-  B(807.45,460.45,24.438,834.57,476.141,24.612,slate);
+  officeRoof();
+  lightWell();
 }
 
 // The Bloor doors are shown in their pre-construction state. The dark
@@ -280,35 +254,11 @@ function forecourt() {
   }
 }
 
-function workSite() {
-  // Former planetarium and bridge, 90 Queen's Park. No future university
-  // building assumed. Temporary fence, graded gravel and bracing inferred.
-  B(865.73, 424.1, 0.023, 898.98, 460.39, 0.176, new M(0x867966, 0.0217));
-  const edges = [
-    [865.78, 424.11],
-    [898.96, 424.11],
-    [898.96, 460.32],
-    [865.78, 460.32],
-  ];
-  edges.forEach((p, i) =>
-    span(p, edges[(i + 1) % 4], (d) => {
-      const count = Math.ceil(d / 2.44);
-      for (let j = 0; j < count; j++) {
-        const x = (d * j) / count;
-        B(x, 0, 0.14, (d * (j + 1)) / count, 0.118, 2.57, new M(j % 2 ? 0x264467 : 0x284564, 0.29));
-        B(x - 0.037, -0.034, 0.11, x + 0.039, 0.179, 2.63, zinc);
-        if (!(j % 2)) rod(v(x, 0.11, 1.91), v(x, 1.48, 0.18), 0.049, ash, 5);
-      }
-      B(0, -0.04, 2.57, d, 0.155, 2.63, zinc);
-    }),
-  );
-}
-
 export function royalOntarioMuseum() {
   group('Royal Ontario Museum · 皇家安大略博物馆 / five interlocking crystals and stone galleries');
   heritage();
   crystal();
   forecourt();
   romGardens();
-  workSite();
+  // The former planetarium at 90 Queen’s Park is owned by quad/core.
 }

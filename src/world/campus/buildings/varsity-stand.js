@@ -1,282 +1,263 @@
-// The field runs north/south. Aerial reference in U of T's October 2025
-// photograph, and the older west elevation in Commons, Varsity_Centre.JPG.
-// Open bays, a paired stair rhythm, top box and undercroft are visible.
-// Section pitches, lighting, furniture and construction details inferred.
-import { M, group } from '../../../engine/geometry/context.js';
-import { V } from '../../../engine/geometry/math.js';
-import { X, Y, Z } from '../../../simulation/campus/coordinates.js';
-import { B, face, pole, rod } from '../core/geometry.js';
-import { Dice, emitter } from './design.js';
+// O58741954, east tribune. The six opposing pairs of flights and the
+// interruptions for the gondola were measured on three Toronto surveys.
+// See docs/quad/core for the field-side and end section photographs.
+import { group, B, v, Z, Y, quad, tri, place, inscription, pair, rod, emitter } from './bloor/detail.js';
 import { prototype } from './botany.js';
 import { Tree } from '../landscape/grove.js';
 import {
-  aisle,
-  sideOf,
-  apron,
-  gallery,
-  lowerCount,
-  lowerRise,
-  run,
-  lip,
-  front,
-  pitch,
-  rise,
-  rows,
-  landing,
-  edge,
-  bayWidth,
-  firstBack,
-  press,
-  tier,
-  westStep,
+  aisle, aisles, sideOf, apron, gallery, lowerCount, lowerRise, run, lip, front, pitch, rise, rows,
+  landing, edge, firstBack, pressSouth, accessNorth, shortRows, tier, westStep
 } from '../../../simulation/campus/grandstand.js';
-const concrete = new M(0xbdb7aa, 0.0214),
-  ash = new M(0x797774, 0.0214),
-  runner = new M(0x485558, 0.406);
-const pale = new M(0xd5d0c5, 0.0212),
-  alloy = new M(0x949c99, 0.463),
-  cold = new M(0x687978, 0.485);
-const guard = new M(0x45575d, 0.438),
-  caution = new M(0xcfad56, 0.232),
-  coal = new M(0x282e37);
-const paint = new M(0x27518b, 0.257),
-  brick = new M(0xac6047, 0.0215);
-const clear = new M(0x66848b, -6.265),
-  tube = new M(0xeee9d4, 1.617);
-const south = 450.246,
-  north = 602.004;
-const down = (a, b, z, t = 0.033) => rod(a.add(Z.scale(z)), b.add(Z.scale(z)), t, guard, 6);
-function rail(a, b, n, fine = false, h = 1.03) {
-  const start = a.add(Z.scale(-0.038)),
-    end = b.add(Z.scale(-0.038));
-  const d = end.sub(start);
-  for (let j = 0; j <= n; j++) {
-    let p = start.add(d.scale(j / n));
-    pole(p.x, p.y, p.z, p.z + h, 0.033, cold, 6);
-    if (fine && j < n)
-      for (let k = 1; k < 7; k++) {
-        let s = p.add(d.scale(k / (7 * n)));
-        pole(s.x, s.y, s.z + 0.225, s.z + h, 0.012, guard, 4);
-      }
-  }
-  down(start, end, h, 0.039);
-  down(start, end, 0.244, 0.02);
-  if (!fine) down(start, end, 0.638, 0.018);
+import {
+  north, south, rail, beam, concrete, soffit, edgeCast, tread, paving, grout, alloy, silver, stainless,
+  guard, black, zinc, navy, paint, stripLamp, white, bronze, night
+} from './varsity-materials.js';
+import { mediaBox } from './varsity-media.js';
+import { ticketOffice } from './varsity-ticket.js';
+import { fit } from './quad/core/fittings.js';
+
+function grip(fine){
+  // Recessed rubber strip and ridged extrusion. Origin at the tread nose.
+  B(-.009,-.776,-.027,.067,.776,.004,silver);
+  if(!fine)return;
+  B(.012,-.763,.003,.052,.763,.008,guard);
+  for(const x of [.023,.042])B(x,-.767,.008,x+.003,.767,.011,zinc);
+  for(const y of [-.68,0,.68])rod(v(.033,y,.007),v(.033,y,.013),.009,stainless,6);
 }
-const splay = (a, b, w = 0.079) => rod(a, b, w, alloy, 6);
 function flight(i) {
-  const y = aisle(i),
-    s = sideOf(i),
-    end = y + s * landing,
-    toe = end + s * run * lowerCount;
-  B(edge, y - landing, gallery - 0.273, lip + 0.081, y + landing, gallery, concrete);
-  for (let j = 0; j < lowerCount; j++) {
-    const z = gallery - (j + 1) * lowerRise,
-      q = end + s * j * run;
-    B(edge + 0.058, q, z - 0.178, lip - 0.042, q + s * run, z, cold);
-    B(edge + 0.098, q + s * (run - 0.035), z - 0.014, lip - 0.094, q + s * run, z + 0.002, caution);
+  const y=aisle(i),s=sideOf(i),end=y+s*landing,toe=end+s*lowerCount*run,r=y-s*landing;
+  B(edge,r,gallery-.237,lip+.05,end,gallery,concrete);
+  B(edge-.041,r,gallery-.295,lip+.227,r+s*.193,gallery-.144,edgeCast);
+  for(let j=0;j<lowerCount;j++){
+    const z=gallery-(j+1)*lowerRise, q=end+s*j*run;
+    B(edge+.014,q,z-lowerRise-.013,lip-.023,q+s*run,z,tread);
+    fit(grip,v((edge+lip)/2,q+s*run,z),-s*Math.PI/2,1,1,23);
   }
-  for (const x of [edge + 0.035, lip - 0.026]) {
-    const a = new V(x, end, gallery),
-      b = new V(x, toe, apron);
-    rail(a, b, 5, true);
-    for (const dx of [-0.024, 0.024]) splay(a.add(new V(dx, 0, -0.207)), b.add(new V(dx, 0, -0.207)), 0.067);
+  // This is a cast inclined waist, not a stack of isolated tread boxes.
+  const high=v((edge+lip)/2,end,gallery-.312),low=v((edge+lip)/2,toe,apron-.312);
+  beam(high,low,.214,lip-edge-.035,soffit);
+  for(const x of [edge+.021,lip-.029]){
+    const a=v(x,end,gallery),b=v(x,toe,apron);
+    const offset=v(0,.018*s,-.146);
+    rail(a,b,4,true);
+    beam(a.add(offset),b.add(offset),.261,.11,concrete);
+    beam(a.sub(Z.scale(.097)),b.sub(Z.scale(.097)),.19,.054,silver);
+    const d=v(x,r,gallery);
+    if(x<edge+.1)rail(d,a,2,true);
+    const inside=x<edge+.1?.107:-.107;
+    const start=a.add(v(inside,-.112*s,.86)),stop=b.add(v(inside,0,.782));
+    rod(start,stop,.026,guard,7);
+    for(let j=0;j<=4;j++){
+      const p=start.add(stop.sub(start).scale(j/4));
+      rod(p,p.add(v(-inside,0,-.063)),.016,alloy,5);
+    }
+    rod(stop,stop.add(v(0,.212*s,0)),.026,guard,7);
   }
-  const r = y - s * landing;
-  rail(new V(edge, r, gallery), new V(edge, end, gallery), 2, true);
-  rail(new V(edge, r, gallery), new V(lip, r, gallery), 2, true);
-  B(edge, r, apron, edge + 0.139, r + s * 0.148, gallery - 0.25, cold);
-  for (let j = 0; j < 5; j++) {
-    const u = new V(edge + 0.11, end + s * (j * 3 * run), gallery - lowerRise * (j * 3 + 1) - 0.21);
-    rod(u, u.add(X.scale(lip - edge - 0.19)), 0.041, runner, 5);
+  rail(v(edge,r,gallery),v(lip,r,gallery),2,true);
+}
+function pier(x,y,h,thick=false) {
+  const dx=thick?.538:.262,dy=thick?.393:.223;
+  B(x-dx,y-dy,apron-.107,x+dx,y+dy,h,soffit);
+  B(x-dx-.032,y-dy-.035,.073,x+dx+.032,y+dy+.035,.373,concrete);
+  B(x-dx-.068,y-dy-.037,h-.19,x+dx+.073,y+dy+.037,h+.087,concrete);
+  B(x-dx-.054,y-dy-.021,h-.057,x+dx+.054,y+dy+.021,h-.024,zinc);
+  for(const a of pair)for(let k=.61;k<h-.35;k+=1.227){
+    B(x-dx-.008,y+a*dy*.683-.016,k,x-dx,y+a*dy*.683+.016,k+.033,grout);
+    B(x+dx,y+a*dy*.683-.016,k,x+dx+.008,y+a*dy*.683+.016,k+.033,grout);
   }
+}
+function rake(y,end=false) {
+  // The deep end crutch reads against the sky at Bloor. Its head forks
+  // below the upper seats, leaving an open passage against the arena.
+  const a=v(front-.2,y,gallery-.431),b=v(firstBack-.01,y,tier(rows)-.461);
+  const depth=end?.938:.493;
+  beam(a,b,depth,end?.626:.414,soffit);
+  const x=704.273,h=gallery+rise*(x-front)/pitch-.663;
+  pier(x,y,h,true);
+  const l=x-.523,r=x+.523;
+  for(const s of pair){
+    const u=r+3.366,q=h+2.47;
+    const p=(i,j)=>v(i,y+s*.376,j);
+    const pts=[p(l,h-.635),p(r,h-.635),p(u,q-.568),p(u,q+.097),p(l,h+.258)];
+    for(let j=1;j<4;j++){
+      const f=[pts[0],pts[j],pts[j+1]];
+      if(s===1)f.reverse();
+      tri(...f,soffit);
+    }
+    if(s===1) for(let j=0;j<5;j++){
+      const c=pts[j],d=pts[(j+1)%5],offset=Y.scale(-.752);
+      quad(c,d,d.add(offset),c.add(offset),concrete);
+    }
+    if(end)beam(p(l+.023,h-.69),p(l+.773,h+.069),.072,.046,grout);
+  }
+  B(l-.246,y-.313,h-.471,r+.063,y+.313,h-.404,bronze);
+}
+function sectionName(i) {return 'MLKJIHGFEDCBA'[i];}
+function concourse() {
+  B(688.5,south,.069,710.042,north,apron,paving);
+  B(lip,south,gallery-.246,front+.012,north,gallery,concrete);
+  B(lip-.068,south,gallery-.702,lip+.148,north,gallery-.004,edgeCast);
+  B(lip+.145,south,gallery-.58,lip+.524,north,gallery-.233,soffit);
+  B(lip-.075,south,gallery-.067,lip+.062,north,gallery+.013,concrete);
+  for(let i=0;i<aisles;i++){
+    flight(i);
+    const y=aisle(i)-sideOf(i)*1.266;
+    pier(lip+.258,y,gallery-.421);
+    B(lip-.072,aisle(i)-.017,gallery-.682,lip-.061,aisle(i)+.006,gallery-.072,grout);
+    place(v(lip-.022,y,1.26),Y.scale(-1),()=>{
+      B(-.209,-.018,-.084,.209,.036,.479,navy);
+      inscription(sectionName(i),-.141,-.024,.024,.284,.347,white);
+    });
+  }
+  for(const y of [south+.501,north-.501]){
+    pier(lip+.328,y,gallery-.482,true);
+    B(lip-.152,y-.336,gallery-.837,front+.271,y+.335,gallery-.215,soffit);
+  }
+  // The structural grid behind the fascia is independent of the stairs.
+  for(let i=0;i<16;i++){
+    const y=south+.476+(north-south-.952)*i/15;
+    rake(y,i===0||i===15);
+    B(lip+.147,y-.195,gallery-.56,front+.557,y+.197,gallery-.205,soffit);
+    B(688.563,y-.012,apron-.002,709.915,y+.012,apron+.004,grout);
+    if(i===15)break;
+    const q=y+(north-south-.952)/30;
+    for(const x of [696.581,702.914,707.423]){
+      const z=x<698?2.778:x<705?4.884:5.282;
+      for(const s of pair) {
+        const p=v(x,q+s*.519,z+.073);
+        rod(p,v(x,p.y,tier(Math.ceil((x-front)/pitch))-.171),.012,alloy,5);
+      }
+      stripLamp(x,q,z);
+      if(x<705)emitter(v(x,q,z-.056),7.87,18.33,0xffefd3,3);
+    }
+    if([0,4,8,12].includes(i)){
+      // Lidded recycling containers against the arena, clear of its doors.
+      const m=y+1.575;
+      B(706.33,m-.31,.161,706.955,m+.318,1.041,paint);
+      B(706.294,m-.345,1.041,706.982,m+.349,1.147,guard);
+      B(706.386,m-.238,1.145,706.869,m+.243,1.15,black);
+      for(let k=0;k<5;k++)B(706.31,m-.268+k*.117,.257,706.338,m-.247+k*.117,.879,alloy);
+    }
+    // Pipe saddles are suspended below the transverse beams.
+    for(const x of [701.93,702.12]){
+      const len=(north-south-.952)/15;
+      rod(v(x,y,4.697),v(x,y+len,4.697),.056,alloy,7);
+      for(const k of [1,5,9])rod(v(x,y+k,4.697),v(x,y+k+.073,4.697),.077,guard,7);
+    }
+    B(701.811,q-.014,4.593,702.222,q+.027,4.641,bronze);
+    for(const x of [701.848,702.199])B(x-.011,q-.012,4.631,x+.011,q+.024,5.859,guard);
+  }
+  for(const x of [691.029,695.066,698.553,702.114,705.664,709.178])
+    B(x,south,apron-.001,x+.019,north,apron+.006,grout);
+  for(const y of [south,north])rail(v(lip,y,gallery),v(westStep,y,gallery),2,true);
 }
 
-function lower() {
-  B(688.5, south, 0.078, 709.69, north, apron, ash);
-  B(lip, south, gallery - 0.201, front + 0.003, north, gallery, concrete);
-  B(lip - 0.021, south, gallery - 0.262, lip + 0.143, north, gallery - 0.041, pale);
-  for (let i = 0; i <= 15; i++) {
-    flight(i);
-    const y = aisle(i);
-    for (const x of [lip + 0.241, 700.73, 708.44]) {
-      const under = x < front ? gallery - 0.171 : tier(Math.trunc((x - front) / pitch)) - 0.184;
-      B(x - 0.157, y - 0.203, apron - 0.029, x + 0.154, y + 0.208, under, concrete);
-      B(x - 0.243, y - 0.263, apron - 0.007, x + 0.244, y + 0.268, 0.577, ash);
-      B(x - 0.181, y - 0.257, under - 0.331, x + 0.185, y + 0.253, under, alloy);
-    }
-    const a = new V(front, y, gallery - 0.421);
-    for (const side of [-1, 1]) {
-      const u = a.add(Y.scale(0.112 * side));
-      const v = new V(firstBack, y + 0.112 * side, tier(rows) - 0.461);
-      rod(u, v, 0.141, cold, 4);
-      rod(u.sub(Z.scale(0.193)), v.sub(Z.scale(0.193)), 0.091, runner, 4);
-    }
-    if (i === 15) break;
-    // The concourse remains open behind every column line.
-    const q = y + 5;
-    rail(new V(lip, y + landing, gallery), new V(lip, y + 10 - landing, gallery), 7, true);
-    B(lip + 0.019, y + 0.438, gallery - 0.603, lip + 0.16, y + 9.558, gallery - 0.263, pale);
-    // Stair symbol and paired directional arrows under each bank.
-    for (const s of [-1, 1]) {
-      const centre = new V(lip + 0.003, q + s * 0.359, gallery - 0.441);
-      rod(centre.sub(Y.scale(s * 0.126)), centre.add(Y.scale(s * 0.127)), 0.013, pale, 4);
-      for (const v of [-1, 1])
-        rod(centre.add(Y.scale(s * 0.127)), centre.add(new V(0, s * 0.06, 0.064 * v)), 0.012, pale, 4);
-    }
-    for (let j = 0; j < 4; j++)
-      B(
-        lip - 0.002,
-        q + 0.068 - j * 0.044,
-        gallery - 0.519 + j * 0.038,
-        lip + 0.009,
-        q + 0.118 - j * 0.044,
-        gallery - 0.478 + j * 0.038,
-        pale,
-      );
-    B(lip + 0.012, q - 0.631, gallery - 0.581, lip + 0.018, q + 0.627, gallery - 0.295, paint);
-    for (let j = 0; j < 4; j++) {
-      const x = lip + 2.44 + j * 3.143;
-      B(x, y + 0.012, apron, x + 0.024, y + 9.992, apron + 0.005, runner);
-    }
-    B(lip, y - 0.012, apron, 709.59, y + 0.012, apron + 0.005, runner);
-    for (const x of [696.61, 703.12]) {
-      const z = x < 700 ? 2.731 : 4.46;
-      for (const t of [-0.63, 0.63]) pole(x, q + t, z, tier(Math.trunc((x - front) / pitch)) - 0.181, 0.015, cold, 5);
-      B(x - 0.123, q - 0.817, z, x + 0.123, q + 0.811, z + 0.062, runner);
-      B(x - 0.087, q - 0.764, z - 0.024, x + 0.089, q + 0.765, z, tube);
-      emitter(new V(x, q, z - 0.048), 7.87, 18.33, 0xffefd3, 3);
-    }
-    // Cable trays and paired drainage runs under the rake.
-    for (const x of [701.93, 702.12]) {
-      rod(new V(x, y, 4.855), new V(x, y + 10, 4.855), 0.058, alloy, 7);
-      for (let k of [1, 5, 9]) rod(new V(x, y + k, 4.855), new V(x, y + k + 0.073, 4.855), 0.086, guard, 7);
-    }
-    if (i % 3 === 0) {
-      B(706.33, q - 0.31, apron, 706.955, q + 0.318, 1.041, paint);
-      B(706.294, q - 0.345, 1.044, 706.982, q + 0.349, 1.143, runner);
-      B(706.386, q - 0.238, 1.145, 706.869, q + 0.243, 1.15, coal);
-      for (let k = 0; k < 5; k++) B(706.31, q - 0.268 + k * 0.117, 0.257, 706.338, q - 0.247 + k * 0.117, 0.879, alloy);
-    }
+function backGuard(a,b) {
+  const z=tier(rows), x=firstBack;
+  B(x-.055,a,z-.182,x+.127,b,z+1.103,alloy);
+  B(x-.087,a,z+1.072,x+.158,b,z+1.129,stainless);
+  const n=Math.ceil((b-a)/1.26);
+  for(let i=0;i<=n;i++){
+    const y=a+(b-a)*i/n;
+    B(x-.088,y-.024,z-.456,x+.194,y+.024,z+1.11,silver);
+    B(x+.151,y-.028,z-.491,x+.243,y+.028,z+1.054,zinc);
+    beam(v(x+.191,y,z+.168),v(x-.242,y,z-.572),.055,.051,zinc);
   }
-  for (const y of [south, north]) rail(new V(lip, y, gallery), new V(westStep, y, gallery), 2, true);
+  for(let i=0;i<=aisles;i++){
+    const [l,r]=bankLimits(i,rows-1);
+    if(l<a||r>b||r-l<1)continue;
+    place(v(x-.087,l+.54,z+.377),Y.scale(-1),()=>{
+      B(-.203,-.02,-.02,.203,0,.492,night);
+      inscription(sectionName(i),-.149,-.032,.027,.298,.404,white);
+    });
+  }
 }
 function terraces() {
-  for (let j = 0; j < rows; j++) {
-    const x = front + j * pitch,
-      z = tier(j + 1);
-    B(x, south, z - 0.188, x + pitch, north, z, concrete);
-    B(x, south, z - rise - 0.089, x + 0.133, north, z - 0.184, pale);
-    B(x - 0.014, south, z - 0.034, x + 0.101, north, z + 0.003, alloy);
-    for (let i = 0; i <= 15; i++) {
-      const y = aisle(i);
-      B(x - pitch / 2, y - 0.816, z - rise, x, y + 0.816, z - rise / 2, concrete);
-      for (let u of [0, 1]) {
-        const a = x - (u * pitch) / 2,
-          h = z - (u * rise) / 2;
-        B(a - 0.014, y - 0.791, h - 0.011, a + 0.048, y + 0.791, h + 0.007, caution);
-        B(a + 0.056, y - 0.792, h, a + 0.069, y + 0.792, h + 0.004, runner);
-      }
-      if (i === 15) continue;
-      B(x + 0.091, y + 0.836, z, x + 0.106, y + 9.167, z + 0.003, ash);
-      if (j % 4 === 0) {
-        B(x + 0.51, y + 0.857, z - 0.013, x + 0.779, y + 0.873, z + 0.33, paint);
-      }
+  for(let j=0;j<rows;j++){
+    const x=front+j*pitch,z=tier(j+1);
+    const spans=j<shortRows?[[south,north]]:[[south,pressSouth],[accessNorth,north]];
+    for(const [a,b] of spans){
+      B(x,a,z-.171,x+pitch,b,z,tread);
+      B(x,a,z-rise-.102,x+.144,b,z-.143,edgeCast);
+      B(x+.027,a,z-rise-.17,x+.185,b,z-rise-.086,soffit);
+      B(x-.011,a,z-.041,x+.066,b,z+.004,silver);
+      B(x+pitch-.207,a,z-.188,x+pitch-.142,b,z-.168,grout);
+    }
+    for(let i=0;i<aisles;i++){
+      const y=aisle(i);
+      if(j>=shortRows&&y>pressSouth&&y<accessNorth)continue;
+      B(x-pitch/2,y-.816,z-rise,x,y+.816,z-rise/2,concrete);
+      for(const u of [0,1])fit(grip,v(x-u*pitch/2,y,z-u*rise/2),0,1,1,24);
+    }
+    for(const y of [south,north]){
+      // Projecting concrete fins are separated by a finger-wide reveal.
+      const s=y===north?1:-1,l=x-.361,r=l+pitch-.049;
+      B(l,y-s*.133,z-.611,r,y+s*.16,z+1.221,edgeCast);
+      B(l+.009,y+s*.135,z+1.183,r-.009,y+s*.177,z+1.217,concrete);
+      B(l+.067,y+s*.156,z-.46,r-.069,y+s*.166,z-.446,concrete);
+      for(const k of [l+.139,r-.126])for(const h of [z-.232,z+.894])
+        rod(v(k,y+s*.148,h),v(k,y+s*.174,h),.017,soffit,6);
+      B(r+.011,y-s*.027,z-.21,r+.049,y+s*.029,z+.862,alloy);
     }
   }
-  for (const y of [south, north]) rail(new V(westStep, y, gallery), new V(firstBack, y, tier(rows)), 19, true);
-  rail(new V(firstBack, south, tier(rows)), new V(firstBack, north, tier(rows)), 115);
-  B(firstBack - 0.054, south, tier(rows) + 0.079, firstBack + 0.032, north, tier(rows) + 0.698, alloy);
-  for (let i = 0; i <= 15; i++) {
-    const y = aisle(i),
-      x = firstBack - 0.291;
-    B(x - 0.074, y - 0.192, tier(rows), x + 0.022, y + 0.193, tier(rows) + 1.119, cold);
-    B(x - 0.079, y - 0.176, tier(rows) + 0.676, x - 0.073, y + 0.178, tier(rows) + 1.107, paint);
-  }
+  backGuard(south,pressSouth);
+  backGuard(accessNorth,north);
 }
-
-function pressBox() {
-  const h = tier(15),
-    x = press;
-  const a = aisle(6) + 0.862,
-    b = aisle(9) - 0.862;
-  const white = new M(0xdedbd2, 0.248),
-    seat = new M(0x253b5c, 0.212);
-  B(x - 0.089, a - 0.053, h - 0.047, firstBack + 0.239, b + 0.053, h + 0.61, brick);
-  B(firstBack - 0.11, a, h + 0.58, firstBack + 0.231, b, h + 3.7, white);
-  B(x - 0.118, b - 2.907, h + 0.59, firstBack + 0.225, b, h + 4.52, brick);
-  B(x, a - 0.026, h + 0.586, firstBack, a + 0.164, h + 3.718, white);
-  B(x - 0.062, a, h + 0.603, x + 0.094, b - 2.866, h + 1.201, white);
-  B(x - 0.076, a, h + 2.844, x + 0.122, b - 2.901, h + 3.761, white);
-  B(x - 0.229, a - 0.12, h + 3.713, firstBack + 0.431, b + 0.113, h + 3.921, alloy);
-  B(x - 0.15, b - 2.934, h + 4.507, firstBack + 0.267, b + 0.03, h + 4.579, runner);
-  // Floor raised inside the booth where the last three rows terminate.
-  const base = tier(rows) + 0.033;
-  B(x + 0.088, a, base - 0.115, firstBack + 0.099, b - 2.9, base, ash);
-  const bays = 13,
-    w = (b - a - 2.898) / bays;
-  for (let j = 0; j < bays; j++) {
-    let y = a + j * w;
-    B(x - 0.098, y, h + 1.167, x + 0.033, y + 0.076, h + 2.881, white);
-    B(x - 0.092, y, h + 1.987, x + 0.055, y + w, h + 2.052, white);
-    face(new V(x - 0.025, y + w, h + 1.201), Y.scale(-w), Z.scale(1.669), clear);
-    B(x + 0.171, y, base + 0.674, x + 0.756, y + w, base + 0.756, concrete);
-    if (j % 4 !== 0) {
-      B(x + 0.456, y + w * 0.291, base + 0.788, x + 0.537, y + w * 0.72, base + 1.178, coal);
-      B(x + 0.412, y + w * 0.479, base + 0.75, x + 0.561, y + w * 0.536, base + 0.946, runner);
-      B(x + 1.511, y + w * 0.364, base + 0.383, x + 1.617, y + w * 0.627, base + 1.027, seat);
-      B(x + 1.105, y + w * 0.344, base + 0.401, x + 1.569, y + w * 0.657, base + 0.488, seat);
-      pole(x + 1.382, y + w * 0.5, base, base + 0.43, 0.048, cold, 6);
-    }
-    B(x + 0.3, y + w * 0.13, h + 3.58, x + 0.482, y + w * 0.81, h + 3.721, tube);
-    if (j % 3 === 0) emitter(new V(x + 0.39, y + w * 0.54, h + 3.529), 5.71, 14.72, 0xffe8ba, 3);
-    for (let k = 0; k < 3; k++) {
-      const z = h + 3.934 + 0.468 * k;
-      B(x + 0.172, y, z, x + 0.227, y + w, z + 0.048, cold);
-    }
-    pole(x + 0.201, y, h + 3.895, h + 4.98, 0.032, runner, 6);
-  }
-  B(firstBack - 1.225, b - 7.446, h + 3.903, firstBack - 0.083, b - 5.633, h + 4.635, ash);
-  for (let i = 0; i < 7; i++)
-    B(firstBack - 1.256, b - 7.352, h + 4.01 + i * 0.076, firstBack - 1.222, b - 5.728, h + 4.056 + i * 0.076, cold);
-}
-
 export function stands() {
   group('Varsity / ground concourse, piers, paired field stairs and guardrails');
-  lower();
+  concourse();
+  ticketOffice();
   group('Varsity / west-facing terraced bleachers, media gondola and glass');
   terraces();
-  pressBox();
+  mediaBox();
+}
+function bankLimits(i,j){
+  let a=i?aisle(i-1)+.848:south+.19,b=i===aisles?north-.19:aisle(i)-.848;
+  if(j>=shortRows&&b>pressSouth&&a<accessNorth) {
+    if(a<pressSouth)b=pressSouth-.149;
+    else a=accessNorth+.157;
+  }
+  return [a,b];
 }
 
-export function stadiumSeats(g) {
-  // Long narrow blue planks remain subdivided at both detail levels.
-  // A former single blue box per bank made distant seating look solid.
-  const bank = prototype(g, (fine) => {
-    const d = new Dice(804154);
-    const n = 19,
-      w = bayWidth / n;
-    const base = new M(0x263c5e, 0.271);
-    B(0.027, 0, 0.296, 0.248, bayWidth, 0.342, base);
-    for (let k = 0; k < n; k++) {
-      const y = k * w;
-      const tone = new M(d.tint(0x2b4875, 0.083), 0.275);
-      B(0, y + 0.004, 0.338, 0.26, y + w - 0.004, 0.39, tone);
-      if (!fine) continue;
-      B(0.001, y + 0.01, 0.387, 0.05, y + w - 0.01, 0.398, paint);
-      B(0.211, y + 0.01, 0.386, 0.26, y + w - 0.01, 0.405, paint);
-      if (k % 2 === 0) {
-        B(0.071, y + 0.177, -0.008, 0.196, y + 0.228, 0.326, cold);
-        B(0.029, y + 0.134, 0.002, 0.233, y + 0.283, 0.03, alloy);
-      }
-      for (const t of [0.044, 0.218]) pole(t, y + 0.077, 0.387, 0.407, 0.01, alloy, 5);
+function plank(width,light,fine){
+  const n=Math.round(width/.41),step=width/n,seat=light?stainless:paint,rim=light?silver:navy;
+  // Folded channel, mounting track and continuous return visible from the field.
+  B(.043,0,.318,.217,width,.36,alloy);
+  B(0,0,.359,.26,width,.407,seat);
+  B(-.004,0,.304,.017,width,.391,rim);
+  B(.246,0,.322,.262,width,.387,rim);
+  if(!fine) {
+    for(let k=0;k<n;k+=4)B(.081,(k+.37)*step,0,.179,(k+.37)*step+.059,.319,zinc);
+    return;
+  }
+  B(.016,0,.403,.033,width,.412,seat);
+  B(.224,0,.403,.243,width,.417,seat);
+  for(let k=0;k<n;k++){
+    const a=step*k;
+    B(.057,a+.003,.406,.214,a+.009,.41,rim);
+    B(-.009,a+step*.378,.328,.002,a+step*.622,.381,white);
+    B(-.012,a+step*.435,.341,-.009,a+step*.565,.371,bronze);
+    if(k%3===0){
+      const y=a+.392*step;
+      B(.06,y-.034,.017,.164,y+.032,.331,zinc);
+      beam(v(.112,y,.051),v(.206,y,.319),.034,.055,alloy);
+      B(.017,y-.071,-.002,.244,y+.072,.029,silver);
+      B(.006,y-.061,.282,.254,y+.059,.319,alloy);
+      for(const x of [.044,.217])rod(v(x,y,.024),v(x,y,.043),.014,bronze,5);
     }
-  });
-  for (let j = 0; j < rows; j++)
-    for (let i = 0; i < 15; i++) {
-      if (j >= 15 && i >= 6 && i < 9) continue;
-      g.placements.push(
-        new Tree(bank, new V(front + pitch * (j + 1) - 0.26, aisle(i) + 0.84, tier(j + 1)), 0, 1, 1, 53),
-      );
-    }
+  }
+}
+export function stadiumSeats(g){
+  // Only the real extruded lengths are instanced. A short bank terminates
+  // on either side of the media box, with no seats hidden under its floor.
+  const banks=new Map();
+  for(let j=0;j<rows;j++)for(let i=0;i<=aisles;i++){
+    const [a,b]=bankLimits(i,j);
+    if(b-a<.46)continue;
+    const length=Math.round((b-a)*1000)/1000;
+    const light=[1,6,11,15].includes(j),key=length+(light?' silver':' blue');
+    if(!banks.has(key))banks.set(key,prototype(g,fine=>plank(length,light,fine)));
+    g.placements.push(new Tree(banks.get(key),v(front+pitch*(j+1)-.26,a,tier(j+1)),0,1,1,38));
+  }
 }

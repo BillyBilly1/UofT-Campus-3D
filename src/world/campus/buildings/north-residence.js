@@ -1,9 +1,14 @@
+import { faceBrick,roofSlate } from '../../../engine/materials/masonry.js';
+import { wilsonPitch,buffWall } from './wilson-roof.js';
+import { study } from './whitney-study.js';
 import { M, group } from '../../../engine/geometry/context.js';
 import { duplicate, V } from '../../../engine/geometry/math.js';
 import { glazing, upperPane } from './interiors.js';
 import { Front } from './context-skin.js';
 import { quad, rod, B } from '../core/geometry.js';
 import { Z } from '../../../simulation/campus/coordinates.js';
+import { courtSteps,stairEdge,stairZ } from '../../../simulation/campus/north-walk.js';
+import { ferguson, hallStart } from './ferguson.js';
 import { Dice } from './design.js';
 
 export const residenceLimestone = new M(0xbeb099, 0.0216);
@@ -12,6 +17,22 @@ export const residenceFrame = new M(0xdbd4bf, 0.0218);
 
 export const residencePaint = new M(0x332f2a, 0.257);
 
+// Cut openings in a wall expressed in Front coordinates. Each opening
+// is also used to position its room, so the brick never crosses a pane.
+function shell(w,l,b,z,h,plane,m,cuts){
+  const levels=[z,h,...cuts.flatMap(t=>[t[2],t[3]]).filter(t=>t>z&&t<h)].sort((a,b)=>a-b);
+  for(let i=1;i<levels.length;i++){
+    const low=levels[i-1],top=levels[i];
+    if(top-low<0.0001)continue;
+    let cursor=l;
+    for(const [x,r,base,head] of cuts){
+      if(base>=top || head<=low)continue;
+      w.panel(cursor,x-r,low,top,plane,m);
+      cursor=x+r;
+    }
+    w.panel(cursor,b,low,top,plane,m);
+  }
+}
 export function residenceWindow(w, c, z, r, h, d, rng, bay = false) {
   let l = c - r,
     b = c + r;
@@ -22,27 +43,39 @@ export function residenceWindow(w, c, z, r, h, d, rng, bay = false) {
   for (let t of [l - 0.062, b]) {
     w.ledge(t, t + 0.067, z, z + h, d - 0.022, d + 0.169, duplicate(residenceLimestone));
   }
-  w.panel(l, b, z, z + h, d + 0.013, new M(rng.pick([0x3c3a35, 0x47433a, 0x4e514e, 0x453f3a]), 0.202));
+  const depth=bay?0.454:0.894,glass=d-0.073;
+  const shade=rng.pick([0x3c3a35,0x47433a,0x4e514e,0x453f3a]);
+  const p=w.at(c,z);
+  const lit=Math.sin(p.x*11.13+p.y*7.56+z*8.11)>0.432;
+  w.panel(l,b,z,z+h,d-depth,new M(shade,lit?0.37954:0.202));
+  if (!bay)study(w,l,b,z,z+h,d,depth);
+  for(const x of [l,b]){
+    w.ledge(x-0.048,x+0.048,z,z+h,d-depth,d+0.065,residenceLimestone);
+    w.ledge(x-0.061,x+0.061,z+0.025,z+h-0.023,glass-0.038,glass+0.077,timber);
+  }
+  w.ledge(l,b,z-0.036,z+0.037,d-depth,d+0.061,residenceLimestone);
+  w.ledge(l,b,z+h-0.042,z+h+0.023,d-depth,d+0.056,residenceLimestone);
+  w.ledge(c-0.082,c+0.082,z+h+0.013,z+h+0.189,d-0.057,d+0.147,residenceLimestone);
   let opening = rng.sample(-0.147, 0.93);
   if (opening > 0) {
     let blind = z + h * (1 - opening);
-    w.panel(l, b, blind, z + h, d + 0.037, new M(rng.pick([0xada69a, 0xa89d8d, 0x807668, 0x6e6c67]), 0.0218));
-    w.panel(l, b, blind, blind + 0.025, d + 0.042, duplicate(seal));
+    w.panel(l, b, blind, z + h, d - 0.337, new M(rng.pick([0xada69a, 0xa89d8d, 0x807668, 0x6e6c67]), 0.0218));
+    w.panel(l, b, blind, blind + 0.025, d - 0.318, duplicate(seal));
   }
-  w.panel(l, b, z, z + h, d + 0.074, glazing(upperPane));
+  w.panel(l, b, z, z + h, glass, glazing(upperPane));
   for (let x of [l, b - 0.067]) {
-    w.ledge(x, x + 0.067, z, z + h, d + 0.054, d + 0.127, duplicate(timber));
+    w.ledge(x, x + 0.067, z, z + h, glass+0.003, glass+0.074, duplicate(timber));
   }
   for (let k of [0, h * 0.465, h - 0.057]) {
-    w.ledge(l, b, z + k, z + k + 0.057, d + 0.062, d + 0.157, duplicate(timber));
+    w.ledge(l, b, z + k, z + k + 0.057, glass-0.009, glass+0.097, duplicate(timber));
   }
   for (let k of [0.337, 0.663]) {
     let x = l + 2 * r * k;
-    w.panel(x - 0.014, x + 0.014, z + (bay ? 0.021 : 0.471) * h, z + h, d + 0.121, duplicate(residenceFrame));
+    w.panel(x - 0.014, x + 0.014, z + (bay ? 0.021 : 0.471) * h, z + h, glass+0.025,duplicate(residenceFrame));
   }
-  w.panel(l, b, z + h * 0.731, z + h * 0.731 + 0.028, d + 0.128, duplicate(residenceFrame));
+  w.panel(l, b, z + h * 0.731, z + h * 0.731 + 0.028, glass+0.034,duplicate(residenceFrame));
   if (bay) {
-    w.panel(l, b, z + h * 0.228, z + h * 0.228 + 0.031, d + 0.116, duplicate(residenceFrame));
+    w.panel(l, b, z + h * 0.228, z + h * 0.228 + 0.031, glass+0.027,duplicate(residenceFrame));
   }
 }
 
@@ -55,19 +88,23 @@ export function residenceOriel(wall, c, rng) {
     let a = point(i, 0),
       b = point(i + 1, 0);
     let w = new Front(a.clone(), b.clone());
-    w.panel(0, w.width, 0.704, 3.876, 0, new M(0x8f7f66, 0.0215));
+    shell(w,0,w.width,0.704,3.876,0,buffWall,[[w.width*0.5,w.width*0.423,1.559,3.521]]);
     residenceWindow(w, w.width * 0.5, 1.559, w.width * 0.423, 1.962, 0.006, rng, true);
     w.ledge(0, w.width, 3.647, 3.781, -0.062, 0.178, duplicate(residenceLimestone));
     w.ledge(0, w.width, 3.765, 3.819, 0.012, 0.193, new M(0x71665a, 0.293));
-    quad(point(i, 3.814), point(i + 1, 3.814), wall.at(c, 3.83, 0.081), wall.at(c, 3.83, 0.081), new M(0x6e6150));
+    quad(point(i + 1, 3.814),point(i,3.814), wall.at(c, 3.83, 0.081), wall.at(c, 3.83, 0.081), new M(0x6e6150));
   }
 }
 
 export function residenceGate(wall, c) {
   let brass = new M(0x9a7750, 0.528),
     oak = new M(0x393b31, 0.0218);
-  wall.ledge(c - 0.796, c + 0.796, 1.286, 3.947, 0.012, 0.248, duplicate(residenceLimestone));
-  wall.panel(c - 0.667, c + 0.667, 1.286, 3.803, 0.249, duplicate(oak));
+  wall.ledge(c - 0.796, c + 0.796, 1.286, 3.491, 0.012, 0.248, duplicate(residenceLimestone));
+  wall.ledge(c - 0.796, c + 0.796, 3.79, 3.947, -0.45, 0.248, duplicate(residenceLimestone));
+  wall.panel(c - 0.667, c + 0.667, 1.286, 3.491, 0.249, duplicate(oak));
+  wall.ledge(c - 0.667,c + 0.667,3.459,3.499,-0.45,0.29,residenceFrame);
+  for(const x of [c-0.671,c+0.671])wall.ledge(x-0.041,x+0.041,3.481,3.806,-0.443,0.292,residenceFrame);
+  wall.panel(c-0.674,c+0.674,3.47,3.821,-0.433,new M(0x756554,0.37942));
   for (let k of [c - 0.711, c + 0.65]) {
     wall.ledge(k, k + 0.078, 1.294, 3.912, 0.18, 0.334, duplicate(residenceFrame));
   }
@@ -77,7 +114,7 @@ export function residenceGate(wall, c) {
   for (let k of [c - 0.76, c + 0.694]) {
     wall.ledge(k, k + 0.054, 1.368, 3.901, 0.308, 0.357, duplicate(residenceLimestone));
   }
-  wall.panel(c - 0.67, c + 0.65, 3.49, 3.799, 0.282, new M(0x454541, 0.257));
+  wall.panel(c - 0.67, c + 0.65, 3.49, 3.799, 0.282, glazing(upperPane));
   wall.ledge(c - 0.806, c + 0.805, 3.393, 3.498, 0.248, 0.41, duplicate(residenceFrame));
   let toe = wall.at(c, 3.495, 0.331);
   for (let k = -3; k <= 3; ++k) {
@@ -105,20 +142,22 @@ export function residenceGate(wall, c) {
     wall.ledge(c - 1.005, c + 1.005, k, k + 0.127, 0.041, 0.483, duplicate(residenceLimestone));
   }
   rod(wall.at(c + 0.499, 2.164, 0.304), wall.at(c + 0.499, 2.554, 0.304), 0.028, duplicate(brass), 8);
-  for (let j = 0; j < 5; j++) {
-    let z = 1.37 - 0.15 * j,
-      d = 0.571 + 0.295 * j;
+  for (let j = 0; j < courtSteps.steps; j++) {
+    const z=stairZ(courtSteps,j), d=stairEdge(courtSteps,j);
     wall.panel(c - 0.935, c + 0.935, z - 0.069, z - 0.046, d + 0.002, new M(0x7b7260, 0.0216));
     wall.ledge(c - 1.003, c + 1.003, 0.588, z, 0.025, d, new M(0xad9e87, 0.0216));
     wall.ledge(c - 1.005, c + 1.005, z - 0.041, z, d - 0.113, d + 0.028, duplicate(residenceLimestone));
   }
   for (let s of [-1, 1]) {
     let a = c + s * 0.927;
-    for (let j of [0, 4]) {
-      let p = wall.at(a, 1.365 - 0.149 * j, 0.493 + 0.297 * j);
-      rod(p.clone(), p.add(Z.scale(0.883)), 0.028, duplicate(residencePaint), 7);
+    const grip=[];
+    for (const j of [0,courtSteps.steps-1]){
+      const p=wall.at(a,stairZ(courtSteps,j)-0.008,stairEdge(courtSteps,j)-0.079);
+      grip.push(p.add(Z.scale(0.902)));
+      rod(p,grip.at(-1),0.028,residencePaint,7);
     }
-    rod(wall.at(a, 2.264, 0.431), wall.at(a, 1.562, 1.878), 0.029, duplicate(residencePaint), 7);
+    rod(grip[0],grip[1],0.029,residencePaint,7);
+    rod(grip[0],wall.at(a,grip[0].z,0.164),0.029,residencePaint,7);
   }
 }
 
@@ -158,30 +197,27 @@ export function residenceRailing(wall, l, r, base, depth) {
   }
 }
 
-export function residenceDormer(wall, c, d) {
-  let slate = new M(0x605e55, 0.0216),
-    cap = new M(0x756957, 0.356);
-  wall.ledge(c - 0.724, c + 0.724, 8.492, 10.412, -1.223, 0.153, duplicate(slate));
-  residenceWindow(wall, c, 8.661, 0.512, 1.493, 0.171, d);
-  wall.ledge(c - 0.846, c + 0.846, 10.419, 10.572, -1.361, 0.306, duplicate(cap));
-  wall.ledge(c - 0.813, c + 0.813, 10.361, 10.445, -1.287, 0.244, duplicate(residenceLimestone));
-}
-
-export function residenceWing(w, count, door, bow, d, west = false) {
+export function residenceWing(w, count, doors, bows, d, west = false) {
   let width = w.width,
     pitch = width / count;
   let copper = new M(0x695d4b, 0.341),
     cornice = new M(0xb7aa94, 0.0216);
-  w.panel(0, width, 0.073, 7.8, 0.162, new M(0xa08a68, 0.0215));
+  const openings=[];
+  w.panel(0,width,0.073,0.801,0.162,buffWall);
   w.ledge(0, width, 0.529, 0.777, 0.017, 0.216, duplicate(residenceLimestone));
   for (let i = 0; i < count; i++) {
     let l = pitch * i,
       c = l + 0.5 * pitch;
-    w.panel(l, l + pitch, 0.799, 7.786, 0.164, new M(d.tint(0xa58d69, 0.049), 0.0215));
-    if (i == door) {
+    const door=doors.includes(i), bow=bows.includes(i);
+    const cuts=[[c,0.592,4.956,6.905]];
+    if(door) cuts.push([c,0.659,3.49,3.796]);
+    else if(bow) cuts.push([c,Math.min(1.547,pitch*0.493),1.552,3.525]);
+    else cuts.push([c,0.626,1.611,3.584]);
+    shell(w,l,l+pitch,0.799,7.786,0.164,new M(d.tint(0xb09b7d,0.051),faceBrick),cuts);
+    if (door) {
       residenceGate(w, c);
     } else {
-      if (i == bow) {
+      if (bow) {
         residenceOriel(w, c, d);
       } else {
         residenceWindow(w, c, 1.611, 0.626, 1.973, 0.177, d);
@@ -199,8 +235,8 @@ export function residenceWing(w, count, door, bow, d, west = false) {
       }
     }
     residenceWindow(w, c, 4.956, 0.592, 1.949, 0.177, d);
-    if (i % 2 == 0 && i >= 1 && i < count - 1) {
-      residenceDormer(w, c, d);
+    if (i>=1 && i<count-1 && (!door||!west)) {
+      openings.push(c);
     }
     if (i % 5 == 1) {
       let a = l + 0.078;
@@ -218,20 +254,15 @@ export function residenceWing(w, count, door, bow, d, west = false) {
   ]) {
     w.ledge(0, width, z, z + 0.164, 0.021, dep, duplicate(cornice));
   }
-  for (let j = 0; j < 15; ++j) {
-    let z = 8.021 + 0.21 * j,
-      b = 0.289 - 0.127 * j;
-    let p = w.at(0, z, b),
-      q = w.at(width, z, b),
-      h = Z.scale(0.219).sub(w.n.scale(0.133));
-    quad(p.clone(), q.clone(), q.add(h), p.add(h), new M(d.tint(0x555650, 0.045), 0.0216));
-    quad(p.clone(), q.clone(), q.add(w.n.scale(0.019)), p.add(w.n.scale(0.019)), duplicate(copper));
-  }
-  w.ledge(0, width, 11.154, 11.273, -1.881, -1.489, duplicate(copper));
+  wilsonPitch(w,openings);
   if (west) {
-    let a = (door + 0.5) * pitch;
-    residenceRailing(w, 0.243, a - 1.094, 0.626, 1.284);
-    residenceRailing(w, a + 1.094, width - 0.237, 0.626, 1.284);
+    let l=0.243;
+    for(const i of doors){
+      const a=(i+0.5)*pitch;
+      residenceRailing(w,l,a-1.094,0.626,1.284);
+      l=a+1.094;
+    }
+    residenceRailing(w,l,width-0.237,0.626,1.284);
   }
 }
 
@@ -239,20 +270,20 @@ export function portal(d) {
   let w = new Front(new V(491.784, 49.541), new V(491.784, 38.059));
   let c = w.width * 0.5;
   let ashlar = new M(0xb6a285, 0.0216),
-    brick = new M(0x9c8665, 0.0215);
+    brick = buffWall;
   for (let sign of [-1, 1]) {
     let a = c + sign * 1.529,
       b = c + sign * 1.862;
     w.ledge(Math.min(a, b), Math.max(a, b), 0.599, 3.817, 0.001, 0.309, duplicate(ashlar));
     w.ledge(Math.min(a, b) - 0.058, Math.max(a, b) + 0.058, 3.683, 3.841, 0.122, 0.366, duplicate(residenceLimestone));
     w.panel(Math.min(a, b), Math.max(a, b), 3.838, 4.947, 0.002, duplicate(brick));
-    w.panel(
+    shell(w,
       Math.min(c + sign * 1.817, c + sign * 5.779),
       Math.max(c + sign * 1.817, c + sign * 5.779),
       0.483,
       4.922,
       0.022,
-      duplicate(brick),
+      duplicate(brick),[[c+sign*3.487,0.621,1.706,3.565]],
     );
   }
   // Use the spring points and subdivision count of the opposing vault
@@ -283,8 +314,9 @@ export function portal(d) {
     quad(s.clone(), t.clone(), t.add(Z.scale(4.921 - t.z)), s.add(Z.scale(4.921 - s.z)), duplicate(brick));
   }
   B(491.706,42.271,.556,492.351,45.329,.633,new M(0x938578,.0212));
-  w.panel(0, w.width, 4.792, 11.327, 0.021, duplicate(brick));
-  for (let offset of [-3.487, 0, 3.487]) {
+  const bays=[-3.487,0,3.487];
+  shell(w,0,w.width,4.792,11.327,0.021,brick,bays.flatMap(u=>[[c+u,0.68,5.587,7.406],[c+u,0.49,8.881,10.379]]));
+  for (let offset of bays) {
     if (offset) {
       residenceWindow(w, c + offset, 1.706, 0.621, 1.859, 0.083, d);
     }
@@ -296,26 +328,39 @@ export function portal(d) {
   }
   w.wedge(-0.051, w.width + 0.051, 11.32, 13.35, 0.039, duplicate(brick));
   for (let a of [-0.142, w.width + 0.142]) {
-    rod(w.at(a, 11.342, 0.166), w.at(c, 13.386, 0.166), 0.138, duplicate(ashlar), 5);
+    const p=w.at(a,11.342,0.166),q=w.at(c,13.386,0.166), back=w.n.scale(-3.679);
+    rod(p,q,0.138,ashlar,5);
+    const r=p.add(back),t=q.add(back);
+    if(a<c)quad(p,r,t,q,new M(0x609085,0.36));
+    else quad(q,t,r,p,new M(0x678b83,0.36));
+    const knee=w.at(c,11.339,-3.513);
+    if(a<c)quad(r,knee,t,t,brick);
+    else quad(t,knee,r,r,brick);
+    for(let k=1;k<7;k++){
+      const u=p.add(q.sub(p).scale(k/7));
+      rod(u,u.add(back),0.024,new M(0x446560,0.357),4);
+    }
   }
 }
 
 export function residenceBuild() {
   group('University College / garden front and courtyard portal');
   let d = new Dice(7351491);
-  residenceWing(new Front(new V(491.726, 77.915), new V(491.726, 49.541)), 9, 3, 6, d, true);
-  residenceWing(new Front(new V(491.726, 38.059), new V(491.726, 10.18)), 9, 5, 2, d, true);
-  residenceWing(new Front(new V(491.626, 10.178), new V(544.084, 10.178)), 16, 5, 13, d);
-  residenceWing(new Front(new V(542.263, 77.914), new V(491.628, 77.914)), 16, 12, 3, d);
-  B(492.31, 79.58, 7.862, 541.004, 88.77, 11.149, new M(0x655f53, 0.0216));
+  residenceWing(new Front(new V(491.726, 77.915), new V(491.726, 49.541)), 9, [3,7], [1,6], d, true);
+  residenceWing(new Front(new V(491.726, 38.059), new V(491.726, 10.18)), 9, [1,5], [2,7], d, true);
+  residenceWing(new Front(new V(491.626, 10.178), new V(544.084, 10.178)), 16, [5], [13], d);
+  residenceWing(new Front(new V(hallStart, 77.914), new V(491.628, 77.914)), 5, [1], [3], d);
+  B(490.399,79.499,7.862,hallStart-0.043,88.77,11.347,new M(0x655f53,0.213));
+  const north=new Front(new V(479.732,89.923),new V(hallStart,89.923));
+  wilsonPitch(north,Array.from({length:6},(_,j)=>4.257+j*3.21));
   portal(d);
+  ferguson();
   for (let [x, y] of [
     [544.108, -2.03],
-    [542.298, 77.91],
   ]) {
     let w = new Front(new V(x, y + 12.21), new V(x, y));
-    w.panel(0, w.width, 0.123, 8.137, 0.085, new M(0xa58d6c, 0.0215));
-    w.wedge(0, w.width, 8.084, 11.342, 0.097, new M(0x5a554f, 0.0216));
+    shell(w,0,w.width,0.123,8.137,0.085,buffWall,[0.5,1.5,2.5].flatMap(k=>[1.556,4.817].map(z=>[k*w.width/3,0.559,z,z+1.856])));
+    w.wedge(0, w.width, 8.084, 11.342, 0.097, new M(0x5a554f,roofSlate));
     for (let j = 0; j < 3; ++j) {
       let c = (w.width * (j + 0.5)) / 3;
       for (let z of [1.556, 4.817]) {

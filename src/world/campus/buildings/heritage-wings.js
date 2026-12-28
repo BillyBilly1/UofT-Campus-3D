@@ -1,8 +1,10 @@
+import { faceBrick } from '../../../engine/materials/masonry.js';
 import { V, duplicate, clamp } from '../../../engine/geometry/math.js';
 import { Y, X, Z } from '../../../simulation/campus/coordinates.js';
 import { quad, rod, B, face, PI, pole, box } from '../core/geometry.js';
 import {
   heritageSlate,
+  heritagePitch,
   tin,
   heritageLimestone,
   lightStone,
@@ -18,7 +20,7 @@ import {
 import { M, block, group } from '../../../engine/geometry/context.js';
 import { place, Dice } from './design.js';
 import {
-  heritageSash,
+  heritageSash,knoxAttic,
   dial,
   Arch,
   heritageBay,
@@ -33,19 +35,21 @@ import { Tree } from '../landscape/grove.js';
 import { Birch } from '../landscape/tree-sites.js';
 import { northCourt } from './context-crescent.js';
 
-export function knoxRoof(x, start, end) {
+export function knoxRoof(x, start, end, outward,wall) {
   for (let side of [-1, 1]) {
-    let e = new V(x + 4.391 * side, start, 13.873),
-      t = new V(x, start, 19.987);
+    const exterior=side===outward;
+    const dist=Math.abs(x-wall);
+    const e=exterior ? new V(wall-1.453*side,start,10.869+8.418*1.453/dist) : new V(x+4.187*side,start,13.899),
+      t=new V(x,start,19.287);
     let back = Y.scale(end - start),
       slope = t.sub(e),
-      n = new V(side * 0.811, 0, 0.585);
-    quad(e.clone(), t.clone(), t.add(back), e.add(back), duplicate(heritageSlate));
+      n = new V(slope.z*side, 0, Math.abs(slope.x)).unit();
+    heritagePitch(e,t,t.add(back),e.add(back));
     for (let i = 1; i < 26; i++) {
       let p = e.add(slope.scale(i / 26));
       let q = p.add(n.scale(0.019));
       quad(p.clone(), p.add(back), q.add(back), q.clone(), new M(0x2b3033));
-      quad(
+      heritagePitch(
         q.clone(),
         q.add(back),
         p.add(back).add(slope.scale(0.031)),
@@ -56,11 +60,25 @@ export function knoxRoof(x, start, end) {
     for (let v = start + 0.206; v < end; v += 3.057) {
       let p = e.add(Y.scale(v - start)).add(n.scale(0.022));
       rod(p.clone(), p.add(slope), 0.023, duplicate(tin), 4);
-      B(p.x - 0.044, v - 0.085, 13.791, p.x + 0.044, v + 0.082, 13.968, new M(0x676869));
+      B(p.x-0.044,v-0.085,e.z-0.081,p.x+0.044,v+0.082,e.z+0.094,tin);
     }
     rod(e.clone(), e.add(back), 0.106, duplicate(tin), 8);
+    if(!exterior){
+      // The historic slopes die into the lower planting trays. The
+      // masonry returns to the old core behind a continuous lead valley.
+      const inner=x+2.688*side;
+      const drip=e.x+side*0.073;
+      B(Math.min(inner,e.x),start+0.107,10.214,Math.max(inner,e.x),end-0.072,13.881,heritageBrick);
+      B(Math.min(e.x,drip)-0.032,start,13.548,Math.max(e.x,drip)+0.031,end,13.843,lightStone);
+      const edge=e.x+side*0.684;
+      B(Math.min(e.x,edge),start,13.683,Math.max(e.x,edge),end,13.744,tin);
+      rod(new V(drip,start,13.782),new V(drip,end,13.782),0.047,frame,6);
+      for(let y=start+0.247;y<end-0.247;y+=1.426){
+        B(drip-0.049,y-0.062,13.543,drip+0.049,y+0.064,13.875,tin);
+      }
+    }
   }
-  rod(new V(x, start, 19.986), new V(x, end, 19.986), 0.131, duplicate(tin), 7);
+  rod(new V(x, start, 19.287), new V(x, end, 19.287), 0.131, duplicate(tin), 7);
 }
 
 // The terminal cross-wing at y=-192 is OID 138896, not a repeating run
@@ -76,20 +94,42 @@ export function endWing(side) {
   let shoulder = east ? 11.761 : 12.164;
   let depth = east ? 17.79 : 15.856;
   place(new V(x, m, 0), Y.scale(side), () => {
-    let warm = new M(0xb5a285, 0.0215),
+    let warm = new M(0xb5a285,faceBrick),
       buttress = new M(0xbaa98c, 0.0216);
     B(-r + 1.428, 1.422, 0.043, r - 1.428, depth, shoulder, duplicate(warm));
     B(-r, 0, 0.012, r, 1.438, 1.036, duplicate(heritageLimestone));
     B(-r - 0.079, -0.191, 0.832, r + 0.078, 0.016, 1.071, duplicate(lightStone));
     let roof = (gableHeight) => {
       let crest = new V(0, 0, shoulder + gableHeight);
-      quad(new V(-r, 0, shoulder), new V(r, 0, shoulder), crest.clone(), crest.clone(), duplicate(warm));
+      if(east){
+        quad(new V(-r, 0, shoulder), new V(r, 0, shoulder), crest.clone(), crest.clone(), duplicate(warm));
+      } else {
+        // Saw the four attic openings out of the west gable. The corner
+        // panels taper with the rake, above the pointed stone hoods.
+        const line=x=>shoulder+gableHeight*(1-Math.abs(x)/r);
+        const pane=(a,b,z)=>quad(new V(a,0,z),new V(b,0,z),new V(b,0,line(b)),new V(a,0,line(a)),warm);
+        for(const i of [-1,1]){
+          let a=0;
+          const strip=(l,t,h)=>i<0?pane(-t,-l,h):pane(l,t,h);
+          for(const [c,h] of [[0.476,14.737],[2.147,14.126]]){
+            const l=c-0.3515,t=c+0.3515;
+            strip(a,l,shoulder);
+            strip(l,t,h);
+            B(i*l,0,shoulder,i*t,1.067,12.355,warm);
+            B(i*l,0.004,h,i*t,1.176,h+0.101,lightStone);
+            for(const u of [l,t])B(i*u-0.031,0.011,12.349,i*u+0.031,1.153,h,heritageLimestone);
+            heritageSash(i*c,0,0.703,12.355,h);
+            a=t;
+          }
+          strip(a,r,shoulder);
+        }
+      }
       for (let i of [-1, 1]) {
         let p = new V(r * i, 0, shoulder),
           rise = crest.sub(p);
         let d = Y.scale(depth),
           n = new V(0.809 * i, 0, 0.588);
-        quad(p.clone(), p.add(d), crest.add(d), crest.clone(), duplicate(heritageSlate));
+        heritagePitch(p,p.add(d),crest.add(d),crest);
         upright(p.sub(Y.scale(0.063)), crest.sub(Y.scale(0.063)), 0.198, 0.181, duplicate(lightStone));
         upright(
           p.sub(Y.scale(0.066)).add(n.scale(0.153)),
@@ -100,7 +140,7 @@ export function endWing(side) {
         );
         for (let j = 1; j < 31; j++) {
           let q = p.add(rise.scale(j / 31)).add(n.scale(0.021));
-          face(q.clone(), d.clone(), rise.scale(0.0037), j % 3 ? new M(0x323538, 0.21) : new M(0x45474a, 0.24));
+          heritagePitch(q,q.add(d),q.add(d).add(rise.scale(0.0025)),q.add(rise.scale(0.0025)),j%3?new M(0x323538,0.21):new M(0x45474a,0.24));
         }
         rod(p.clone(), p.add(d), 0.106, duplicate(tin), 8);
       }
@@ -171,9 +211,6 @@ export function endWing(side) {
       B(-2.268, -0.118, 5.486, 2.268, 0.066, 5.638, duplicate(lightStone));
       B(-2.503, -0.169, 11.763, 2.503, 0.063, 11.893, duplicate(lightStone));
       roof(6.761);
-      for (let x of [-2.147, -0.476, 0.476, 2.147]) {
-        heritageSash(x, -0.37, 0.703, 12.355, Math.abs(x) < 1 ? 14.737 : 14.126);
-      }
       B(-0.461, -0.087, 15.614, 0.461, 0.019, 16.603, duplicate(frame));
       for (let j = 0; j < 8; j++) {
         B(-0.452, -0.15, 15.673 + 0.11 * j, 0.45, -0.079, 15.712 + 0.11 * j, duplicate(tin));
@@ -211,41 +248,74 @@ export function endWing(side) {
   }
 }
 
-export function heritageLateral(s) {
-  let a = -221.943,
-    b = s > 0 ? -198.149 : -196.349;
-  let c = s > 0 ? 174.523 : 116.393;
-  let w = (b - a) / 7;
-  place(new V(c, (b + a) * 0.5, 0), Y.scale(s), () => {
-    for (let i = -3; i <= 3; i++) {
-      let x = w * i;
-      heritageBay(x, 0, w, 0, 4.848, 0.968, 4.028, 1.016, 2, true);
-      heritageBay(x, 0, w, 4.848, 9.286, 5.491, 8.514, 1.087, 2);
-      heritageBay(x, 0, w, 9.286, 13.891, 9.926, 12.796, 0.961, 2);
-      if (i % 2 == 0) {
-        B(x - 1.35, -0.131, 13.791, x + 1.35, 1.25, 14.077, duplicate(heritageBrick));
-        _gable(x, -0.091, 14.067, 1.486, 2.667, 2.428);
-        for (let t of [-1, 1]) {
-          heritageSash(x + t * 0.461, -0.444, 0.727, 13.914, 15.437);
-        }
+// Carved secondary doorway below the tall east dormer. Its closed oak
+// leaves are recessed behind the buttresses, within the existing block.
+function eastDoor(x,w){
+  const brick=heritageBrick, ash=lightStone,iron=heritageIronwork;
+  B(x-w/2,0,0.064,x-0.821,1.436,4.852,brick);
+  B(x+0.821,0,0.064,x+w/2,1.436,4.852,brick);
+  B(x-0.822,0,3.331,x+0.822,1.419,4.852,brick);
+  B(x-0.828,-0.193,0.066,x+0.828,1.235,0.233,ash);
+  const oak=new M(0x4b3426,0.0218);
+  B(x-0.869,0.648,0.225,x+0.869,0.748,3.331,new M(0x3d3029,0.37947));
+  B(x-0.82,0.346,0.228,x+0.82,0.461,1.079,oak);
+  for(const s of [-1,1]){
+    const u=x+s*0.417;
+    B(u-0.396,0.293,0.307,u+0.395,0.396,0.928,oak);
+    face(new V(u-0.372,0.379,1.038),X.scale(0.744),Z.scale(2.252),glazing(shopPane));
+    for(const k of [-1,1]){
+      const t=u+0.363*k;
+      B(t-0.049,0.261,0.23,t+0.049,0.453,3.314,oak);
+    }
+    B(u-0.361,0.268,2.372,u+0.362,0.458,2.473,oak);
+    pole(x+s*0.186,0.222,1.194,1.792,0.021,tin,7);
+    const t=x+s*0.986;
+    for(let j=0;j<8;j++){
+      B(t-0.166,-0.253,0.166+0.312*j,t+0.166,0.309,0.466+0.312*j,j%3===0?heritageLimestone:ash);
+    }
+    pole(t,-0.231,0.344,2.597,0.073,heritageLimestone);
+    B(t-0.241,-0.329,2.412,t+0.239,0.264,2.622,ash);
+  }
+  const hood=new Arch(x,-0.174,2.508,0.987,1.289);
+  hood.surround(0.121,0.163,ash);
+  new Arch(x,-0.174,2.508,0.867,1.116).surround(0.073,0.127,heritageLimestone);
+  _gable(x,-0.254,2.724,1.281,1.758,0.424);
+  const over=new Arch(x,-0.266,2.707,0.484,0.734);
+  over.fill(iron);over.surround(0.073,0.087,ash);
+  dial(x,-0.368,2.971,0.184);
+}
+
+export function heritageLateral(s){
+  const a=-222.349,b=s>0?-198.149:-196.349;
+  const c=s>0?174.523:116.393,x=s>0?170.349:120.612;
+  const pitch=(b-a)/6, fall=(19.287-10.869)/Math.abs(c-x);
+  place(new V(c,(b+a)/2,0),Y.scale(s),()=>{
+    for(let i=0;i<6;i++){
+      const u=(i-2.5)*pitch;
+      const gate=s>0 && i===4;
+      if(gate)eastDoor(u,pitch);
+      else heritageBay(u,0,pitch+0.003,0,4.854,0.996,4.106,1.042,2,true);
+      heritageBay(u,0,pitch+0.003,4.854,9.289,5.428,8.581,1.102,2);
+      const type=gate?'tall':i%2?'single':'light';
+      knoxAttic(u,0,pitch,type,fall);
+      for(const side of [-1,1]){
+        const l=u+side*(gate?1.587:i%2?1.066:1.376),r=u+side*pitch/2;
+        const p=new V(l,0,10.869),q=new V(r,0,10.869),off=new V(0,1.475,fall*1.475);
+        heritagePitch(p,q,q.add(off),p.add(off));
+      }
+      if(i!==5) {
+        const p=u+pitch*0.5;
+        pier(p,-0.066,0.101,10.714);
+        if(i===1||i===4)heritageDrain(p+0.39,-0.167,10.777);
       }
     }
-    let r = 3.5 * w;
-    for (let z of [0.667, 4.854, 9.244, 13.803]) {
-      B(-r - 0.027, -0.236, z - 0.144, r + 0.027, 0.019, z + 0.018, duplicate(lightStone));
-    }
-    for (let k of [-3, -1, 1, 3]) {
-      let x = 0.5 * k * w;
-      pier(x, -0.074, 0.114, 13.873);
-      if (k == 3 || k == -3) {
-        heritageDrain(x + 0.481, -0.208, 13.917);
-      }
-    }
+    const r=3*pitch;
+    for(let z of [0.677,4.835,9.269])
+      B(-r-0.016,-0.175,z-0.093,r+0.012,0.036,z+0.061,lightStone);
   });
-  let x = s > 0 ? 170.349 : 120.612;
-  knoxRoof(x, -222.381, b + 6.082);
-  B(x - 2.751, -220.507, 0.073, x + 2.751, b + 6.127, 13.838, duplicate(heritageBrick));
-  block(c, -222.177, c - s * 8.331, b);
+  knoxRoof(x,a,b+6.082,s,c);
+  B(x-2.72,-220.507,0.073,x+2.72,b+6.127,13.636,heritageBrick);
+  block(c,a,c-s*8.331,b);
 }
 
 export function stairTower() {
@@ -258,8 +328,22 @@ export function stairTower() {
   for (let i = 0; i < 4; i++) {
     let u = new V(Math.cos(i * PI * 0.5), Math.sin(i * PI * 0.5), 0);
     place(new V(x, y, 0), u.clone(), () => {
-      for (let t of [-1, 1]) {
+      // Return each projected belfry pair to the tower, including the
+      // spandrels over its arches. The louvers sit forward of the core.
+      for (const t of [-1, 1]) {
         heritageSash(t * 0.639, -2.591, 0.984, 17.671, 20.056, true);
+        B(t*1.155,-2.516,17.625,t*1.279,-2.097,20.154,heritageLimestone);
+        B(t*1.188,-2.548,17.549,t*1.319,-2.101,17.716,lightStone);
+        B(t*1.133,-2.316,17.694,t*0.08,-2.093,20.118,heritageBrick);
+      }
+      B(-0.093,-2.561,17.671,0.093,-2.096,20.117,lightStone);
+      B(-1.321,-2.703,17.498,1.321,-2.085,17.684,lightStone);
+      B(-1.294,-2.585,20.052,1.294,-2.099,20.224,heritageBrick);
+      B(-1.372,-2.669,20.197,1.372,-2.126,20.284,heritageLimestone);
+      B(-1.391,-2.682,20.276,1.391,-2.121,20.305,tin);
+      for (const a of [-1.16,0,1.16]) {
+        B(a-0.113,-2.577,17.316,a+0.113,-2.091,17.511,heritageLimestone);
+        B(a-0.133,-2.632,17.423,a+0.133,-2.098,17.527,lightStone);
       }
       for (let k = -5; k < 6; k++) {
         let a = k * 0.341;
@@ -319,7 +403,7 @@ export function studioReturn(s) {
         next.clone(),
         next.add(Y.scale(5.041)).sub(Z.scale(0.677)),
         vertex.add(Y.scale(5.041)).sub(Z.scale(0.677)),
-        duplicate(heritageSlate),
+        new M(0x55575c,0.376),
       );
       quad(vertex.clone(), next.clone(), next.sub(Z.scale(0.161)), vertex.sub(Z.scale(0.161)), duplicate(frame));
       B(p - 0.101, -0.331, 4.248, p + 0.091, 0.214, left, duplicate(side));
@@ -398,27 +482,20 @@ export function studioReturn(s) {
     let back = (t) => {
       return new V(t.x, 0.842, east ? t.z : 3.868);
     };
-    for (let h of [0, 0.326]) {
-      quad(
-        c.add(Z.scale(h)),
-        d.add(Z.scale(h)),
-        back(d.clone()).add(Z.scale(h)),
-        back(c.clone()).add(Z.scale(h)),
-        duplicate(heritageConcrete),
-      );
+    // Opposite hands, but identical folds on the soffit and the upper
+    // face. Preserve the c-to-back(d) diagonal of the non-planar slab.
+    const up=Z.scale(0.326);
+    const corners=q<p?[c,back(c),back(d),d]:[c,d,back(d),back(c)];
+    const [a0,b0,a1,b1]=corners;
+    quad(a0,b1,a1,b0,heritageConcrete);
+    quad(a0.add(up),b0.add(up),a1.add(up),b1.add(up),heritageConcrete);
+    for(let j=0;j<4;j++){
+      const a=corners[j],b=corners[(j+1)%4];
+      quad(a,b,b.add(up),a.add(up),heritageConcrete);
     }
-    quad(c.clone(), d.clone(), d.add(Z.scale(0.326)), c.add(Z.scale(0.326)), duplicate(heritageConcrete));
-    quad(c.clone(), d.clone(), d.sub(Z.scale(0.099)), c.sub(Z.scale(0.099)), duplicate(side));
+    const [left,right]=p<q?[c,d]:[d,c];
+    quad(left.sub(Z.scale(0.099)),right.sub(Z.scale(0.099)),right,left,side);
     upright(c.add(Z.scale(0.34)), d.add(Z.scale(0.34)), 0.093, 0.059, duplicate(tin));
-    for (let t of [c.clone(), d.clone()]) {
-      quad(
-        t.clone(),
-        back(t.clone()),
-        back(t.clone()).add(Z.scale(0.325)),
-        t.add(Z.scale(0.325)),
-        duplicate(heritageConcrete),
-      );
-    }
     B(p - 0.162, -2.734, 0.082, p + 0.162, 0.951, c.z + 0.326, duplicate(heritageConcrete));
     if (east) {
       B(q - 0.086, -2.641, floor, q + 0.087, 0.316, 3.784, duplicate(side));

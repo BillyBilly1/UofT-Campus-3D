@@ -7,10 +7,11 @@ import { X, Y, Z } from '../../../simulation/campus/coordinates.js';
 import { B, face, rod } from '../core/geometry.js';
 import { Dice, place } from './design.js';
 import { glazing, upperPane, shopPane } from './interiors.js';
-import { blocks, finial, quarryGable } from './trail-stone.js';
+import { finial, quarryGable } from './trail-stone.js';
+import { stonework, opening, patina, grey, ash as limestone, bed } from './trinity/stone.js';
 
-const field = new M(0x72695f,.0216), ash = new M(0xb0a38e,.0212);
-const string = new M(0x948976,.0212), sill = new M(0xc1b39d,.0212);
+const field = grey, ash = limestone;
+const string = bed, sill = new M(0xbcb5a5,.0212);
 const shadow = new M(0x484139,.217), lead = new M(0x645f58,.295);
 const bronze = new M(0x463d37,.332), oak = new M(0x7e5940,.0218);
 const interiors = [0x574e47,0x4a433a,0x554c42,0x4a4140,0x453f38,0x4b493f,0x514e4b];
@@ -71,31 +72,28 @@ function stoneWindow(c,half,z,h,divisions,depth,seed) {
   }
 }
 
-function courses(a,b,base,high,seed) {
-  if(b-a<.02)return;
-  B(a,-.006,base,b,.094,high,field);
-  blocks(a,b,-.007,base,high,0x6f665c,seed,.343);
-}
-
 function wing(width,n,seed,rear=false,nook=false) {
   const stride=width/n;
   const depth=rear?.65:nook?.268:.312;
   const height=rear?14.279:12.715;
-  for(let i=0;i<n;i++){
-    const a=i*stride,b=a+stride,c=(a+b)/2;
+  const lights=[];
+  for(let i=0;i<n;i++) {
+    const c=(i+.5)*stride;
     const half=Math.min(stride*.317,1.327);
-    const start=c-half,end=c+half;
-    courses(a,start,.063,height,seed+57*i);
-    courses(end,b,.063,height,seed+94*i+11);
-    let low=.063;
     for(let k=0;k<3;k++) {
       const z=2.061+3.363*k,h=z+2.205;
       const key=seed+i*5641+k*51673;
-      courses(start,end,low,z,key);
+      lights.push(opening(c,half,z,h,half>1.05?3:2));
       stoneWindow(c,half,z,h,half>1.05?3:2,depth,key+9713);
-      low=h;
     }
-    courses(start,end,low,height,seed+i*71);
+  }
+  // Keep the original glazing and room depths, but follow the same
+  // fractured beds as the adjoining north-facing section of the quad.
+  stonework(0,width,.063,height,seed,lights,true,.094);
+  B(-.04,-.26,height-.067,width+.039,.142,height+.013,patina);
+  for(let x=.219;x<width-.02;x+=.637) {
+    B(x-.066,-.234,height-.458,x+.066,.049,height-.218,bed);
+    B(x-.082,-.259,height-.353,x+.082,.051,height-.223,ash);
   }
   for(const v of [.392,1.473,11.791,rear?13.971:12.346]){
     B(-.034,-.139,v,width+.031,.041,v+.185,string);
@@ -182,5 +180,18 @@ export function trinityWestReturns() {
     wing(w,n,key,false,true);
     for(const p of [0,w])B(p-.073,.017,.063,p+.074,.364,12.735,field);
   });
-  B(683.842,292.216,12.607,689.357,303.799,12.727,lead);
+  // Each strip of flashing follows its own ledge. A rectangular lid
+  // across this concave run was visible above the dining porch.
+  for (const [x,y,u,t] of [
+    [683.842,292.216,684.331,301.688],
+    [684.331,291.984,689.242,292.544],
+    [684.331,301.381,687.053,303.644],
+    [687.053,303.332,689.721,303.789],
+  ]) B(x,y,12.607,u,t,12.727,lead);
+  // Narrow return behind the projecting rooms on the court.
+  place(new V(689.237,295.148),Y.scale(-1),()=>wing(2.74,1,6308,false,true));
+  place(new V(690.049,295.151),X.scale(-1),()=>{
+    stonework(0,.812,.063,12.721,6310,[],true,.094);
+    B(-.06,-.168,12.554,.876,.139,12.729,patina);
+  });
 }

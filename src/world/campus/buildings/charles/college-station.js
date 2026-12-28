@@ -1,3 +1,4 @@
+import { vault } from '../quad/park/station-vault.js';
 import { firefighters } from '../../landscape/queens/fire.js';
 // Queen’s Park at College. Keep the existing NW stair cut and the barrier
 // at its concourse. These are the remaining three visible street vestibules.
@@ -36,84 +37,6 @@ const copper = new M(0x67918a, 0.41),
   glow = new M(0xfff8dd, 1.61),
   scarlet = new M(0x842937, 0.34),
   silver = new M(0xb3b7b8, 0.44);
-function vault(sign, subwayPole) {
-  // Way 110122087. Doors face east and west. The exposed arc springs from
-  // battered piers. At the ends, curved glazing runs up to the copper soffit.
-  const h = 2.94,
-    radius = 3.315,
-    length = 12.23;
-  const at = (j, y, r = radius) => v(Math.cos((j * Math.PI) / 24) * r, y, h + Math.sin((j * Math.PI) / 24) * r * 0.924);
-  place(v(981.59, -382.131), Y.scale(-1), () => {
-    B(-3.54, -0.938, 0.069, 3.538, length + 0.913, 0.211, ash);
-    for (let i = 0; i < 24; i++) {
-      quad(at(i, -0.331), at(i, length + 0.331), at(i + 1, length + 0.331), at(i + 1, -0.331), copper);
-      quad(
-        at(i + 1, -0.321, 3.043),
-        at(i + 1, length + 0.321, 3.043),
-        at(i, length + 0.321, 3.043),
-        at(i, -0.321, 3.043),
-        cream,
-      );
-    }
-    for (let j = 0; j <= 30; j++) {
-      const d = -0.282 + (j * (length + 0.564)) / 30;
-      for (let i = 0; i < 24; i++) rod(at(i, d), at(i + 1, d), 0.023, patina, 5);
-    }
-    for (const s of [-1, 1]) {
-      const x = 2.68 * s;
-      for (let j = 0; j <= 4; j++) {
-        const l = (j * (length - 0.762)) / 4;
-        B(x - 0.352, l, 0.209, x + 0.352, l + 0.762, h + 0.055, pier);
-        B(x - 0.489, l - 0.015, 0.215, x + 0.489, l + 0.777, 0.417, ash);
-        if (j === 4) continue;
-        B(s * 2.455, l + 0.751, 0.298, s * 2.484, l + 2.877, h - 0.057, glazing());
-        B(s * 2.399, l + 0.694, 0.179, s * 2.534, l + 2.879, 1.132, pier);
-        for (let k = 0; k < 3; k++) {
-          const y = l + 0.892 + k * 0.916;
-          B(s * 2.424, y, 1.13, s * 2.556, y + 0.064, h + 0.08, silver);
-        }
-      }
-      B(x - 0.263, 0.036, h - 0.172, x + 0.271, length - 0.086, h + 0.014, silver);
-      place(v(0, s > 0 ? 0 : length), X.scale(s), () => {
-        for (let i = 0; i < 24; i++) {
-          quad(at(i, -0.331), at(i + 1, -0.331), at(i + 1, -0.331, 3.032), at(i, -0.331, 3.032), patina);
-          quad(at(i, -0.331, 3.032), at(i + 1, -0.331, 3.032), at(i + 1, 0.228, 3.032), at(i, 0.228, 3.032), copper);
-          tri(v(0, 0.214, h), at(i, 0.214, 3.032), at(i + 1, 0.214, 3.032), glazing());
-        }
-        for (const x of [-1.632, -0.051, 1.632]) {
-          B(x - 0.026, 0.102, h, x + 0.035, 0.224, h + 0.923 * Math.sqrt(3.032 ** 2 - x * x), silver);
-        }
-        for (const t of [-1, 1]) {
-          door(t * 1.116, 0.231, 0.214, 2.204, 2.251, silver);
-          B(t * 2.221, -0.095, 0.207, t * 2.419, 0.681, h, pier);
-        }
-        sign('QUEENS PARK', 0, -0.064, 2.459, 4.55, 0.51);
-        B(-2.206, -0.125, 2.944, 2.194, 0.11, 2.986, new M(0xd6a943, 0.34));
-        B(-1.733, 2.81, 0.21, 1.74, 3.072, 0.423, ash);
-        emitter(v(0.038, 1.497, 3.649), 5.6, 65, 0xfff5d5, 2);
-      });
-    }
-    // Lift and stair rails visible from either end.
-    B(-2.372, 4.688, 0.196, 0.512, 7.112, 4.512, zinc);
-    B(-1.975, 4.638, 0.224, 0.223, 4.701, 2.572, lead);
-    for (const x of [-1.849, -0.907]) B(x, 4.61, 0.228, x + 0.918, 4.656, 2.463, silver);
-    for (const x of [0.978, 2.126]) {
-      B(x - 0.04, 3.073, 0.211, x + 0.05, 3.159, 1.21, lead);
-      rod(v(x, 3.091, 1.183), v(x, 5.22, 0.213), 0.043, silver, 8);
-      B(x - 0.038, 2.139, 4.416, x + 0.035, 9.267, 4.51, glow);
-    }
-    subwayPole(3.763, -0.741);
-  });
-  block(981.56, -385.35, 993.92, -378.978);
-  block(980.71, -386.03, 980.971, -385.757);
-  B(975.68, -385.643, 0.114, 981.32, -378.44, 0.198, ash);
-  for (let i = 0; i < 7; i++) B(976.27, -385.544 + i * 0.334, 0.186, 978.32, -385.498 + i * 0.334, 0.206, lead);
-  for (const y of [-377.839, -386.411]) {
-    B(983.33, y - 0.501, 0.15, 992.18, y + 0.496, 0.461, pier);
-    hedge(v(984.01, y, 0.426), v(991.46, y, 0.426), 0.607, 0.86, 0x807446, 16);
-    block(983.33, y - 0.5, 992.18, y + 0.5);
-  }
-}
 function marsStair(subwayPole) {
   // University elevation looking east. White fascia, back-painted red glass,
   // cantilevered north end. The long axis follows the line of the stair.

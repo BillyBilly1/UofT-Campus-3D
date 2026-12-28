@@ -1,6 +1,9 @@
 import { V, duplicate } from '../../../engine/geometry/math.js';
 import {
   pavement,
+  courtSteps,stairRun,
+  wilsonDoors,
+  wilsonPaths,
   road,
   buff,
   quadstone,
@@ -221,7 +224,7 @@ export function northPavingBuild() {
   group('Campus walks / clipped joints, curb courses and stone paths');
   let r = new Dice(1882703);
   let surfaces = [];
-  for (let line of _paths) {
+  for (let line of _paths.concat(wilsonPaths)) {
     if (line.kind != legacy && line.kind != serviceSteps) {
       lay(line, surfaces, r);
     }
@@ -253,7 +256,7 @@ export function yard(x0, y0, x1, y1, za, zb, color) {
 export function lawns() {
   group('Campus walks / banks and raised courts');
   yard(493.023, 10.067, 539.1, 78.04, 0.614, 0.614, 0x576a36);
-  for (let center of [21.022, 43.8, 66.881]) {
+  for (let center of [43.8, ...wilsonDoors]) {
     let w = center == 43.8 ? 1.78 : 1.052;
     yard(491.58, center - w, 493.023, center + w, 0.614, 0.614, 0x576a36);
   }
@@ -294,10 +297,10 @@ export function barriers() {
   block(500.486, 128.196, 502.285, 128.869);
   block(500.266, 130.047, 502.136, 130.826);
   block(523.405, 180.084, 523.945, 180.421);
-  for (let center of [21.022, 66.881]) {
+  for (let center of wilsonDoors) {
     block(491.87, center - 0.787, 492.052, center + 0.786);
     for (let s of [-1, 1]) {
-      block(492.09, center + s * 0.927 - 0.027, 493.61, center + s * 0.927 + 0.027);
+      block(492.09, center + s * 0.927 - 0.027, 491.726+stairRun(courtSteps), center + s * 0.927 + 0.027);
     }
   }
   for (let side of [-1, 1]) {
@@ -307,9 +310,9 @@ export function barriers() {
     for (let s of [-1, 1]) {
       block(
         x + s * 0.927 - 0.027,
-        Math.min(y + 0.391 * side, y + 1.88 * side),
+        Math.min(y + 0.391 * side, y + stairRun(courtSteps) * side),
         x + s * 0.927 + 0.027,
-        Math.max(y + 0.391 * side, y + 1.88 * side),
+        Math.max(y + 0.391 * side, y + stairRun(courtSteps) * side),
       );
     }
   }

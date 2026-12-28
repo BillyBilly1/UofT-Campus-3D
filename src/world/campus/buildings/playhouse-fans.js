@@ -131,9 +131,9 @@ export function arch(f, x, r) {
 
 export function drain(f, x) {
   let painted = new M(0xc1bcaf, -0.719);
-  f.line(x, -0.094, 0.312, x, -0.094, 12.951, 0.056, duplicate(painted), 9);
-  f.line(x, -0.094, 12.941, x, -0.376, 13.531, 0.057, duplicate(painted), 9);
-  for (let z = 0.461; z < 12.67; z += 2.016) {
+  f.line(x, -0.094, 0.312, x, -0.094, 8.791, 0.056, duplicate(painted), 9);
+  f.line(x, -0.094, 8.781, x, -0.376, 9.371, 0.057, duplicate(painted), 9);
+  for (let z = 0.461; z < 8.67; z += 2.016) {
     f.line(x, -0.094, z, x, -0.094, z + 0.071, 0.062, new M(0xb1a799, 0.184), 8);
     f.part(x - 0.093, x + 0.093, -0.106, 0.024, z + 0.051, z + 0.073, new M(0x726357));
   }
@@ -173,8 +173,8 @@ export function auditoriumBuild() {
     wall.lay(c - opening, c + opening, spring, 4.614, c, opening + 0.158);
     arch(f, c, r);
     wall.lay(c - opening, c + opening, 4.614, 8.736);
-    f.panel(a, b, -0.005, 8.736, 13.347, auditoriumMortar());
-    f.part(a, b, 0.008, 0.488, 4.618, 13.351, new M(0x48312c));
+    f.panel(a, b, -0.005, 8.736, 9.262, auditoriumMortar());
+    f.part(a, b, 0.008, 0.488, 4.618, 9.275, new M(0x48312c));
     playhouseSash(f, c, 6.017, 2.566, 1.272, -0.046, r);
     f.part(c - 0.218, c - 0.191, -0.131, -0.078, 6.082, 8.521, new M(creamPaint));
     f.part(c + 0.191, c + 0.218, -0.131, -0.078, 6.082, 8.521, new M(creamPaint));
@@ -192,12 +192,12 @@ export function auditoriumBuild() {
   for (let x of [510.42, 517.721, 522.252, 529.124]) {
     drain(f, x);
   }
-  f.part(grid[0], grid[0] + 0.307, -0.169, 0.195, 0.134, 12.784, auditoriumMortar());
-  f.part(grid[7] - 0.312, grid[7], -0.17, 0.195, 0.14, 13.14, auditoriumMortar());
+  f.part(grid[0], grid[0] + 0.307, -0.169, 0.195, 0.134, 9.224, auditoriumMortar());
+  f.part(grid[7] - 0.312, grid[7], -0.17, 0.195, 0.14, 9.235, auditoriumMortar());
   for (let x of [505.996, 523.164]) {
     f.part(x - 0.181, x + 0.181, -0.113, 0.035, 4.973, 5.193, new M(0x272727));
     f.part(x - 0.151, x + 0.151, -0.157, -0.092, 4.997, 5.141, new M(0xffdca4, 1.317));
     f.part(x - 0.197, x + 0.197, -0.199, -0.097, 5.125, 5.186, new M(0x484440));
   }
-  playhouseTrim(f, grid[0], grid[7], 13.122);
+  playhouseTrim(f, grid[0], grid[7], 8.938);
 }

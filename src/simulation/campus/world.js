@@ -10,6 +10,7 @@ import {
   firstVisitors,
   firstGerstein,
   firstTrinity,
+  firstQuad,
   firstCarlton,
 } from './traffic.js';
 import { Consist, roadPose } from './articulation.js';
@@ -102,6 +103,7 @@ export class World {
       } else {
         if (i >= firstEntry && i < firstWalker) {
           const door =
+            i >= firstQuad ? this.traffic.quadEntry :
             i >= firstTrinity ? this.traffic.trinity :
             i >= firstGerstein ? this.traffic.gerstein :
             i >= firstVisitors ? this.traffic.visitorsEntry : i >= firstCollege ? this.traffic.college : null;

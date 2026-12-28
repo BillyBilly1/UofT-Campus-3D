@@ -956,8 +956,14 @@ export function hartPorch(east) {
     b = f.at(w, t, 0.014),
     top = f.at(c, t + 0.976, 0.014),
     rear = f.n.scale(-6.969);
-  quad(a, top, top.add(rear), a.add(rear), lead);
-  quad(top, b, b.add(rear), top.add(rear), lead);
+  quad(a, a.add(rear), top.add(rear), top, lead);
+  quad(top, top.add(rear), b.add(rear), b, lead);
+  // Rolled lead seams over both shallow falls, tucked behind the parapet.
+  for (const p of [a, top, b]) rod(p, p.add(rear), p === top ? 0.064 : 0.045, metal, 7);
+  for (let i = 1; i < 10; i++) {
+    const seam = rear.scale(i / 10).add(Z.scale(0.011));
+    for (const p of [a, b]) rod(p.add(seam), top.add(seam), 0.022, metal, 5);
+  }
   tri(a.add(rear), b.add(rear), top.add(rear), wall);
   parapet(f, t);
   f.wedge(0, w, t, t + 0.976, 0.009, wall);

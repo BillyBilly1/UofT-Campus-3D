@@ -63,6 +63,12 @@ export const population = [
   new gardensSpecimen(new V(523.95, 62.58, 0.613), Broad >>> 0, 1.012, 1.109),
   new gardensSpecimen(new V(531.86, 52.03, 0.611), Birch >>> 0, 0.817, 0.874),
   new gardensSpecimen(new V(539.05, 66.92, 0.611), Spring >>> 0, 0.923, 1.107),
+  // Inside the narrow court between the refectory and Morrison.
+  new gardensSpecimen(new V(510.198, 102.493, 0.18), Linden, 0.325, 0.473),
+  new gardensSpecimen(new V(516.084, 102.493, 0.18), Birch, 0.421, 0.594),
+  new gardensSpecimen(new V(520.736, 102.493, 0.18), Spring, 0.392, 0.552),
+  new gardensSpecimen(new V(527.392, 102.493, 0.18), Linden, 0.364, 0.492),
+  new gardensSpecimen(new V(532.174, 102.493, 0.18), Birch, 0.414, 0.535),
 ];
 
 export function normal(a) {

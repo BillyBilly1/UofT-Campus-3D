@@ -144,18 +144,102 @@ export function oak(z, y) {
     brass = new M(0xb58745, 0.57);
   for (const s of sides) {
     const x = 0.621 * s;
-    B(x - 0.573, y - 0.21, z + 0.011, x + 0.573, y - 0.133, z + 2.826, wood);
-    for (const dx of [-0.237, 0.237])
-      for (const [a, b] of [
-        [0.186, 0.676],
-        [0.799, 2.581],
-      ]) {
-        B(x + dx - 0.203, y - 0.234, z + a, x + dx + 0.203, y - 0.207, z + b, dark);
-        B(x + dx - 0.157, y - 0.251, z + a + 0.042, x + dx + 0.157, y - 0.224, z + b - 0.049, wood);
+    // A narrow raised oak frame leaves the existing vestibule glass
+    // exposed. The bronze kick plates sit just clear of the threshold.
+    B(x-.574,y-.203,z+.009,x+.573,y-.064,z+.623,wood);
+    B(x-.572,y-.212,z+2.755,x+.573,y-.059,z+2.864,wood);
+    B(x-.498,y-.232,z+.087,x+.498,y-.193,z+.424,brass);
+    for(const sign of sides){
+      const u=x+sign*.481;
+      B(u-.092,y-.211,z+.586,u+.092,y-.021,z+2.78,wood);
+      B(u-.031,y-.242,z+.493,u+.031,y-.192,z+2.806,dark);
+      B(x+sign*.389-.018,y-.195,z+.624,x+sign*.389+.019,y-.027,z+2.716,brass);
+      for(const t of [.116,.403]){
+        const a=new V(x+sign*.456,y-.241,z+t);
+        rod(a,a.add(new V(0,-.019,0)),.021,dark,6);
       }
+    }
+    for(const t of [.643,2.746]){
+      B(x-.411,y-.208,z+t-.061,x+.412,y-.033,z+t+.065,wood);
+      B(x-.457,y-.234,z+t-.022,x+.456,y-.203,z+t+.023,dark);
+    }
+    if(s<0){
+      const paper=new M(0xe4dfd4,.0214);
+      B(x-.141,y-.074,z+1.196,x+.175,y-.038,z+1.568,paper);
+      B(x-.125,y-.073,z+1.736,x+.143,y-.042,z+1.902,paper);
+      mould(x+.014,y-.079,z+1.387,.083,.018,.009,true,12,[flute]);
+      rod(new V(x-.061,y-.091,z+1.457),new V(x+.088,y-.091,z+1.318),.012,flute,5);
+      for(let i=0;i<3;i++)panel(x-.083,x+.091,y-.081,z+1.761+i*.047,z+1.773+i*.047,flute);
+    }
     const handle = 0.159 * s;
     pole(handle, y - 0.376, z + 0.959, z + 1.678, 0.032, brass, 7);
     for (const t of [0.961, 1.676])
       rod(new V(handle, y - 0.191, z + t), new V(handle, y - 0.372, z + t), 0.042, brass, 6);
+  }
+}
+
+export function northCarvings(y){
+  // Two looped stone panels and the relief across all four springers.
+  // The line of cut foliage returns into the inner order.
+  for(const s of sides){
+    const x=s*4.878;
+    B(x-.785,y-.087,4.68,x+.785,y+.034,5.403,brown);
+    for(const t of [4.684,5.394])B(x-.807,y-.176,t-.037,x+.807,y-.091,t+.036,cut);
+    for(const sign of sides){
+      const p=x+.776*sign;
+      B(p-.031,y-.169,4.667,p+.031,y-.101,5.414,cut);
+    }
+    for(let j=-2;j<=2;j++){
+      for(const h of [4.926,5.154]){
+        mould(x+j*.273,y-.111,h,.109,.044,.093,true,10,[trim,cut]);
+        const a=new V(x+j*.273,y-.229,h);
+        rod(a,a.add(new V(s*.115,-.013,.094)),.029,trim,5,.016);
+      }
+    }
+    for(const k of [s*3.018,s*6.051]){
+      const width=Math.abs(k)>4?.874:1.908,n=width>1?9:4;
+      const h=width>1?2.564:2.468;
+      B(k-width/2,y-.242,h-.24,k+width/2,y+.051,h+.087,trim);
+      B(k-width/2-.031,y-.327,h-.263,k+width/2+.032,y-.087,h-.213,cut);
+      for(let j=0;j<n;j++){
+        const p=k+width*((j+.5)/n-.5);
+        for(const a of sides)leaf(p,y-.244,h-.22,a*.078,.183,.054);
+        bead(p,y-.296,h-.013,.048,.059,.046,cut,6);
+      }
+      B(k-width/2-.031,y-.337,h+.079,k+width/2+.038,y+.087,h+.116,cut);
+    }
+    const u=3.044*s;
+    for(const z of [3.335,3.621,4.063,4.286]){
+      pole(u,y-.555,z,z+.045,.258,flute,8);
+    }
+    rod(new V(u,y-.554,4.398),new V(u,y-.554,4.639),.298,flute,8,.066);
+    pole(u,y-.551,4.633,4.786,.031,flute,7);
+    rod(new V(u,y-.556,3.247),new V(u,y-.556,3.069),.139,flute,7,.043);
+    for(const j of sides){
+      const p=s*2.329+j*.173;
+      pole(p,y-.277,1.074,2.341,.062,bronze,8);
+      pole(p,y-.277,2.237,2.364,.094,trim,7);
+    }
+    for(let j=0;j<6;j++){
+      const a=s*(1.867+.124*j),h=6.635+.071*j;
+      leaf(a,y-.165,h,-s*.204,.291,.083);
+      leaf(a,y-.155,h,-s*.229,-.022,.067);
+    }
+  }
+  for(const [d,r,n] of [[-.304,2.281,28],[.504,2.037,27],[1.269,2.052,23]]){
+    const p=(j,u,h)=>new V(Math.cos(j*Math.PI/n)*u,y+d-h,3.14+Math.sin(j*Math.PI/n)*u);
+    for(let j=0;j<n;j++){
+      const tip=p(j+.471,r-.077,.053);
+      rod(p(j+.076,r+.052,.027),tip,.028,trim,5,.061);
+      rod(tip,p(j+.895,r+.052,.027),.061,cut,5,.024);
+      bead(tip.x,tip.y-.018,tip.z,.039,.065,.045,honed,6);
+    }
+  }
+  // Recessed stone half-round above the pair of oak doors.
+  for(let i=-7;i<=7;i++){
+    const x=i*.135,h=4.57+.412*Math.sqrt(1-(i/7.5)**2);
+    panel(x-.068,x+.068,1.405,4.492,h+.062,flute);
+    leaf(x,1.37,4.502,.074*Math.sign(i),h-4.505,.089);
+    for(const s of sides)leaf(x,1.335,4.523,.091*s,(h-4.514)*.577,.052);
   }
 }

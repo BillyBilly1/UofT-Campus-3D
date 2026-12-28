@@ -230,7 +230,7 @@ export function surfaces(material, tag, tint, night, rain = float(0)) {
   // The larger stone fractures, form joints and fins are actual geometry.
   // Sub-centimetre grain, exposed chips, rain tracks and mineral bedding
   // share the screen-filtered samples above. Preserve these in shade too.
-  const bedding = limestone.mul(0.27).add(grit.mul(0.23)).add(patch.mul(0.17)).mul(split.add(strip.mul(0.72)));
+  const bedding = limestone.mul(0.414).add(grit.mul(0.337)).add(patch.mul(0.237)).mul(split.add(strip.mul(0.72)));
   const pores = smoothstep(0.19, 0.36, grit.add(chips.mul(0.42)));
   const form = vertical.mul(0.17).add(stain.mul(0.075)).sub(pores.mul(0.23)).mul(cast);
   const chip = chips.mul(0.54).add(grit.mul(0.28)).sub(pores.mul(0.22)).mul(exposed);

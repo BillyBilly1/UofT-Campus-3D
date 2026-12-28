@@ -25,6 +25,26 @@ export const southStair = stair(398.6, 229.2, 398.58, 243.12, 4.44, 2.42);
 export const fisherStair = stair(434.83, 256.38, 424.69, 262.45, 4.1, 1.61);
 export const northStair = stair(432.06, 331.74, 422.98, 336.94, 3.22, 1.33);
 export const wrightStair = stair(401.27, 191.39, 404.06, 191.39, 3.01, 0, 9, 1.6);
+// The long St George path ends at the low connector. The accessible
+// entrance at 25 Harbord is across the lawn on the laboratory's north wall.
+export const lectureStair = stair(423.46, 159.338, 420.67, 159.338, 3.18, 0, 9, 1.6);
+export const labStair = stair(359.34, 162.47, 359.34, 160.3, 5.82, 0, 7, 1.224);
+export const labRamp = { start: 376.3, end: labStair.x + labStair.half, south: 157.96, north: 159.91 };
+export const labThreshold = 156.89;
+export const lectureThreshold = 418.95;
+
+function labLevel(x, y) {
+  if (x > 418.7 && x < 446.1 && y > 157.68 && y < 161.02) {
+    if (x <= lectureStair.X) return lectureStair.top;
+    return flightGrade(lectureStair, x, y) ?? 0.166;
+  }
+  if (x < 352 || x > 377 || y > 166.2 || y < 154) return null;
+  if (x > labRamp.end && x <= labRamp.start && y > labRamp.south - 0.03 && y < labRamp.north + 0.03)
+    return 0.166 + ((labStair.top - 0.166) * (labRamp.start - x)) / (labRamp.start - labRamp.end);
+  if (x >= labStair.x - labStair.half && x <= labRamp.end && y > labThreshold - 0.15 && y <= labStair.Y)
+    return labStair.top;
+  return flightGrade(labStair, x, y);
+}
 export const terraces = [
   [
     [396.36, 242.96],
@@ -65,6 +85,7 @@ export function flightGrade(f, x, y) {
   return f.top;
 }
 export function robartsLevel(x, y) {
+  if (y > 154 && y < 166.2 && x > 352 && x < 446.1) return labLevel(x, y);
   if (x < 267 || x > 536 || y < 188 || y > 464) return null;
   if (y > 390) return sussexLevel(x, y);
   if (x < 310) return huronSteps(x, y);

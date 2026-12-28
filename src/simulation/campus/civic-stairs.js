@@ -37,16 +37,24 @@ export const stewartFlight = {
   base: 0.17,
 };
 export const macdonaldFlight = {
-  x: 1293.135,
-  y: -91.29,
-  dx: 0.999724,
-  dy: 0.023515,
-  width: 13.89,
+  // 900 Bay. Centre the entrance between the north and south arcades.
+  // Each of the three short flights has its own rail spacing and landing.
+  x: 1289.537,
+  y: -86.406,
+  dx: 0.999873,
+  dy: 0.015956,
+  width: 15.418,
   depth: 2.58,
-  count: 6,
+  count: 9,
   tread: 0.414,
-  rise: 0.138,
+  rise: 0.136,
   base: 0.173,
+  runs: [
+    { start: 2.58, rails: [-6.3, -4.9, -3.5, -2.1, -0.7, 0.7, 2.1, 3.5, 4.9, 6.3] },
+    { start: 8.561, rails: [-5.5, -3.3, -1.1, 1.1, 3.3, 5.5] },
+    { start: 15.548, rails: [-5.24, -2.62, 0, 2.62, 5.24] },
+  ],
+  ramp: { left: 8.368, right: 10.192, start: 1.73, end: 24.383 },
 };
 export const collegeFlight = {
   x: 1089.314,
@@ -61,13 +69,43 @@ export const collegeFlight = {
   base: 0.196,
 };
 export const landing = (p) => p.base + p.rise * p.count;
+export const flightLength = (p) => p.runs ? p.runs.at(-1).start + 3 * p.tread : p.depth + p.count * p.tread;
+export function macdonaldLevel(x, y, collision = false) {
+  if (x < 1289 || x > 1315 || y < -97 || y > -77) return null;
+  const p = macdonaldFlight, r = p.ramp;
+  const ox = x - p.x, oy = y - p.y;
+  const d = ox*p.dx + oy*p.dy, u = ox*p.dy - oy*p.dx;
+  if (d < -0.18 || d > r.end + 0.17) return null;
+  const top = landing(p);
+  if (u > p.width/2 && u < r.right + 0.229) {
+    if (collision) {
+      if (d < 0.16 || u > r.right - 0.133) return true;
+      if (u < r.left + 0.147 && d > r.start - 0.114) return true;
+      return false;
+    }
+    return top - (top - p.base)*Math.max(0, Math.min(1, (d-r.start)/(r.end-r.start)));
+  }
+  const a = Math.abs(u);
+  if (a > p.width/2 + 0.982 || d > flightLength(p) + 0.603) return null;
+  if (collision) {
+    if (d < 0.158 || (a > p.width/2 - 0.157 && (u < 0 || d > r.start - 0.114))) return true;
+    for (const {start, rails} of p.runs) {
+      if (d < start - 0.72 || d > start + 3*p.tread + 0.469) continue;
+      for (const x of rails) if (Math.abs(x-u) < 0.264) return true;
+    }
+    return false;
+  }
+  let steps = 0;
+  for (const {start} of p.runs) steps += Math.max(0, Math.min(3, Math.ceil((d-start)/p.tread)));
+  return top - steps*p.rise;
+}
 export function civicLevel(x, y) {
+  if (x > 1289 && x < 1315) return macdonaldLevel(x,y);
   if (
     (y < -416 && y > -426 && x > 1085 && x < 1094) ||
-    (y > 50 && y < 56 && x > 715 && x < 721) ||
-    (x > 1292 && x < 1299 && y > -99 && y < -83)
+    (y > 50 && y < 56 && x > 715 && x < 721)
   ) {
-    const p = y < -416 ? collegeFlight : x > 1200 ? macdonaldFlight : stewartFlight;
+    const p = y < -416 ? collegeFlight : stewartFlight;
     const u = x - p.x,
       v = y - p.y,
       d = u * p.dx + v * p.dy;

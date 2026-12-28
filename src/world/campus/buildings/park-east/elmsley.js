@@ -1,251 +1,217 @@
-// Heritage designations for 1, 3 and 5 Elmsley Place describe three
-// different principal elevations. The west side is paired across a lane.
-import {
-  M,
-  v,
-  rod,
-  tri,
-  pole,
-  ring,
-  place,
-  Z,
-  fence,
-  shift,
-  sash,
-  slate,
-  brown,
-  pale,
-  bronze,
-  light,
-  ash,
-  limestone,
-} from './common.js';
-import {
-  rooms,
-  gable,
-  dormer,
-  hip,
-  chimney,
-  hood,
-  eaves,
-  band,
-  archBand,
-  red,
-  russet,
-  soot,
-  tile,
-} from './heritage.js';
-const merlot = new M(0x713c35, 0.0215),
-  shingles = new M(0x6b5451, 0.26),
-  ivory = new M(0xd7cdb9, 0.21);
-function crest(f, z, h, tone = ivory) {
-  const w = f.width;
-  band(f, z, 0.53, ash, 0.092);
-  band(f, z + 0.53, 0.12, light, 0.151);
-  eaves(f, h, tone, 0.36);
-  if (w > 2.39) for (let x = 0.22; x < w; x += 0.61) f.ledge(x - 0.051, x + 0.051, h - 0.526, h - 0.228, 0, 0.24, tone);
+// West side of Elmsley Place. The 2014 panorama places the yellow
+// brick porch next to the two-storey curved brick bay, not on it.
+// T137720 and T139190 each include more than one historic address.
+import { M,v,rod,tri,quad,shift,segment,letters,metal,light } from './common.js';
+import { hip,chimney,rooms,eaves,dormer } from './heritage.js';
+import { elmsley } from '../../../../simulation/campus/elmsley-stairs.js';
+import { ivory,mortar,plum,red,clay,lead,slate,ridge,bronzeWood,goldBrick,
+  stoneBand,frieze,course,windowAt,arched,projecting,doorAt,approach,column,mouldings } from './elmsley-joinery.js';
+export { founders, phelan, windle, foundersRoof, phelanRoof, windleRoof } from './elmsley-east.js';
+
+const sandstone=new M(0xbba991,.0216), deep=new M(0x584038,.0217),
+  stone=new M(0x9c958c,.0216),
+  yellow=new M(0xd3ab76,.0215),umber=new M(0x713b30,.0215);
+
+function back(f,z,h,m){
+  if(f.width<1.469)return f.panel(0,f.width,z,h,0,m);
+  rooms(f,z,h,[],m,[
+    [4.144,1.178,3.446,3.683,.474,2,1],
+    [0,4.677,h-.711,3.467,.412,2,1],
+  ],sandstone,ivory);
+  stoneBand(f,.826,m);
+  stoneBand(f,4.059,m);
+  eaves(f,h,deep,.258);
 }
-function veranda(f, x, w, mat = ivory, d = 2.1) {
-  hood(f, x, w, 3.31, d, mat);
-  const front = shift(f, d - 0.09),
-    a = x - w * 0.5,
-    b = x + w * 0.5;
-  for (const s of [-1, 1]) {
-    const l = x + s * (w * 0.5 - 0.23);
-    f.ledge(l - 0.226, l + 0.226, 0.056, 1.36, d - 0.47, d + 0.031, merlot);
-    f.ledge(l - 0.278, l + 0.278, 1.34, 1.49, d - 0.51, d + 0.067, light);
-    if (w > 4) {
-      const q = x + s * 1.341;
-      const p = front.at(q, 0);
-      pole(p.x, p.y, -0.075, 3.34, 0.078, mat, 10);
-      for (const z of [1.29, 2.98, 3.16]) pole(p.x, p.y, z, z + 0.127, 0.162, mat, 10);
-      fence(f, Math.min(l, q), Math.max(l, q), 0.18, 1.28, d - 0.21, mat);
+function rail(f,l,r,t,d){
+  for(const z of [t+.066,t+.226,t+.933])f.ledge(l,r,z,z+.049,d-.031,d+.036,metal);
+  const n=Math.ceil((r-l)/.159);
+  for(let k=1;k<n;k++){
+    const u=l+(r-l)*k/n;
+    f.ledge(u-.014,u+.013,t+.078,t+.967,d-.013,d+.016,metal);
+  }
+}
+function timber(f,x,w,z,h,depth){
+  const a=x-w/2,b=x+w/2;
+  const peak=f.at(x,h,.349);
+  f.wedge(a,b,z,h,0,red);
+  for(const u of [a,b]){
+    const p=f.at(u,z,.349),q=f.at(u,z,-depth),r=f.at(x,h,-depth);
+    const roof=u===a?[p,peak,r,q]:[peak,p,q,r];
+    quad(...roof,slate);
+    quad(...roof.reverse().map(v0=>v0.add(v(0,0,.086))),slate);
+    rod(p,peak,.122,lead,6);
+    rod(f.at(u,z-.142,.152),f.at(x,h-.132,.152),.07,deep,6);
+  }
+  for(let j=-6;j<=6;j++){
+    const u=x+j*w/14,top=h-(h-z)*Math.abs(j/7);
+    f.ledge(u-.049,u+.049,z,top-.058,-.008,.093,deep);
+  }
+  f.ledge(a,b,z-.061,z+.104,-.041,.128,deep);
+  f.ledge(x-w*.341,x+w*.341,z+.781,z+.886,-.024,.124,deep);
+  for(const s of [-1,1])
+    rod(f.at(x+s*.057,z+.056,.101),f.at(x+s*w*.279,z+.814,.101),.054,deep,6);
+  rod(peak,f.at(x,h,-depth),.111,ridge,7);
+}
+function mccorkell(f,z){
+  const p=elmsley.mccorkell,x=p.station,w=f.width;
+  course(f,z,4.344,plum,[
+    windowAt(f,1.471,1.412,1.446,3.421,2),
+    windowAt(f,3.467,1.104,1.438,3.421),
+    doorAt(f,p,1.937,deep),
+    windowAt(f,8.654,1.664,1.299,3.482,2)
+  ]);
+  course(f,4.344,8.661,plum,[
+    windowAt(f,1.721,1.364,4.977,7.229,2),
+    windowAt(f,4.287,1.071,4.984,7.239),
+    windowAt(f,6.211,1.084,4.984,7.239),
+    windowAt(f,8.769,1.391,4.973,7.237,2)
+  ]);
+  stoneBand(f,4.261);
+  frieze(f,0,w,8.625,.315,deep);
+  timber(f,4.927,8.128,8.615,12.968,5.241);
+  approach(f,p);
+  mouldings(f,x,4.012,3.833,p.depth+.096,deep);
+  for(const s of [-1,1]){
+    const u=x+s*1.668;
+    f.ledge(u-.261,u+.263,.026,1.508,-.028,p.depth,plum);
+    f.ledge(u-.301,u+.312,1.479,1.591,-.073,p.depth+.078,sandstone);
+    column(f,u,p.depth-.193,1.591,3.84,deep,.145);
+    rod(f.at(u,3.035,p.depth-.186),f.at(u,3.831,p.depth-.799),.061,deep,6);
+  }
+  letters(f,'2',x,3.888,.14,.142,p.depth+.117,light);
+}
+function josephReturn(f,z){
+  // Different corbel lines along the two south-facing brick ranges.
+  const w=f.width;
+  const west=f.o.x<1164;
+  course(f,z,4.364,west?umber:plum,west?[
+    arched(f,1.731,1.766,1.318,2.725,2),
+    windowAt(f,w-1.635,1.418,1.48,3.626,2)
+  ]:[
+    projecting(f,w*.321,2.829,.167,3.922,.797,ivory,red,false),
+    windowAt(f,w*.78,1.339,1.429,3.431,2)
+  ]);
+  course(f,4.364,8.662,plum,[windowAt(f,w*.282,1.597,5.034,7.359,2),windowAt(f,w*.728,1.419,5.137,7.334,2)]);
+  frieze(f,0,w,8.597,.38,deep);
+  timber(f,w*.5,w+.331,8.6,west?11.971:12.017,4.417);
+  stoneBand(f,4.287,plum);
+}
+function maritain(f,z){
+  const p=elmsley.maritain,x=p.station,w=f.width;
+  course(f,z,4.133,goldBrick,[
+    windowAt(f,.837,1.108,1.476,3.444,1),
+    doorAt(f,p,1.717,deep),
+    windowAt(f,4.981,1.44,1.359,3.521,2)
+  ]);
+  course(f,4.133,7.79,yellow,[
+    windowAt(f,.842,1.097,4.739,6.873),
+    windowAt(f,2.756,1.147,4.707,6.881),
+    windowAt(f,4.923,1.442,4.753,6.917,2)
+  ]);
+  eaves(f,7.792,deep,.427);
+  approach(f,p);
+  const d=p.depth;
+  for(const [a,b] of [[.147,x-p.half],[x+p.half,w+.013]]){
+    f.ledge(a,b,-.139,p.top-.089,-.09,d,plum);
+    f.ledge(a-.036,b+.038,p.top-.092,p.top,-.094,d+.032,mortar);
+    rail(f,a,b,p.top,d-.199);
+  }
+  for(const u of [.359,x-p.half-.211,x+p.half+.211,w-.238])column(f,u,d-.178,p.top,3.585,deep,.078);
+  mouldings(f,w*.5,w+.237,3.576,d+.09,bronzeWood);
+  const top=f.at(w*.5,4.68,.183);
+  const a=f.at(-.215,3.914,d+.297),b=f.at(w+.218,3.914,d+.297);
+  for(const p of [[a,b,top],[f.at(-.214,3.912,-.116),a,top],[b,f.at(w+.218,3.914,-.112),top]]){
+    tri(...p,slate);
+    tri(...p.reverse(),slate);
+  }
+  rod(a,top,.062,lead,6);rod(b,top,.062,lead,6);
+  letters(f,'6',x,3.624,.14,.144,d+.117,ivory);
+}
+function gilson(f,z){
+  const p=elmsley.gilson,x=p.station,w=f.width;
+  course(f,z,4.21,plum,[doorAt(f,p,1.759,bronzeWood,false)]);
+  course(f,4.202,7.79,goldBrick,[windowAt(f,w*.543,1.749,4.69,6.99,2)]);
+  eaves(f,7.789,deep,.461);
+  approach(f,p);
+  for(const s of [-1,1]){
+    const u=x+s*1.247;
+    f.ledge(u-.329,u+.329,-.097,.974,-.096,p.depth+.091,plum);
+    const d=p.depth-.226;
+    for(let i=0;i<13;i++){
+      const lo=.937+i*.212;
+      f.ledge(u-.278,u+.281,lo,lo+.207,d-.28,d+.278,i%3===1?stone:sandstone);
     }
+    f.ledge(u-.346,u+.347,3.687,3.784,d-.333,d+.343,stone);
   }
-  if (w > 4) f.ledge(a, b, 0.074, 0.17, 0.014, d + 0.05, ash);
-}
-function rise(f, x, w, h, top, trim = ivory, stone = red) {
-  const a = x - w * 0.5,
-    b = x + w * 0.5;
-  gable(f, x, w, h - 0.033, top, w * 0.91, stone, trim, shingles);
-  for (const u of [a, b]) rod(f.at(u, h + 0.061, 0.28), f.at(u * 0.51 + x * 0.49, h + 0.061, 0.28), 0.107, trim, 6);
-  for (const k of [-0.41, 0.41]) {
-    f.panel(x + k - 0.31, x + k + 0.31, h + 0.68, h + 1.96, 0.156, bronze);
-    for (const s of [-0.337, 0.337])
-      f.ledge(x + k + s - 0.037, x + k + s + 0.037, h + 0.651, h + 2.04, 0.112, 0.204, trim);
-    for (const z of [0.65, 1.37, 1.99]) f.ledge(x + k - 0.35, x + k + 0.35, h + z, h + z + 0.077, 0.09, 0.2, trim);
+  mouldings(f,x,3.556,3.781,p.depth+.241,deep);
+  const tip=f.at(x,4.574,.526);
+  const q=[f.at(x-1.878,4.121,-.064),f.at(x-1.878,4.121,p.depth+.39),f.at(x+1.878,4.121,p.depth+.39),f.at(x+1.878,4.121,-.064)];
+  for(let j=0;j<3;j++){
+    tri(q[j+1],q[j],tip,slate);
+    tri(q[j],q[j+1],tip,slate);
+    rod(q[j],tip,.036,lead,6);
   }
+  letters(f,'8',x,3.868,.144,.131,p.depth+.264,ivory);
 }
-export function founders(f, z, h) {
-  const w = f.width,
-    front = f.n.x < -0.91;
-  if (front) {
-    const m = w * 0.5;
-    rooms(
-      f,
-      z,
-      h,
-      [m],
-      merlot,
-      [
-        [4.53, 1.08, 2.88, 7.3, 0.53, 3, 4],
-        [0, 5.26, 7.81, 5.29, 0.399, 2, 1],
-      ],
-      light,
-      ivory,
-    );
-    veranda(f, m, 6.92, brown);
-    archBand(f, m, 2.31, 1.37, 0.28, 0.18, red);
-    rise(f, m, w * 0.55, h, 14.52, brown, merlot);
-    for (const u of [2.1, w - 2.1]) dormer(f, u, h - 0.126, 2.16, 1.71, 4.27, merlot, shingles);
-    for (const x of [m - 4.42, m + 4.42]) {
-      ring(f.at(x, 6.31, 0.091), f.u, Z, 0.516, 0.11, limestone, 18);
-    }
-  } else {
-    rooms(
-      f,
-      z,
-      h,
-      [],
-      merlot,
-      [
-        [4.66, 1.14, 3.34, 3.8, 0.52, 2, 1],
-        [0, 5.28, 7.57, 4.28, 0.437, 2, 1],
-      ],
-      light,
-      ivory,
-    );
-    if (f.n.y < -0.9) {
-      const sun = shift(f, 1.42);
-      sash(sun, 0.53, w - 0.44, 0.26, 3.67, 0.82, 3.34, red, ivory, { ratio: 0.91, divisions: 7, frame: ivory });
-      f.ledge(0.39, w - 0.31, 3.62, 3.91, 0, 1.63, brown);
-      for (const u of [0.51, w - 0.44]) f.ledge(u - 0.14, u + 0.14, -0.08, 3.67, 0, 1.47, red);
-    }
+// Keep the circular projection of the survey. Windows in short angular
+// faces are single sashes. In between them are brick returns.
+function roundFront(f,z){
+  const w=f.width,y=f.at(w*.5,0).y,x=f.at(w*.5,0).x;
+  const upper=x>1175.87||y<213.46||y>218.628&&x>1174.531;
+  const lower=x>1175.805||y<213.319||y>218.307&&x>1174.531;
+  course(f,z,4.263,red,lower?[windowAt(f,w*.5,w*.689,1.282,3.611)]:[]);
+  course(f,4.263,7.837,clay,upper?[windowAt(f,w*.5,w*.651,4.943,6.824)]:[]);
+  stoneBand(f,.927,plum);
+  stoneBand(f,4.148,plum);
+  eaves(f,7.841,deep,.251);
+}
+export function pairHouses(f,z,h,pts,id){
+  const w=f.width,front=f.n.x>.9;
+  if(id===137720){
+    if(front&&w>10)return mccorkell(f,z);
+    if(f.n.y<-.94&&w>6)return josephReturn(f,z);
+    if(front&&w>4&&w<5.2){
+      back(f,z,8.642,plum);
+      timber(f,w*.5,w+.427,8.571,11.117,4.757);
+    }else back(f,z,8.63,plum);
+    return;
   }
-  crest(f, z, h, brown);
-}
-export function phelan(f, z, h) {
-  const w = f.width,
-    front = f.n.x < -0.88 && w > 7,
-    door = w * 0.763;
-  rooms(
-    f,
-    z,
-    h,
-    front ? [door] : [],
-    red,
-    [
-      [4.24, 1.21, 3.53, 3.82, 0.566, 2, 1],
-      [0, 4.74, 7.19, 3.25, 0.482, 2, 1],
-    ],
-    ash,
-    ivory,
-  );
-  crest(f, z, h, brown);
-  if (front) {
-    rise(f, w * 0.5, w + 0.73, h, 13.6, brown, ivory);
-    veranda(f, door, 3.83, brown, 1.84);
-    archBand(f, door, 2.22, 1.21, 0.134, 0.17, light);
-    // Two storeys of projecting window above the lower veranda return.
-    const q = w * 0.359;
-    f.ledge(q - 1.54, q + 1.54, 4.09, 4.36, -0.14, 0.85, light);
-    f.ledge(q - 1.43, q + 1.43, 4.36, 7.46, -0.1, 0.621, red);
-    const bay = shift(f, 0.81);
-    sash(bay, q - 1.39, q + 1.39, 4.39, 7.78, 4.66, 7.51, merlot, pale, {
-      ratio: 0.88,
-      frame: pale,
-      divisions: 3,
-      depth: 0.55,
-    });
-    f.ledge(q - 1.6, q + 1.6, 7.73, 7.98, 0, 1.074, brown);
-  } else if (f.n.y < -0.8 && w > 10) {
-    veranda(f, w * 0.73, 4.7, brown, 1.5);
-    dormer(f, w * 0.37, h - 0.04, 2.72, 1.95, 4.27, red, shingles);
+  if(front&&w>5.8)return maritain(f,z);
+  if(front&&w>3.5&&w<4.1)return gilson(f,z);
+  if(f.o.x>1172.02&&f.o.y>212.719&&w<1.872)return roundFront(f,z);
+  back(f,z,7.788,f.n.y<-.83?red:plum);
+  if(f.n.y<-.93&&w>12){
+    const g=shift(f,-.572,w*.5-2.615,w*.5+2.615);
+    course(g,7.733,9.534,plum,[windowAt(g,1.563,1.091,8.072,9.387),windowAt(g,3.74,1.081,8.071,9.385)]);
+    timber(g,2.615,5.473,9.502,10.984,4.127);
   }
 }
-export function windle(f, z, h, pts) {
-  const w = f.width,
-    main = f.n.y < -0.73 && w > 14;
-  const entries = pts.length ? pts : main ? [w - 2.24] : [];
-  rooms(
-    f,
-    z,
-    h,
-    entries,
-    russet,
-    [
-      [3.78, 0.92, 3.07, main ? w / 6 : 3.15, 0.56, 3, 3],
-      [0, 4.36, 6.31, main ? w / 6 : 3.15, 0.5, 3, 3],
-    ],
-    ash,
-    pale,
-  );
-  crest(f, z, h);
-  if (main) {
-    veranda(f, w * 0.722, w * 0.53, ivory, 2.25);
-    for (const x of [w * 0.23, w * 0.67]) dormer(f, x, h - 0.12, 2.92, 1.72, 3.22, ivory, slate);
+export function sullivanRoof(){
+  hip(1164.572,182.832,21.008,20.739,8.601,12.999,6.025,slate);
+  hip(1165.233,177.113,17.853,12.511,8.59,11.873,4.942,slate);
+  hip(1173.713,191.927,8.939,9.476,8.611,11.462,4.263,slate);
+  chimney(1159.498,187.987,8.529,13.229,plum,2,true,'low');
+  chimney(1168.136,176.378,8.526,12.516,plum,3,true,'low');
+  const f=segment([1155.323,174.291],[1155.184,182.027]);
+  dormer(f,4.061,8.776,2.177,1.438,3.11,plum,slate);
+}
+export function gilsonRoof(){
+  hip(1165.456,212.471,14.912,20.741,7.768,10.998,5.799,slate);
+  hip(1165.401,206.025,18.526,7.684,7.753,10.113,3.191,slate);
+  chimney(1163.699,214.262,7.441,11.157,red,3,false,'low');
+  for(const x of [1162.831,1168.029]){
+    const k=segment([x-1.227,221.492],[x+1.227,221.534]);
+    dormer(k,1.226,7.929,1.864,1.355,2.926,red,slate);
   }
-  if (f.n.x < -0.8 && w > 7) veranda(f, w * 0.48, 4.38, ivory, 1.36);
-}
-export function pairHouses(f, z, h, pts, id) {
-  const w = f.width,
-    { x, y } = f.o,
-    gilson = id === 139190;
-  const face = f.n.x > 0.87 && w > 3.2,
-    side = f.n.y < -0.9 && w > 5.74;
-  const wall = gilson && y < 214 && x > 1167 && f.n.y >= -0.6 ? new M(0xd4b68d, 0.0215) : gilson ? russet : merlot;
-  const special = face || (side && !gilson && x < 1165);
-  const e = special ? [w * 0.53] : pts;
-  rooms(
-    f,
-    z,
-    h,
-    e,
-    wall,
-    [
-      [4.62, 1.14, 3.41, 3.69, 0.58, 2, 1],
-      [0, 5.18, h - 0.98, 3.66, 0.579, 2, 1],
-    ],
-    ash,
-    ivory,
-  );
-  crest(f, z, h, gilson ? ivory : soot);
-  if (special) {
-    veranda(f, w * 0.53, Math.min(w + 0.14, 6.65), gilson ? ivory : brown, 2.23);
-    if (w > 5.2 && (!gilson || y > 216)) rise(f, w * 0.5, w + 0.28, h, h + 4.77, ivory, red);
+  const pt=j=>v(1172.868+3.581*Math.cos(j*Math.PI/16),216.173+3.532*Math.sin(j*Math.PI/16),7.785);
+  const tip=v(1172.868,216.173,11.665);
+  for(let j=0;j<32;j++){
+    const a=pt(j),b=pt(j+1);
+    tri(a,b,tip,slate);
+    rod(a,b,.077,deep,6);
+    if(j%4===0)rod(a,tip,.033,ridge,6);
   }
-  if (w > 9.72) for (let x = 3.16; x < w - 1.36; x += 6.46) dormer(f, x, h - 0.08, 2.61, 1.56, 3.8, red);
-}
-export function foundersRoof() {
-  hip(1212.59, 179.85, 10.55, 24.21, 9.383, 13.97, 4.18, shingles);
-  chimney(1215.76, 175.93, 9.28, 14.18, red, 3, true);
-}
-export function phelanRoof() {
-  hip(1215.95, 212.65, 18.58, 10.18, 8.62, 13.37, 0.79, shingles);
-  hip(1214.08, 207.32, 12.66, 8.14, 8.61, 12.49, 3.07, tile);
-  chimney(1217.31, 213.9, 8.27, 13.89, red, 4);
-}
-export function windleRoof() {
-  place(v(1213.79, 240.1), v(0.84, -0.5426).unit(), () => hip(0, 0, 19.11, 9.8, 7.263, 11.81, 4.24, slate));
-  hip(1224.54, 237.51, 10.6, 10.9, 7.241, 11.34, 4.15);
-  hip(1217.45, 244, 4.72, 5.66, 7.29, 11.67, 2.69);
-  chimney(1214.18, 239.99, 7.05, 12.71, red, 5, true);
-}
-export function sullivanRoof() {
-  hip(1164.84, 184.11, 18.88, 18.43, 9.292, 13.97, 7.53, shingles);
-  hip(1165.22, 176.94, 17.46, 11.62, 9.26, 13.66, 3.89, shingles);
-  hip(1173.78, 191.9, 8.43, 9.02, 9.27, 13.36, 4.14, shingles);
-  chimney(1158.92, 187.58, 8.96, 14.67, merlot, 3, true);
-  chimney(1168.11, 176.3, 9.04, 14.69, merlot, 3, true);
-}
-export function gilsonRoof() {
-  hip(1165.9, 212.54, 16.04, 20.29, 8.428, 12.75, 6.78, slate);
-  chimney(1163.82, 213.88, 8.19, 13.16, red, 3);
-  // Rounded stair bay facing Elmsley Place at the north end of the pair.
-  const pt = (j) =>
-    v(1173.18 + 3.34 * Math.cos((j * Math.PI) / 12), 216.13 + 3.34 * Math.sin((j * Math.PI) / 12), 8.427);
-  for (let j = 0; j < 24; j++) {
-    tri(pt(j), pt(j + 1), v(1173.18, 216.13, 13.26), tile);
-    rod(pt(j), pt(j + 1), 0.078, brown, 6);
-  }
+  const front=segment([1176.048,217.703],[1176.013,214.671]);
+  course(front,7.717,8.982,red,[windowAt(front,1.51,1.219,7.991,8.822,2)]);
+  timber(front,1.516,3.497,8.961,10.423,3.419);
 }

@@ -64,9 +64,9 @@ export const parkViews = [
 
   ['surrey', 1144, -213, 19, 12, '萨里街口柱廊', 'Surrey Place'],
   ['pilotis', 1187, -205, 91, 15, '赫本楼南门', 'Hepburn South Lobby'],
-  ['rosemary', 1206, -10, -94, 19, '弗格森北门', 'Ferguson North Portal'],
+  ['rosemary', 1205.336, -8.15, -89.44, 19, '弗格森北门', 'Ferguson North Portal'],
   ['whitneywest', 1063, -55, 10, 18, '惠特尼西门', 'Whitney West Door'],
-  ['mowatlobby', 1329, -113, 178, 18, '莫厄特临湾街入口', 'Mowat Bay Street Entrance'],
+  ['mowatlobby', 1329, -113, 178, 18, '莫厄特临湾街柱廊', 'Mowat Bay Street Colonnade'],
   ['eastgates', 1165, -74, 202, 14, '玻璃连廊下方', 'Glass Crossing'],
   ['quadrangle', 1104, 322, -23, 19, '伯沃什西廊', 'Burwash Cloister'],
   ['eastlawn', 1173, 226, 50, 13, '布伦南楼南入口', 'Brennan Hall South'],

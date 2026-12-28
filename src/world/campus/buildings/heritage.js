@@ -1,3 +1,5 @@
+import { danielsRoof, northFold } from './daniels-roof.js';
+import { roofSlate,faceBrick } from '../../../engine/materials/masonry.js';
 import { M, group, block } from '../../../engine/geometry/context.js';
 import { X, Y, Z } from '../../../simulation/campus/coordinates.js';
 import { V, duplicate, clamp } from '../../../engine/geometry/math.js';
@@ -20,11 +22,20 @@ export const heritageLimestone = new M(0xb9aa94, 0.0216);
 
 export const lightStone = new M(0xc8bba5, 0.0216);
 
-export const heritageBrick = new M(0xb39e83, 0.0215);
+export const heritageBrick = new M(0xb3a186,faceBrick);
 
-export const ochre = new M(0xaa9270, 0.0215);
+export const ochre = new M(0xa69373, faceBrick);
 
-export const heritageSlate = new M(0x373a3f, 0.047);
+export const heritageSlate = new M(0x444952,roofSlate);
+const zincRoof = new M(0x56595e,0.41);
+
+// Opposite slopes use the same ridge reference. Always expose the
+// weather side, including triangle fans at spires and folded corners.
+export function heritagePitch(a,b,c,d,m=heritageSlate){
+ const n=b.sub(a).cross(c.sub(a));
+ if(n.z<0)quad(a,d,c,b,m);
+ else quad(a,b,c,d,m);
+}
 
 export const tin = new M(0x56595d, 0.41);
 
@@ -49,6 +60,10 @@ export function upright(a, b, width, depth, m) {
     back = axis.cross(out).unit().scale(depth);
   a = a.sub(out.add(back).scale(0.5));
   b = b.sub(out.add(back).scale(0.5));
+  // Close the cut ends. On the tower gables the two mitres are
+  // exposed above the ridge from a high, oblique camera.
+  quad(a,a.add(back),a.add(out).add(back),a.add(out),m);
+  quad(b,b.add(out),b.add(out).add(back),b.add(back),m);
   for (let pair of [
     [new V(), out],
     [out, out.add(back)],
@@ -117,12 +132,15 @@ export function northFacade() {
     let d = new Dice(23987456);
     let l = left * bay,
       r = right * bay;
-    B(l + 4.559, 9.63, 0.11, r - 4.553, 21.3, 14.961, new M(0x626067));
+    B(l + 4.559, 9.63, 0.11, r - 4.553, 21.3, 11.761, new M(0x626067));
     for (let j = 0; j < 4; j++) {
       let z = [0.21, 3.82, 8.468, 12.137][j];
       let top = [3.82, 8.468, 12.137, 17.168][j];
       B(l, 0.129, z - 0.196, r, 9.691, z, duplicate(heritageConcrete));
-      B(l, 7.37, z, r, 7.551, top, j == 1 ? new M(0x968260, -1.42) : new M(0xc0b393, -1.48));
+      if (j===3){
+        B(l,7.37,z,-20.361,7.551,top,plaster);
+        B(16.659,7.37,z,r,7.551,top,plaster);
+      } else B(l, 7.37, z, r, 7.551, top, j===1?new M(0xe6c990,1.51):j===2?new M(0xe3ca8e,1.587):new M(0xc0b393,-1.48));
       for (let k = left; k < right; k += 4) {
         let a = k * bay,
           b = a + 4 * bay,
@@ -151,6 +169,7 @@ export function northFacade() {
           }
         }
         if (j == 3) {
+          B(a+0.117,2.992,top-0.448,b-0.143,3.117,top-0.339,new M(0xfde391,1.951));
           let f = new V(m, 6.408, top - 0.323);
           for (let x of [a, b]) {
             let g = new V(x, 1.52, z + 0.141);
@@ -307,16 +326,7 @@ export function northFacade() {
         duplicate(dark),
       );
       upright(p.sub(Y.scale(0.108)), q.sub(Y.scale(0.108)), 0.068, 0.081, duplicate(tin));
-      let rearL = new V(x, 8.18, 17.91 + 0.89 * Math.cos((x + 0.41) * 0.365));
-      let rearR = new V(x + bay, 8.18, 17.91 + 0.89 * Math.cos((x + bay + 0.41) * 0.365));
-      quad(p.clone(), q.clone(), rearR.clone(), rearL.clone(), duplicate(heritageSlate));
-      quad(
-        rearL.clone(),
-        rearR.clone(),
-        new V(rearR.x, 8.18, 16.731),
-        new V(rearL.x, 8.18, 16.731),
-        duplicate(plaster),
-      );
+      const [rearL,rearR]=northFold(p,q);
       if (i == left || i + 1 == right) {
         let u = (i == left ? p : q).clone(),
           v = (i == left ? rearL : rearR).clone();
@@ -329,44 +339,9 @@ export function northFacade() {
     for (let x of [l, r]) {
       let p = tip(x);
       B(x - 0.168, p.y - 0.548, 0.129, x + 0.182, 1.82, p.z + 0.101, duplicate(dark));
-      B(x - 0.109, p.y - 0.338, p.z - 0.192, x + 0.121, 1.768, p.z + 1.94, duplicate(heritageSlate));
+      B(x - 0.109, p.y - 0.338, p.z - 0.192, x + 0.121, 1.768, p.z + 1.94, duplicate(zincRoof));
     }
-    B(-28.22, 8.124, 14.921, 21.219, 21.531, 17.082, duplicate(heritageSlate));
-    for (let k = 0; k < 3; k++) {
-      let y = 5.861 + 4.562 * k;
-      for (let side of [-1, 1]) {
-        let a = new V(side * 4.167, y, 17.466),
-          b = new V(side * 18.361, y, 17.466),
-          c = b.clone();
-        c.z = 20.873 - 0.181 * k;
-        let d = c.add(Y.scale(4.562)).sub(Z.scale(c.z - 17.466));
-        let e = a.add(Y.scale(4.562));
-        quad(a.clone(), b.clone(), c.clone(), c.clone(), duplicate(heritageSlate));
-        quad(a.clone(), c.clone(), d.clone(), e.clone(), new M(0x56575c));
-        quad(c.clone(), b.clone(), d.clone(), d.clone(), duplicate(dark));
-        upright(a.clone(), c.clone(), 0.132, 0.142, duplicate(tin));
-        upright(c.clone(), d.clone(), 0.107, 0.114, duplicate(tin));
-        for (let j = 0; j < 4; j++) {
-          let v = side * (10.792 + 1.132 * j),
-            w = side * 0.997;
-          quad(
-            new V(v, y - 0.027, 17.831),
-            new V(v + w, y - 0.027, 17.831),
-            new V(v + w, y - 0.027, 18.927 + 0.176 * j),
-            new V(v, y - 0.027, 18.751 + 0.176 * j),
-            new M(0xd6ae65, 1.298),
-          );
-        }
-        let head = new V(0, y + 0.063, 17.582),
-          tail = head.add(Y.scale(4.5)),
-          peak = new V(0, y + 2.264, 18.356);
-        quad(head.clone(), a.clone(), peak.clone(), peak.clone(), new M(0x657887, 0.53));
-        quad(a.clone(), e.clone(), peak.clone(), peak.clone(), new M(0x5d717a, 0.48));
-        quad(e.clone(), tail.clone(), peak.clone(), peak.clone(), new M(0x74868d, 0.41));
-        upright(a.clone(), peak.clone(), 0.129, 0.124, duplicate(frame));
-        upright(peak.clone(), e.clone(), 0.129, 0.124, duplicate(frame));
-      }
-    }
+    danielsRoof(drafting);
     B(-15.869, 19.379, 0.109, 15.756, 37.493, 14.079, new M(0x756f6b, 0.14));
     B(-15.963, 19.473, 14.031, 15.847, 37.594, 14.333, new M(0x5b5957, 0.193));
     for (let x of [-15.747, 15.633]) {

@@ -1,9 +1,10 @@
 import { tile, B, steel, black, pole, rod, ring, iron2, PI } from '../core/geometry.js';
 import { group, M as _M, block } from '../../../engine/geometry/context.js';
 import { Dice, Wall, place, rosette, slabs } from './design.js';
-import { duplicate, V } from '../../../engine/geometry/math.js';
+import { V } from '../../../engine/geometry/math.js';
 import { Y, X, Z } from '../../../simulation/campus/coordinates.js';
-import { glazing, upperPane } from './interiors.js';
+import { morrisonHigh } from './morrison-zinc.js';
+import { podium } from './morrison-court.js';
 import { soffit } from './college.js';
 import { oval } from '../core/shapes.js';
 
@@ -27,118 +28,7 @@ export function morrisonBrick(f, a, b, z, h, d) {
 
 export function morrisonTower() {
   group('Morrison Hall / charcoal rainscreen and stacked study rooms');
-  let r = new Dice(675012);
-  let zinc = new _M(0x3b4046, 0.312);
-  B(483.853, 98.49, 6.244, 500.897, 114.121, 39.303, duplicate(zinc));
-  B(485.849, 101.39, 39.234, 498.265, 111.785, 44.36, new _M(0x474643));
-  B(487.239, 100.887, 39.4, 497.441, 101.401, 43.957, new _M(0x323638));
-  for (let i = 0; i < 16; i++) {
-    B(487.483 + i * 0.621, 100.776, 39.712, 487.531 + i * 0.621, 100.889, 43.857, new _M(steel));
-  }
-  for (let side of [-1, 1]) {
-    let f = new Wall(side < 0 ? 96.941 : 116.194, -side);
-    f.part(483.78, 500.984, 1.306, 2.121, 6.981, 32.875, duplicate(zinc));
-    let pitch = 2.457;
-    for (let j = 0; j < 9; j++) {
-      let z = 6.941 + 2.882 * j;
-      f.part(483.74, 501.016, 0.017, 0.22, z, z + 0.686, duplicate(zinc));
-      for (let i = 0; i < 7; i++) {
-        let a = 483.776 + pitch * i,
-          b = a + pitch;
-        f.part(a, a + 0.243, -0.137, 1.39, z, z + 2.882, new _M(0x47454a));
-        f.part(b - 0.144, b, -0.069, 1.39, z, z + 2.882, new _M(0x3f4246));
-        f.part(a + 0.208, b - 0.062, -0.078, 1.393, z + 0.475, z + 0.663, new _M(0x73716c));
-        f.part(a + 0.196, b - 0.087, -0.024, 1.379, z + 2.695, z + 2.889, new _M(0x5d5c60));
-        f.glass(a + 0.255, b - 0.151, 0.147, z + 0.683, z + 2.734, 2, 0.039, ink, true);
-        f.panel(
-          a + 0.257,
-          b - 0.146,
-          1.075,
-          z + 0.682,
-          z + 2.735,
-          new _M(r.pick([0x313035, 0x514a46, 0x373435, 0x393a40])),
-        );
-        if (r.sample() < 0.596) {
-          f.panel(
-            a + 0.276,
-            b - 0.17,
-            0.302,
-            z + r.sample(0.764, 2.121),
-            z + 2.685,
-            new _M(r.pick([0x888680, 0x827c70, 0x6d675c])),
-          );
-        }
-        if (r.sample() < 0.194) {
-          f.panel(a + 0.612, b - 0.325, 0.836, z + 2.436, z + 2.641, new _M(0xf5dfbf, 1.356));
-        }
-      }
-    }
-    f.part(483.731, 500.984, -0.153, 1.731, 32.852, 32.964, new _M(0x706c68));
-    for (let j = 0; j < 2; j++) {
-      let z = 32.965 + j * 3.172;
-      f.part(483.741, 501.054, 1.224, 2.027, z, z + 0.91, duplicate(zinc));
-      f.glass(483.744, 501.071, 1.291, z + 0.92, z + 3.123, 12, 0.088, ink, true);
-      f.part(483.529, 501.131, 1.148, 2.016, z + 3.115, z + 3.204, duplicate(zinc));
-    }
-  }
-  B(480.911, 104.019, 35.9, 484.269, 108.94, 39.318, new _M(0x414149));
-  B(500.787, 104.075, 35.6, 503.93, 109.133, 39.318, new _M(0x474348));
-  for (let i = 0; i < 18; i++) {
-    B(480.792, 104.132, 36.23 + i * 0.139, 480.957, 108.817, 36.287 + i * 0.139, new _M(0x696760));
-  }
-  place(new V(480.71, 0, 0), Y.clone(), () => {
-    let f = new Wall(0, -1);
-    for (let side of [-1, 1]) {
-      let a = side < 0 ? 98.212 : 109.506,
-        b = side < 0 ? 102.89 : 114.372;
-      f.part(a, b, 0.062, 3.4, 6.97, 36.306, tile('grit', 2.43, 0x474c50));
-      for (let i = 0; i < 46; i++) {
-        let z = 7.103 + 0.63 * i;
-        f.part(a, b, -0.024, 0.137, z, z + 0.605, new _M(i % 8 ? 0x44494f : 0x474e52, 0.261));
-        f.part(a, b, -0.031, -0.002, z, z + 0.016, duplicate(zinc));
-      }
-      for (let x of [a + 0.148, (a + b) * 0.5, b - 0.154]) {
-        f.part(x, x + 0.051, -0.153, 0.043, 7.005, 36.358, new _M(0x32343a));
-      }
-      for (let j = 0; j < 10; j++) {
-        let z = 7.617 + 2.842 * j,
-          x = side > 0 ? b - 1.761 : a + 0.435;
-        f.part(x - 0.061, x + 1.354, -0.167, 0.071, z - 0.067, z + 2.171, duplicate(zinc));
-        f.panel(x, x + 1.311, -0.169, z, z + 2.086, new _M(r.pick([0x70695f, 0x74685f, 0x35343a])));
-        f.glass(x, x + 1.312, -0.192, z, z + 2.086, 1, 0.051, ink, true);
-      }
-      f.part(a, b, -0.089, 3.39, 36.264, 36.364, new _M(steel));
-    }
-    f.part(102.897, 109.524, 2.431, 3.703, 4.56, 35.973, new _M(0x413f3a, 0.14));
-    for (let k = 0; k < 11; k++) {
-      let z = 4.557 + 2.875 * k;
-      f.part(102.886, 109.531, -1.32, 3.411, z, z + 0.167, new _M(0x44474c));
-      f.part(102.906, 109.512, -1.326, -1.112, z + 0.173, z + 0.57, new _M(0x3e434a));
-      f.glass(102.896, 109.524, -1.282, z + 0.577, z + 2.871, 5, 0.061, 0x292e34, k > 2);
-      for (let l of [102.912, 109.512]) {
-        B(l - 0.061, -2.455, z, l + 0.061, 0.061, z + 2.877, duplicate(zinc));
-        B(l - 0.043, 0.064, z + 0.221, l + 0.041, 1.257, z + 2.837, glazing(upperPane));
-        for (let h of [0.17, 2.806]) {
-          B(l - 0.068, 0, z + h, l + 0.06, 1.273, z + h + 0.068, new _M(ink));
-        }
-      }
-      for (let i = 0; i < 5; i++) {
-        let l = 102.909 + i * 1.318;
-        if (r.sample() < 0.46) {
-          f.panel(l + 0.044, l + 1.284, -1.05, z + r.sample(0.742, 2.51), z + 2.82, new _M(0x85827b));
-        }
-        if (k < 4 || r.sample() < 0.47) {
-          soffit(f.p(l + 0.609, 0.151, z + 2.714), 0.636, 0.414, 0xfce6cc, 1.692);
-          f.part(l + 0.095, l + 1.109, 0.457, 1.15, z + 0.891, z + 0.949, new _M(0x7c5e46));
-        }
-      }
-    }
-    for (let i = 0; i <= 5; i++) {
-      let l = 102.891 + i * 1.323;
-      f.part(l - 0.039, l + 0.038, -1.409, -1.293, 4.517, 36.327, new _M(0x242830));
-    }
-    f.part(102.831, 109.632, -1.438, 3.275, 36.173, 36.332, new _M(0x3d4046));
-  });
+  morrisonHigh();
 }
 
 export function atrium() {
@@ -153,7 +43,7 @@ export function atrium() {
     }
   }
   f.part(102.326, 109.933, -0.501, 2.021, 3.144, 4.093, tile('grit', 2.575, 0xd8b691));
-  f.text('M O R R I S O N   H A L L', morrisonDoor, -0.541, 3.637, 5.961, 0.202, 0.038, new _M(0xc8b394, 0.528));
+  f.text('M O R R I S O N   H A L L', morrisonDoor, -0.541, 3.637, 5.961, 0.202, 0.038, new _M(0xd4d2c5, 0.539));
   f.part(102.313, 109.952, -0.398, 2.017, 4.103, 4.571, new _M(ink));
   f.part(102.852, 109.411, 1.696, 1.862, 2.881, 3.147, new _M(metal));
   f.glass(102.931, 105.052, 1.783, 0.148, 2.892, 1, 0.085, ink);
@@ -197,8 +87,7 @@ export function morrisonWings() {
   group('Morrison / Ferguson dining hall and coffee window');
   let f = new Wall(0, -1);
   f.part(89.617, 102.932, 3.665, 26.746, 0.14, 7.327, tile('buff', 2.149, 0xb18d72));
-  f.part(109.521, 116.931, 4.532, 24.31, 0.146, 7.393, tile('buff', 2.132, 0xaa8e79));
-  f.part(104.842, 117.286, 24.306, 63.369, 0.144, 10.506, tile('buff', 2.38, 0xb6957e));
+  f.part(109.521, 115.887, 4.532, 24.31, 0.146, 7.393, tile('buff', 2.132, 0xaa8e79));
   f.part(89.73, 102.764, 0.015, 3.882, 7.337, 7.507, new _M(0x534b47));
   f.part(109.573, 116.938, -0.027, 4.681, 7.331, 7.462, new _M(0x494843));
   f.part(89.726, 102.638, -0.093, 1.906, 0.133, 0.37, tile('grit', 1.9, lintel));
@@ -218,7 +107,15 @@ export function morrisonWings() {
   morrisonBrick(f, 94.546, 97.565, 0.357, 7.348, 0);
   morrisonBrick(f, 97.565, 99.735, 5.21, 7.331, 0);
   f.part(97.558, 99.739, -0.188, 0.496, 0.338, 0.602, tile('grit', 1.81, 0xac9d8e));
-  f.part(97.565, 99.748, 0.689, 1.31, 0.598, 5.214, new _M(0x17181b));
+  f.part(97.565,99.748,2.923,3.851,0.547,5.225,new _M(0x55524d,0.193));
+  for (const x of [97.578,99.731]) f.part(x-0.019,x+0.017,0.226,3.023,0.541,5.236,new _M(0x2a2c30));
+  for (const z of [0.612,3.211,5.172]) {
+    f.part(97.562,99.749,0.331,2.988,z-0.121,z,new _M(0x48474b));
+    if(z<4) {
+      f.part(97.567,99.748,1.582,2.935,z,z+0.979,new _M(0x6a6157,0.204));
+      f.part(97.571,99.746,1.524,2.936,z+0.972,z+1.046,new _M(0xa69273,0.0218));
+    }
+  }
   f.glass(97.579, 99.729, 0.292, 0.593, 5.211, 1, 0.097, 0x242529);
   f.part(97.616, 99.725, 0.246, 0.293, 4.603, 4.717, new _M(ink));
   morrisonBrick(f, 99.735, 102.368, 0.35, 7.33, 0);
@@ -245,7 +142,10 @@ export function morrisonWings() {
   for (let x of [111.182, 113.868]) {
     morrisonBrick(f, x, x + 0.49, 5.747, 7.319, 0);
     f.glass(x + 0.504, x + 2.57, 0.169, 5.75, 7.353, 1, 0.11, ink, true);
-    f.panel(x + 0.517, x + 2.578, 0.559, 5.764, 7.344, new _M(0x483e3c));
+    f.panel(x+0.517,x+2.578,1.772,5.764,7.344,new _M(0x564d45,0.202));
+    f.part(x+0.494,x+2.578,0.165,1.777,5.744,5.805,new _M(0x5b5350));
+    for (const p of [x+0.494,x+2.578])f.part(p-0.031,p+0.026,0.163,1.802,5.741,7.363,new _M(ink));
+    f.part(x+0.504,x+2.582,0.431,0.496,6.948,7.362,new _M(0x8e8475));
   }
   f.glass(111.169, 116.517, -0.397, 0.851, 3.138, 3, 0.041, ink);
   f.frame(111.022, 116.579, -0.609, 0.237, 0.689, 3.262, 0.161, new _M(0x3c4147, 0.312));
@@ -271,11 +171,14 @@ export function morrisonWings() {
       }
     }
   }
+  // The corner coffee counter stops before the operable north sash.
+  // Its inner shelving returns to the rear wall, clear of the air well.
+  f.part(115.814,115.903,0.81,4.672,0.134,7.368,tile('buff',2.442,0xbfa081));
+  f.part(115.864,116.483,0.802,0.87,0.11,7.364,new _M(ink));
   for (let [x, r] of [
     [89.82, 24.012],
-    [116.92, 63.498],
     [111.168, 4.613],
-    [116.461, 4.613],
+    [116.461, 0.859],
   ]) {
     f.part(x - 0.019, x + 0.021, 0.273, r, 0.116, 7.384, tile('buff', 2.442, 0xbfa081));
   }
@@ -380,5 +283,6 @@ export function morrisonBuild() {
     atrium();
     morrisonWings();
   });
+  podium();
   morrisonForecourt();
 }

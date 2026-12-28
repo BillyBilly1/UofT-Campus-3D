@@ -266,6 +266,12 @@ export class District {
           box[4] += 0.25;
         }
         mesh.userData = { bounds: box, screens: part.screens, pane };
+        const bounds = group.userData.bounds;
+        if (!bounds) group.userData.bounds = box.slice();
+        else for (let i = 0; i < 3; i++) {
+          bounds[i] = Math.min(bounds[i], box[i]);
+          bounds[i + 3] = Math.max(bounds[i + 3], box[i + 3]);
+        }
       }
     }
   }
@@ -537,7 +543,7 @@ export class District {
       const active = d <= range + 26;
       const group = this.cells.get(key);
       if (group) {
-        if (d > range + 60) {
+        if (d > range + 48) {
           this.release(group);
           this.cells.delete(key);
         } else group.visible = active;
@@ -555,21 +561,25 @@ export class District {
       if (generation !== this.generation) return;
       let job = this.busy.get(key);
       if (!job) {
-        job = loadPacket(this.zone, key, this.layout).finally(() => this.busy.delete(key));
+        // Retain a resolved packet while the attachment budget is spent.
+        // A new generation may need the very same tile in the next RAF.
+        job = loadPacket(this.zone, key, this.layout);
         this.busy.set(key, job);
       }
       let parts;
       try {
         parts = await job;
+        while (live && this.attachMs >= 1.3 && typeof requestAnimationFrame === 'function') {
+          if (generation !== this.generation) return;
+          await new Promise(requestAnimationFrame);
+        }
       } catch (error) {
         if (generation !== this.generation || distance > range + 26) return;
         throw error;
+      } finally {
+        if (job === this.busy.get(key)) this.busy.delete(key);
       }
       if (generation !== this.generation) return;
-      if (live && this.attachMs >= 1.3 && typeof requestAnimationFrame === 'function') {
-        await new Promise(requestAnimationFrame);
-        if (generation !== this.generation) return;
-      }
       const begin = performance.now();
       const tile = new T.Group();
       tile.matrixAutoUpdate = false;
@@ -626,17 +636,33 @@ export class District {
 
   prewarm(renderer, enter = false) {
     if (!this.uploads.size) return;
-    const end = performance.now() + (enter ? 2.5 : 0.48);
-    let budget = (enter ? 16384 : 1536) * 1024;
-    for (const tile of this.uploads) {
+    // Multiple workers can all finish before the same animation frame.
+    // Their progress callbacks share one upload allowance.
+    const start = performance.now();
+    const shared = enter && typeof requestAnimationFrame === 'function';
+    if (shared && !this.warming) {
+      this.warming = { bytes: 32 * 1024 * 1024, ms: 2.5 };
+      requestAnimationFrame(() => {
+        this.warming = null;
+      });
+    }
+    const allowance = shared ? this.warming : null;
+    if (allowance && (allowance.bytes <= 0 || allowance.ms <= 0)) return;
+    let budget = allowance?.bytes ?? 1536 * 1024;
+    const end = start + (allowance?.ms ?? 0.48);
+    upload: for (const tile of this.uploads) {
       const state = tile.userData;
       state.cursor ??= 0;
       while (state.cursor < tile.children.length) {
         const mesh = tile.children[state.cursor++];
         if (mesh.userData.bounds) budget -= primeGeometry(renderer, mesh.geometry);
-        if (budget <= 0 || performance.now() >= end) return;
+        if (budget <= 0 || performance.now() >= end) break upload;
       }
       this.uploads.delete(tile);
+    }
+    if (allowance) {
+      allowance.bytes = budget;
+      allowance.ms -= performance.now() - start;
     }
   }
 

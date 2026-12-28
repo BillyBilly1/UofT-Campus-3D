@@ -1,5 +1,8 @@
 // Verandas either side of Huron immediately north of Sussex. The west
 // frontage and its yard extensions are one ring in the 2025 massing data.
+import { parishPair, parishYardsGround } from '../quad/west/huron-parish-pair.js';
+import { galleryPair, galleryYard } from '../quad/west/huron-gallery.js';
+import { terraceStreet, terraceGround } from '../quad/west/huron-terrace.js';
 import { block } from '../../../../engine/geometry/context.js';
 import {
   B,
@@ -269,42 +272,8 @@ function wheelie(x, y, paint) {
 export function sussexArches() {
   group('Huron west / tall segmental fanlights and dark timber transom');
   turn(304.756, 446.741, 1, () => {
-    const fan = opening(4.471, 2.425, 1.639, 3.862, 3, { rise: 0.704, split: false, frame: coal, head: umber });
-    wall(0, 6.498, 0, -0.101, 7.972, umber, [
-      opening(1.714, 1.938, 1.078, 3.867, 2, { rise: 0.744, door: true, frame: coal, head: umber }),
-      fan,
-      opening(1.706, 1.531, 5.42, 7.463, 2, { frame: coal }),
-      opening(4.448, 2.34, 5.219, 7.461, 3, { frame: black }),
-    ]);
-    for (const [x, w] of [
-      [1.714, 0.969],
-      [4.471, 1.212],
-    ]) {
-      arch(x, -0.048, 3.865, w + 0.234, 0.917, 0.048, 0.112, wine, false, 20);
-      B(x - 0.096, -0.072, 4.569, x + 0.096, 0.048, 4.824, stone);
-      for (let j = 1; j < 6; j++) {
-        const a = (j * Math.PI) / 6;
-        line(x, 0.108, 3.871, x + (w - 0.059) * Math.cos(a), 0.108, 3.873 + 0.679 * Math.sin(a), 0.021, black, 5);
-      }
-    }
-    B(0.017, -0.092, 4.882, 6.452, 0.065, 4.979, lead);
-    B(0.018, -0.064, 3.699, 0.729, 0.041, 3.763, clay);
-    B(2.716, -0.064, 3.699, 3.234, 0.041, 3.763, clay);
-    B(5.712, -0.064, 3.699, 6.496, 0.041, 3.763, clay);
-    plinth(2.758, 6.497, 0.007, 1.216, stone);
-    roof(0, 6.494, 0, 10.567, 7.943, 10.459, umber, 2.376);
-    gable(3.276, -0.032, 7.937, 2.619, 2.478, 5.121, umber, black, 1);
-    B(-0.011, 10.466, 0.093, 6.493, 10.581, 7.943, umber);
-    B(0.008, 0.018, 0.085, 0.149, 10.531, 7.939, umber);
-    turn(6.493, 0, 1, () =>
-      wall(0, 10.542, 0, -0.097, 7.962, umber, [
-        opening(2.428, 0.97, 1.477, 3.667, 1, { frame: black }),
-        opening(4.66, 1.022, 5.313, 7.148, 1, { frame: black }),
-      ]),
-    );
-    chimney(0.651, 6.303, 7.47, 10.661, umber);
-    backWing(0.016, 4.926, 10.533, 16.716, 6.143, clay, 400, coal);
-    B(-1.39, -4.416, 0.08, 6.428, -0.062, 0.174, new M(0x998077, 0.0213));
+    terraceStreet();
+    terraceGround();
     for (const [j, x] of [3.25, 3.868, 4.489, 5.107, 5.73].entries()) wheelie(x, -0.483, j === 1 ? navy : black);
     for (const [j, x] of [-1.741, -1.121, -0.511].entries()) wheelie(x, -3.362, j === 0 ? leaf : coal);
   });
@@ -322,39 +291,6 @@ function shingle(x, y, z, w, h, paint, drop = 0.164) {
     const top = z + (i * h) / steps;
     B(x, y - 0.028, top - 0.023, x + w, y + 0.004, top + 0.006, paint);
   }
-}
-
-function atticBay(x, paint) {
-  shingle(x - 1.379, -0.562, 7.179, 2.758, 1.972, paint);
-  for (let s of [-1, 1]) {
-    B(x + s * 1.296, -0.745, 7.191, x + s * 1.441, 0.061, 9.157, paint);
-    B(x + s * 1.223, -0.781, 7.191, x + s * 1.336, -0.61, 9.126, coal);
-  }
-  B(x - 1.437, -0.791, 7.217, x + 1.432, -0.423, 7.336, lead);
-  B(x - 1.482, -0.884, 8.935, x + 1.48, 0.021, 9.087, lead);
-  B(x - 1.53, -0.935, 9.087, x + 1.533, 0.029, 9.146, black);
-  for (let s of [-1, 1]) {
-    const u = x + s * 0.645;
-    panel(u - 0.537, u + 0.537, -0.63, 7.353, 8.932, new M(0x75818b, -7));
-    for (const z of [7.392, 8.122, 8.878]) B(u - 0.528, -0.657, z, u + 0.529, -0.631, z + 0.053, paint);
-  }
-}
-
-function sideHouse(width, depth, h, paint) {
-  for (const side of [-1, 1]) {
-    turn(side < 0 ? 0 : width, side < 0 ? depth : 0, side < 0 ? 3 : 1, () => {
-      const end = side === 1 ? 4.43 : depth - 4.43;
-      wall(0, depth, 0, -0.151, h, paint, [
-        opening(end, 0.911, 1.672, 3.579, 1, { frame: ivory, head: trim }),
-        opening(end, 1.113, 4.726, 6.304, 1, { frame: ivory, head: trim }),
-        opening(side === 1 ? depth - 2.583 : 2.583, 1.142, 4.759, 6.273, 1, { frame: lead, head: trim }),
-      ]);
-      B(0, -0.031, 0.134, depth, 0.012, 0.928, stone);
-      B(0, -0.114, h - 0.092, depth, 0.034, h + 0.079, lead);
-      downpipe(side < 0 ? 0.128 : depth - 0.113, 0, h);
-    });
-  }
-  B(0, depth - 0.101, 0.047, width, depth, h, paint);
 }
 
 function southPair() {
@@ -402,80 +338,20 @@ function southPair() {
   railing(12.713, -2.286, 4.134, 12.713, 0, 4.134, chalk, 0.892, 0.131, 0.024, true);
   B(0.01, -2.427, 6.991, 12.921, 0.224, 7.218, lead);
   B(-0.036, -2.454, 7.167, 12.962, 0.346, 7.295, black);
-  roof(0, 12.947, -2.156, 13.926, 7.206, 10.027, umber, 1.586);
-  for (const x of [1.873, 11.106]) {
-    gable(x, -1.65, 7.226, 1.093, 2.144, 5.346, umber, x === 1.873 ? leaf : lead, 1);
-    B(x - 0.417, -1.692, 7.312, x + 0.408, -1.62, 8.428, black);
-    panel(x - 0.361, x + 0.354, -1.699, 7.431, 8.364, new M(0xb8b9ad, -7));
-  }
-  const blush = new M(0xab726d, 0.0214);
-  gable(6.451, -2.224, 7.227, 3.55, 3.576, 7.894, blush, black);
-  turn(0, -2.23, 0, () => atticBay(6.456, black));
-  sideHouse(12.947, 13.913, 7.204, umber);
-  chimney(4.483, 5.074, 8.63, 10.697, wine);
-  chimney(10.534, 6.576, 8.747, 10.494, clay);
-  backWing(0.813, 6.396, 13.864, 19.33, 6.113, clay, 371, navy);
-  backWing(6.429, 12.678, 13.872, 19.476, 6.11, umber, 373);
-  backWing(4.251, 9.513, 19.355, 23.039, 3.464, umber, 377);
+  galleryPair();
   border(2.334, -4.348, 7.905, 1.643, 371, 1.326);
 }
 
 function northPair() {
-  const mantle = new M(0xd3c7b6, 0.214);
-  wall(0, 3.664, 0, -0.134, 7.263, umber, [
-    door(1.741, 1.078, 1.244, leaf, { rise: 0.287 }),
-    opening(1.766, 1.517, 4.962, 6.694, 2, { frame: chalk }),
-  ]);
-  wall(10.965, 14.587, 0, -0.138, 7.265, umber, [
-    door(12.941, 1.078, 1.161, black),
-    opening(12.877, 1.418, 4.894, 6.66, 2, { frame: ivory, split: 0.65 }),
-  ]);
-  // The twin splayed bays have continuous cream stone caps below the
-  // common gable. The right-hand porch supports a small upper deck.
-  oriel(5.489, 0, 3.651, 1.401, 7.192, rose, mantle, 378, trim);
-  oriel(9.14, 0, 3.651, 1.467, 7.192, wine, mantle, 379, trim);
-  for (const x of [1.766, 12.882]) {
-    const l = x - 1.577,
-      r = x + 1.56;
-    veranda(l, r, -1.938, 3.877, mantle);
-    for (const u of [l + 0.127, r - 0.138]) column(u, -1.863, 0.967, 3.961, mantle, true);
-    if (x > 10) {
-      railing(l, -1.99, 4.094, r, -1.99, 4.094, mantle, 0.912, 0.128, 0.026);
-      railing(r, -1.99, 4.094, r, 0.022, 4.094, mantle, 0.912, 0.128, 0.026, true);
-    } else {
-      gable(x, -2.096, 4.046, 1.593, 0.782, 2.221, umber, mantle, 1);
-      porchLight(x, -0.113, 3.805);
-    }
-  }
-  roof(0, 14.587, 0.019, 12.912, 7.278, 9.277, umber, 2.136);
-  sideHouse(14.587, 12.912, 7.276, umber);
-  for (const x of [1.961, 12.94]) chimney(x, 5.138, 7.591, 9.759, clay);
-  B(3.265, -1.683, 7.091, 11.349, 0.404, 7.311, mantle);
-  B(3.199, -1.738, 7.259, 11.413, 0.411, 7.374, lead);
-  for (let j = 0; j < 29; j++) B(3.433 + 0.272 * j, -1.698, 6.92, 3.519 + 0.272 * j, -1.487, 7.16, mantle);
-  gable(7.306, -1.581, 7.32, 4.076, 3.11, 7.342, mantle, ivory);
-  const clayGrey = new M(0x8a7d6c, 0.176);
-  for (const s of [-1, 1]) {
-    const x = 7.306 + s * 0.979;
-    B(x - 0.544, -1.637, 7.48, x + 0.547, -1.493, 8.842, clayGrey);
-    panel(x - 0.445, x + 0.44, -1.642, 7.607, 8.73, new M(0x837b73, -7));
-    B(x - 0.479, -1.679, 8.162, x + 0.463, -1.61, 8.226, ivory);
-    stroke(7.306 + s * 3.356, -1.653, 7.394, 7.306, 9.943, 0.11, clayGrey, 0.08);
-    stroke(7.306 + s * 1.861, -1.651, 7.408, 7.306, 7.408, 0.117, clayGrey, 0.071);
-    for (let j = 0; j < 3; j++) {
-      const u = 7.306 + s * (1.605 + j * 0.374);
-      B(u - 0.05, -1.66, 7.412, u + 0.059, -1.522, 8.683 - j * 0.313, clayGrey);
-    }
-  }
-  backWing(0, 7.279, 12.869, 18.933, 6.014, umber, 379);
-  backWing(7.281, 14.352, 12.866, 18.943, 6.23, clay, 381);
-  backWing(4.533, 11.994, 18.884, 22.208, 3.578, wine, 383);
+  parishPair(column, veranda);
   border(3.115, -4.04, 8.294, 2.019, 381, 1.424);
 }
 
 export function sussexHuronEast() {
   group('Huron east / paired gables, enclosed veranda and upper gallery');
   turn(332.85, 445.35, 3, southPair);
+  galleryYard();
+  parishYardsGround();
   turn(333.18, 461.098, 3, northPair);
   stairs('balconyEast', black, stone, 1.243);
   stairs('porchEast', ivory, concrete, 1.241);

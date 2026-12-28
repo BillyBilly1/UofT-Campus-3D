@@ -1,3 +1,4 @@
+import { walk90 } from '../src/simulation/campus/quad-planetarium.js';
 import { westSurveyRoof } from '../src/world/campus/buildings/quad/west/mask.js';
 import { coreSurveyRoof } from '../src/world/campus/buildings/quad/core/mask.js';
 import { footprints } from './bloor-outlines.js';
@@ -8,6 +9,7 @@ import { yorkvilleLot } from '../src/world/campus/buildings/yorkville/sites.js';
 // One metre in both districts. Keep source rings in metres. Quantize only
 // at the packet boundary. The guide and terrain have independent resolutions.
 import fs from 'node:fs';
+import { randomUUID } from 'node:crypto';
 import { bloorLot, bloorRoofs, bloorTrees } from './bloor.js';
 import { gzipSync } from 'node:zlib';
 import { ShapeUtils, Vector2 } from 'three';
@@ -20,6 +22,17 @@ import { links } from '../src/world/campus/streets/walk-links.js';
 // Existing paving in streets/access.js. These map rings connect the
 // entrances without adding a duplicate rendered surface.
 const entries = [
+  { points: walk90, width: 1.94 },
+  { points: [[534.11,560.81],[534.281,584.28],[539.147,584.998],[537.384,586.015]], width: .899 },
+  { points: [[556.706,616.81],[556.762,611.751],[556.702,604.122]], width: 2.008 },
+  { points: [[487.149,617.392],[487.148,609.819]], width: 1.481 },
+  { points: [[514.868,617.559],[514.895,609.982]], width: 1.388 },
+  { points: [[507.414,617.188],[507.399,610.504]], width: 1.122 },
+  { points: [[473.581,580.702],[476.111,580.709],[476.113,571.213],[480.938,571.246]], width: 1.18 },
+  { points: [[478.912,560.592],[478.912,571.227]], width: 1.138 },
+  { points: [[497.264,560.77],[497.275,566.775],[496.209,566.775],[496.25,578.319],[497.268,581.34],[497.263,586.598]], width: 1.213 },
+  { points: [[496.25,578.319],[491.487,578.297]], width: 1.201 },
+  { points: [[515.203,560.681],[515.156,589.72],[517.134,589.733]], width: 1.23 },
   { points: [[219.63,-99.496],[219.63,-91.591]], width: 1.591 },
   { points: [[204.918,-99.548],[201.111,-98.429],[192.41,-98.429]], width: 2.516 },
   { points: [[289.58,-99.073],[287.384,-88.368],[282.943,-88.368]], width: 1.51 },
@@ -132,6 +145,18 @@ const entries = [
 ];
 const read = (key) => JSON.parse(fs.readFileSync('assets/Campus/survey/' + key + '.json'));
 const out = '.cache/survey/';
+// An independent preview can be reading a survey at the same time as
+// another process regenerates it. Publish only complete files.
+function writeSurvey(name, data) {
+  const target = out + name;
+  const pending = target + '.' + randomUUID() + '.tmp';
+  try {
+    fs.writeFileSync(pending, data);
+    fs.renameSync(pending, target);
+  } finally {
+    fs.rmSync(pending, { force: true });
+  }
+}
 function triangulate(polygon) {
   const rings = polygon.map((ring) => ring.map(([x, y]) => new Vector2(x, y)));
   const faces = ShapeUtils.triangulateShape(rings[0], rings.slice(1));
@@ -173,7 +198,7 @@ function writer(magic) {
     },
     append,
     save(key) {
-      fs.writeFileSync(out + key + '.gz', gzipSync(bytes.subarray(0, i), { level: 6 }));
+      writeSurvey(key + '.gz', gzipSync(bytes.subarray(0, i), { level: 6 }));
     },
   };
 }
@@ -225,7 +250,7 @@ export function campus() {
       for (const i of indices) w.int(i);
     } else {
       const kind = kinds.indexOf(key),
-        features = key === 'planting' ? parkPlantings(read(key)) : key === 'steps' ? read(key).filter(([x,y]) => Math.hypot(x-293.2,y+176.33)>.05 && Math.hypot(x-441.2,y+112.61)>.05 && Math.hypot(x-360.91,y+182.78)>.05 && Math.hypot(x-450.51,y+274.2)>.05 && Math.hypot(x-928.07,y+373.84)>.05 && Math.hypot(x-951.3,y-441)>.05) :
+        features = key === 'planting' ? parkPlantings(read(key)) : key === 'steps' ? read(key).filter(([x,y]) => Math.hypot(x-242.45,y-289.51)>.05 && Math.hypot(x-293.2,y+176.33)>.05 && Math.hypot(x-441.2,y+112.61)>.05 && Math.hypot(x-360.91,y+182.78)>.05 && Math.hypot(x-450.51,y+274.2)>.05 && Math.hypot(x-928.07,y+373.84)>.05 && Math.hypot(x-951.3,y-441)>.05) :
         key === 'facades' ? walls.filter(r => r[8] !== 137696 && !bloorLot(r[8]) && !bloorFront(r[8])) : read(key);
       if (kind < 2) throw Error('Unknown layer ' + key);
       w.u8(kind);
@@ -236,6 +261,25 @@ export function campus() {
         // are shifted onto the nearest verge, retaining the same specimen.
         if (key === 'planting' && row[0] < 17) {
           const [tag, x, y] = row;
+          // The access ramp replaces a generic flight at 7 Glen Morris.
+          // Keep the cycle stand and both trees clear of the two approaches.
+          if(tag===12&&Math.hypot(x-238.07,y-288.8)<0.05)row.splice(1,3,232.65,288.84,0.166);
+          if(tag===1&&Math.hypot(x-223.1,y-289.3)<0.05)row.splice(1,2,227.15,289.36);
+          if(tag===1&&Math.hypot(x-219.22,y-289.27)<0.05)row.splice(1,2,218.32,289.64);
+          if(tag===11&&Math.hypot(x-188.46,y-216.24)<0.05)row.splice(1,3,191.41,216.22,0.174);
+          if(tag===13&&Math.hypot(x-182.41,y-215.93)<0.05)row.splice(1,3,175.24,216.1,0.174);
+          // Removal of the former planetarium's east forecourt and
+          // the two temporary TTC cages were already visible on May 17.
+          // Keep those specimens at the edges of the surviving lawns.
+          if(x>907&&x<930&&y>419&&y<459) {
+            if(tag===1&&Math.hypot(x-916.58,y-454.15)<.05)row.splice(1,3,916.841,466.197,.176);
+            if(tag===4&&Math.hypot(x-909.58,y-427.79)<.05)row.splice(1,3,908.858,420.657,.165);
+            if(tag===1&&Math.hypot(x-922.43,y-430.07)<.05)row.splice(1,3,919.189,406.451,.168);
+            if(tag===1&&Math.hypot(x-929.38,y-429.29)<.05)row.splice(1,3,909.598,402.559,.168);
+            if(tag===1&&Math.hypot(x-929.28,y-437.94)<.05)row.splice(1,3,918.261,471.893,.168);
+            if(tag===1&&Math.hypot(x-928.42,y-455.19)<.05)row.splice(1,3,918.148,477.671,.168);
+            if(tag===10&&Math.hypot(x-928.94,y-446.64)<.05)row.splice(1,3,920.08,399.164,.168);
+          }
           if(tag===10&&Math.hypot(x-196.603,y+100.84)<0.026)row.splice(1,2,198.719,-102.638);
           if(tag===4&&Math.hypot(x-192.92,y+97.21)<0.04)row.splice(1,2,193.599,-94.024);
           // Trees in the Koffler service lane stay together on the west
@@ -261,7 +305,20 @@ export function campus() {
             row.splice(1,2,869.582,370.733);
             row[6]=6.767;
           }
+          // Former grass strip now occupied by the St George bike docks
+          // and the granite wall. Keep the surveyed shrubs in the planted
+          // terraces and the crowns on the inner court as in the aerial.
+          if(tag===1&&Math.hypot(x-469.64,y-609.26)<.035)row.splice(1,3,510.675,580.582,.207);
+          if(tag===2&&Math.hypot(x-473.71,y-568.04)<.035)row.splice(1,3,509.116,570.253,.212);
+          if(tag===7&&Math.hypot(x-472.43,y-579.07)<.04)row.splice(1,3,512.431,580.194,.212);
+          if(tag===7&&Math.hypot(x-472.52,y-583.4)<.04)row.splice(1,3,512.714,584.273,.212);
+          if(tag===4&&Math.hypot(x-472.62,y-588.05)<.04)row.splice(1,3,476.832,588.218,.637);
+          if(tag===4&&Math.hypot(x-470.24,y-593.85)<.04)row.splice(1,3,476.428,589.128,.637);
+          if(tag===4&&Math.hypot(x-470.58,y-598.27)<.04)row.splice(1,3,476.467,593.427,.637);
           // Retain the two mature Devonshire specimens on the verge.
+          // South and north ends of the loading gate, 2025 orthophoto.
+          if(tag===1&&Math.hypot(x-579.26,y-467.56)<.04)row.splice(1,2,574.865,464.092);
+          if(tag===1&&Math.hypot(x-578.41,y-493.47)<.04)row.splice(1,2,575.189,494.456);
           // The Larkin and Ignatieff approaches separate them in the photos.
           if(tag===1&&Math.hypot(x-596.56,y-358.5)<.04)row.splice(1,2,598.227,364.991);
           if(tag===1&&Math.hypot(x-596.41,y-384.45)<.04)row.splice(1,2,598.24,380.031);
@@ -417,8 +474,8 @@ export function college() {
     }
   }
   console.log('College', tris.length, 'triangles', area.toFixed(3), 'm²');
-  fs.writeFileSync(
-    out + 'ground.dat',
+  writeSurvey(
+    'ground.dat',
     [tris, curbs, lines].map((a) => a.length + '\n' + a.map((r) => r.join(' ')).join('\n')).join('\n'),
   );
 }

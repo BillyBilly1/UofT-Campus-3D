@@ -1,6 +1,7 @@
 // Shared details of the UC ranges. Outside is -Y. The silhouette, glazing
 // and deep reveals are geometry at every viewing distance.
 import { M } from '../../../engine/geometry/context.js';
+import { roofSlate } from '../../../engine/materials/masonry.js';
 import { V } from '../../../engine/geometry/math.js';
 import { X, Y, Z } from '../../../simulation/campus/coordinates.js';
 import { B, quad, face, rod, pole } from '../core/geometry.js';
@@ -17,8 +18,8 @@ export const honey = new M(0xab9376, 0.0212),
 export const flash = new M(0x597770, 0.37),
   lead = new M(0x414044, 0.37),
   iron = new M(0x28282d, 0.43);
-export const slate = new M(0x85848b, 0.18),
-  lilac = new M(0x705e6b, 0.18);
+export const slate = new M(0x848886, roofSlate),
+  lilac = new M(0x706472, roofSlate);
 const moulding = new M(0x8e7763, 0.0212),
   sash = new M(0xe0d7bc, 0.193);
 const pi = Math.PI;
@@ -238,6 +239,11 @@ export function ironwork(l, r, y, z, ornate = true) {
 export function stripes(a, b, c, d, count = 28, bands = true) {
   const at = (p, q, t) => p.add(q.sub(p).scale(t));
   const dither = new Dice(3771 + Math.round(a.x * 137));
+  // The rafter length varies from the steep pavilion to the lower hips.
+  // Match the 172 mm slate exposure and retain the surveyed band pattern.
+  const run = d.sub(a).add(c.sub(b)).len() * 0.5;
+  count = Math.max(count, Math.round(run/0.172));
+  const edging = new M(0x494846, 0.314);
   for (let j = 0; j < count; j++) {
     const t = j / count,
       v = (j + 1) / count;
@@ -245,7 +251,7 @@ export function stripes(a, b, c, d, count = 28, bands = true) {
       q = at(b, c, t),
       u = at(b, c, v),
       w = at(a, d, v);
-    const lip = Z.scale(0.013);
+    const lip = Z.scale(0.008);
     if (bands === 'chevron') {
       // East side only. Stagger each course by half a slate. The centre
       // band climbs and falls in repeating Vs below two level courses.
@@ -257,15 +263,15 @@ export function stripes(a, b, c, d, count = 28, bands = true) {
         const saw = Math.abs((((lo + hi) * 4) % 1) - 0.5) * 2;
         const mauve =
           (t > 0.127 && t < 0.205) || (t > 0.76 && t < 0.836) || Math.abs(t - (0.376 + saw * 0.237)) < 0.062;
-        const tint = new M(dither.tint(mauve ? lilac.col : slate.col, 0.061), 0.181);
+        const tint = new M(dither.tint(mauve ? lilac.col : slate.col, 0.047), roofSlate);
         quad(at(p, q, lo).add(lip), at(p, q, hi).add(lip), at(w, u, hi), at(w, u, lo), tint);
       }
     } else {
       const material = bands && ((t > 0.165 && t < 0.344) || (t > 0.55 && t < 0.731)) ? lilac : slate;
-      const tint = new M(dither.tint(material.col, 0.055), 0.181);
+      const tint = new M(dither.tint(material.col, 0.037), roofSlate);
       quad(p.add(lip), q.add(lip), u, w, tint);
     }
-    quad(p, q, q.add(lip), p.add(lip), lead);
+    quad(p, q, q.add(lip), p.add(lip), edging);
   }
   for (const [v, w] of [
     [a, d],
@@ -292,7 +298,7 @@ export function vent(x, y, z, w, high) {
   const root = new V(x, y - 0.12, z),
     apex = new V(x, y + w * 0.57, z + high);
   const mid = root.add(new V(0, -0.116, 0.321 * high));
-  const shingle = new M(0x595459, 0.192);
+  const shingle = new M(0x595459, roofSlate);
   const zinc = new M(0x789486, 0.36);
   for (const s of pair) {
     const side = root.add(X.scale(s * w * 0.5));

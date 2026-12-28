@@ -10,7 +10,7 @@ import { sushiLanding } from './sushi-entry.js';
 import {inYonge,yongeSurface} from './yonge.js';
 import { curbAt, bookshop, bookshopLevel, mezcalero, mezcaleroLevel } from './bloor-road.js';
 import { inExtension, axisSurface } from './axis.js';
-import { trinityLevel } from './trinity.js';
+import { nearTrinity, trinityLevel } from './trinity.js';
 import { civicLevel } from './civic-stairs.js';
 import { parkWestLevel } from './park-west.js';
 import { collegeWestLevel } from './west.js';
@@ -522,7 +522,7 @@ export function surface(x, y, previous, cell) {
     if(u>=bookshop.start && u<=bookshop.end) return bookshopLevel(u);
   }
   if ((y>=673 || y<=-458) && inExtension(x,y)) return axisSurface(x,y);
-  if (x > 711 && x < 720) {
+  if (nearTrinity(x,y)) {
     const level = trinityLevel(x, y);
     if (level !== null) return level;
   }

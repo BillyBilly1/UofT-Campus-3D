@@ -1,6 +1,7 @@
 import { inscription } from '../../../chinatown/buildings/dundas-inscriptions.js';
 import { scene } from '../../../../engine/geometry/context.js';
 import { firstTrinity } from '../../../../simulation/campus/traffic.js';
+import { quadScreen } from './screen.js';
 import {
   front,
   pivot,
@@ -21,6 +22,7 @@ import {
   B,
   v,
   face,
+  quad,
   rod,
   pole,
   place,
@@ -117,29 +119,294 @@ function leaves() {
   scene.joint = joint;
 }
 
-// A low relief shield, scrolls and mitre. The small figures and
-// escutcheon are an interpretation, without invented lettering.
+// The stone shield faces Hoskin, a smaller polychrome one the quad.
+// Mitre on a book, diocesan half (crossed key & staff above the dove)
+// and Strachan stag. See the college history and the supplied detail.
 export function arms(x, y, z, r, paint) {
+  const stone = paint === bed;
+  const rim = stone ? cut(0x999183) : new M(0xb9955e, 0.35);
+  const worn = stone ? cut(0xa89c88) : new M(0xc4a262, 0.311);
+  const shaded = stone ? cut(0x8a8275) : new M(0x325064, 0.25);
   place(v(x, y, z), X, () => {
-    for (let i = 0; i < 9; i++) {
-      const w = r * Math.sqrt(1 - ((i + 0.5) / 9) ** 2);
-      B(-w, -0.062, (-r * 1.14 * (i + 1)) / 9, w, 0.014, (-r * 1.14 * i) / 9, paint);
-    }
+    const p = (u, h, q = 0.264) => v(r * u, -r * q, r * h);
+    const line = (points, thickness, m = rim, q = 0.27) => {
+      chain(
+        points.map(([u, h, z = q]) => p(u, h, z)),
+        r * thickness,
+        m,
+        6,
+      );
+    };
+    const bead = (u, h, w, m = worn, q = 0.255) => {
+      rod(p(u, h, q - 0.066), p(u, h, q + 0.047), r * w, m, 7, r * w * 0.689);
+    };
+    // Curved face with a returned edge, ending in a single pointed toe.
+    const profile = [
+      [1, 0],
+      [0.986, -0.363],
+      [0.931, -0.784],
+      [0.728, -1.155],
+      [0.436, -1.416],
+      [0, -1.646],
+    ];
     for (const s of sides) {
-      const p = (u, h) => v(u * r * s, -0.091, h * r);
-      chain([p(0, -1.17), p(0.51, -0.96), p(0.84, -0.64), p(1, -0.27), p(1, 0), p(0, 0)], 0.027, light);
-      chain([p(0.23, 0.05), p(0.68, 0.41), p(0.91, 0.36), p(0.81, 0.21)], 0.026, ash);
-      chain([p(0.79, -0.91), p(1.14, -0.92), p(1.4, -0.63), p(1.28, -0.36), p(1.15, -0.47)], 0.029, ash);
-      chain([p(0, -0.26), p(0.57, -0.58)], 0.026, light);
+      const edge = profile.map(([u, h]) => [u * s, h]);
+      for (let j = 1; j < profile.length; j++) {
+        const [u, h] = edge[j - 1],
+          [a, b] = edge[j];
+        const strip = (A, B, C, D, mat) => (s > 0 ? quad(A, B, C, D, mat) : quad(D, C, B, A, mat));
+        strip(p(0, h, 0.215), p(0, b, 0.225), p(a, b, 0.187), p(u, h, 0.187), shaded);
+        strip(p(u, h, 0.187), p(a, b, 0.187), p(a, b, -0.114), p(u, h, -0.114), rim);
+      }
+      line(edge, 0.055, rim, 0.201);
+      line(
+        edge.map(([u, h]) => [u * 0.899, h * 0.91 - 0.063]),
+        0.026,
+        worn,
+        0.225,
+      );
+      // Scroll under the shield. Follow the stonework around the
+      // flank, rolling the outer end in toward the escutcheon.
+      line(
+        [
+          [0, -1.792],
+          [0.472 * s, -1.743],
+          [0.888 * s, -1.522],
+          [1.179 * s, -1.532],
+          [1.361 * s, -1.419],
+          [1.382 * s, -1.209],
+          [1.307 * s, -0.644],
+          [1.414 * s, -0.481],
+          [1.524 * s, -0.61],
+          [1.441 * s, -0.732],
+        ],
+        0.097,
+        rim,
+        0.106,
+      );
+      line(
+        [
+          [0.947 * s, -1.46],
+          [1.222 * s, -1.398],
+          [1.177 * s, -1.106],
+          [1.099 * s, -0.622],
+          [1.248 * s, -0.577],
+        ],
+        0.047,
+        worn,
+        0.161,
+      );
+      // Folded ribbons flank the pointed mitre.
+      line(
+        [
+          [0.097 * s, 0.224],
+          [0.373 * s, 0.193],
+          [0.503 * s, 0.378],
+          [0.619 * s, 0.599],
+          [0.823 * s, 0.636],
+          [0.972 * s, 0.466],
+          [0.851 * s, 0.29],
+        ],
+        0.083,
+        rim,
+        0.117,
+      );
+      for (let i = 0; i < 3; i++) bead(s * (1.065 + i * 0.097), -1.339 + i * 0.053, 0.068);
     }
-    turn(0, -0.064, 0.01, r * 0.43, r * 0.16, r * 0.28, ash, 6);
-    turn(0, -0.064, r * 0.43, r * 0.73, r * 0.28, 0.012, light, 6);
-    for (const [u, h] of [
-      [-0.49, -0.244],
-      [0.49, -0.244],
-      [0, -0.724],
-    ])
-      rod(v(r * u, -0.04, r * h), v(r * u, -0.108, r * h), 0.055, light, 6, 0.032);
+    line(
+      [
+        [-1, 0],
+        [0, 0.018],
+        [1, 0],
+      ],
+      0.057,
+      rim,
+      0.209,
+    );
+    line(
+      [
+        [0, 0.014],
+        [0, -1.59],
+      ],
+      0.039,
+      worn,
+      0.244,
+    );
+    line(
+      [
+        [-0.61, 0.161],
+        [0.612, 0.161],
+      ],
+      0.042,
+      shaded,
+      0.152,
+    );
+    line(
+      [
+        [-0.571, 0.243],
+        [0.526, 0.243],
+      ],
+      0.061,
+      worn,
+      0.142,
+    );
+    turn(0, -0.173 * r, r * 0.285, r * 0.591, r * 0.264, r * 0.358, rim, 6);
+    turn(0, -0.173 * r, r * 0.591, r * 0.952, r * 0.358, r * 0.039, worn, 6);
+    line(
+      [
+        [0, 0.287, 0.412],
+        [0, 0.586, 0.519],
+        [0, 0.932, 0.212],
+      ],
+      0.036,
+      rim,
+    );
+    for (const h of [0.37, 0.527, 0.692]) bead(0, h, 0.039, worn, h > 0.6 ? 0.437 : 0.474);
+    // Left half. The staff curves around the open bow of the key.
+    line(
+      [
+        [-0.177, -1.145],
+        [-0.722, -0.426],
+        [-0.79, -0.34],
+        [-0.734, -0.23],
+        [-0.586, -0.267],
+        [-0.641, -0.342],
+      ],
+      0.043,
+    );
+    line(
+      [
+        [-0.732, -0.883],
+        [-0.181, -0.379],
+        [-0.173, -0.273],
+        [-0.253, -0.232],
+        [-0.32, -0.311],
+        [-0.259, -0.393],
+      ],
+      0.039,
+      worn,
+      0.293,
+    );
+    line(
+      [
+        [-0.672, -0.828],
+        [-0.612, -0.924],
+        [-0.542, -0.884],
+      ],
+      0.036,
+      worn,
+    );
+    for (const s of sides) {
+      line(
+        [
+          [-0.461, -0.307],
+          [-0.461 + s * 0.106, -0.276],
+          [-0.461 + s * 0.147, -0.144],
+          [-0.461, -0.224],
+        ],
+        0.023,
+        worn,
+      );
+      line(
+        [
+          [-0.417, -1.138],
+          [-0.417 + s * 0.151, -1.024],
+          [-0.417 + s * 0.047, -1.157],
+        ],
+        0.044,
+        rim,
+      );
+    }
+    bead(-0.424, -1.082, 0.058);
+    // The raised foreleg, backward glance and separate tines are
+    // readable at the oriel even within the small weathered relief.
+    line(
+      [
+        [0.297, -0.628],
+        [0.399, -0.661],
+        [0.625, -0.637],
+        [0.754, -0.608],
+      ],
+      0.125,
+      rim,
+      0.253,
+    );
+    line(
+      [
+        [0.307, -0.649],
+        [0.246, -0.423],
+        [0.289, -0.304],
+        [0.401, -0.332],
+        [0.498, -0.393],
+      ],
+      0.081,
+      worn,
+    );
+    line(
+      [
+        [0.247, -0.702],
+        [0.147, -0.841],
+        [0.164, -1.079],
+        [0.249, -1.108],
+      ],
+      0.043,
+      worn,
+    );
+    line(
+      [
+        [0.385, -0.731],
+        [0.303, -1.009],
+        [0.337, -1.351],
+        [0.289, -1.359],
+      ],
+      0.041,
+      worn,
+    );
+    line(
+      [
+        [0.632, -0.679],
+        [0.536, -0.781],
+        [0.646, -0.976],
+        [0.523, -1.119],
+      ],
+      0.045,
+      worn,
+    );
+    line(
+      [
+        [0.727, -0.706],
+        [0.789, -0.873],
+        [0.758, -0.977],
+      ],
+      0.039,
+    );
+    line(
+      [
+        [0.752, -0.603],
+        [0.867, -0.48],
+      ],
+      0.047,
+    );
+    for (const i of [0, 1]) {
+      line(
+        [
+          [0.26 + i * 0.071, -0.304],
+          [0.442 + i * 0.136, -0.222],
+          [0.713 + i * 0.093, -0.188],
+        ],
+        0.029,
+        rim,
+        0.253 + i * 0.064,
+      );
+      for (let j = 0; j < 3; j++)
+        line(
+          [
+            [0.418 + j * 0.126, -0.25],
+            [0.461 + j * 0.123, -0.12],
+          ],
+          0.021,
+        );
+    }
   });
 }
 function mask(x, y, z) {
@@ -152,19 +419,20 @@ function mask(x, y, z) {
   rod(v(x, y - 0.122, z + 0.042), v(x, y - 0.171, z - 0.044), 0.016, light, 5, 0.031);
   B(x - 0.054, y - 0.106, z - 0.096, x + 0.054, y - 0.082, z - 0.083, dark);
 }
+// The engaged buff drums rise a full metre above the parapet.
 function shaft(s) {
   const x = s * 2.137,
     y = -1.183;
-  for (let i = 0; i < 25; i++) {
-    const a = landing + i * 0.345;
+  for (let i = 0; i < 22; i++) {
+    const a = landing + i * 0.349;
     turn(
       x,
       y,
       a,
-      a + 0.336,
+      a + 0.342,
       0.456,
       0.456,
-      cut([0x9f8e77, 0xad9a82, 0xb09b7e, 0xbdaa90, 0xa99a85][(i * 3 + s + 1) % 5]),
+      cut([0x938571, 0xad9a82, 0xb09b7e, 0xbdaa90, 0xa99a85, 0xc2b49c, 0xa29883][(i * 3 + s + 1) % 7]),
     );
   }
   for (const [z, h, r, R] of [
@@ -172,21 +440,37 @@ function shaft(s) {
     [1.57, 1.679, 0.562, 0.477],
     [1.679, 1.744, 0.488, 0.488],
     [1.752, 1.88, 0.51, 0.455],
-    [9.822, 9.932, 0.511, 0.511],
-    [9.942, 10.042, 0.489, 0.442],
-    [10.042, 11.452, 0.441, 0.441],
-    [11.452, 11.563, 0.466, 0.507],
-    [11.564, 11.644, 0.501, 0.501],
-    [11.642, 11.702, 0.513, 0.465],
+    [8.929, 9.039, 0.511, 0.511],
+    [9.049, 9.149, 0.489, 0.442],
+    [9.149, 10.559, 0.441, 0.441],
+    [10.559, 10.67, 0.466, 0.507],
+    [10.671, 10.751, 0.501, 0.501],
+    [10.749, 10.809, 0.513, 0.465],
   ])
-    turn(x, y, z, h, r, R, z > 11.64 ? lead : z > 9.472 ? honey : ash);
+    turn(x, y, z, h, r, R, z > 10.747 ? lead : z > 8.579 ? honey : ash);
   for (let j = 0; j < 8; j++) {
     const a = (j * tau) / 8,
       u = v(Math.cos(a), Math.sin(a));
     place(v(x, y).add(u.cross(Z).scale(0.426)), u, () => {
-      B(-0.126, -0.007, 10.172, 0.126, 0.049, 11.221, bed);
-      for (const t of sides) pole(t * 0.147, -0.033, 10.072, 11.192, 0.031, light, 6);
-      arch(0, -0.073, 11.162, 0.145, 0.214, 0.035, 0.093, light, 10, 0.51);
+      B(-0.126, -0.007, 9.279, 0.126, 0.049, 10.328, bed);
+      for (const t of sides) pole(t * 0.147, -0.033, 9.179, 10.299, 0.031, light, 6);
+      arch(0, -0.073, 10.269, 0.145, 0.214, 0.035, 0.093, light, 10, 0.51);
+      for (const k of sides) {
+        const points = [
+          [0.002, 10.373],
+          [0.044, 10.343],
+          [0.041, 10.307],
+          [0.094, 10.326],
+          [0.112, 10.284],
+        ];
+        chain(
+          points.map(([x, h]) => v(k * x, -0.082, h)),
+          0.013,
+          ash,
+          5,
+        );
+        turn(k * 0.147, -0.033, 10.247, 10.311, 0.041, 0.053, honey, 6);
+      }
     });
   }
 }
@@ -198,56 +482,69 @@ function oriel() {
     [0.747, -1.825, 1.584, -1.444, 1],
   ]) {
     along(x, y, u, w, (len) => {
-      B(0, -0.056, 5.423, len, 1.244, 5.847, honey);
-      windowBay(opening(len / 2, len / 2, 5.84, 9.4, n, 'oriel'), 18 + n, 0.96);
+      B(0, -0.056, 5.435, len, 1.244, 5.978, honey);
+      windowBay(opening(len / 2, len / 2, 5.969, 8.582, n, 'oriel'), 18 + n, 0.96);
       for (const [a, b, d, m] of [
-        [5.482, 5.551, 0.125, ash],
-        [5.56, 5.599, 0.142, lead],
-        [9.456, 9.785, 0.069, honey],
-        [9.788, 9.842, 0.117, light],
-        [9.842, 9.901, 0.149, bed],
-        [9.902, 9.942, 0.151, lead],
-        [9.942, 10.272, 0.058, ash],
-        [10.277, 10.599, 0.064, honey],
-        [10.604, 10.794, 0.081, ash],
-        [10.792, 10.864, 0.122, light],
-        [10.862, 10.914, 0.14, lead],
+        [5.51, 5.599, 0.125, ash],
+        [5.61, 5.66, 0.142, lead],
+        [8.631, 8.921, 0.069, honey],
+        [8.924, 8.971, 0.117, light],
+        [8.971, 9.023, 0.149, bed],
+        [9.024, 9.06, 0.151, lead],
+        [9.06, 9.35, 0.058, ash],
+        [9.355, 9.638, 0.064, honey],
+        [9.643, 9.81, 0.081, ash],
+        [9.808, 9.872, 0.122, light],
+        [9.87, 9.916, 0.14, lead],
       ])
         B(-0.029, -d, a, len + 0.029, 0.987, b, m);
     });
   }
-  B(-0.48, -1.965, 10.055, 0.48, -1.57, 11.132, ash);
-  B(-0.537, -1.994, 11.112, 0.537, -1.606, 11.189, lead);
+  B(-0.48, -1.965, 9.159, 0.48, -1.57, 10.108, ash);
+  B(-0.537, -1.994, 10.09, 0.537, -1.606, 10.158, lead);
   // A stepped drip mould goes up over the escutcheon, including the
   // returns to the sloping lead cap on each side of the cant.
   for (const side of sides) {
     const line = [
-      v(0, -1.999, 11.209),v(side*0.491,-1.999,11.209),
-      v(side*0.497,-1.997,10.977),v(side*0.588,-1.984,10.921),
-      v(side*0.754,-1.979,10.926),v(side*1.317,-1.732,10.882),
-      v(side*1.648,-1.636,10.853),
+      v(0, -1.999, 10.176),
+      v(side * 0.491, -1.999, 10.176),
+      v(side * 0.497, -1.997, 9.971),
+      v(side * 0.588, -1.984, 9.922),
+      v(side * 0.754, -1.979, 9.926),
+      v(side * 1.317, -1.732, 9.888),
+      v(side * 1.648, -1.636, 9.862),
     ];
-    chain(line,0.049,dark,7);
-    chain(line.map(p=>p.add(v(0,-0.024,-0.053))),0.021,bed,6);
-    chain(line.map(p=>p.add(v(0,-0.014,0.046))),0.031,lead,6);
-    for(const h of [10.552,10.733,10.929]){
-      turn(side*0.96,-1.91,h,h+0.092,0.064,0.078,bed,6);
+    chain(line, 0.049, dark, 7);
+    chain(
+      line.map((p) => p.add(v(0, -0.024, -0.053))),
+      0.021,
+      bed,
+      6,
+    );
+    chain(
+      line.map((p) => p.add(v(0, -0.014, 0.046))),
+      0.031,
+      lead,
+      6,
+    );
+    for (const h of [9.597, 9.756, 9.929]) {
+      turn(side * 0.96, -1.91, h, h + 0.092, 0.064, 0.078, bed, 6);
     }
     // Small flanking leaves below the label stop.
-    for(let i=0;i<4;i++) {
-      const x = side*(0.096+i*0.072);
-      rod(v(x,-1.997,10.946),v(x+side*0.065,-2.043,11.025+0.034*(i%2)),0.039,bed,6,0.017);
+    for (let i = 0; i < 4; i++) {
+      const x = side * (0.096 + i * 0.072);
+      rod(v(x, -1.997, 9.944), v(x + side * 0.065, -2.043, 10.014 + 0.034 * (i % 2)), 0.039, bed, 6, 0.017);
     }
   }
-  arms(0, -1.981, 10.796, 0.342, bed);
+  arms(0, -1.981, 9.769, 0.338, bed);
   for (const s of sides) {
     const x = s * 1.691;
-    B(x - 0.173, -1.511, 5.381, x + 0.173, 0.117, 10.902, honey);
-    B(x - 0.159, -1.534, 5.716, x + 0.159, -1.365, 9.462, ash);
+    B(x - 0.173, -1.511, 5.381, x + 0.173, 0.117, 9.905, honey);
+    B(x - 0.159, -1.534, 5.81, x + 0.159, -1.365, 8.637, ash);
     shaft(s);
   }
-  B(-1.807, -0.951, 5.461, 1.807, 0.151, 10.888, dark);
-  B(-1.858, -1.805, 10.733, 1.858, 0.124, 10.802, lead);
+  B(-1.807, -0.353, 5.484, 1.807, 0.151, 9.893, dark);
+  B(-1.858, -1.805, 9.756, 1.858, 0.124, 9.817, lead);
 }
 export function portal() {
   const z = landing + 2.542;
@@ -324,33 +621,119 @@ export function portal() {
   // small carved leaves on either side of the foundation inscription.
   for (const s of sides) {
     for (let j = 1; j < 8; j++) {
-      const a = j * Math.PI / 16;
-      const p = r => v(s*r*Math.sin(a),-1.519,z+(r-0.73)*Math.cos(a)*(1-0.105*Math.sin(a)));
-      rod(p(1.728),p(1.779),0.009,bed,4);
+      const a = (j * Math.PI) / 16;
+      const p = (r) => v(s * r * Math.sin(a), -1.519, z + (r - 0.73) * Math.cos(a) * (1 - 0.105 * Math.sin(a)));
+      rod(p(1.728), p(1.779), 0.009, bed, 4);
     }
-    const u = s*1.668;
-    for (let j=0; j<4; j++) {
-      const p = (k,h) => v(u-k*s,-1.395,4.755-h);
-      rod(p(0.031,0.021),p(0.113+j*0.096,0.335-0.074*j),0.034,bed,6,0.049);
-      rod(p(0.113+j*0.096,0.335-0.074*j),p(0.184+j*0.096,0.307-0.074*j),0.052,ash,6,0.014);
+    const u = s * 1.668;
+    for (let j = 0; j < 4; j++) {
+      const p = (k, h) => v(u - k * s, -1.395, 4.755 - h);
+      rod(p(0.031, 0.021), p(0.113 + j * 0.096, 0.335 - 0.074 * j), 0.034, bed, 6, 0.049);
+      rod(p(0.113 + j * 0.096, 0.335 - 0.074 * j), p(0.184 + j * 0.096, 0.307 - 0.074 * j), 0.052, ash, 6, 0.014);
     }
-    for (const h of [9.904,10.385,10.745]) {
-      turn(s*1.053,-1.865,h,h+0.096,0.079,0.114,bed,6);
-      turn(s*1.053,-1.865,h+0.082,h+0.219,0.114,0.067,lead,6);
+    for (const h of [9.026, 9.45, 9.767]) {
+      turn(s * 1.053, -1.865, h, h + 0.096, 0.079, 0.114, bed, 6);
+      turn(s * 1.053, -1.865, h + 0.082, h + 0.219, 0.114, 0.067, lead, 6);
     }
-    pole(s*1.053,-1.865,9.958,10.905,0.054,lead,6);
+    pole(s * 1.053, -1.865, 9.074, 9.908, 0.054, lead, 6);
+  }
+  // A set of recessed voussoirs returns into the thickness of the
+  // entry. Thin lime joints pick up grazing light through the open door.
+  const voussoirs = [0x675343, 0x614f42, 0x74614e, 0x64554a].map((c) => cut(c));
+  for (let j = 0; j < 18; j++) {
+    const pt = (t, r, y) => {
+      const a = Math.PI * (t / 18 - 0.5);
+      return v(r * Math.sin(a), y, z + (r - 0.735) * Math.cos(a) * (1 - 0.119 * Math.abs(Math.sin(a))));
+    };
+    const a = j + 0.012,
+      b = j + 0.988;
+    const tile = voussoirs[(j * 3) % 4];
+    quad(pt(a, 1.366, -1.273), pt(a, 1.198, 0.039), pt(b, 1.198, 0.039), pt(b, 1.366, -1.273), tile);
+    if (j % 3 === 0) rod(pt(a, 1.361, -1.27), pt(a, 1.194, 0.028), 0.007, bed, 4);
   }
   leaves();
   oriel();
   emitter(v(0, -0.677, 4.179), 4.1, 6.5, 0xffda99, 3);
 }
+// A segmented lime vault spans the walk between the two doors.
+// Dress the intrados independently of the bright exterior stonework.
+// Its spring steps down with the interior stair under the last ribs.
+function vault() {
+  const stone = [0x36312f, 0x38342f, 0x3a3332, 0x3e3732, 0x362f2c].map((c) => cut(c));
+  const bays = [front + 0.307, 273.548, 276.647, 279.746, 282.845, 285.944, 289.043, 291.141];
+  const point = (k, y, drop = 0) => {
+    const spring = y <= 282.845 ? 3.752 : y < 285.944 ? 3.752 - (0.471 * (y - 282.845)) / 3.099 : 3.281;
+    const angle = (k / 24 - 0.5) * Math.PI,
+      u = Math.sin(angle);
+    const h = (4.674 - spring) * Math.cos(angle) * (1 - 0.285 * Math.abs(u));
+    return v(centre + u * 1.927, y, spring + h - drop);
+  };
+  for (let j = 1; j < bays.length; j++) {
+    const a = bays[j - 1],
+      b = bays[j];
+    for (let k = 0; k < 24; k++) {
+      quad(point(k, a), point(k, b), point(k + 1, b), point(k + 1, a), stone[(k * 3 + j) % 5]);
+      if (k % 2 === 0) rod(point(k, a, 0.004), point(k, b, 0.004), k === 12 ? 0.039 : 0.008, dark, 5);
+    }
+    for (const s of sides) {
+      const x = centre + 1.885 * s;
+      for (let k = 0; k < 6; k++) {
+        const z = 1.746 + k * 0.322;
+        for (let i = 0; i < 4; i++) {
+          const start = Math.max(0, i - (k % 2) * 0.35),
+            stop = i === 3 ? 4 : i + 1 - (k % 2) * 0.35;
+          B(
+            x,
+            a + 0.006 + ((b - a) * start) / 4,
+            z,
+            x + s * 0.11,
+            a - 0.005 + ((b - a) * stop) / 4,
+            z + 0.314,
+            stone[(i + k + 3 * j) % 5],
+          );
+        }
+      }
+      for (const z of [2.117, 3.473]) B(x - s * 0.052, a, z, x + s * 0.111, b, z + 0.069, stone[2]);
+    }
+  }
+}
+
 export function passage() {
   const d = new Dice(1103);
+  const rib = cut(0x423c37),
+    stop = cut(0x514a44);
+  const nosing = cut(0x68615b),
+    paver = cut(0x55514d);
+  const parchment = new M(0xb78b59, 1.115);
+  vault();
+  quadScreen();
+  // A single stone field per level with true open stair nosings.
+  for (const [from, to, h] of [
+    [front + 0.342, descent, landing],
+    [descent + count * tread, 291.161, base],
+  ]) {
+    const n = Math.ceil((to - from) / 0.851);
+    B(centre - 1.843, from, h - 0.021, centre + 1.843, to, h + 0.004, dark);
+    for (let i = 0; i < n; i++) {
+      for (let j = -2; j <= 2; j++) {
+        const x = centre + j * 0.733;
+        B(
+          x - 0.362,
+          from + (i * (to - from)) / n + 0.004,
+          h,
+          x + 0.362,
+          from + ((i + 1) * (to - from)) / n - 0.004,
+          h + 0.011,
+          cut(d.tint(0x554f48, 0.067)),
+        );
+      }
+    }
+  }
   for (let j = 0; j < count; j++) {
     const y = descent + tread * j,
       h = landing - (j + 1) * rise;
-    B(centre - 1.933, y, base - 0.088, centre + 1.933, y + tread, h, bed);
-    B(centre - 1.916, y, h - 0.048, centre + 1.916, y + tread + 0.016, h, ash);
+    B(centre - 1.933, y, base - 0.088, centre + 1.933, y + tread, h, paver);
+    B(centre - 1.916, y, h - 0.048, centre + 1.916, y + tread + 0.016, h, nosing);
     B(centre - 1.91, y + tread - 0.034, h, centre + 1.91, y + tread - 0.006, h + 0.004, bronze);
   }
   for (const s of sides) {
@@ -362,18 +745,10 @@ export function passage() {
     ]) {
       const f = a < descent ? landing : base;
       for (const q of [f + 0.09, f + 0.246, f + 1.1, 3.62, 4.373])
-        B(x, a, q, x + s * 0.207, b, q + 0.084, q > 3 ? ash : oak);
+        B(x, a, q, x + s * 0.207, b, q + 0.084, q > 3 ? rib : oak);
       B(x + s * 0.024, a, f, x + s * 0.129, b, f + 1.16, bronze);
       for (let u = a + 0.026; u < b - 0.509; u += 0.536)
-        B(
-          x + s * 0.009,
-          u,
-          f + 0.309,
-          x + s * 0.026,
-          u + 0.483,
-          f + 1.063,
-          new M(d.tint(0x785039, 0.061), 0.0218),
-        );
+        B(x + s * 0.009, u, f + 0.309, x + s * 0.026, u + 0.483, f + 1.063, new M(d.tint(0x563421, 0.061), 0.0218));
     }
     const hand = (u, h) => v(x - 0.147 * s, u, h + 0.916);
     chain(
@@ -396,30 +771,30 @@ export function passage() {
     const y = 273.45 + j * 3.099,
       h = j < 3 ? landing : base;
     const spring = j < 4 ? 3.733 : 3.268;
-    arch(centre, y, spring, 1.678, 4.584 - spring, 0.183, 0.237, ash, 20);
-    arch(centre, y - 0.063, spring, 1.642, 4.55 - spring, 0.049, 0.339, light, 20);
+    arch(centre, y, spring, 1.678, 4.584 - spring, 0.183, 0.237, rib, 20);
+    arch(centre, y - 0.063, spring, 1.642, 4.55 - spring, 0.049, 0.339, stop, 20);
     for (const s of sides) {
       const x = centre + s * 1.798;
-      pole(x, y + 0.115, h, spring, 0.127, ash);
+      pole(x, y + 0.115, h, spring, 0.127, rib);
       for (const z of [h + 0.167, spring - 0.219, spring - 0.113])
-        turn(x, y + 0.115, z, z + 0.092, 0.153, 0.183, light);
+        turn(x, y + 0.115, z, z + 0.092, 0.153, 0.183, stop);
     }
     const yy = y - 0.978;
     pole(centre, yy, 4.373, 4.813, 0.037, bronze);
     turn(centre, yy, 4.227, 4.393, 0.193, 0.045, bronze);
-    pole(centre, yy, 3.966, 4.227, 0.147, lamp, 8);
+    pole(centre, yy, 3.966, 4.227, 0.127, parchment, 8);
     turn(centre, yy, 3.907, 3.976, 0.067, 0.181, bronze);
     for (let i = 0; i < 6; i++)
       pole(
-        centre + 0.147 * Math.cos((tau * i) / 6),
-        yy + 0.147 * Math.sin((tau * i) / 6),
+        centre + 0.129 * Math.cos((tau * i) / 6),
+        yy + 0.129 * Math.sin((tau * i) / 6),
         3.963,
         4.237,
         0.011,
         iron,
         5,
       );
-    emitter(v(centre, yy, 4.06), 5.61, 8.9, 0xffdaa1, 3);
+    emitter(v(centre, yy, 4.06), 4.67, 6.781, 0xffdaa1, 3);
   }
   B(centre - 2.18, front + 0.328, 4.678, centre + 2.18, 291.146, 4.801, bed);
 }

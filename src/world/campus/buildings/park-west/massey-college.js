@@ -1,6 +1,7 @@
 // 4 Devonshire Place, Ron Thom. The 84-vertex inner ring runs
 // counterclockwise on the map and forms a hole in the common roof.
 // Keep all the original offsets of the study windows around that hole.
+import { cutNorthWest, northWestWalls, masseyDeck } from './massey-deck.js';
 import { ShapeUtils, Vector2 } from 'three';
 import { site, survey } from '../context.js';
 import {
@@ -415,10 +416,8 @@ function quadGarden() {
     }
   }
   for (let i = 0; i < 15; i++) B(551.84 + 1.271 * i, 267.634, 3.168, 552.012 + 1.271 * i, 269.887, 3.412, stone);
-  for (let j = 0; j < 3; j++)
-    B(551.807, 267.817 + j * 0.946, 3.144, 569.966, 267.985 + j * 0.946, 3.425, concrete);
-  for (let i = 0; i < 5; i++)
-    B(552.911 + i * 3.815, 269.636, 0.152, 553.071 + i * 3.815, 269.854, 3.168, concrete);
+  for (let j = 0; j < 3; j++) B(551.807, 267.817 + j * 0.946, 3.144, 569.966, 267.985 + j * 0.946, 3.425, concrete);
+  for (let i = 0; i < 5; i++) B(552.911 + i * 3.815, 269.636, 0.152, 553.071 + i * 3.815, 269.854, 3.168, concrete);
   shrubs(554.37, 569.41, 268.162, 0.16, 0.529);
   for (const y of [287.919, 296.217, 307.413]) {
     for (const x of [553.09, 563.339]) {
@@ -434,14 +433,17 @@ export function masseyCollege() {
     .filter((p) => p.id === 138542)
     .sort((a, b) => a.p.length - b.p.length)
     .map((p) => p.p.map((t) => new Vector2(t.x, t.y)));
-  const [outer, inner] = rings;
-  const vertices = rings.flat().map((p) => v(p.x, p.y, eave));
+  const outer = cutNorthWest(rings[0]),
+    inner = rings[1];
+  const vertices = [outer, inner].flat().map((p) => v(p.x, p.y, eave));
   for (const [a, b, c] of ShapeUtils.triangulateShape(outer, [inner]))
     tri(vertices[a], vertices[b], vertices[c], roof);
   rings.forEach((ring, k) =>
     ring.forEach((p, i) => {
       const next = ring[(i + 1) % ring.length];
-      elevation(segment([p.x, p.y], [next.x, next.y]), i, !!k);
+      const f = segment([p.x, p.y], [next.x, next.y]);
+      if (!k && i === 50) northWestWalls(f, elevation);
+      else if (k || i !== 51) elevation(f, i, !!k);
     }),
   );
   for (const x of [538.89, 573.211])
@@ -466,5 +468,6 @@ export function masseyCollege() {
   gate();
   dining();
   clock();
+  masseyDeck();
   quadGarden();
 }

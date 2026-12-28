@@ -21,7 +21,6 @@ import {
   foyer,
 } from './cast.js';
 import { coolingBanks, theatrePlant, labWell } from './wright-roof.js';
-import { wrightStair } from '../../../../simulation/campus/robarts.js';
 import { rainHead, coolers, hatch, pipeRun, laps, serviceRun, fan } from './roofscape.js';
 import { faceBrick } from '../../../../engine/materials/masonry.js';
 
@@ -69,8 +68,8 @@ export function westEntry(f) {
   }
   f.ledge(a, b, z + 2.37, z + 2.479, -0.271, 0.014, frame);
   f.ledge(c - 0.897, c + 0.897, 4.201, 4.782, -0.187, -0.061, slate);
-  sign(f, 'RAMSAY WRIGHT', c, 4.562, 1.108, 0.121, -0.04, letter);
-  sign(f, 'ZOOLOGICAL LABORATORIES', c, 4.316, 1.567, 0.104, -0.04, letter);
+  sign(f, 'RAMSAY WRIGHT', c, 4.548, 1.075, 0.108, -0.038, letter);
+  sign(f, 'LECTURE THEATRE', c, 4.318, 1.29, 0.114, -0.038, letter);
   f.ledge(c - 0.149, c + 0.149, 5.496, 5.739, 0.159, 0.291, shade);
   f.ledge(c - 0.123, c + 0.123, 5.52, 5.697, 0.256, 0.318, lamp);
   for (let i = 0; i < 4; i++)
@@ -81,39 +80,6 @@ export function westEntry(f) {
   }
   f.ledge(a + 0.052, b - 0.052, z - 0.034, z + 0.012, -0.34, 0.327, zinc);
 }
-export function stairRails() {
-  const { x, y, steps, half, run } = wrightStair;
-  for (const [a, b, h] of steps) {
-    for (const j of [-1, 1]) {
-      const p = y + j * 0.519;
-      B(x + a - 0.006, p - 0.005, h - 0.102, x + b, p + 0.005, h + 0.005, pewter);
-    }
-  }
-  for (const s of [-1, 1]) {
-    const t = y + s * (half - 0.225);
-    const start = v(x, t, steps[0][2] + 0.959),
-      end = v(x + steps.length * run, t, steps.at(-1)[2] + 0.959);
-    const stripe = (offset, m, w) => {
-      const a = start.add(v(0, 0, offset)),
-        b = end.add(v(0, 0, offset));
-      rod(a, b, w, m, 4);
-      rod(b, v(405.395, t, b.z), w, m, 4);
-    };
-    stripe(-0.067, black, 0.106);
-    stripe(0.021, frame, 0.039);
-    stripe(-0.166, frame, 0.026);
-    for (const [a, b, h] of steps) {
-      const u = x + (a + b) / 2;
-      rod(v(u, t, h), v(u, t, h + 0.936), 0.018, frame, 6);
-      rod(v(u, t, h - 0.009), v(u, t, h + 0.047), 0.041, pewter, 7);
-    }
-    for (let k = 1; k <= 6; k++) {
-      const u = 404.064 + k * 0.181;
-      rod(v(u, t, 1.599), v(u, t, end.z - 0.136), 0.019, frame, 5);
-    }
-  }
-}
-
 // Lapped course of smaller glazed units under the anodised sill.
 export function spandrels(f, a, b, z, h, d) {
   const n = Math.ceil((b - a) / 0.573);

@@ -519,12 +519,21 @@ export function context() {
   avenues();
   westWingBuild();
   theatreBuild();
+  perimeterSlab();
+}
+
+// The slab shares the final context group so existing group IDs stay
+// stable. A full geometry verification must replay it after the theatre.
+export function perimeterSlab() {
   const backing = new M(0x716b65);
   // Retain the full perimeter slab. Its inner area has a cut top face
   // to leave headroom over the two stair flights and the station hall.
   stationBase(-1000, -850, 924, 850, -0.828, backing);
   B(924, -850, -1.62, 1112, -380, -0.828, backing);
   B(924, 654, -1.62, 1112, 850, -0.828, backing);
-  B(1112, -850, -1.62, 1300, 850, -0.828, backing);
+  B(1112, -850, -1.62, 1300, -206, -0.828, backing);
+  stationBase(1112, -206, 1176, 0, -0.828, backing);
+  B(1176, -206, -1.62, 1300, 0, -0.828, backing);
+  B(1112, 0, -1.62, 1300, 850, -0.828, backing);
   stationBase(924, -380, 1112, 654, -0.828, backing);
 }

@@ -68,7 +68,7 @@ export function pendant(f, x, z, d, radius) {
     rod(a,b,0.022,bronze,4);
   }
   const a = rim(0,radius,-0.616);
-  quad(a,rim(1,radius,-0.616),rim(2,radius,-0.616),a,task);
+  quad(a,rim(2,radius,-0.616),rim(1,radius,-0.616),a,task);
 }
 
 export function readingBay(f, a, b, z, h, d, variant) {

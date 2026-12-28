@@ -1,9 +1,30 @@
+import { innisGround } from './innis.js';
+import { conservatoryLevel } from './quad-conservatory.js';
+import { falconerLevel } from './park-west.js';
+import { yard90, serviceLevel } from './quad-planetarium.js';
+import { transitGrade } from './quad-transit.js';
+import { residenceLevel } from './quad-residence.js';
 // The c.1890 front stair stands entirely outside the former survey polygon.
 // Keep the handrail and both stone cheeks independent of the usable treads.
 export const mac = { start: 477.33, centre: 500.55, run: .318, step: .17, count: 7, half: 1.245, grade: .18, back: 481.61 };
 export const harris = {start:477.541,centre:554.207,run:.344,step:.165,count:4,half:1.27,grade:.18,back:480.81};
 export const bailey = {start:476.805,centre:529.679,run:.321,step:.164,count:8,half:1.16,grade:.18,back:480.93};
 const fronts=[harris,bailey];
+// North door of the former Meteorological Office. The centre of the
+// stair follows the original 26 cm skew across the 27 m wall.
+function observatory(x,y) {
+  if(x<542.214||x>575.918||y<603.175||y>616.516)return null;
+  const side=Math.abs(x-556.69);
+  if(y>611.337&&y<612.073&&(x<554.816||x>558.485))return -1;
+  if(y>609.228&&y<610.353&&(x<554.696||x>558.584))return -1;
+  if(y>609.427&&y<611.729&&(Math.abs(x-554.802)<.217||Math.abs(x-558.527)<.217))return -1;
+  if(side>2.236)return null;
+  const d=(y-603.46+(x-556.69)*(.26/27))*.99995364;
+  const u=Math.abs(x-556.69-d*.00962918);
+  if(d>3.928)return .184;
+  if(d<.225||u>1.517||d<.946&&u>1.064)return -1;
+  return .33+Math.min(8,Math.floor((3.928-d)/.374))*.156;
+}
 // Cable wall cut-outs at 100 Devonshire. Set the pedestrian limit by
 // the local soffit height. The northern forecourt is still behind fencing.
 export const goldEntries=[
@@ -13,8 +34,15 @@ export const goldEntries=[
   {x:540.277,y:502.24,half:1.553,n:-1,lo:499.272,hi:505.782,depth:2.272,z0:11.873,z1:.217},
 ];
 function sportLevel(x,y) {
-  if(x<534.72||x>577.017||y<464.922||y>585.772)return null;
+  if(x<534.72||x>584.93||y<464.922||y>585.772)return null;
+  if(y>465.211&&y<497.862&&x>576.36&&x<584.9){
+    if(x<577.38&&x>576.68&&((y>467.97&&y<478.07&&Math.abs(y-468.293-3.161*Math.round((y-468.293)/3.161))<.321)||
+      Math.abs(y-491.973)<.387||Math.abs(y-493.858)<.387))return -1;
+    return .176-Math.min(.137,Math.max(0,x-582.578)*.061);
+  }
+  if(x>575.48&&x<=580.426&&y>=497.862&&y<551.12)return .175;
   if(y<496.809&&x>537.981&&x<574.313&&y>465.182)return -1;
+  if(x>=574.313&&x<=576.36&&y>475.031&&y<491.932)return .18;
   if(y>568.409&&y<573.911&&x>536.468&&x<538.416)return -1;
   if(x>535.775&&x<539.726&&y>513.987&&y<550.493)return -1;
   if(x>571.767&&x<575.184&&(y>497.151&&y<498.222||y>508.626&&y<509.682))return -1;
@@ -63,6 +91,20 @@ function gallery(x,y) {
   return null;
 }
 export function coreLevel(x,y) {
+  if(innisGround(x,y)===0.17)return 0.17;
+  const castle=conservatoryLevel(x,y);
+  if(castle!==null&&castle>=0)return castle;
+  if(x>874.856&&x<=876.14&&y>402.008&&y<402.798)return .182;
+  const service=serviceLevel(x,y);
+  if(service!==null)return service;
+  const yard=yard90(x,y);
+  if(yard!==null&&yard>=0)return yard;
+  const t=transitGrade(x,y);
+  if(t!==null&&t>=0)return t;
+  const res=residenceLevel(x,y);
+  if(res!==null&&res>=0)return res;
+  const door=observatory(x,y);
+  if(door!==null&&door>=0)return door;
   const sport=sportLevel(x,y);
   if(sport!==null&&sport>=0)return sport;
   const court=gallery(x,y);
@@ -81,6 +123,33 @@ export function coreLevel(x,y) {
   return null;
 }
 export function corePassage(x,y) {
+  if(innisGround(x,y)===-1)return true;
+  const castle=conservatoryLevel(x,y);
+  if(castle!==null)return castle<0;
+  if(x>873.91&&x<918.49&&y>396.39&&y<425.413){
+    // Balcony returns, iron rail and the two lawn boards at Wymilwood.
+    if(x>916.19&&x<916.771&&((y>=396.429&&y<=414.13)||(y>=416.721&&y<=423.193)))return true;
+    if(x>917.324&&x<918.243&&y>417.529&&y<419.927)return true;
+    if(x>913.489&&x<915.638&&y>405.634&&y<407.779)return true;
+    if(x>903.91&&x<905.452&&y>417.79&&y<422.847)return true;
+    if(x>875.242&&x<876.924&&y>397.734&&y<401.343)return true;
+    if(x>875.512&&x<876.814&&y>403.316&&y<409.459)return true;
+    if(x>876.14&&x<877.253&&y>401.603&&y<403.171)return true;
+    if(x>874.856&&x<=876.14&&y>402.008&&y<402.798)return false;
+    if(x>901.958&&x<903.944&&y>423.211&&y<424.494)return true;
+  }
+  if(x>903.96&&x<919&&y>413.65&&y<417.25){
+    const f=falconerLevel(x,y);
+    if(f!==null)return f<0;
+  }
+  const yard=yard90(x,y);
+  if(yard!==null)return yard<0;
+  const t=transitGrade(x,y);
+  if(t!==null)return t<0;
+  const res=residenceLevel(x,y);
+  if(res!==null)return res<0;
+  const door=observatory(x,y);
+  if(door!==null)return door<0;
   const sport=sportLevel(x,y);
   if(sport!==null)return sport<0;
   if(x>=474.58&&x<=530.715&&y>=473.792&&y<=512.318){

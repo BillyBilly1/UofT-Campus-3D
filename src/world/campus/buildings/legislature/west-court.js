@@ -3,67 +3,86 @@
 // masonry and dark glazing of the low entrance in the south-west court.
 import { M } from '../../../../engine/geometry/context.js';
 import { V } from '../../../../engine/geometry/math.js';
-import { B, quad, pole, rod } from '../../core/geometry.js';
-import { emitter } from '../design.js';
-import { bay, panel, cornice, trim, cut, stone, shadow, lead, iron, warm, shaft, sides } from './stone.js';
+import { B, pole, rod, quad } from '../../core/geometry.js';
+import { emitter,place } from '../design.js';
+import { bay, rough, panel, cornice, trim, cut, stone, shadow, lead, iron, warm, shaft, sides } from './stone.js';
 const v = (x, y, z) => new V(x, y, z);
 const silver = new M(0x9da6a3, 0.471),
   zinc = new M(0x62706e, 0.442),
   shell = new M(0x968677, 0.0216);
-const roofGlass = new M(0xb3ccce, -7),
-  screen = new M(0xc2d9cf, -6);
-export function westHall(a, b, y, h) {
-  panel(a, b, y, -0.117, 3.348, stone);
-  for (let i = 0; i < 4; i++) {
-    const x = -38.74 + 6.37 * i;
-    const l = i ? x - 3.185 : a,
-      r = i === 3 ? b : x + 3.185;
-    bay(l, r, y, 3.348, 8.842, 3.331, 3.894, 8.28, false, stone, 2);
-    bay(l, r, y, 8.842, 15.287, 3.358, 9.741, 14.767, true, stone, 2);
-    for (let j = -2; j <= 2; j++) {
-      const t = x + j * 0.656;
-      B(t - 0.287, y - 0.048, 8.725, t + 0.296, y + 0.05, 9.438, trim);
-      B(t - 0.213, y - 0.067, 8.828, t + 0.217, y - 0.031, 9.351, j === 0 ? cut : shadow);
+const screen = new M(0xc2d9cf, -6);
+export function westHall(a,b,y,h){
+  // Two lower sash rows lead into the paired windows with a three-piece
+  // column at each centre. A narrow slit remains beside the east oriel.
+  const centres=[-40.32,-34.279,-28.184,-21.918];
+  panel(a,b,y,-.117,3.348,stone);
+  for(let i=0;i<4;i++){
+    const x=centres[i];
+    const l=i?(centres[i-1]+x)/2:a,r=i===3?-18.917:(x+centres[i+1])/2;
+    const s=-1.712,t=1.712;
+    bay(x+s,x+t,y,3.348,8.726,2.938,3.786,8.159,false,stone,2);
+    bay(x+s,x+t,y,8.726,15.211,2.994,9.734,14.676,true,stone,2);
+    for(const [p,q] of [[l,x+s],[x+t,r]]){
+      panel(p,q,y,3.343,15.211,stone);
+      rough(p,q,y,3.368,15.203);
     }
-    for (const s of sides) {
-      const side = x + s * 1.584;
-      bay(s < 0 ? l : x, s < 0 ? x : r, y, 15.287, 20.532, 1.953, 15.97, 19.67, false, stone);
-      B(side - 0.922, y - 0.139, 19.786, side + 0.936, y + 0.064, 19.996, trim);
+    // The square panel between the two sashes has three dressed fields.
+    for(let j=-1;j<=1;j++){
+      const u=x+j*.997;
+      B(u-.488,y-.096,8.515,u+.491,y+.023,9.395,trim);
+      panel(u-.392,u+.398,y-.104,8.607,9.287,stone);
     }
-    shaft(x, y - 0.19, 15.946, 19.758, 0.184, true);
-    for (const d of [-0.201, 0, 0.201]) pole(x + d, y - 0.236, 16.14, 19.593, 0.059, cut, 5);
+    for(const s of sides){
+      const u=x+s*1.129;
+      bay(u-1.127,u+1.127,y,15.211,20.532,1.721,15.96,19.517,false,stone);
+      B(u-.974,y-.107,19.529,u+.975,y+.064,19.721,trim);
+      panel(u-.83,u+.831,y+.267,17.157,17.244,iron);
+      if(s===1){
+        const p=x+2.256;
+        panel(p,r,y,15.208,20.53,stone);
+        rough(p,r,y,15.589,20.298);
+      }else{
+        const p=x-2.256;
+        panel(l,p,y,15.208,20.53,stone);
+        rough(l,p,y,15.589,20.298);
+      }
+    }
+    for(const d of [-.179,0,.179])shaft(x+d,y-.164,15.889,19.528,.089,true);
+    B(x-.337,y-.293,15.767,x+.339,y+.061,15.951,trim);
+    B(x-.352,y-.285,19.506,x+.351,y+.085,19.698,cut);
   }
-  panel(a, b, y, 20.532, h, stone);
-  for (const z of [8.521, 15.44, 20.481, h - 0.056]) cornice(a, b, y, z, z > 15 ? 0.422 : 0.256);
-  // Continuous rectangular roof light, divided across both slopes.
-  const l = -43.16,
-    r = -18.365,
-    mid = 35.499,
-    z = 29.318,
-    top = 31.241;
-  B(l - 0.16, mid - 4.34, 27.793, r + 0.16, mid + 4.34, z + 0.143, lead);
-  B(l + 0.078, mid - 4.194, z, r - 0.08, mid + 4.194, z + 0.32, zinc);
-  for (const sign of sides) {
-    const point = (x, t) => v(x, mid + sign * t * 4.28, top - t * (top - z - 0.184));
-    const pane = roofGlass;
-    for (let k = 0; k < 24; k++) {
-      const a = l + ((r - l) * k) / 24,
-        b = l + ((r - l) * (k + 1)) / 24;
-      const q = [point(a, 1), point(b, 1), point(b, 0), point(a, 0)];
-      quad(...(sign > 0 ? q.reverse() : q), pane);
-      rod(point(a, 1), point(a, 0), 0.076, silver, 5);
-    }
-    for (let j = 0; j < 4; j++) rod(point(l, j / 3), point(r, j / 3), 0.061, silver, 6);
-    for (const x of [l, r]) rod(point(x, 1), point(x, 0), 0.098, lead, 6);
+  const z=-18.917;
+  for(const [base,top,lo,hi] of [[3.344,15.226,11.378,13.516],[15.226,20.528,15.711,17.184]]){
+    bay(z,b,y,base,top,.492,lo,hi,false,stone);
+    rough(z,b,y,base+.136,top-.051,(a,b,t)=>t<lo-.65||t>hi+.211);
   }
-  // Polished narrow strip along the ridge and the leaded end cheeks.
-  B(l - 0.23, mid - 0.144, top - 0.12, r + 0.226, mid + 0.144, top + 0.125, silver);
-  for (const t of sides) {
-    const x = t < 0 ? l : r;
-    const a = v(x, mid - 4.253, z + 0.116),
-      b = v(x, mid + 4.253, z + 0.116),
-      c = v(x, mid, top);
-    quad(t < 0 ? b : a, t < 0 ? a : b, c, c, lead);
+  let start=a;
+  for(const end of [...centres.map(x=>x-1.427),b]){
+    panel(start,end,y,20.526,h,stone);
+    rough(start,end,y,20.833,h-.108);
+    cornice(start,end,y,h-.056,.438);
+    start=end+2.854;
+  }
+  for(const z of [15.348,20.477])cornice(a,b,y,z,z>15?.438:.263);
+  // The small canted oriel sits on the high opening into the lower
+  // passage. Its lead roof dies into the wall of the chamber tower.
+  const x=-18.484;
+  const points=[[-2.206,0],[-1.591,-1.188],[-.567,-1.767],[.792,-1.767],[1.577,-1.116],[1.624,0]];
+  for(let i=0;i<points.length-1;i++){
+    const a=new V(x+points[i][0],y+points[i][1]);
+    const b=new V(x+points[i+1][0],y+points[i+1][1]);
+    const span=b.sub(a);
+    place(a,span.unit(),()=>{
+      const w=span.len();
+      panel(0,w,0,3.29,4.782,stone);
+      bay(0,w,0,4.782,9.247,w*.682,5.23,8.503,false,stone);
+      for(const z of [4.792,9.158])cornice(0,w,0,z,.205);
+      B(-.06,-.082,4.83,.066,.178,9.022,trim);
+    });
+    const h=new V(0,0,9.283),apex=new V(-18.374,20.972,10.536);
+    quad(a.add(h),b.add(h),apex,apex,zinc);rod(a.add(h),apex,.048,lead,6);
+    quad(a.add(new V(0,0,3.403)),b.add(new V(0,0,3.403)),
+      new V(x+.003,21.106,3.407),new V(x+.003,21.106,3.407),cut);
   }
   forecourt();
 }

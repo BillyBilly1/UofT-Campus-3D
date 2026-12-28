@@ -1,7 +1,8 @@
 // Southern service roof. The two L-shaped returns are low parapet structures
 // (139774/5), not windowed towers passing through the museum. The northern
 // angled return (139776) is finished with the Crystal in crystal.js.
-import { B, M, v, rod, zinc, lead, ash, glazing, place, quad, slate, cream } from './detail.js';
+import { B, M, v, zinc, rod, ash, glazing, place, quad, slate, cream } from './detail.js';
+import { museumPlant } from './rom-plant.js';
 import { faces, plate, segment } from '../park-east/common.js';
 
 const seal = new M(0x373b3d, 0.417),
@@ -9,10 +10,10 @@ const seal = new M(0x373b3d, 0.417),
   buff = new M(0xb9ae9f, 0.0216),
   channel = new M(0x757270, 0.411);
 
-function mass(ring, lo, hi, m, trim, open = -1) {
+function mass(ring, lo, hi, m, trim, open = []) {
   plate(ring, hi, m);
   faces(ring, (f, i) => {
-    if (i === open) return;
+    if (open.includes(i)) return;
     const w = f.width;
     f.panel(0, w, lo, hi, 0, trim);
     f.ledge(0, w, hi - 0.154, hi + 0.039, -0.143, 0.081, channel);
@@ -43,37 +44,10 @@ function serviceLantern(x, y, u, t, z, half, n) {
     }
   });
 }
-function pipes() {
-  // A low U-shaped run and paired banks visible on the 2024 city ortho.
-  for (const [x, y, u, t] of [
-    [851.69, 476.72, 851.3, 502.33],
-    [851.3, 502.33, 870.92, 502.54],
-    [870.92, 502.54, 871.66, 476.91],
-    [849.08, 486.1, 873.29, 486.38],
-  ]) {
-    const f = segment([x, y], [u, t]);
-    place(f.o, f.u, () => {
-      B(0, -0.169, 34.218, f.width, 0.168, 34.491, lead);
-      B(0, -0.18, 34.49, f.width, 0.18, 34.527, ash);
-      for (let s = 0; s < f.width; s += 2.17) B(s, -0.203, 34.174, s + 0.064, 0.203, 34.561, zinc);
-    });
-  }
-  for (const x of [850.13, 870.14])
-    for (let i = 0; i < 5; i++) {
-      const y = 474.912 + i * 0.93,
-        z = 35.128 + (i % 3) * 0.16;
-      rod(v(x, y, 34.171), v(x, y, z), 0.219, zinc, 8);
-      rod(v(x, y, z - 0.148), v(x, y, z + 0.037), 0.296, ash, 8);
-      rod(v(x, y, z + 0.041), v(x, y, z + 0.051), 0.194, seal, 8);
-    }
-  for (const x of [858.16, 862.04]) {
-    rod(v(x, 476.04, 34.19), v(x, 476.04, 35.002), 0.293, seal, 9);
-    rod(v(x, 476.04, 34.954), v(x, 475.69, 35.309), 0.312, channel, 9);
-  }
-}
 export function romServiceRoof() {
   const edge = [
     [884.03, 511.94],
+    [884.545, 467.52],
     [884.62, 461.03],
     [840.13, 460.53],
     [839.55, 511.51],
@@ -105,7 +79,7 @@ export function romServiceRoof() {
     [846.54, 505.29],
   ];
   // The south side is the last row of lights in curatorial().
-  mass(edge, 24.57, 30.1, gravel, buff, 1);
+  mass(edge, 24.57, 30.1, gravel, buff, [1,2]);
   mass(east, 25.09, 30.6, gravel, buff);
   mass(west, 25.09, 31.3, gravel, buff);
   mass(middle, 24.61, 34.2, gravel, channel);
@@ -155,5 +129,5 @@ export function romServiceRoof() {
     B(857.48, y, 30.112, 865.35, y + 1.048, 31.23, ash);
     B(857.396, y - 0.059, 31.194, 865.41, y + 1.124, 31.364, cream);
   }
-  pipes();
+  museumPlant();
 }

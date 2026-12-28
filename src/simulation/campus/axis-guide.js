@@ -35,12 +35,22 @@ const delta = [
 // Each guide has a static collision index. Retain computed edge tests for
 // subsequent clicks and only validate the neighbours that improve a path.
 const cache = new WeakMap();
+// The 38 m Yonge mask runs down the service court, between the lane and
+// the doors at 538–552 and both service courts south of Breadalbane. A trip
+// across this cut used to try the Bloor portals, over 600 m away.
+// The same cut crosses both the 15 Grosvenor entrance and the
+// Grenville return. The north Irwin row also straddles it at the stairs.
+// Keep short walks inside their own block.
+const stLuke = ({x,y}) => (x >= 1507 && x <= 1540 && y >= -168 && y <= 6)
+  || (x >= 1486 && x <= 1525 && y >= 201 && y <= 226)
+  || (x >= 1490 && x <= 1516 && y >= -229 && y <= -217)
+  || (x >= 1464 && x <= 1518 && y >= -312 && y <= -299);
 function segment(guide, a, b, sign, reach) {
   if (!cache.has(guide)) cache.set(guide,new Map());
   const areas=cache.get(guide);
   if(!areas.has(sign))areas.set(sign,{pass:new Map(),edges:new Map()});
   const {pass,edges}=areas.get(sign);
-  const east=sign===2, x0=east?1376:800;
+  const local=sign===3, east=sign===2||local, x0=east?1376:800;
   const index = (x, y) => Math.round((x - x0) * 2) + Math.round((y + 1550) * 2) * 768;
   const at = (k) => new V(x0 + (k % 768) * 0.5, Math.floor(k / 768) * 0.5 - 1550);
   function cost(k) {
@@ -49,7 +59,9 @@ function segment(guide, a, b, sign, reach) {
     const p = at(k),
       { x, y } = p;
     let price = 0;
-    if(east){
+    if(local){
+      if(stLuke(p)&&guide.safe(p))price=1;
+    }else if(east){
       // The public path through McGregor Park reaches the service drive
       // west of 1440. Keep the same inYonge limit as the physical walk.
       if(x>1407&&x<=1733&&y>=-1510&&y<=2147&&(inYonge(x,y)||(Math.abs(y-626.75)<=20&&Math.abs(x-1556)<14))&&guide.safe(p)){
@@ -137,6 +149,15 @@ export function extensionRoute(guide, a, b, route, maxSnap) {
     end = branch(b);
   if (!start && !end) return null;
   route.reset();
+  if((start===2||end===2)&&stLuke(a)&&stLuke(b)){
+    const local=guide.safe(a)&&guide.safe(b)&&guide.visible(a,b)
+      ? [a,b] : segment(guide,a,b,3,Math.min(maxSnap,1.1));
+    if(local&&local.length>1){
+      route.points.push(...local);
+      for(let i=1;i<local.length;i++)route.length+=local[i].sub(local[i-1]).len();
+      return route.active();
+    }
+  }
   const options = (s) => (s ? doors[s].map(([x, y]) => new V(x, y)) : [null]);
   for (const left of options(start))
     for (const right of options(end)) {

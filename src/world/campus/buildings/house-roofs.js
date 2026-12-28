@@ -1,4 +1,5 @@
 import { flue } from './flues.js';
+import { roofSlate } from '../../../engine/materials/masonry.js';
 import { housesWall, Random, housesTone, turned, sash } from './house-joinery.js';
 import { V, duplicate } from '../../../engine/geometry/math.js';
 import { Y, X, Z } from '../../../simulation/campus/coordinates.js';
@@ -115,8 +116,11 @@ export class Plot {
 // The front slope continues under the intersecting cross-gable. Its valleys
 // are cut along the exact line of intersection with the two smaller pitches.
 export function roofSlope(a, b, c, d, shade, strips, seed) {
+  // a-b is always the eave and d-c the ridge. Change the direction
+  // along the eave on opposite pitches, retaining the shingle lap.
+  if (b.sub(a).cross(c.sub(a)).z < 0) [a,b,c,d]=[b,a,d,c];
   let rng = new Random(seed >>> 0);
-  quad(a.clone(), b.clone(), c.clone(), d.clone(), new M(housesTone(shade, 0.77), 0.094));
+  quad(a,b,c,d,new M(housesTone(shade,0.77),roofSlate));
   let pt = (s, h, z) => {
     return a
       .scale(1 - s)
@@ -137,7 +141,7 @@ export function roofSlope(a, b, c, d, shade, strips, seed) {
       q = pt(1, lo, 0.025),
       r = pt(1, hi, 0.006),
       s = pt(0, hi, 0.006);
-    quad(p.clone(), q.clone(), r.clone(), s.clone(), new M(housesTone(shade, rng.sample(0.936, 1.067)), 0.107));
+    quad(p.clone(), q.clone(), r.clone(), s.clone(), new M(housesTone(shade,rng.sample(0.936,1.067)),roofSlate));
     quad(p.sub(Z.scale(0.019)), q.sub(Z.scale(0.019)), q.clone(), p.clone(), new M(housesTone(shade, 0.615)));
     if (j % 4 == 2) {
       let u = rng.sample(0.17, 0.76);
@@ -146,7 +150,7 @@ export function roofSlope(a, b, c, d, shade, strips, seed) {
         pt(u + 0.094, lo, 0.026),
         pt(u + 0.094, hi, 0.007),
         pt(u, hi, 0.007),
-        new M(housesTone(shade, rng.sample(0.89, 1.13)), 0.112),
+        new M(housesTone(shade,rng.sample(0.89,1.13)),roofSlate),
       );
     }
   }
@@ -188,13 +192,14 @@ export function mainRoof(p, w, f) {
     c = w.at(sideB, -r, e + s),
     d = w.at(sideA, -r, e + s);
   roofSlope(a.clone(), b.clone(), c.clone(), d.clone(), f.roof, p.simple() ? 14 : 28, p.no);
-  quad(
-    c.clone(),
-    d.clone(),
-    w.at(sideA, -depth - 0.18, e - 0.12),
-    w.at(sideB, -depth - 0.18, e - 0.12),
-    new M(housesTone(f.roof, 0.97)),
-  );
+  const rear=-depth-0.18;
+  roofSlope(w.at(sideA,rear,e-0.12),w.at(sideB,rear,e-0.12),c,d,housesTone(f.roof,0.97),p.simple()?15:29,11147+p.no);
+  const zinc=new M(0x5b5c5b,0.348);
+  gutter(w,sideA,sideB,rear-0.069,e-0.158,zinc);
+  // Capping over the party wall descends on both sides of the ridge.
+  const peak=w.at(sideA,-r,e+s+0.043);
+  rod(peak,w.at(sideA,0.201,z+0.032),0.038,zinc,5);
+  rod(peak,w.at(sideA,rear,e-0.085),0.038,zinc,5);
   rod(c.add(Z.scale(0.013)), d.add(Z.scale(0.013)), 0.083, new M(f.roof, 0.132), 6);
   w.slab(sideA, sideB, -depth - 0.183, -depth + 0.04, e - 0.221, e - 0.091, new M(f.trim));
   let extent = p.kind == McCurdy ? 0.01 : 0.119;
@@ -209,7 +214,12 @@ export function mainRoof(p, w, f) {
   }
   for (let side = 0; side < 2; side++) {
     let x = side ? width : 0;
-    quad(w.at(x, 0, e), w.at(x, -r, e + s), w.at(x, -depth, e), w.at(x, -depth, e), new M(housesTone(0x826958, 0.87)));
+    const gable=(x,m)=>{
+      const l=w.at(x,0,e), h=w.at(x,-r,e+s), t=w.at(x,-depth,e);
+      if(side)quad(l,t,h,h,m);
+      else quad(l,h,t,t,m);
+    };
+    gable(x,new M(housesTone(0x826958,0.87)));
     if (p.exposed & (1 << side)) {
       let edge = side ? sideB : sideA;
       let u = w.at(edge, 0.201, z),
@@ -220,7 +230,7 @@ export function mainRoof(p, w, f) {
       face(u.sub(Z.scale(0.149)), v.sub(u), w.u.scale(x - edge), new M(0x61584f));
       face(v.sub(Z.scale(0.149)), t.sub(v), w.u.scale(x - edge), new M(0x61584f));
       let out = x + (side ? 0.018 : -0.018);
-      quad(w.at(out, 0, e), w.at(out, -r, e + s), w.at(out, -depth, e), w.at(out, -depth, e), duplicate(f.brick));
+      gable(out,duplicate(f.brick));
       let g = side
         ? new housesWall(w.at(out, -r, 0), w.out.scale(-1))
         : new housesWall(w.at(out, -r, 0), w.out.clone());
@@ -232,7 +242,20 @@ export function mainRoof(p, w, f) {
     }
   }
   if (p.no % 5 != 2) {
-    chimney(w, p.a() < 0.82 ? width - 0.695 : 0.184, -r - 0.95, e + 0.582 * s, e + s + 0.59, duplicate(f.brick));
+    const left=p.a()<0.82 ? width-0.695 : 0.184;
+    chimney(w,left,-r-0.95,e+0.582*s,e+s+0.59,duplicate(f.brick));
+    const height=t=>e+s+(t+r)*(s+0.12)/(depth+0.18-r);
+    for(const x of [left,left+0.52]){
+      for(let k=0;k<5;k++){
+        const t=-r-1.036+0.191*k;
+        const h=height(t);
+        w.slab(x-0.049,x+0.049,t,t+0.215,h-0.048,h+0.183,zinc);
+      }
+    }
+    for(const t of [-r-0.964,-r-0.123]){
+      const h=height(t);
+      w.slab(left-0.054,left+0.578,t-0.047,t+0.046,h-0.02,h+0.192,zinc);
+    }
   }
 }
 
@@ -253,15 +276,19 @@ export function bracket(w, x, d, z, size, col, carved) {
 }
 
 export function vergeBoard(w, left, low, right, high, d, thick, paint) {
-  let a = w.at(left, d, low),
-    b = w.at(right, d, high),
-    t = Z.scale(-thick),
-    s = w.out.scale(-0.078);
-  face(a.clone(), b.sub(a), t.clone(), new M(paint));
-  face(a.clone(), b.sub(a), s.clone(), new M(paint));
-  face(a.add(t), b.sub(a), s.clone(), new M(housesTone(paint, 0.85)));
-  face(a.clone(), s.clone(), t.clone(), new M(paint));
-  face(b.clone(), s.clone(), t.clone(), new M(paint));
+  // Both bargeboards are drawn from the eave to the apex. Exchange
+  // the endpoints on the right so the exposed edge faces up and the
+  // painted moulding returns to the gable without an open back.
+  let a = w.at(left, d, low), b = w.at(right, d, high);
+  if (left > right) [a, b] = [b, a];
+  const t = Z.scale(-thick), s = w.out.scale(-0.078), u = b.sub(a);
+  const timber = new M(paint, 0.0218), soffit = new M(housesTone(paint, 0.83), 0.0218);
+  face(a.add(t), u, t.scale(-1), timber);
+  face(a, u, s, timber);
+  face(a.add(t), s, u, soffit);
+  face(a.add(s), u, t, soffit);
+  face(a, s, t, timber);
+  face(b, t, s, timber);
 }
 
 export function crossGable(p, f, w) {
@@ -328,7 +355,7 @@ export function crossGable(p, f, w) {
       b = w.at(mid, head, h),
       c = w.at(mid, -run, h),
       d = w.at(x, 0.028, z);
-    roofSlope(a.clone(), b.clone(), c.clone(), d.clone(), f.roof, p.simple() ? 11 : 19, 17 * p.no + Math.trunc(sign));
+    roofSlope(a, d, c, b, f.roof, p.simple() ? 11 : 19, 17 * p.no + Math.trunc(sign));
     rod(c.clone(), w.at(mid + sign * radius, 0, e), 0.048, new M(0x595c58, 0.218), 6);
     vergeBoard(w, x, z, mid, h, head + 0.038, 0.164, trim);
     vergeBoard(w, x, z, mid, h, head + 0.061, 0.053, accent);

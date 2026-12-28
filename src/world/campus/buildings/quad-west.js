@@ -105,13 +105,22 @@ function alumni() {
         c = v(x, -0.398, 8.83);
       B(x - 0.903, -0.234, 6.594, x + 0.903, 0.875, 7.054, honey);
       tri(l, u, c, ash);
-      const t = v(x, 4.728, 8.83);
+      // End each pitch in the roof behind. Coplanar, opposed slates
+      // formerly left a z-fighting triangle on the west cheek.
+      const t = v(x, 2.072, 8.83);
       for (const a of [l, u]) {
-        const b = a.add(v(0, 5.126, 0));
-        quad(a, b, t, c, slate);
-        quad(a, c, t, b, slate);
-        rod(a, c, 0.083, lead, 6);
+        const b = a.add(v(0, 2.47, 0));
+        if (a === l) quad(a, c, t, b, slate);
+        else quad(a, b, t, c, slate);
+        const apron = a.add(v(0, 0, -0.105));
+        if (a === l) quad(apron, a, b, b.add(v(0, 0, -0.105)), lead);
+        else quad(apron, b.add(v(0, 0, -0.105)), b, a, lead);
+        rod(a, c, 0.08, lead, 7);
+        rod(a.add(v(0, -0.024, -0.152)), c.add(v(0, -0.024, -0.152)), 0.053, cream, 6);
       }
+      rod(c, t, 0.059, lead, 7);
+      B(x - 0.967, -0.436, 6.917, x + 0.967, -0.147, 7.037, salt);
+      B(x - 0.901, -0.419, 6.837, x + 0.901, -0.161, 6.927, ash);
     }
     sillLine(w, 0.71);
   });

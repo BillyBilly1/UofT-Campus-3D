@@ -20,7 +20,11 @@ export function outline(mesh, zone) {
       const curved = /copper dome|round arches|rotunda|Soldiers.? Tower|pinnacles|Church.*steeple|spire|Royal Ontario Museum|Bata Shoe Museum|Varsity Arena/i.test(name);
       // A jib has far less area per face than its counterweight. Keep the
       // narrow structural members together with the cab in the skyline.
-      threshold = name.startsWith('Yonge crane / ') ? 0.044 : curved ? 0.325 : campus ? 3.8 : 1.28;
+      const crane = name.startsWith('Yonge crane / ') || name.endsWith('Academic Wood Tower red crane');
+      // Keep the exposed timber columns, chevrons and lift overrun with
+      // the floor plates after the detailed cells leave the camera range.
+      const timber = name.includes('Academic Wood Tower ');
+      threshold = crane ? 0.044 : curved ? 0.325 : timber ? 0.417 : campus ? 3.8 : 1.28;
     }
     const page = Math.floor(i / size),
       a = (i % size) * 12,

@@ -19,6 +19,8 @@ import {
 } from './common.js';
 
 import { Dice, hedge } from '../design.js';
+import { surreyCut as opening } from '../../../../simulation/campus/quad-park.js';
+import { surreyWalk } from '../quad/park/surrey-walk.js';
 import { waste, bikeRing } from '../../streets/equipment.js';
 import { lamp as lantern } from '../legislature/porch.js';
 
@@ -209,6 +211,10 @@ export function crescent() {
       [1141, -195.63],
       [1141, -56.19],
       [1143.44, -24],
+      [1149.763, -23.511],
+      [1150.11, -46.615],
+      [1161.013, -46.486],
+      [1160.607, -22.665],
       [1221, -18],
       [1221, 4.65],
       [1305, 6.99],
@@ -216,18 +222,25 @@ export function crescent() {
       [1301, -145.23],
       [1292, -145.52],
       [1286, -203.31],
+      [opening.east,-196.478],
+      [opening.east,opening.back],
+      [opening.west,opening.back],
+      [opening.west,-196.112],
     ],
     0.091,
     grass,
   );
-  B(1056, -240.12, 0.061, 1152, -184.6, 0.101, grass);
-  B(1072, -220.05, 0.098, 1289, -181.07, 0.115, grass);
+  B(1056, -240.12, 0.061, 1152, opening.mouth, 0.101, grass);
+  B(1056, opening.mouth, 0.061, opening.west, -184.6, 0.101, grass);
+  B(1072, -220.05, 0.098, 1289, opening.mouth, 0.115, grass);
+  B(1072, opening.mouth, 0.098, opening.west, -181.07, 0.115, grass);
+  B(opening.east,opening.mouth,.098,1289,-181.07,.115,grass);
   B(1054, -220.71, 0.097, 1288.6, -210.07, 0.144, asphalt);
-  B(1152.27, -276.4, 0.071, 1161.56, -30.31, 0.127, asphalt);
+  B(1152.27, -276.4, 0.071, 1161.56, opening.mouth, 0.127, asphalt);
   B(1146.27, -259, 0.083, 1167.1, -220.02, 0.105, grass);
   B(1140, -266, 0.04, 1151, -221, 0.094, grass);
   for (const y of [-222.39, -208.34]) pavers(1061.54, y, 1288.24, y, 0.177);
-  for (const x of [1150.42, 1163.42]) pavers(x, -258.6, x, -32, 0.18);
+  for (const x of [1150.42, 1163.42]) pavers(x, -258.6, x, -209.68, 0.18);
   B(1065.25, -230.91, 0.092, 1143.91, -224.05, 0.141, grass);
   pavers(1109.7, -223.52, 1109.7, -230.31, 0.193);
   for (const [l, r] of [
@@ -257,15 +270,9 @@ export function crescent() {
   ])
     lantern(x, y, 0.119);
   for (const y of [-118.24, -86.73, -52.31, -18.64]) pavers(1062.26, y, 1080.24, y, 0.166);
-  pavers(1071.92, -134.8, 1148.87, -135.12, 0.169);
   pavers(1062.1, -131.74, 1072.26, -134.88, 0.167);
   for (const x of [1124, 1136]) bikeRing(x, -136.99, 0.107, 0.21, true);
-  // Limestone plinths and low hedges beneath the ground-floor sashes.
-  for (const [l, r] of [
-    [1081, 1106],
-    [1113, 1139],
-  ])
-    hedge(v(l, -228.55, 0.149), v(r, -228.55, 0.149), 0.86, 0.82, 0x475a28, 12);
+  // Grosvenor planting now follows the stair and ramp in frost-court.
   for (const y of [-126.28, -92.85, -59.5, -26.16]) {
     hedge(v(1073.61, y, 0.12), v(1073.61, y + 5.26, 0.12), 0.95, 0.73, 0x576533, 12);
     hedge(v(1073.58, y + 11, 0.12), v(1073.58, y + 15.61, 0.12), 0.95, 0.74, 0x576533, 12);
@@ -273,12 +280,12 @@ export function crescent() {
 }
 export function gardens() {
   group('Queen’s Park East / government gardens and raised planters');
-  B(1141.5, -48.25, 0.058, 1311.27, 1.52, 0.102, grass);
+  B(1161.449, -48.25, 0.058, 1311.27, 1.52, 0.102, grass);
   B(1220.57, -4.54, 0.037, 1302.46, 16.02, 0.098, grass);
   B(1219.2, 1.54, 0.069, 1305.6, 13.63, 0.14, asphalt);
   pavers(1192.1, -2.34, 1301.43, -0.69, 0.186);
   pavers(1203.86, -25.7, 1203.56, -2, 0.173);
-  pavers(1149.67, -49.82, 1148.6, -15.43, 0.179);
+  pavers(1148.32, -49.82, 1147.81, -15.43, 0.179);
   pavers(1150.92, -148.94, 1244.65, -148.15, 0.18);
   pavers(1244.65, -148.15, 1321.01, -146, 0.185);
   pavers(1324.82, -146.55, 1324.18, -82.7, 0.161);
@@ -299,8 +306,9 @@ export function gardens() {
   // Complete each approach to the two-storey lobby. The landscape under
   // construction in the aerial does not establish the final joint spacing.
   pavers(1227.9, -148.53, 1226.82, -209, 0.178);
-  pavers(1245.19, -151.19, 1244.22, -208.52, 0.183);
-  pavers(1245.27, -164.21, 1227.61, -166.85, 0.176);
+  // The 2025 south court has a single through gate. The old second
+  // path cut straight through the temporary Grosvenor works buildings.
+  pavers(1231.61,-158.81,1227.61,-159.27,.184);
   pavers(1163.18, -76.68, 1177.61, -77.92, 0.174);
   pavers(1171.69, -58.96, 1171.72, -92.12, 0.17);
   B(1171.39,-84.01,.081,1177.29,-72.91,.189,sand);
@@ -310,27 +318,20 @@ export function gardens() {
   }
   B(1199.48,-196.18,.063,1205.15,-143.18,.157,sand);
   pavers(1202.41,-193.17,1186.72,-195.28,.172);
-  pavers(1243.11, -5.1, 1253.29, -30.11, 0.178);
-  pavers(1253.29, -30.11, 1253.11, -56.81, 0.178);
+  // The northern garden meets the new continuous glazed connector.
+  // Paving in mac-gardens.js now stops at its actual first storey.
   pavers(1186, -209.23, 1186.57, -191.1, 0.174);
   pavers(1162.91, -153.31, 1176.06, -153, 0.167);
-  for (let j = 0; j < 6; j++) {
-    const x = 1162.2 + j * 18;
-    for (const y of [-7.4, -177.3]) {
-      if (y > -20 ? j === 2 : j < 3) continue;
-      const l = y > -20 ? 1.92 : 3.62;
-      B(x - l, y - l, 0.08, x + l, y + l, 0.52, ash);
-      B(x - l + 0.2, y - l + 0.2, 0.52, x + l - 0.2, y + l - 0.2, 0.56, shadow);
-      hedge(v(x - l + 0.46, y, 0.56), v(x + l - 0.46, y, 0.56), 1.03, 0.69, 0x4d6532, 19);
-    }
-  }
+  // The original square planters on Wellesley are now replaced by
+  // surveyed beds, rails and the entrance of the Ferguson building.
+  surreyWalk();
 }
 
 export function precinct() {
   group('Queen’s Park East / wing approaches and carriage court');
   // Open the centre aisle of both eastern courts. Paving leads back to
   // Surrey Place below the bridge, and to the Grosvenor crossing south.
-  for (const y of [-102, -69, -36]) pavers(1117.28, y, 1149.62, y + 0.29, 0.176);
+  for (const y of [-102, -69, -36]) pavers(1117.28, y, y===-36?1147.97:1149.62, y + 0.29, 0.176);
   for (const [x, y] of [
     [1136, -102],
     [1137, -69],
@@ -345,12 +346,12 @@ export function precinct() {
   pavers(1107.94, -11.16, 1108.05, -3.84, 0.178);
   pavers(1061.28, -48.26, 1061.67, -12, 0.173);
   pavers(1062.08, -135.41, 1063.26, -185.71, 0.177);
-  pavers(1065.57, -196.62, 1149.69, -196.09, 0.146);
+  pavers(1065.57, -196.62, 1148.021, -196.09, 0.146);
   pavers(1071.46, -136.13, 1071.34, -196.54, 0.153);
-  pavers(1150.71, -195.97, 1186.63, -195.98, 0.159);
+  pavers(1159.014, -195.97, 1186.63, -195.98, 0.159);
   pavers(1186.63, -194.88, 1186.72, -208.31, 0.164);
-  pavers(1107.51, -135.05, 1107.12, -149.18, 0.161);
-  pavers(1107.12, -149.18, 1070.94, -155.19, 0.16);
+  // Whitney's turning circle, diagonal memorial path and southern
+  // entrance meet the actual steps in quad/park/whitney-lawns.js.
   // Charles Street has paved approaches on both sides. Keep the seams
   // below the tops of the raised doors and clear of the public sidewalks.
   for (const [x, y, n, rows, step] of [
@@ -432,41 +433,4 @@ export function precinct() {
   pavers(1171.17, 452.39, 1194.255, 453.23, 0.16);
 }
 
-// In the 2024 city orthophoto this former sales-site footprint is open
-// paving. The paving rays and ring of dry jets follow the park photographs.
-export function clover() {
-  group('Clover Hill Park / St Basil forecourt and dry fountain');
-  const x = 1310.18,
-    y = 216.53;
-  const surface = new M(0xbdb1a2, 0.0214),
-    steel = new M(0x81817c, 0.48);
-  const polar = (j, r, z) => v(x + r * Math.cos((j * Math.PI) / 24), y + r * Math.sin((j * Math.PI) / 24), z);
-  plate(
-    [
-      [1293.1, 228.8],
-      [1323, 230.01],
-      [1325.91, 206.56],
-      [1296.3, 204.39],
-    ],
-    0.137,
-    surface,
-  );
-  for (let i = 0; i < 48; i++) {
-    const p = (r, z) => polar(i, r, z),
-      q = (r, z) => polar(i + 1, r, z);
-    quad(p(0.03, 0.154), p(9.15, 0.154), q(9.15, 0.154), q(0.03, 0.154), i % 3 === 1 ? sand : surface);
-    quad(p(9.15, 0.155), p(9.54, 0.155), q(9.54, 0.155), q(9.15, 0.155), ash);
-    if (i % 3 === 0) for (const r of [3.79, 5.725]) rod(p(r, 0.149), p(r, 0.164), 0.106, steel, 9);
-    if ((i >= 8 && i < 18) || (i >= 26 && i < 30) || (i >= 34 && i < 38)) {
-      quad(p(9.549, 0.119), q(9.549, 0.119), q(9.549, 0.601), p(9.549, 0.601), ash);
-      quad(q(10.27, 0.119), p(10.27, 0.119), p(10.27, 0.601), q(10.27, 0.601), ash);
-      quad(p(9.54, 0.601), q(9.54, 0.601), q(10.28, 0.601), p(10.28, 0.601), sand);
-      for (const j of [i, i + 1])
-        quad(polar(j, 9.549, 0.117), polar(j, 10.27, 0.117), polar(j, 10.27, 0.601), polar(j, 9.549, 0.601), ash);
-    }
-  }
-  pavers(1308.2, 204.55, 1303.01, 169.33, 0.145, 1.46);
-  pavers(1320.04, 215.71, 1335.41, 215.64, 0.147);
-  pavers(1299.51, 216.41, 1287.09, 217.5, 0.144);
-  pavers(1287.09, 217.5, 1277.8, 241.83, 0.145);
-}
+export {clover} from './clover.js';

@@ -29,7 +29,6 @@ import {
   flash,
   lead,
   iron,
-  slate,
 } from './circle-north-stone.js';
 
 const pi = Math.PI,
@@ -204,11 +203,15 @@ function shoulder(w, side) {
     end = new V(w, 0, z1);
   quad(new V(0, 0, 14.282), new V(w, 0, 14.282), end, start, stone);
   const back = Y.scale(5.44);
-  quad(end, start, start.add(back), end.add(back), slate);
-  for (const pt of [start, end]) {
-    const lower = new V(pt.x, 0, 14.27);
-    quad(lower, pt, pt.add(back), lower.add(back), stone);
-  }
+  // The two shoulders drain away from the tower. Lay from the low
+  // drip edge up to the masonry, with the slates facing the sky.
+  if (z0 < z1) stripes(start.add(back), start, end, end.add(back), 21, false);
+  else stripes(end, end.add(back), start.add(back), start, 21, false);
+  const left = new V(0, 0, 14.27), right = new V(w, 0, 14.27);
+  quad(left, start, start.add(back), left.add(back), stone);
+  quad(right, right.add(back), end.add(back), end, stone);
+  quad(left.add(back), start.add(back), end.add(back), right.add(back), stone);
+  for (const pt of [start, end]) rod(pt, pt.add(back), 0.062, flash, 7);
   const slope = (z1 - z0) / w;
   for (let j = 0; j < 8; j++) {
     const x = (w * (j + 0.5)) / 8,

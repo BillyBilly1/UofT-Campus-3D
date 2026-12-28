@@ -1,3 +1,5 @@
+import { towerRoofs, canopy, vestibule57 } from './tower55.js';
+import { espresso, lowShops, towerShop } from './retail55.js';
 // The 1978 pair. Toronto's 2005 and 2010 reports separate the 21 and
 // 32 storeys, the covered link, ramp, plaza and ground-floor retail.
 // City solids 139285/288 contain both the tall wings and the low shop
@@ -84,6 +86,7 @@ function railings(f, a, b, t, d) {
 }
 function entrance57(f) {
   const w = f.width;
+  vestibule57(f);
   // Turn up the path under the fabric awning, as seen in 201 at 974 s.
   windowWall(f, 0.272, w - 0.291, 0.191, 3.171, 4, true, -1.731);
   f.ledge(0, w, 3.161, 3.547, -1.911, 0.103, clay);
@@ -266,6 +269,14 @@ function block55(f, z, h, id) {
     if (f.n.y < -0.96 && x > 1315 && w > 15) z = 90.86;
     if (f.n.x < -0.911 && y < 399.1) z = 72.42;
   }
+  if (id===139290 && w>17.5 && f.n.y<-.97) {
+    // South rooms have a broad glazed sunroom over the lower base.
+    // The brick returns at both ends belong to the party wall.
+    facade55(shift(f,0,0,3.024),z,h,false);
+    facade55(shift(f,0,3.024,14.32),z,h);
+    return facade55(shift(f,0,14.32,w),z,h,false);
+  }
+  if (z<.3 && towerShop(f,id)) z=3.896;
   return facade55(f, z, h, !(id === 139290 && f.n.y < -0.944) && !(id === 139289 && y < 399.11 && f.n.y > 0.96));
 }
 
@@ -288,17 +299,9 @@ export function charlesBay(f, z, h, pts, id) {
   if (id !== 139288) return;
   if (x > 1303.846 && y > 412.082) {
     if (y < 413.54 && w < 1.589) return;
-    if (f.n.y > 0.25 && w > 15) {
-      f.ledge(0, 0.731, z, 4.742, -0.216, 0.096, clay);
-      windowWall(f, 0.728, w - 0.774, 0.213, 3.781, 9, true, -0.692);
-      f.ledge(w - 0.776, w, z, 4.766, -0.161, 0.076, clay);
-      f.ledge(0.711, w - 0.714, 3.639, 4.711, -0.817, 0.237, black);
-      for (let i = 1; i < 8; i++) f.ledge((w * i) / 8 - 0.082, (w * i) / 8 + 0.08, 0.116, 3.857, -0.721, -0.256, metal);
-    } else if (w > 17.4) {
-      f.panel(0, w, z, 0.539, 0, clay);
-      windowWall(f, 0, w, 0.537, 3.73, 11, true, -0.278);
-      f.ledge(0, w, 3.729, 4.433, -0.301, 0.191, graphite);
-    } else f.panel(0, w, z, 4.702, 0, clay);
+    if (f.n.y > 0.25 && w > 15) espresso(f);
+    else if (f.n.x>.99&&w>17.4) lowShops(f);
+    else f.panel(0,w,z,4.702,0,clay);
     return;
   }
   if (x > 1291.81) return;
@@ -342,8 +345,7 @@ function link() {
     grey,
   );
   B(1276.902, 380.345, 0.039, 1291.771, 400.73, 0.195, grey);
-  B(1276.839, 383.227, 3.546, 1290.028, 395.983, 3.926, graphite);
-  B(1276.489, 383.415, 3.898, 1290.047, 395.818, 4.067, smoke);
+  canopy();
   for (let i = 0; i <= 7; i++) {
     const y = 383.284 + i * 1.798;
     B(1276.735, y - 0.061, 3.974, 1290.057, y + 0.063, 4.201, aluminium);
@@ -520,6 +522,8 @@ function retail() {
 }
 export function charlesCourt() {
   plate(cap57, 54.78, grey);
+  towerRoofs();
+  southCourt57();
   link();
   B(1251.68, 379.196, 0.03, 1258.809, 448.297, 0.186, grey);
   B(1257.888, 444.241, 0.046, 1281.095, 448.368, 0.198, paver);
@@ -552,4 +556,46 @@ export function charlesCourt() {
   B(1256.687, 434.361, 0.113, 1259.072, 436.992, 2.298, door);
   for (let j = 0; j < 13; j++)
     B(1256.621, 434.361, 0.201 + 0.151 * j, 1256.711, 436.999, 0.319 + 0.151 * j, new M(0x835432, 0.218));
+}
+
+// T139276 beside the service lane at St Mary. The survey cap is only
+// 0.75 m above grade. Keep the low silhouette and four dark panels seen
+// from above. The grille detail is inferred, its exact function unknown.
+export function southCourt57(){
+  const f=segment([1255.78,383.4],[1262.31,383.44]);
+  const grate=new M(0x3c4144,.358),frame=new M(0x706f68,.356);
+  const w=f.width,d=5.544;
+  f.ledge(0,w,.067,.751,-d,0,grey);
+  for(const x of [0,w-.173])f.ledge(x,x+.173,.706,.831,-d,.022,pale);
+  for(const y of [-d,-.187])f.ledge(-.007,w+.01,.739,.828,y,y+.183,light);
+  for(const x of [0,1])for(const y of [0,1]){
+    const left=.183+x*(w*.5-.174),right=left+w*.5-.201;
+    const far=-d+.191+y*(d*.5-.178),near=far+d*.5-.225;
+    f.ledge(left,right,.736,.765,far,near,black);
+    for(let i=0;i<24;i++){
+      const a=left+.03+i*(right-left-.06)/24;
+      f.ledge(a,a+.067,.758,.805,far+.009,near-.004,i%3?grate:frame);
+    }
+    for(let i=0;i<=4;i++){
+      const u=far+i*(near-far-.041)/4;
+      f.ledge(left,right,.79,.821,u,u+.041,frame);
+    }
+    for(const a of [left+.08,right-.084])for(const b of [far+.09,near-.09]){
+      const q=f.at(a,.818,b);
+      pole(q.x,q.y,.799,.828,.025,aluminium,6);
+    }
+  }
+  f.ledge(w*.5-.077,w*.5+.077,.72,.833,-d,0,ash);
+  f.ledge(.167,w-.174,.744,.834,-d*.5-.079,-d*.5+.079,ash);
+  // Return the pavement to the narrow western drive and the door court.
+  B(1251.646,372.871,.046,1255.817,379.199,.185,grey);
+  B(1255.794,383.359,.077,1262.547,392.114,.187,grey);
+  B(1262.33,380.354,.063,1269.381,389.081,.179,grey);
+  for(let i=0;i<5;i++)B(1255.911,383.523+i*1.701,.183,1262.56,383.538+i*1.701,.194,ash);
+  for(let i=0;i<3;i++)B(1256.022+i*2.237,383.434,.181,1256.038+i*2.237,391.987,.194,ash);
+  for(const x of [1256.314,1261.831]){
+    B(x-.249,383.852,.174,x+.236,384.247,.201,grate);
+    for(let i=0;i<8;i++)B(x-.225+i*.057,383.865,.198,x-.203+i*.057,384.224,.208,frame);
+  }
+  block(1255.798,377.887,1262.329,383.414);
 }

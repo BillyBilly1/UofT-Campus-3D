@@ -250,6 +250,13 @@ export function trailsWall(a, b, z, h, family, fidelity, oid, frontage) {
   if (uc && ((n.x > 0.94 && a.x > 678 && a.y >= 17) || (n.y > 0.9 && a.x > 610 && a.y > 79))) {
     return solid();
   }
+  // Strachan Hall. The old 4.81 m and 12.16 m shells used the same
+  // oblique wall through all six windows. The oriel was also a metre
+  // narrower at the foot. The dining module supplies the complete
+  // replacement wall and its two returns, including the door and reveals.
+  // T138553 repeats T138551 up to 10.70 m, including the oriel cheeks.
+  if ((oid === 138551 || oid === 138553) && [a,b].every(p => p.x >= 688.07 && p.x <= 692.42 &&
+      p.y >= 305.18 && p.y <= 340.26)) return;
   if (oid >= 138550 && oid <= 138553) {
     return solid();
   }

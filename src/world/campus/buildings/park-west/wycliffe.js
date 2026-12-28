@@ -352,6 +352,10 @@ function chapel(f, z) {
         t.ledge(t.width / 2 - 0.137, t.width / 2 + 0.137, 2.334, 5.764, -0.044, 0.217, russet);
         t.ledge(t.width / 2 - 0.19, t.width / 2 + 0.19, 5.736, 5.865, -0.038, 0.253, stone);
       }
+      for (const end of [0, t.width - 0.218]) {
+        t.ledge(end, end + 0.218, 5.715, 5.873, -0.013, 0.166, stone);
+        t.ledge(end, end + 0.218, 5.605, 5.718, -0.015, 0.122, sienna);
+      }
       grilles(t, 0, t.width, 7.711);
       tri(b.add(Z.scale(7.712)), a.add(Z.scale(7.712)), top, slate);
       rod(top, a.add(Z.scale(7.728)), 0.029, metal, 5);
@@ -370,11 +374,56 @@ function chapel(f, z) {
     for (let i = 0; i < n; i++) {
       const a = edge + ((w - edge) * i) / n,
         b = edge + ((w - edge) * (i + 1)) / n;
-      arched(f, a, b, 2.18, chapelTop, 3.637, 7.309, 1.246, 2, sienna);
-      f.ledge(a, b, 5.756, 5.887, -0.048, 0.079, baked);
+      // The intermediate stone course stops before the jambs. The
+      // long lights are single round-headed windows with a fine lead grid.
+      arched(f, a, b, 2.18, chapelTop, 3.637, 7.309, 1.246, 1, sienna);
+      const centre = (a + b) * 0.5;
+      for (const s of pair) {
+        const x = centre + s * 0.702;
+        f.ledge(x - 0.139, x + 0.139, 6.475, 6.641, -0.023, 0.161, stone);
+        f.ledge(x - 0.153, x + 0.153, 6.618, 6.669, -0.021, 0.192, baked);
+        for (const q of [0.198, 0.411]) {
+          const xx = centre + s * q;
+          f.ledge(xx - 0.009, xx + 0.009, 3.674, 6.578, -0.238, -0.197, green);
+        }
+      }
+      for (let k = 1; k < 8; k++)
+        f.ledge(centre - 0.584, centre + 0.584, 3.662 + k * 0.373, 3.679 + k * 0.373, -0.227, -0.199, green);
+      for (const [l, r] of [
+        [a, centre - 0.812],
+        [centre + 0.812, b],
+      ])
+        f.ledge(l, r, 6.543, 6.644, -0.04, 0.103, baked);
+      // Individual tapered arch stones rise above the brick return.
+      for (let j = 0; j < 15; j++) {
+        const at = (q, r) =>
+          f.at(centre + Math.cos((q * Math.PI) / 15) * r, 6.686 + Math.sin((q * Math.PI) / 15) * r, 0.137);
+        const left = j + 0.017,
+          right = j + 0.981,
+          h = j === 7 ? 0.869 : 0.815;
+        quad(
+          at(left, 0.645),
+          at(right, 0.645),
+          at(right, h),
+          at(left, h),
+          j === 7 ? stone : j % 2 ? russet : baked,
+        );
+      }
+      f.ledge(centre - 0.779, centre + 0.779, 3.484, 3.548, -0.142, 0.187, ash);
       if (i < n - 1) buttress(f, b);
     }
     buttress(f, edge + 0.223);
+    // Independent stepped end caps on the side toward Hoskin.
+    if (edge > 0) {
+      for (const u of [edge + 0.223, edge + (w - edge) / 4, edge + (w - edge) / 2, edge + (3 * (w - edge)) / 4]) {
+        const t = f.at(u, 9.962, 0.264);
+        for (const s of pair) {
+          const v = f.at(u + s * 0.259, 9.05, 0.695);
+          rod(v, t, 0.065, sienna, 5);
+        }
+        rod(f.at(u, 9.629, 0.264), t, 0.116, red, 4, 0.045);
+      }
+    }
   } else {
     f.panel(0, w, 2.18, chapelTop, 0, red);
     if (w > 2.85) buttress(f, w - 0.529);
@@ -579,6 +628,120 @@ function backHall(f, z, h) {
   f.ledge(0, w, longHall ? 7.439 : 6.252, longHall ? 7.619 : 6.418, -0.036, 0.089, baked);
   f.ledge(0, w, h - 0.259, h + 0.029, -0.09, 0.199, metal);
 }
+// The enclosed T138592 shaft lies between the library passage and the
+// north dormitory. The 13.17 m hull swallows the recess and the lower
+// west return. The 2023 elevation raster resolves both changes of level.
+const lowPassage = 5.863,
+  lowerLink = 9.763;
+function returnWall(f, z, h) {
+  const w = f.width;
+  if (w < 1.43) {
+    base(f, 0, w, z, 1.423);
+    f.panel(0, w, 1.423, h, 0, russet);
+  } else {
+    const n = Math.max(1, Math.round(w / 2.921));
+    for (let i = 0; i < n; i++) {
+      const a = (i * w) / n,
+        b = ((i + 1) * w) / n;
+      base(f, a, b, z, 1.386);
+      arched(f, a, b, 1.386, 5.261, 1.819, 4.792, Math.min(1.443, (b - a) * 0.563), 2);
+      if (h < 7) f.panel(a, b, 5.261, h, 0, red);
+      else square(f, a, b, 5.261, h, 5.837, 8.52, Math.min(1.143, (b - a) * 0.58), 1);
+    }
+  }
+  f.ledge(0, w, 5.034, 5.193, -0.038, 0.103, baked);
+  f.ledge(0, w, h - 0.387, h - 0.231, -0.028, 0.172, russet);
+  f.ledge(0, w, h - 0.245, h + 0.038, -0.153, 0.239, metal);
+}
+function shaft() {
+  const paving = new M(0x8a8276, 0.0222),
+    pipe = new M(0x53605d, 0.387),
+    flashing = new M(0x79736b, 0.389);
+  const a = [727.93, 187.68],
+    b = [727.82, 194.176],
+    c = [734.387, 194.176],
+    d = [734.508, 187.648];
+  // Each run faces into the court. Nothing connects through to the
+  // player routes outside the college.
+  const west = segment(b, a),
+    north = segment(c, b),
+    east = segment(d, c),
+    south = segment(a, d);
+  backHall(north, -0.145, eave);
+  backHall(east, -0.145, eave);
+  returnWall(west, -0.145, lowPassage);
+  returnWall(south, -0.145, lowerLink);
+  const northWest = [724.01, 194.18],
+    sw = [724.18, 186.75],
+    knee = [727.944, 186.857];
+  // The stepped west wall ends at the return. Above it the north range
+  // is solid brick with one vertical pair of lights.
+  const upper = segment(b, northWest);
+  square(upper, 0, upper.width, lowPassage, 9.366, 6.798, 8.689, 1.099);
+  square(upper, 0, upper.width, 9.366, eave, 10.128, 11.854, 1.121);
+  upper.ledge(0, upper.width, 12.916, eave + 0.052, -0.14, 0.186, metal);
+  const southReturn = segment([734.64, 179.15], d);
+  for (let j = 0; j < 3; j++)
+    square(
+      southReturn,
+      (j * southReturn.width) / 3,
+      ((j + 1) * southReturn.width) / 3,
+      lowerLink,
+      eave,
+      10.215,
+      11.894,
+      1.161,
+    );
+  const corner = segment(knee, sw);
+  corner.panel(0, corner.width, lowPassage, lowerLink, 0, red);
+  const low = [
+    [719.48, 183.06],
+    [719.5, 185.19],
+    [721.1, 186.56],
+    sw,
+    northWest,
+    b,
+    a,
+    knee,
+    [724.151, 181.217],
+    [722.76, 181.34],
+    [720.96, 181.57],
+  ];
+  plate(low, lowPassage, slate);
+  hip(725.988, 190.459, 4.121, 7.835, lowPassage + 0.014, 6.629, 1.441);
+  hip(722.031, 184.071, 5.343, 4.317, lowPassage + 0.016, 6.354, 1.818);
+  const top = [
+    [722.76, 181.34],
+    [724.151, 181.217],
+    knee,
+    a,
+    d,
+    [734.64, 179.15],
+    [727.84, 179.36],
+    [722.87, 180.49],
+  ];
+  plate(top, lowerLink, slate);
+  hip(731.196, 183.453, 6.857, 8.517, lowerLink + 0.013, 10.411, 2.057);
+  const leg = segment([724.151, 181.217], knee);
+  leg.panel(0, leg.width, lowPassage, lowerLink, 0, red);
+  const head = segment([722.76, 181.34], [724.151, 181.217]);
+  head.panel(0, head.width, lowPassage, lowerLink, 0, red);
+  const join = segment([722.87, 180.49], [727.84, 179.36]);
+  join.panel(0, join.width, lowerLink - 0.016, 10.594, 0, red);
+  for (const f of [west, north, east, south]) {
+    const t = f === west ? lowPassage : f === south ? lowerLink : eave;
+    f.ledge(0.018, f.width - 0.01, t - 0.088, t - 0.013, 0.185, 0.277, flashing);
+    const x = f.width - 0.346;
+    rod(f.at(x, 0.243, 0.262), f.at(x, t - 0.067, 0.262), 0.065, pipe, 8);
+    for (let z = 1; z < t - 0.2; z += 2.146) rod(f.at(x, z, 0.029), f.at(x, z, 0.26), 0.055, flashing, 6);
+    f.ledge(0, f.width, 0.069, 0.352, -0.019, 0.133, stone);
+  }
+  plate([b, c, d, a], 0.152, paving);
+  for (let i = 0; i < 8; i++) B(728 + i * 0.885, 187.877, 0.149, 728.022 + i * 0.885, 194.034, 0.157, stone);
+  B(730.404, 190.552, 0.153, 731.129, 191.277, 0.168, metal);
+  for (let j = 0; j < 9; j++) B(730.428 + j * 0.082, 190.565, 0.168, 730.477 + j * 0.082, 191.261, 0.182, flashing);
+}
+
 function lodge(f, z, h) {
   const w = f.width,
     main = f.n.x < -0.94 && w > 11;
@@ -645,6 +808,8 @@ export function wycliffe(f, z, h, doors, id) {
     range(f, 0, w, z, 5, true);
     return;
   }
+  if (p.x > 719.33 && p.x < 726.83 && p.y > 181.16 && p.y < 194.138) return returnWall(f, z, lowPassage);
+  if (p.x > 727.87 && p.x < 734.64 && p.y > 178.9 && p.y < 179.54) return returnWall(f, z, lowerLink);
   const west = p.y < 181.451 && p.x < 729;
   backHall(f, z, west ? 10.593 : eave);
 }
@@ -790,14 +955,7 @@ export function wycliffeRoof() {
     [732.82, 176.61],
     [734.57, 176.56],
     [734.64, 179.15],
-    [727.84, 179.36],
-    [722.87, 180.49],
-    [722.76, 181.34],
-    [720.96, 181.57],
-    [719.48, 183.06],
-    [719.5, 185.19],
-    [721.1, 186.56],
-    [724.18, 186.75],
+    [734.387, 194.176],
     [724.01, 194.18],
     [710.95, 194.47],
     [711.14, 189.8],
@@ -823,6 +981,7 @@ export function wycliffeRoof() {
     [709.01, 167.12],
     [708.85, 161.89],
   ];
+  shaft();
   plate(main, eave, slate);
   plate(lower, 10.593, slate);
   hip(702.043, 200.883, 10.708, 21.999, eave, 17.276, 4.797);
@@ -841,8 +1000,7 @@ export function wycliffeRoof() {
     dormer(segment([745.532, y + 2.521], [745.516, y]), 1.266, 13.033, 1.454, 1.114, 2.229, red);
   chimney(702.026, 194.821, 13.118, 17.589, russet, 4);
   chimney(740.593, 174.007, 13.129, 17.363, russet, 3);
-  // West hall steps down. Close exposed edges between the two roof planes.
-  segment([722.87, 180.49], [727.84, 179.36]).panel(0, 5.1, 10.583, eave, 0, red);
+
   for (const pair of [
     [
       [781.32, 194.66],

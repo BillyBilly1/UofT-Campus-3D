@@ -1,3 +1,4 @@
+import { unionDeck } from './playhouse-union.js';
 import { flue, headers } from './flues.js';
 import { tile, PI, quad, rod, B, pole, face } from '../core/geometry.js';
 import { M, group, block } from '../../../engine/geometry/context.js';
@@ -160,7 +161,7 @@ export function turret() {
 export function playhouseHall() {
   group('79 St George / Helen Gardiner Phelan Playhouse');
   B(484.28, 127.85, 0.087, 497.121, 141.989, 8.393, tile('wine', 2.736, 0x824035));
-  B(497.044, 133.082, 0.084, 532.737, 144.234, 13.593, tile('wine', 3.431, 0xa37163));
+  B(497.044, 133.082, 0.084, 532.737, 144.234, 7.991, tile('wine', 3.431, 0xa37163));
   place(new V(483.189, 0, 0), Y.clone(), () => {
     wing(new Wall(0, -1), 126.812, 142.139, 8.278, 5, claret);
   });
@@ -175,8 +176,10 @@ export function playhouseHall() {
     for (let sign of [-1, 1]) {
       let a = f.p(x + sign * 1.126, -0.381, 10.894),
         b = f.p(x, -0.381, 11.774);
-      quad(a.clone(), b.clone(), f.p(x, -0.381, 10.894), f.p(x, -0.381, 10.894), new M(creamPaint));
-      face(a.clone(), b.sub(a), Y.scale(4.74), new M(slate, 0.237));
+      const foot = f.p(x, -0.381, 10.894);
+      quad(a.clone(), sign < 0 ? foot : b.clone(), sign < 0 ? b.clone() : foot, a.clone(), new M(creamPaint));
+      if (sign < 0) face(a.clone(), b.sub(a), Y.scale(4.74), new M(slate, 0.237));
+      else face(b.clone(), a.sub(b), Y.scale(4.74), new M(slate, 0.237));
       face(a.clone(), b.sub(a), Z.scale(0.119), new M(creamPaint));
     }
   }
@@ -186,19 +189,23 @@ export function playhouseHall() {
   auditoriumBuild();
   place(new V(532.794, 0, 0), Y.clone(), () => {
     let east = new Wall(0, 1);
-    wing(east, 126.027, 144.391, 13.108, 5, 0x654336, true);
+    wing(east, 126.027, 136.492, 8.967, 5, 0x654336, true);
     east.part(128.714, 132.46, -0.787, -0.079, 0.046, 6.091, new M(0xe0d3bf));
     east.glass(128.743, 132.402, -0.814, 1.417, 5.937, 4, 0.076, 0xd6c8b6, true);
     east.part(128.487, 132.63, -0.986, 0.27, 5.98, 6.151, new M(0xa3a19b));
-    east.bond(132.583, 143.628, 0.954, 1.381, -0.079, 0x724232, 0.244, 0.083);
-    for (let x of [126.427, 133.561, 143.862]) {
-      east.line(x, -0.29, 0.146, x, -0.29, 13.524, 0.079, new M(0x7d7166), 7);
+    east.bond(132.583, 136.411, 0.954, 1.381, -0.079, 0x724232, 0.244, 0.083);
+    for (let x of [126.427, 133.561, 136.112]) {
+      east.line(x, -0.29, 0.146, x, -0.29, 9.191, 0.079, new M(0x7d7166), 7);
     }
   });
-  roof(504.814, 533.112, 125.583, 145.127, 13.582, 17.271, 5.157);
-  playhouseChimney(528.156, 130.543, 14.438, 17.869);
-  playhouseChimney(507.216, 137.698, 14.247, 17.917);
-  B(505.414, 126.721, 0.141, 532.743, 134.316, 12.663, tile('wine', 3.216, 0x985349));
+  roof(504.814, 533.112, 125.583, 137.337, 9.411, 11.198, 4.622);
+  unionDeck();
+  place(new V(532.794, 0, 0), Y.clone(), () => {
+    wing(new Wall(0, 1), 136.522, 144.388, 7.655, 3, 0x71473e);
+  });
+  playhouseChimney(528.156, 130.543, 9.291, 12.777);
+  playhouseChimney(507.216, 133.698, 9.282, 12.526);
+  B(505.414, 126.721, 0.141, 532.743, 137.124, 9.351, tile('wine', 3.216, 0x985349));
   B(472.179, 126.645, -0.081, 531.564, 151, 0.139, new M(0x54713d, -0.693));
   slabs(472.177, 482.695, 135.218, 136.989, 0.148, 1.722, 1.81, 0xb8ab98);
   block(482.691, 124.328, 497.129, 142.127);

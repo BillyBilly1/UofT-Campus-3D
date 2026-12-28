@@ -30,7 +30,10 @@ const layout = {
 };
 let groups = [entry],
   packets;
-const fresh = source || args.includes('--fresh') || args.includes('--watch');
+// The last context group also contains the campus-wide subgrade. Its
+// bounds would frame two kilometres of terrain around the display cases.
+const theatre = entry?.fn === 'theatreBuild' && zone === 'Campus';
+const fresh = source || theatre || args.includes('--fresh') || args.includes('--watch');
 if (fresh) {
   if (source) {
     const { emit } = await import('../src/modeling/emit.js');
@@ -84,6 +87,10 @@ if (fresh) {
       if (!fn || fn.length)
         throw Error('This group requires district inputs. Rebuild its zone and use the cached preview.');
       fn();
+      if (theatre && args.includes('--verify')) {
+        const { perimeterSlab } = await import('../src/world/campus/buildings/context.js');
+        perimeterSlab();
+      }
     }
   }
   packets = new Map();

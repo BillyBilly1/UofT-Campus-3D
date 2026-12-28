@@ -30,6 +30,7 @@ import {
   letters,
 } from '../park-east/common.js';
 import { glazing } from '../interiors.js';
+import { libraryDeck } from './law-library-roof.js';
 import { lawWalk } from './law-walk.js';
 import { shrubs } from './music-yard.js';
 import { lawDoor, stairTop } from '../../../../simulation/campus/park-west.js';
@@ -286,11 +287,7 @@ export function libraryCourt() {
   seat(834.244, 840.726, 342.416);
   seat(823.261, 831.147, 347.937);
   lawWalk();
-  for (const x of [824.009, 832.89, 841.471]) {
-    B(x - 2.97, 319.009, 16.25, x + 2.97, 327.173, 16.358, grille);
-    B(x - 2.719, 319.274, 16.358, x + 2.719, 326.913, 16.571, zinc);
-    for (let y = 319.484; y < 326.86; y += 0.417) B(x - 2.601, y, 16.555, x + 2.601, y + 0.143, 16.613, aluminium);
-  }
+  libraryDeck();
 }
 function entrance(f) {
   const w = f.width,

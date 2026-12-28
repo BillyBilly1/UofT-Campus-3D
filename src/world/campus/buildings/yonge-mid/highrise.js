@@ -8,7 +8,7 @@ import {corners} from './plan.js';
 const shadow=new M(0x29363f,.37916),teal=new M(0x629698,-7),ice=new M(0x7693a6,-7),
   grey=new M(0x64727a,-8),pearl=new M(0xcad0cf,.344),brassScreen=new M(0x936450,.41),
   celadon=new M(0x293f33,.39),whiteGlass=new M(0xbacbca,-8),dusk=new M(0x46535c,.37926);
-const styles=['international','grid','tea','bank','hotel','carlton','yc','lcbo','eight','clover','halo','clock','promenade'];
+const styles=['international','grid','tea','bank','hotel','carlton','yc','lcbo','eight','clover','promenade'];
 export function modern(f){return styles.includes(f.style)}
 function band(w,z,h,n,bays,mat,mullion,rise,div,inset=.24) {
   const pitch=(h-z)/n,dx=w/bays;
@@ -134,10 +134,6 @@ export function podium(f,w,z,side=false) {
     case 'hotel':
       B(0,-1.02,z-.37,w,.45,h,sand);B(0,-1.11,z-.46,w,.441,z-.363,zinc);
       break;
-    case 'halo':case 'clock':
-      screen(w,z,h,2,'plain');
-      for(let x=.264;x<w;x+=3.27)B(x-.069,-.221,z,x+.069,.06,h,black);
-      break;
     case 'promenade':
       band(w,z,h,8,Math.ceil(w/4.12),m,bronze,1.42,3,.46);
       for(let x=.327;x<w;x+=4.66) {
@@ -154,9 +150,9 @@ function flank(w,side,z,h,count,style) {
     style==='yc'||style==='eight'?iron:style==='bank'?stone:pearl;
   const bays=Math.max(3,Math.round(w/(style==='hotel'?3.69:1.88)));
   const dx=w/bays;
-  const lip=style==='yc'?.71:style==='halo'?1.37:style==='tea'?1.47:1.11;
+  const lip=style==='yc'?.71:style==='tea'?1.47:1.11;
   const high=style==='hotel'?1.44:style==='office'?1.32:style==='eight'?1.04:.447;
-  const glass=style==='five'||style==='halo'?teal:style==='eleven'?whiteGlass:ice;
+  const glass=style==='five'?teal:ice;
   const fins=style==='eight'||style==='yc'||style==='carlton'||style==='bank';
   const covered=style==='hotel'||style==='office'||style==='bank'||style==='eight';
   const railGlass=style==='tea'?whiteGlass:grey;
@@ -172,31 +168,23 @@ function flank(w,side,z,h,count,style) {
       panel(a+.142,a+dx-.142,.27,level+high+.159,level+pitch-.36,(j+i)%4===2?pale:lead);
     }
     if(covered)continue;
-    // Curved slab of Wellesley on the Park, projecting square deck at
-    // the Clover, paired blades at YC and bronze mesh at TeaHouse.
-    let a=0,b=w,d=lip,segments=1;
+    // Projecting square deck at the Clover, paired blades at YC and bronze mesh at TeaHouse.
+    let a=0,b=w,d=lip;
     if(style==='five'&&side%2===0){a=w*.22;b=w*.76;d=1.42;}
     if(style==='carlton'){a=.224;b=w-.224;d=.641;}
     if(style==='clover'&&side%2){a=w*.32;b=w-.33;d=.927;}
     if(style==='yc'){a=w*.23;b=w*.76;}
-    if(style==='eleven'){segments=7;d=1.526;}
     if(style==='nicholas'&&side%2){a=.13;b=w*.42;}
-    for(let j=0;j<segments;j++){
-      const p=(k,t)=>{
-        const x=k/segments;
-        const arc=segments===1?0:.632*Math.sin(3*x+.114*i+side*Math.PI);
-        return v(a+(b-a)*x,-d-arc,level+t);
-      };
-      const l=p(j,0),r=p(j+1,0);
-      quad(l,r,p(j+1,.216),p(j,.216),cladding);
-      quad(v(l.x,.162,level),v(r.x,.162,level),r,l,lead);
-      quad(p(j,.216),p(j+1,.216),v(r.x,.163,level+.216),v(l.x,.163,level+.216),ash);
-      quad(p(j,.221),p(j+1,.221),p(j+1,1.24),p(j,1.24),railGlass);
-      quad(p(j,1.241),p(j+1,1.241),p(j+1,1.302),p(j,1.302),cladding);
-      if(j===0)face(l,Y.scale(-l.y),Z.scale(1.24),railGlass);
-      if(j===segments-1)face(r,Z.scale(1.24),Y.scale(-r.y),railGlass);
-    }
-    if(side%2&&style!=='eleven')for(let j=1;j<4;j++){
+    const p=(k,t)=>v(a+(b-a)*k,-d,level+t);
+    const l=p(0,0),r=p(1,0);
+    quad(l,r,p(1,.216),p(0,.216),cladding);
+    quad(v(l.x,.162,level),v(r.x,.162,level),r,l,lead);
+    quad(p(0,.216),p(1,.216),v(r.x,.163,level+.216),v(l.x,.163,level+.216),ash);
+    quad(p(0,.221),p(1,.221),p(1,1.24),p(0,1.24),railGlass);
+    quad(p(0,1.241),p(1,1.241),p(1,1.302),p(0,1.302),cladding);
+    face(l,Y.scale(d),Z.scale(1.24),railGlass);
+    face(r,Z.scale(1.24),Y.scale(d),railGlass);
+    if(side%2)for(let j=1;j<4;j++){
       const x=a+(b-a)*j/4;
       face(v(x,-d,level+.221),Y.scale(d),Z.scale(1.63),railGlass);
     }
@@ -279,9 +267,7 @@ export function skyline(){
   });
   tower(corners.eight,7.9,31.97,7,'eight');
   stepBack([1495.35,21.54,1524.01,53.56],31.97,180.81,47,'eight');
-  group('公园公寓 · Wellesley on the Park');
-  const park=[[1474.25,-29.89],[1478.12,-46.36],[1486.39,-49.68],[1498.16,-47.97],[1505.52,-36.91],[1504.6,-15.73],[1496.65,-8.27],[1484.75,-8.51],[1475.69,-14.3]];
-  tower(park,.19,193.07,60,'eleven');
+  // Wellesley on the Park is joined to its measured podium in quad/east.
   group('茶屋公寓双塔 · TeaHouse');
   stepBack([1582.6,-211.35,1613.4,-179.84],24.39,159.09,44,'tea');
   stepBack([1586.68,-205.66,1609.17,-183.02],159.09,168.86,3,'office');
@@ -289,11 +275,7 @@ export function skyline(){
   for(let j=0;j<3;j++)stepBack([1586.1+j*2.34,-158.96,1606.57,-127.83],53.31+j*8.9,62.21+j*8.9,3,'tea');
   group('梅特兰台 · Maitland Terrace');
   tower(corners.wood,.17,51.86,17,'office');
-  group('消防钟楼后塔 · IMMIX');
-  const halo=[[1517.95,-267.96],[1543.98,-267.96],[1544.3,-247.1],[1546.77,-232.04],[1546.77,-222.71],[1518.14,-222.71]];
-  tower(halo,12.37,62.15,15,'halo');
-  stepBack([1518.3,-258.16,1546.76,-222.87],62.15,110.94,15,'halo');
-  stepBack([1518.3,-258.16,1544.17,-229.71],110.94,131,6,'halo');
+  // IMMIX and its two historic neighbours share the ground floor in quad/east.
   group('万怡酒店双楼 · Courtyard Toronto Downtown');
   stepBack([1577.13,-259.47,1631.87,-236.78],6.21,31.63,8,'hotel');
   stepBack([1577.78,-310.19,1622.69,-283.17],6.21,51.73,14,'hotel');

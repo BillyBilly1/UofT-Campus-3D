@@ -1,6 +1,15 @@
 // Collision polygons follow the individual lease lines. Roof projections,
 // address blades, cantilevers and upper storeys stay out of the walking map.
 import { east, west } from './survey.js';
+import { corner530, point530, pier530, parksideWidth, parksideDepth } from '../quad/east/parkside-site.js';
+import { return538, rearLimit, wall145 } from '../quad/east/yard-site.js';
+import { breadCorner, fryLevel } from '../quad/east/breadalbane-site.js';
+import { canteenEnvelope, cycleEnvelope } from '../quad/east/kitchen-site.js';
+import { lemonEntry, villageEntry, binRow } from '../quad/east/lemon-site.js';
+import { pastryPlot, milanoPlot, clinicPlot } from '../quad/east/grosvenor-site.js';
+import { marketBody, cornerPier } from '../quad/east/thai-site.js';
+import { immixFootprint } from '../quad/east/immix-site.js';
+import { counterLine } from '../quad/east/grenville-site.js';
 export const fronts=[];
 export const rect=(x,y,r,t)=>[[x,y],[r,y],[r,t],[x,t]];
 for(const [blocks,s] of [[west,-1],[east,1]]) {
@@ -14,6 +23,13 @@ for(const [blocks,s] of [[west,-1],[east,1]]) {
       const [openings,style]=layout.split(':');
       const a=s===1?north:south,b=s===1?south:north;
       const ring=[point(a),point(b),point(b,d),point(a,d)];
+      // 558 sits about a metre behind the brick quoins of 564. Both
+      // commercial entrances are on the same recessed terrazzo step.
+      if(s===-1&&id===558){
+        const at=t=>[1551.361+.142*(t+29.7)/14.79,t];
+        const rear=t=>[1521.448+.144*(t+29.7)/14.79,t];
+        ring.splice(0,4,at(a),at(b),rear(b),rear(a));
+      }
       if(id===728) {
         ring.splice(1,1,point(b-1.66),point(b,1.77));
       }
@@ -55,7 +71,19 @@ export const corners={
   bin:rect(1629.59,16.0,1630.46,16.55),
   wood:rect(1624.79,-164.97,1661.11,-124.99),
 };
-export const rings=[...fronts.map(x=>x.ring),station,dundonald,...Object.values(corners)];
+function outline(f){
+  if(f.s!==-1)return f.ring;
+  if(return538[f.id])return rearLimit(f);
+  if(f.id===530)return [...corner530.map(([u,d])=>point530(u,d)),point530(8.08,0),
+    point530(8.08,parksideDepth),point530(0,parksideDepth)];
+  if(f.id===534)return [point530(8.08,0),point530(parksideWidth,0),
+    point530(parksideWidth,parksideDepth),point530(8.08,parksideDepth)];
+  return f.ring;
+}
+const singlyMapped=fronts.filter(f=>f.s!==-1||!(f.id==='502A'||f.id>=470&&f.id<=528));
+export const rings=[...singlyMapped.map(outline),...breadCorner,canteenEnvelope,cycleEnvelope,
+  lemonEntry,villageEntry,binRow,pastryPlot,milanoPlot,clinicPlot,marketBody,cornerPier,immixFootprint,counterLine,
+  pier530,wall145,station,dundonald,...Object.values(corners)];
 export const stops=[
  ['央街海登街口','Hayden Street shop windows',1549.51,516.28,-.53,.09],
  ['查尔斯街旧邮局','Postal Station F at Charles',1549.67,458.96,.08,.33],
@@ -71,4 +99,4 @@ export const stops=[
  ['消防钟楼','St Charles clock tower',1572.24,-260.88,2.52,.54],
  ['独立奇人会堂','Oddfellows Hall',1571.24,-398.35,2.41,.34],
 ];
-export function level(){return null}
+export function level(x,y){return fryLevel(x,y)}

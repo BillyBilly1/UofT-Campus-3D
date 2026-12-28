@@ -100,8 +100,9 @@ export function jamb(x, depth, bottom, top, m, side = 1, y = 0) {
 export function roomLight(fit, a, b, z, t, section, y = 0) {
   const {frame, back=room, glass=pane, set=0.19, depth=1.45, trim=reveal, blind=0} = section;
   panel(a,b,y+depth,z,t,back);
-  jamb(a,depth,z,t,trim,1,y);
-  jamb(b,depth,z,t,trim,-1,y);
+  // At a glazed corner the neighbouring pane closes this room.
+  if(!section.openLeft)jamb(a,depth,z,t,trim,1,y);
+  if(!section.openRight)jamb(b,depth,z,t,trim,-1,y);
   face(v(a,y,z),X.scale(b-a),Y.scale(depth),ash);
   face(v(a,y,t),Y.scale(depth),X.scale(b-a),reveal);
   if (blind > 0) {

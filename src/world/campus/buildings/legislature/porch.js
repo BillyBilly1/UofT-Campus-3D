@@ -25,7 +25,7 @@ import {
   balustrade,
 } from './stone.js';
 
-export function steps(f) {
+export function steps(f, returns = true) {
   const r = f.width / 2,
     z = landing(f),
     end = Math.abs(f.end - f.edge);
@@ -37,6 +37,7 @@ export function steps(f) {
     B(-r, y - 0.018, h - 0.042, r, y + 0.056, h + 0.003, cut);
   }
   B(-r, run, 0.04, r, end, z, trim);
+  if (!returns) return;
   for (const s of sides) {
     const x = s * (r + 0.165);
     B(x - 0.19, 0, 0.04, x + 0.19, end, z + 0.22, stone);

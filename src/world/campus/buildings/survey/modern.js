@@ -1,9 +1,7 @@
 import { M } from '../../../../engine/geometry/context.js';
-import { face, pole, quad, rod } from '../../core/geometry.js';
-import { glazing } from '../interiors.js';
-import { aluminium, bronze, reveal } from '../reveals.js';
-import { Front } from '../context-skin.js';
-import { black, zinc, lamp, red, shop, band, base, cap } from './components.js';
+import { pole, rod } from '../../core/geometry.js';
+import { aluminium, reveal } from '../reveals.js';
+import { zinc, shop, cap } from './components.js';
 
 const pearl = new M(0xd8dad5, 0.29),
   graphite = new M(0x38393d, 0.41);
@@ -78,48 +76,6 @@ export function donnelly(f, z, h, p, id) {
 
 function poleAt(f, x, z, h, r, d, m) {
   rod(f.at(x, z, d), f.at(x, h, d), r, m, 12);
-}
-
-export function woodsworth(f, z, h, p, id) {
-  const w = f.width;
-  if (w < 1.35) return f.panel(0, w, z, h, 0, zinc);
-  if (id === 138508) {
-    const baseStone = new M(0xb8a58d, 0.0216);
-    const cafe = w > 49 && f.n.y > 0.99;
-    // The café glazing, doors and interior are built in bloor-central/south.
-    // Keep the surveyed door stations on either side in their local frames.
-    const left = 495.81 - f.o.x, right = 510.21 - f.o.x;
-    if (cafe) {
-      for (const [a, b] of [[0, left], [right, w]]) {
-        const edge = new Front(f.at(a, 0), f.at(b, 0));
-        shop(edge, z, 3.92, p.filter((x) => x > a && x < b).map((x) => x - a), black, 1.72);
-      }
-    } else shop(f, z, 3.92, p, black, 1.72);
-    const count = Math.max(2, Math.round(w / 2.73));
-    reveal(f, 0, w, 3.92, h - 0.43, { divisions: count * 2, transom: 0.49, frame: bronze });
-    f.panel(0, w, 7.61, 8.35, 0.01, zinc);
-    for (let j = 0; j < count; j++) {
-      const a = (j * w) / count;
-      const topOnly = cafe && a >= left - 1.6 && a < right;
-      f.ledge(a, a + (w / count) * (j % 4 === 2 ? 0.58 : 0.37), topOnly ? 3.92 : z, h, -0.14, 0.234, baseStone);
-    }
-    f.ledge(0, w, h - 0.43, h, -0.15, 0.28, baseStone);
-  } else {
-    const n = Math.max(2, Math.round(w / 1.47));
-    if (z < 1) shop(f, z, 12.83, p, zinc);
-    for (let j = 0; j < 13; j++) {
-      const lo = 12.83 + 2.99 * j;
-      reveal(f, 0, w, lo, lo + 2.99, { frame: pearl, divisions: n, transom: 0.68, sill: false, tint: 0x617c86 });
-      f.panel(0, w, lo, lo + 0.86, 0.01, new M(0x8fa8ad, 0.4));
-      f.ledge(0, w, lo + 0.82, lo + 0.907, -0.14, 0.126, pearl);
-      for (let i = 0; i < n; i++)
-        if ((i + 2 * j) % 5 === 2)
-          f.panel((i * w) / n + 0.064, ((i + 1) * w) / n - 0.068, lo + 0.96, lo + 2.02, 0.015, zinc);
-    }
-    for (let x = 0.04; x < w - 0.1; x += (w / n) * 2) f.ledge(x, x + 0.095, 12.8, h, -0.13, 0.166, aluminium);
-    f.panel(0, w, 51.7, h, 0, pearl);
-  }
-  cap(f, h, pearl);
 }
 
 export { medicalSurvey as medical } from '../circle-south-concrete.js';

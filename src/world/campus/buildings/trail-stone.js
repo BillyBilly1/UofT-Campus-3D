@@ -1,3 +1,4 @@
+import { roofSlate } from '../../../engine/materials/masonry.js';
 import { openPot } from './flues.js';
 import { M } from '../../../engine/geometry/context.js';
 import { Dice } from './design.js';
@@ -17,7 +18,7 @@ export const bone = new M(0xb7a58d, 0.0212);
 
 export const soft = new M(0x897c6f, 0.0212);
 
-export const quarrySlate = new M(0x595c62, 0.17);
+export const quarrySlate = new M(0x595c62, roofSlate);
 
 export const damp = new M(0x514942, 0.0212);
 
@@ -183,7 +184,9 @@ export function quarryGable(x, y, w, depth, z, h, wall) {
   tri(A.clone(), B1.clone(), C.clone(), duplicate(wall));
   tri(B1.add(v), A.add(v), C.add(v), duplicate(wall));
   for (let a of [A.clone(), B1.clone()]) {
-    quad(a.clone(), C.clone(), C.add(v), a.add(v), duplicate(quarrySlate));
+    // Both pitches face skyward when viewed from a high camera.
+    if ((a.x-x)*depth<0) quad(a.clone(), C.clone(), C.add(v), a.add(v), duplicate(quarrySlate));
+    else quad(C.clone(), a.clone(), a.add(v), C.add(v), duplicate(quarrySlate));
     rod(a.sub(Y.scale(0.094)), C.sub(Y.scale(0.094)), 0.13, duplicate(quarryTrim), 6);
     rod(a.add(Y.scale(0.14)), C.add(Y.scale(0.14)), 0.14, duplicate(quarryLead), 6);
   }

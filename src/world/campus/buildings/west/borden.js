@@ -479,9 +479,15 @@ function bakeryRoof(){
   for(const y of [-126.43,-119.778]){
     for(const s of [-1,1]){
       const p=(x,r)=>new V(x,y+s*r,10.419-0.414*r);
-      quad(p(218.189,0),p(243.011,0),p(243.011,3.32),p(218.189,3.32),metal);
+      const [a,b]=s<0?[243.011,218.189]:[218.189,243.011];
+      quad(p(a,0),p(b,0),p(b,3.32),p(a,3.32),metal);
+      rod(p(a,3.32),p(b,3.32),0.057,zinc,6);
       for(let x=218.28;x<243;x+=0.881)rod(p(x,0.08),p(x,3.32),0.036,terra,4);
-      for(const x of [218.196,242.984])quad(p(x,0),p(x,3.326),new V(x,y,9.01),p(x,0),brick);
+      for(const x of [218.196,242.984]){
+        const u=p(x,0),v=p(x,3.326),w=new V(x,y,9.01);
+        if((x<230)===(s>0))quad(u,v,w,w,brick);
+        else quad(v,u,w,w,brick);
+      }
     }
     B(218.09,y-0.107,10.365,243.114,y+0.103,10.499,cap);
   }

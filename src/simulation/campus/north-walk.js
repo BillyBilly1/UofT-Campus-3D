@@ -1,3 +1,4 @@
+import { Segment } from './segment.js';
 import { start, paths, members } from './north-routes.js';
 import { clamp } from '../../engine/geometry/math.js';
 
@@ -19,9 +20,37 @@ export const sidneybank = 7;
 
 export const serviceSteps = 8;
 
+// Physical risers and camera smoothing refer to the same nosings.
+// A wider landing gives the player room to stand outside a shut door.
+export const hallSteps = { x:542.298, y:83.921, top:0.654, base:0.145, tread:0.369, steps:3, landing:1.074 };
+export const courtSteps = { top:1.37, base:0.635, tread:0.295, steps:5, landing:0.963 };
+export const stairRun = s => s.landing + (s.steps - 1) * s.tread;
+export const stairZ = (s,i) => s.top - (s.top - s.base) * (i/s.steps);
+export const stairEdge = (s,i) => s.landing + s.tread * i;
+function entranceLevel(s,d,eye){
+  const k=(d-s.landing)/s.tread;
+  return stairZ(s,clamp(eye?k+0.49:Math.ceil(k),0,s.steps));
+}
+
+// Door centres along the inner west wall. The two outer approaches
+// already have entries in north-routes. Keep the two added paths local
+// so that all indices in the compiled street grid stay stable.
+export const wilsonDoors = [
+  38.059 - 5.5 * (38.059 - 10.18) / 9,
+  38.059 - 1.5 * (38.059 - 10.18) / 9,
+  77.915 - 7.5 * (77.915 - 49.541) / 9,
+  77.915 - 3.5 * (77.915 - 49.541) / 9,
+];
+export const wilsonPaths = wilsonDoors.slice(1,3).map(y =>
+  new Segment(496.93,y,492.62,y,1 / (496.93-492.62)**2,0.755,0,-1,0,-1,quadstone)
+);
+
 export function locate(x, y, margin = 0.09) {
   if (x < 120 || x >= 560 || y < -61 || y >= 210) {
     return null;
+  }
+  if(x>491 && x<498 && y>32 && y<56){
+    for (const p of wilsonPaths) if(p.square(x,y)<(p.radius-margin)**2)return p;
   }
   let cell = Math.trunc((x - 120) * 0.0625) + 28 * Math.trunc((y + 64) * 0.0625);
   for (let i = start[cell]; i < start[cell + 1]; ++i) {
@@ -89,16 +118,14 @@ export function northLevel(x, y, eye) {
     let q = clamp(run / span, 0, 1);
     return low + (high - low) * (eye ? q : clamp(1 + Math.floor(q * n), 0, n) / n);
   };
+  if(x>=hallSteps.x-0.137 && x<hallSteps.x+stairRun(hallSteps) && Math.abs(y-hallSteps.y)<=1.764){
+    return entranceLevel(hallSteps,x-hallSteps.x,eye);
+  }
   if (x > 491.5 && x < 551.5 && y > 9.53 && y < 78) {
-    if (x < 493.505 && (Math.abs(y - 66.881) < 1.002 || Math.abs(y - 21.022) < 1.002)) {
-      return tread(493.505 - x, 1.475, 0.635, 1.37, 5);
-    }
-    if (y > 76.135 && Math.abs(x - 502.704) < 1.002) {
-      return tread(y - 76.135, 1.475, 0.635, 1.37, 5);
-    }
-    if (y < 11.957 && Math.abs(x - 509.658) < 1.002) {
-      return tread(11.957 - y, 1.475, 0.635, 1.37, 5);
-    }
+    const run=stairRun(courtSteps);
+    if(x<491.726+run && wilsonDoors.some(c=>Math.abs(y-c)<1.002))return entranceLevel(courtSteps,x-491.726,eye);
+    if(y>77.914-run && Math.abs(x-502.704)<1.002)return entranceLevel(courtSteps,77.914-y,eye);
+    if(y<10.178+run && Math.abs(x-509.658)<1.002)return entranceLevel(courtSteps,y-10.178,eye);
     return quadGrade(x);
   }
   if (x > 472.4 && x < 559.75 && y > -8.13 && y < -4.05) {

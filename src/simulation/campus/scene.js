@@ -1,6 +1,7 @@
 import { parkPassage } from './quad-park.js';
 import { eastPassage } from './quad-east.js';
 import { westPassage } from './quad-west.js';
+import { diningSurface } from './trinity.js';
 import { corePassage } from './quad-core.js';
 import { northSideLevel } from './north-side29.js';
 import { brunswickLevel } from './brunswick-park.js';
@@ -205,6 +206,14 @@ export function playable(x, y) {
 }
 
 export function blocked(x, y, boxes, previous) {
+  // At Museum the temporary footway is above a closed underground wall.
+  // Select the station deck before testing the surface detour.
+  const subway = stationBarrier(x, y, previous);
+  if (subway !== null) return subway;
+  if (x > 689 && x < 696 && y > 303 && y < 334) {
+    const deck = diningSurface(x,y);
+    if (deck !== null) return deck < 0;
+  }
   const porch = westPassage(x,y) ?? corePassage(x,y) ?? parkPassage(x,y) ?? eastPassage(x,y);
   if (porch !== null) return porch;
   if(y>659&&y<679&&x> -195&&x< -166){
@@ -266,8 +275,6 @@ export function blocked(x, y, boxes, previous) {
       if(u>bookshop.start+.13) return false;
     }
   }
-  const subway = stationBarrier(x, y, previous);
-  if (subway !== null) return subway;
   if (x > 690.96 && x < 710 && y > 449.95 && y < 602.39) {
     const test = standCollision(x, y, previous);
     if (test !== null) return test;

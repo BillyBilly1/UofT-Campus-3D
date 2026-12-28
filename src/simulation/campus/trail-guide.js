@@ -1,3 +1,5 @@
+import { cottageFront,cottages } from '../../world/campus/buildings/quad/east/cottage-site.js';
+import { northIrwin } from '../../world/campus/buildings/quad/east/irwin-site.js';
 import { westOffset, collisionCols, collisionRows } from './grid.js';
 import { extensionRoute } from './axis-guide.js';
 import { aboveStand, stackedFlight, atStair } from './grandstand.js';
@@ -195,7 +197,46 @@ export class Guide {
     // the same five risers and sloping surface used by the controller.
     for (let y = -203.5; y <= -188.5; y += 0.5)
       for (let x = 1469.5; x <= 1485.5; x += 0.5) build(Guide.index(x, y));
-    // The deck rests above a separate, walkable passage. Only the 16
+    // At 22–44 Irwin the upper landing is above the sidewalk raster.
+    // Follow the three risers and porch posts at each staggered door.
+    for (const [[x,y],[u]] of northIrwin) {
+      for (let v = Math.floor(2*y)/2-3.5; v <= y+.6; v += .5) {
+        for (let a = Math.floor(2*x)/2-.5; a <= u+.5; a += .5) build(Guide.index(a,v));
+      }
+    }
+    // The tall open treads at 45–63 St Nicholas sit over a walkable
+    // path. Route up the visible stair between each pair of handrails.
+    const [[ox,oy],[endX,endY]]=cottageFront;
+    const run=Math.hypot(endX-ox,endY-oy);
+    for(const {x:u} of cottages){
+      const x=Math.floor(2*(ox+u*(endX-ox)/run))/2,y=Math.floor(2*(oy+u*(endY-oy)/run))/2;
+      for(let i=x-4.5;i<=x+.5;i+=.5)
+        for(let j=y-1;j<=y+1.5;j+=.5)build(Guide.index(i,j));
+    }
+    // Raised shop entrances on the north side of Irwin. Preserve the
+    // turn from the central stair to both 12 and 14 on the same landing.
+    for(const [west,east] of [[1492,1497],[1503,1506],[1508,1514]]){
+      for(let i=west;i<=east;i+=.5)
+        for(let j=219;j<=225;j+=.5)build(Guide.index(i,j));
+    }
+    // Narrow stairs between the garden beds and wire rails, 7–19 Irwin.
+    for(let i=1488.5;i<=1523.5;i+=.5)
+      for(let j=204;j<=209.5;j+=.5)build(Guide.index(i,j));
+    // 23 Irwin has a low threshold. The next three doorways have rising
+    // curved stairs beside the garages, with rails on the two stringers.
+    for(const [x,y]of [[1458,213],[1453,215.5],[1448,218],[1443,220]])
+      for(let k=x-5;k<=x+1;k+=.5)
+        for(let j=y-.5;j<=y+6;j+=.5)build(Guide.index(k,j));
+    // At 11 Wellesley the office podium bridges the street and lane
+    // approaches. Route underneath it, around the two drop-off columns
+    // and Green P stair, all the way to the recessed entrance.
+    for (let y = -16.5; y <= -3; y += 0.5)
+      for (let x = 1496.5; x <= 1508.5; x += 0.5) build(Guide.index(x, y));
+    // At 77 Wellesley West the survey crosses eight pairs of rails.
+    // Use the same four risers, vestibule and east ramp as the player.
+    for (let y = -32.5; y <= -3.5; y += 0.5)
+      for (let x = 1194.5; x <= 1217; x += 0.5) build(Guide.index(x, y));
+    // The deck rests above a separate, walkable passage. Only the 12
     // actual landings are neighbours of both stair and gallery.
     for (let y = 449.5; y <= 602.5; y += 0.5)
       for (let x = 690.5; x <= 709.5; x += 0.5) {

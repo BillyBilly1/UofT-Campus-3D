@@ -1,4 +1,6 @@
-import { scene } from '../../../../engine/geometry/context.js';
+import { elevation, gates } from './observatory-wall.js';
+import { roof as observatoryRoof } from './observatory-roof.js';
+import { drum } from './observatory-drum.js';
 import {
   M,
   B,
@@ -12,7 +14,6 @@ import {
   panel,
   place,
   group,
-  masonry,
   room,
   screen,
   door,
@@ -58,14 +59,13 @@ import {
   boxGarden,
   emitter,
 } from './fittings.js';
-import { arch, shaft, windowBay } from '../circle-north-stone.js';
+import { arch, shaft } from '../circle-north-stone.js';
 const buff = new M(0xc2b496, 0.0212),
   warm = new M(0xb09a75, 0.0216),
   terra = new M(0x824533, 0.0215),
   clay = new M(0x944f3b, 0.0215),
   copper = new M(0x578372, 0.35),
-  quarry = new M(0x817664, 0.0216),
-  terraTile = new M(0x8b4e36, 0.234);
+  quarry = new M(0x817664, 0.0216);
 function multi(a, b, z, h, n) {
   lights(a, b, z, h, n, bronze, 0.053, 2.146);
   B(a, 0.253, z + 0.055, b, 0.517, z + 0.148, ash);
@@ -345,22 +345,6 @@ export function school() {
   }
   pavement(238.88, 609.21, 247.548, 617.264, 0.183);
 }
-// The stone inscription follows the archivolt in elevation. Rotate the
-// strokes before the enclosing footprint transform rotates this whole bay.
-function archivolt(c, z, text) {
-  const start = scene.v.length;
-  inscription(text, -3.127, -0.747, 0, 6.254, 0.143, lead);
-  for (let k = start; k < scene.v.length; k++) {
-    const vert = scene.v[k],
-      p = vert.p,
-      t = p.x / 2.231,
-      n = vert.n,
-      cs = Math.cos(t),
-      sn = Math.sin(t);
-    vert.p = v(c + (2.139 + p.z) * sn, p.y, z + (2.219 + p.z) * cs);
-    vert.n = v(cs * n.x + sn * n.z, n.y, cs * n.z - sn * n.x);
-  }
-}
 export function observatory() {
   group('蒙克学院旧气象局 · Munk School / 315 Bloor');
   const plan = [
@@ -370,203 +354,14 @@ export function observatory() {
     [543.19, 603.59],
   ];
   perimeter(plan, (w, i) => {
-    if (i !== 2) {
-      const bays = Math.round(w / 3.47),
-        slots = [];
-      for (let k = 0; k < 2; k++)
-        for (let j = 0; j < bays; j++) {
-          const x = ((j + 0.5) * w) / bays,
-            z = 1.92 + k * 5.69;
-          slots.push([x, z, z + (k ? 2.407 : 2.816), 0.678, k ? 0.411 : 0]);
-        }
-      masonry(0, w, 0.002, 0.124, 11.538, slots, 6643 + i * 397, 0x8f8068, 0.292);
-      slots.forEach((slot, k) => windowBay(slot, k * 377 + 513, 1.413));
-      for (let j = 0; j < Math.floor(w / 0.497); j++) {
-        const x = j * 0.497;
-        B(x, -0.193, 11.102, x + 0.191, 0.019, 11.483, buff);
-      }
-      for (const x of [0.16, w - 0.158]) {
-        for (let j = 0; j < 29; j++) {
-          const t = 0.103 + j * 0.39;
-          B(x - 0.214, -0.122, t, x + 0.214, 0.083, t + 0.384, j % 2 ? stone : buff);
-        }
-      }
-      B(0, -0.154, 1.363, w, 0.177, 1.534, warm);
-      B(0, -0.173, 11.056, w, 0.211, 11.167, warm);
-      B(-0.071, -0.192, 11.429, w + 0.081, 0.16, 11.793, lead);
-      return;
-    }
-    const c = w / 2;
-    const holes = [];
-    for (const s of pair)
-      for (let j = 0; j < 4; j++) {
-        const x = c + s * (4.271 + j * 2.208);
-        holes.push([x, 1.891, 4.661, 0.696, 0.017], [x, 6.882, 9.268, 0.753, 0.31]);
-      }
-    holes.push([c, 1.83, 3.892, 1.208, 1.189]);
-    for (let j = -1; j < 2; j++) holes.push([c + j * 1.194, 7.524, 9.093, 0.442, 0.47]);
-    masonry(0, w, 0, 0.167, 11.779, holes, 771, 0x8f8068, 0.271);
-    holes.forEach((a, j) => {
-      if (j !== 16) windowBay(a, j * 367, 1.117);
-    });
-    for (const x of [0, c - 2.849, c + 2.7, w - 0.381]) {
-      for (let j = 0; j < 26; j++)
-        B(x - 0.081, -0.166, 0.268 + j * 0.437, x + 0.384, -0.041, 0.684 + j * 0.437, j % 3 ? warm : buff);
-    }
-    for (let k = 0; k < 4; k++)
-      arch(
-        c,
-        -0.723 + k * 0.15,
-        3.851,
-        2.106 - 0.301 * k,
-        2.187 - 0.295 * k,
-        0.236,
-        0.208,
-        k % 2 ? buff : quarry,
-        25,
-      );
-    for (const t of pair)
-      for (let j = 0; j < 3; j++)
-        shaft(c + t * (1.352 + j * 0.292), -0.321 - j * 0.129, 1.598, 3.872, 0.099 + j * 0.017, buff);
-    archivolt(c, 3.851, 'MUNK SCHOOL OF GLOBAL AFFAIRS');
-    door(c, 0.13, 1.578, 2.327, 2.54, oak);
-    for (const t of pair) {
-      const x = c + t * 0.569;
-      B(x - 0.535, 0.015, 1.594, x + 0.536, 0.179, 3.88, oak);
-      for (let j = 0; j < 3; j++) {
-        const a = x - 0.309 + 0.31 * j;
-        B(a - 0.112, -0.024, 1.753, a + 0.111, 0.042, 2.494, maple);
-        B(a - 0.13, -0.025, 2.798, a + 0.127, 0.023, 3.686, black);
-        B(a - 0.097, -0.038, 2.859, a + 0.098, 0.022, 3.581, glazing(-7));
-        arch(a, -0.073, 3.62, 0.108, 0.081, 0.048, 0.057, maple, 7);
-      }
-      for (const u of [1.688, 2.503, 2.739, 3.71]) B(x - 0.541, -0.054, u, x + 0.545, 0.033, u + 0.058, maple);
-      rod(v(c + t * 0.162, -0.132, 2.414), v(c + t * 0.162, -0.132, 2.861), 0.034, brass, 6);
-      for (const u of [2.441, 2.834])
-        rod(v(c + t * 0.162, -0.141, u), v(c + t * 0.162, 0.034, u), 0.028, brass, 6);
-    }
-    for (let j = 0; j < 18; j++) {
-      const at = (k) =>
-        v(c + 1.196 * Math.cos((k * Math.PI) / 18), -0.126, 3.893 + 1.172 * Math.sin((k * Math.PI) / 18));
-      tri(v(c, -0.126, 3.891), at(j), at(j + 1), buff);
-      if (j % 2 === 0) rod(v(c, -0.157, 3.899), at(j), 0.032, quarry, 5);
-    }
-    arch(c, -0.158, 3.888, 0.816, 0.737, 0.103, 0.161, warm, 17);
-    B(c - 1.216, -0.189, 3.796, c + 1.211, 0.194, 3.943, buff);
-    panel(c - 1.303, c + 1.307, 1.427, 1.514, 5.167, lead);
-    for (let j = 0; j < 9; j++) B(c - 1.914, -3.928 + j * 0.374, 0.089, c + 1.91, 0.038, 0.33 + 0.156 * j, warm);
-    B(c - 1.963, -0.568, 0.132, c + 1.963, 0.21, 1.574, stone);
-    for (const t of pair) {
-      rod(v(c + t * 1.714, -3.92, 1.246), v(c + t * 1.714, -0.467, 2.517), 0.039, iron, 7);
-      for (const j of [0, 4, 8])
-        rod(
-          v(c + t * 1.714, -3.68 + 0.378 * j, 0.371 + j * 0.149),
-          v(c + t * 1.714, -3.68 + 0.378 * j, 1.327 + j * 0.137),
-          0.032,
-          iron,
-          7,
-        );
-    }
-    tri(v(c - 3.08, -0.13, 11.751), v(c + 3.08, -0.13, 11.751), v(c, -0.13, 14.174), quarry);
-    for (const s of pair) {
-      rod(v(c + 3.148 * s, -0.29, 11.741), v(c, -0.29, 14.25), 0.166, warm, 5);
-      opening(c + 0.441 * s, -0.411, 11.885, 12.997, 0.643, 13.101, warm, cream, true, 1);
-      for (let j = 0; j < 21; j++)
-        B(c + s * (3.189 + j * 0.469), -0.323, 11.131, c + s * (3.318 + j * 0.469), 0.078, 11.538, buff);
-    }
-    emitter(v(c, -1.41, 4.621), 4.63, 49, 0xffdc9f, 2);
+    if(i % 2) elevation(w,i);
+    else place(v(w/2,0),X,()=>elevation(w,i));
   });
   crown(plan, 11.75, quarry);
-  hip(542.78, 584.63, 570.79, 603.74, 11.76, 14.183, 4.07, terraTile);
-  // Four sloping runs of Spanish tile terminate in a rolled ridge.
-  for (let i = 0; i < 39; i++) {
-    const t = (i + 0.25) / 39,
-      z = 11.779 + 2.423 * t;
-    for (const y of [584.63 + 9.555 * t, 603.74 - 9.555 * t])
-      rod(v(542.78 + 4.07 * t, y, z), v(570.79 - 4.07 * t, y, z), 0.021, clay, 4);
-    for (const x of [542.78 + 4.07 * t, 570.79 - 4.07 * t])
-      rod(v(x, 584.63 + 9.555 * t, z), v(x, 603.74 - 9.555 * t, z), 0.018, clay, 4);
-  }
-  for (let i = 0; i < 135; i++) {
-    const x = 542.78 + ((i + 0.5) * 28.01) / 135,
-      c = Math.min(1, (x - 542.78) / 4.07, (570.79 - x) / 4.07);
-    rod(v(x, 603.74, 11.761), v(x, 603.74 - c * 9.555, 11.761 + 2.423 * c), 0.031, terra, 5);
-  }
-  for (const x of [548.92, 564.24]) {
-    B(x, 591.92, 12.742, x + 0.998, 593.116, 15.663, quarry);
-    for (let j = 0; j < 8; j++)
-      B(x - 0.012, 591.907, 14.094 + j * 0.181, x + 1.012, 593.135, 14.26 + j * 0.181, j % 3 ? buff : stone);
-    B(x - 0.119, 591.807, 15.584, x + 1.131, 593.207, 15.789, warm);
-    for (const t of [0.25, 0.731]) {
-      rod(v(x + t, 592.573, 15.776), v(x + t, 592.573, 16.327), 0.162, terra, 8);
-      rod(v(x + t, 592.573, 16.323), v(x + t, 592.573, 16.431), 0.188, clay, 8);
-    }
-  }
-  const tower = Array.from({ length: 32 }, (_, i) => [
-    571.258 + 3.746 * Math.cos((i * Math.PI) / 16),
-    594.392 + 4.023 * Math.sin((i * Math.PI) / 16),
-  ]);
-  perimeter(tower, (d, i) => {
-    for (let j = 0; j < 35; j++) {
-      const z = 0.384 + 0.404 * j;
-      if ((i % 4 === 1 && z > 6.763 && z < 9.711) || z > 12.936) continue;
-      const u = (i + j) % 2 ? 0.26 : 0.644;
-      B(-0.012, -0.034, z, d + 0.01, 0.082, z + 0.013, lead);
-      B(d * u, -0.036, z, d * u + 0.014, 0.083, z + 0.405, lead);
-    }
-    if (i % 4 === 1) {
-      B(0, 0, 0.166, d, 0.482, 7.139, quarry);
-      lights(0, d, 7.138, 9.608, 1);
-      B(0, 0.01, 9.61, d, 0.532, 13.34, quarry);
-    } else B(0, 0, 0.139, d, 0.432, 13.342, quarry);
-    // The ring of short lights above the corbels is distinct from the
-    // eight longer drum lights. Each has two reveals and a copper sill.
-    const c = d * 0.5,
-      r = 0.218;
-    for (const t of pair) {
-      B(c + t * r, -0.047, 13.314, c + t * d * 0.5, 0.294, 14.412, warm);
-      B(c + t * (r + 0.057) - 0.042, -0.144, 13.336, c + t * (r + 0.057) + 0.043, 0.033, 14.09, buff);
-    }
-    opening(c, -0.076, 13.331, 14.301, 2 * r, 14.641, warm, buff, true, 1, i);
-    B(0, -0.126, 13.257, d, 0.228, 13.348, copper);
-    B(-0.044, -0.171, 14.427, d + 0.037, 0.277, 14.636, quarry);
-    for (const z of [14.781, 15.098, 15.776]) B(-0.031, -0.162, z, d + 0.032, 0.041, z + 0.067, copper);
-    for (const z of [1.173, 10.43, 12.18, 12.737, 14.619]) B(-0.048, -0.22, z, d + 0.045, 0.171, z + 0.164, buff);
-    B(0.121, -0.254, 12.94, 0.401, 0.177, 13.382, warm);
-    rail(0, d, -0.031, 14.781, 15.832);
-  });
-  crown(tower, 14.862, lead);
-  for (const [a, b] of [
-    [542.53, 554.439],
-    [558.866, 575.662],
-  ]) {
-    rail(a, b, 611.72, 0.202, 1.973);
-    const count = Math.round((b - a) / 3.319);
-    for (let j = 0; j <= count; j++) {
-      const x = a + ((b - a) * j) / count;
-      B(x - 0.173, 611.548, 0.122, x + 0.174, 611.891, 2.079, stone);
-      B(x - 0.188, 611.537, 2.079, x + 0.189, 611.913, 2.176, buff);
-      rod(v(x, 611.721, 2.175), v(x, 611.721, 2.417), 0.226, cream, 6, 0.075);
-      if (x === a || x === b)
-        place(v(x, 611.899), X.scale(-1), () => inscription('315', -0.137, -0.024, 1.573, 0.273, 0.162, lead));
-    }
-    for (let i = 0; i < Math.floor((b - a) * 5); i++) {
-      const x = a + 0.133 + i * 0.198,
-        y = 609.883 + 0.117 * Math.sin(i * 2.811),
-        z = 0.984 + 0.14 * Math.sin(i * 1.754);
-      rod(v(x, y, 0.719), v(x, y, z), 0.114, green, 5, 0.181);
-      for (let j = 0; j < 2; j++)
-        rod(v(x + j * 0.061, y, z), v(x + j * 0.064, y, z + 0.108), 0.083, j % 2 ? cream : pale, 6, 0.048);
-    }
-    boxGarden(a, b, 609.641, quarry);
-  }
-  place(v(570.672, 611.93), X.scale(-1), () => {
-    B(0, 0, 0.882, 1.677, 0.16, 1.861, bronze);
-    B(0.091, -0.028, 0.955, 1.584, 0.048, 1.791, claret);
-    inscription('MUNK SCHOOL', 0.171, -0.061, 1.469, 1.346, 0.157, cream);
-    for (let i = 0; i < 3; i++)
-      panel(0.211, 1.477 - i * 0.166, -0.057, 1.133 + i * 0.089, 1.164 + i * 0.089, cream);
-  });
+  observatoryRoof();
+  drum();
+  group('蒙克学院街缘、门栏与工地围挡 · Munk School railings and site hoarding');
+  gates();
   pavement(554.41, 603.39, 558.98, 616.53, 0.184);
   // Devonshire, west side of the lane, #170 at 825 s. Keep the exit
   // around the circular tower open and the hoarding south of its base.
@@ -620,6 +415,9 @@ export function observatory() {
       B(x + 0.021, 0.173, 0.364, x + 1.834, 0.573, 0.996, orange);
       for (const t of [0.427, 1.163]) B(x + t, 0.149, 0.638, x + t + 0.286, 0.243, 0.782, white);
     }
+  });
+  group('学术木塔红色塔吊 · Academic Wood Tower red crane');
+  place(v(572.95, 553.62), Y, () => {
     // Red tower beside the May 2026 timber frame. The upper lattice
     // must clear the roof steel. The slewing angle is an estimate.
     const mastSections = 42, cab = 0.146 + mastSections * 1.962,

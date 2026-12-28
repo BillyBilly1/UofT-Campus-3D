@@ -14,7 +14,8 @@ const sill=new M(0x6d6963,.0214), fascia=new M(0xb3b4b0,.41),
   ad=new M(0x567891,.37),enamel=new M(0x224572,.34),oak=new M(0x9b6243,.0218),
   silverBlue=new M(0x729aa8,.49),blueGrey=new M(0x68808b,-7),slip=new M(0xc3b8ae,.0214);
 function canopy(){
-  const f=wall;
+  const f=segment([1210.823,-271.878],[1210.823,-255.57]);
+  f.n=f.n.scale(.572);
   f.ledge(-1.374,17.514,4.526,4.91,-.136,8.077,fascia);
   rod(f.at(-1.415,4.717,8.051),f.at(17.598,4.717,8.051),.238,silver,13);
   for(let i=0;i<=12;i++) {

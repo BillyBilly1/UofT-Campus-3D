@@ -1,5 +1,5 @@
 import { signalStops, scramblePhase } from './bloor-road.js';
-import { pivot as trinityPivot, halfLeaf as trinityLeaf } from './trinity.js';
+import { pivot as trinityPivot, halfLeaf as trinityLeaf, quadPivot, quadLeaf } from './trinity.js';
 import { pivotLine, vestibuleAxis, leaf } from './gerstein.js';
 import { CollegeEntrance, visitorsLeaf, visitorsOrigin, visitorsRight } from './college-entry.js';
 import { duplicate, V, clamp, copySign, resize } from '../../engine/geometry/math.js';
@@ -165,7 +165,8 @@ export const firstCollege = firstEntry + 2;
 export const firstVisitors = firstCollege + 2;
 export const firstGerstein = firstVisitors + 2;
 export const firstTrinity = firstGerstein + 2;
-export const firstWalker = firstTrinity + 2;
+export const firstQuad = firstTrinity + 2;
+export const firstWalker = firstQuad + 2;
 
 // A rigid transform stated as a local Y-axis rotation and world translation.
 export class Motion {
@@ -185,6 +186,7 @@ export class Motion {
 export class Traffic {
   college = new CollegeEntrance();
   trinity = new CollegeEntrance(trinityPivot, new V(1, 0), trinityLeaf);
+  quadEntry = new CollegeEntrance(quadPivot, new V(1, 0), quadLeaf);
   gerstein = new CollegeEntrance(pivotLine, vestibuleAxis, leaf);
   visitorsEntry = new CollegeEntrance(visitorsOrigin, visitorsRight, visitorsLeaf);
   constructor(
@@ -639,6 +641,7 @@ export class Traffic {
     this.visitorsEntry.tick(dt, viewer);
     this.gerstein.tick(dt, viewer);
     this.trinity.tick(dt, viewer);
+    this.quadEntry.tick(dt, viewer);
     if (!npcEnabled) {
       return;
     }
@@ -817,6 +820,7 @@ export class Traffic {
     this.visitorsEntry.colliders(boxes);
     this.gerstein.colliders(boxes);
     this.trinity.colliders(boxes);
+    this.quadEntry.colliders(boxes);
     let angle = this.entryAngle(),
       c = Math.cos(angle),
       s = Math.sin(angle);

@@ -4,6 +4,7 @@ import { V, duplicate } from '../../../engine/geometry/math.js';
 import { X, Z, Y } from '../../../simulation/campus/coordinates.js';
 import { B, PI, quad, pole, rod, face } from '../core/geometry.js';
 import { southStrip } from './campus.js';
+import { stadiumLight } from './varsity-light.js';
 import { stands } from './varsity-stand.js';
 export { stadiumSeats } from './varsity-stand.js';
 
@@ -21,9 +22,7 @@ export function varsity() {
     chalk = new M(0xd3d7cb, 0.231),
     gold = new M(0xcb9b38, 0.198),
     pitch = new M(0x416137, 0.0217),
-    paint = new M(0x406792, 0.249),
-    rail = new M(0x828685, 0.36),
-    dark = new M(0x2c3036, 0.285);
+    paint = new M(0x406792, 0.249);
   let mark = (name, p, u, w, h) => {
     let first = scene.v.length;
     label(name, new V(), X.clone(), w, h, 0.004, new M(0xe7e5da));
@@ -133,26 +132,5 @@ export function varsity() {
     }
   }
   stands();
-  group('Varsity / video scoreboard and field lighting');
-  const side = new M(0x696e78, 0.292);
-  for (let x of [635.319, 648.964]) {
-    B(x - 0.214, 610.672, 0.021, x + 0.223, 611.07, 10.179, duplicate(dark));
-  }
-  B(632.664, 610.072, 3.334, 651.667, 611.171, 11.296, duplicate(navy));
-  B(634.866, 609.973, 4.113, 649.764, 610.14, 9.866, duplicate(dark));
-  label('Varsity Stadium', new V(642.195, 609.962, 10.52), X.clone(), 11.18, 0.807, 0.034, new M(0xe5e3e1, -1.286));
-  label('TORONTO', new V(642.19, 609.882, 7.112), X.clone(), 10.62, 1.492, 0.033, new M(0x426382));
-  for (let x of [598, 688]) {
-    for (let y of [467, 582]) {
-      pole(x, y, 0.091, 26.82, 0.218, duplicate(rail), 9);
-      for (let k = -3; k <= 3; k++) {
-        for (let j = 0; j < 3; j++) {
-          let p = new V(x, y + k * 0.743, 25.262 + j * 0.822),
-            a = p.add(X.scale(x > 610 ? -0.58 : 0.58)).sub(Z.scale(0.227));
-          rod(p.clone(), a.clone(), 0.291, duplicate(side), 8, 0.386);
-          rod(a.clone(), a.sub(Z.scale(0.041)), 0.356, new M(0xe7e6d8, -1.731), 9);
-        }
-      }
-    }
-  }
+  stadiumLight();
 }

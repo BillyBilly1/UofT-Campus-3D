@@ -45,7 +45,7 @@ export class Visibility {
     this.walls = [];
     this.sorted = [];
   }
-  select(district, cam, mirror = false) {
+  select(district, cam, mirror = false, range = Infinity) {
     cam.updateMatrixWorld();
     const eye = cam.position.toArray(this.eye);
     const { walls, candidates, sorted } = this;
@@ -58,12 +58,35 @@ export class Visibility {
     );
     for (const group of district.cells.values()) {
       if (!group.visible) continue;
+      const state = group.userData;
+      // Use the union of real, padded meshes. A long roof can extend
+      // past its nominal streaming tile. Never clear shadow bits.
+      if (state?.bounds && !intersects(state.bounds, frustum.planes)) {
+        if (!(state.hidden & bit)) {
+          for (const o of group.children) if (o.userData.bounds) o.layers.mask &= ~bit;
+          state.hidden |= bit;
+        }
+        continue;
+      }
+      if (state) state.hidden &= ~bit;
       for (const o of group.children) {
         const u = o.userData,
           box = u.bounds;
         if (!box || (mirror && u.pane)) continue;
         // The oblique projection tilts the mirror's far plane too. The
         // reflected camera has a finite optical range in its own basis.
+        // The main shader has already handed every fragment outside
+        // this cylinder to the independent skyline. An AABB nearest
+        // point keeps long walls whose centres lie beyond the cutoff.
+        // Reflected views use their own clipping plane and shadow bits.
+        if (!mirror) {
+          const dx = Math.max(box[0] - eye[0], 0, eye[0] - box[3]);
+          const dy = Math.max(box[1] - eye[1], 0, eye[1] - box[4]);
+          if (dx * dx + dy * dy > range * range) {
+            o.layers.mask &= ~bit;
+            continue;
+          }
+        }
         const v = cam.matrixWorld.elements;
         const tooFar =
           mirror &&
@@ -90,7 +113,7 @@ export class Visibility {
       }
     }
     if (mirror) return;
-    if (district.batches) for (const part of district.batches) selectInstances(part, frustum);
+    if (district.batches) for (const part of district.batches) selectInstances(part, frustum, eye, range);
     walls.sort((a, b) => b.weight - a.weight);
     sorted.length = Math.min(20, walls.length);
     for (let i = 0; i < sorted.length; i++) sorted[i] = walls[i];

@@ -146,7 +146,11 @@ export function glazing(view) {
     .add(fresnel.mul(0.606))
     .add(fogged.mul(mix(0.027, 0.014, view.noon)))
     .add(confidence.mul(0.044));
+  // Porous woven site screens use the same transparency pass as panes,
+  // but transmit the view through the weave without a mirrored image.
+  const textile = step(0.009, abs(tag.add(7.89))).oneMinus();
+  glass.colorNode = mix(glass.colorNode, tint.mul(mix(0.126, 0.876, view.night.oneMinus())), textile);
   glass.colorNode = mix(glass.colorNode, vec3(0.474, 0.689, 0.83).add(ripple.mul(0.28)), jet);
-  glass.opacityNode = mix(mix(opacity, wetOpacity, ground), float(0.34).add(ripple.mul(0.22)), jet);
+  glass.opacityNode = mix(mix(mix(opacity, 0.827, textile), wetOpacity, ground), float(0.34).add(ripple.mul(0.22)), jet);
   return glass;
 }

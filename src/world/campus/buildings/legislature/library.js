@@ -1,6 +1,8 @@
-import { shield, oak } from './relief.js';
+import { approach } from './library-apron.js';
+import { stacks,readingRoom } from './library-walls.js';
+import { plantDeck } from './library-plant.js';
+import { shield, oak, northCarvings } from './relief.js';
 import { V } from '../../../../engine/geometry/math.js';
-import { Z } from '../../../../simulation/campus/coordinates.js';
 import { north, landing } from '../../../../simulation/campus/legislature.js';
 import { B, pole, rod } from '../../core/geometry.js';
 import { emitter, place } from '../design.js';
@@ -18,7 +20,7 @@ import {
   elevation,
   panel,
   bay,
-  row,
+  row,rough,
   shaft,
   cornice,
   gable,
@@ -27,29 +29,12 @@ import {
   balustrade,
 } from './stone.js';
 
-function libraryWall(a, b, n) {
-  row(a, b, 0, -0.13, 5.86, n, 1.29, 0.98, 4.53, false, brown);
-  row(a, b, 0, 5.86, 10.61, n, 1.58, 6.83, 9.61, false, brown, 2);
-  row(a, b, 0, 10.61, 17.43, n, 1.62, 11.51, 16.13, false, brown, 2);
-  row(a, b, 0, 17.43, 25.03, n, 1.62, 18.91, 24.13, true, brown, 2);
-  for (let j = 0; j < n; j++) {
-    const x = a + ((b - a) * (j + 0.5)) / n;
-    mouldPanel(x, 17.51, 1.93);
-    for (const s of sides) B(x + s * 1.044 - 0.097, -0.141, 11.09, x + s * 1.044 + 0.097, 0.02, 23.36, trim);
-  }
-  for (const z of [5.79, 10.67, 24.89]) cornice(a, b, 0, z);
-  const count = Math.ceil((b - a) / 0.349);
-  for (let j = 0; j < count; j++) {
-    const x = a + ((b - a) * (j + 0.5)) / count;
-    B(x - 0.08, -0.269, 24.34, x + 0.08, 0.02, 24.63, cut);
-  }
-}
-
 function portal() {
   const y = -1.62,
     z = landing(north);
-  // Match the local origin of legislativeSteps at v=123.24.
-  place(new V(0,119.92-north.edge),new V(1,0),()=>steps(north));
+  // Match the local origin of legislativeSteps with the curved side ramps.
+  place(new V(0,119.92-north.edge),new V(1,0),()=>steps(north,false));
+  approach();
   for (const [x, r, spring] of [
     [0, 2.14, 3.14],
     [-4.79, 0.85, 2.48],
@@ -76,18 +61,24 @@ function portal() {
   vestibule(6.5, 1.59, z, 6.81);
   oak(z,1.59);
   shield(y);
+  northCarvings(y);
   for(const d of [.314,.75,1.489])mould(0,y+d,3.14,2.024,.153,.23,false,23,[trim]);
   for(const s of sides){
-    const x=s*4.878;
-    B(x-1.03,y-.059,4.386,x+1.03,y+.106,5.358,shadow);
-    for(let k=-5;k<=5;k++)for(const j of sides){
-     const p=new V(x+k*.162,y-.106,4.52);
-     rod(p,p.add(new V(.214*j,0,.719)),.033,trim,5);
+    const a=s*4.793;
+    for(const u of sides){
+      const k=a+u*.729;
+      B(k-.063,y+.133,1.092,k+.064,y+.264,2.514,iron);
     }
-    for(const z of [4.394,5.256])B(x-1.097,y-.166,z,x+1.097,y+.018,z+.127,cut);
+    B(a-.774,y+.152,2.19,a+.774,y+.298,2.272,iron);
+    B(a-.045,y+.155,1.092,a+.042,y+.264,2.238,iron);
+    const l=s<0?-6.467:0,r=s<0?0:6.467;
+    rough(l,r,y,4.362,6.813,(a,b,h)=>{
+      const d=Math.min(Math.abs(a),Math.abs(b));
+      return d*d+(h-3.139)**2>14.473;
+    });
     B(s*3.05-.303,y-.464,3.108,s*3.05+.303,y-.167,3.341,trim);
     for(let j=-1;j<=1;j++)pole(s*3.04+j*.123,y-.769,3.331,4.324,.027,iron,5);
-    pole(s*3.04,y-.557,4.418,4.71,.277,iron,7,.058);
+    pole(s*3.04,y-.557,4.62,4.676,.061,iron,7);
   }
   B(-2.88, y - 0.15, 6.92, 2.88, 1.41, 7.35, brown);
   for (let i = -2; i <= 2; i++) shaft(i * 1.214, y + 0.13, 7.35, 8.71, 0.234);
@@ -98,70 +89,60 @@ function portal() {
 function northFace() {
   portal();
   const y = 1.59;
-  row(-6.47, 6.47, y, 6.81, 10.71, 3, 2.17, 7.48, 9.95, false, brown, 2);
-  for (let j = -1; j <= 1; j++) {
-    const x = j * 4.31,
-      a = x - 2.155,
-      b = x + 2.155;
-    bay(a, b, y, 10.71, 17.18, 3.11, 11.44, 16.04, false, brown, 3);
-    bay(a, b, y, 17.18, 25.64, 3.11, 18.24, 24.74, true, brown, 3);
-    mould(x, y, 23.185, 1.841, 0.295, 0.243);
-    elevation(x, y, 0, () => mouldPanel(0, 17.14, 3.26));
+  row(-6.47,6.47,y,6.81,9.257,3,1.396,6.93,8.57,false,brown);
+  for(let j=-1;j<=1;j++){
+    const x=j*4.31,a=x-2.155,b=x+2.155;
+    bay(a,b,y,9.257,13.912,3.048,9.498,12.976,false,brown,3);
+    bay(a,b,y,13.912,19.912,3.048,14.522,17.87,false,brown,3);
+    mould(x,y,17.888,1.606,.224,.236,false,18,[brown,trim]);
+    mould(x,y,17.888,1.837,.177,.331,false,18,[cut,trim]);
+    for(let i=-3;i<=3;i++){
+      const t=1.528*Math.sin(i*Math.PI/7),h=Math.sqrt(1.552**2-t*t);
+      B(x+t-.022,y-.071,17.935,x+t+.022,y-.024,17.962+h,shadow);
+    }
+    elevation(x,y,0,()=>mouldPanel(0,13.735,3.213));
+    for(const h of [9.353,13.018,14.284,17.818])B(a+.469,y-.278,h,b-.47,y+.082,h+.132,trim);
   }
-  for (let j = -1.5; j <= 1.5; j++) {
-    for (const s of sides) shaft(j * 4.31 + s * 0.221, y - 0.218, 11.06, 23.27, 0.224);
+  for(let j=-1.5;j<=1.5;j++){
+    for(const s of sides)shaft(j*4.31+s*.22,y-.218,9.13,17.967,.23);
   }
-  cornice(-6.54, 6.54, y, 25.68);
-  row(-6.51, 6.51, y, 25.71, 27.55, 8, 1.01, 25.89, 27.28, true, brown);
-  gable(0, y, 27.54, 6.51, 29.33, 1.13);
-  B(-1.041,1.628,27.539,1.041,3.136,29.865,brown);
-  B(-1.116,1.527,29.874,1.116,3.224,30.083,cut);
+  cornice(-6.54,6.54,y,19.969);
+  B(-6.511,y,19.961,6.51,y+1.137,20.864,brown);
+  gable(0,y,20.712,6.51,22.623,1.136);
+  for(let i=-4;i<=4;i++){
+    const h=21.624-.311*Math.abs(i),x=i*1.154;
+    B(x-.387,y-.091,20.016,x+.389,y-.037,h,shadow);
+    mould(x,y-.077,h,.39,.103,.132,false,12,[trim]);
+    for(const s of sides)B(x+s*.45-.052,y-.195,20.073,x+s*.45+.052,y-.041,h,trim);
+  }
+  for(const [x,t] of [[-5.963,21.476],[5.963,21.476],[0,22.933]]){
+    B(x-.561,y-.138,t-1.101,x+.561,y+1.246,t,brown);
+    B(x-.667,y-.212,t-.122,x+.669,y+1.323,t+.116,cut);
+    B(x-.696,y-.236,t+.107,x+.703,y+1.347,t+.17,lead);
+  }
   for(const s of sides){
-    B(3.922*s-2.131,y-.49,10.319,3.922*s+2.131,y+.118,10.517,cut);
+    B(3.922*s-2.131,y-.49,8.799,3.922*s+2.131,y+.118,8.977,cut);
     for(let j=-3;j<=3;j++){
       const x=3.922*s+.55*j;
-      mould(x,y-.185,10.889,.188,.069,.195,true,10,[trim]);
+      mould(x,y-.185,9.064,.165,.063,.195,true,10,[trim]);
     }
-    B(3.922*s-2.149,y-.514,11.146,3.922*s+2.149,y+.061,11.27,cut);
-  }
-  for (const s of sides) {
-    B(s * 6.51 - 0.254, 0, 6.8, s * 6.51 + 0.254, y + 0.12, 27.83, brown);
-    elevation(s * 11.41, 0, 0, () => libraryWall(-5.04, 5.04, 3));
-    B(s * 11.4 - 5.09, -0.139, 24.86, s * 11.4 + 5.09, 2.11, 25.51, brown);
+    B(3.922*s-2.149,y-.514,9.171,3.922*s+2.149,y+.061,9.263,cut);
+    const u=6.511*s;
+    B(u-.284,-.083,0,u+.284,y+.112,20.683,brown);
+    rough(u-.283,u+.284,-.085,2.225,19.511);
+    elevation(s*11.488,0,0,()=>readingRoom(-5.028,5.028,3,false,true));
+    B(s*11.491-5.063,-.051,19.813,s*11.491+5.068,1.057,20.856,brown);
+    for(const j of sides){
+      const x=11.509*s+4.766*j;
+      B(x-.298,-.166,19.546,x+.31,.883,21.171,brown);
+      B(x-.361,-.265,21.049,x+.386,.982,21.374,trim);
+      B(x-.383,-.279,21.36,x+.409,1.012,21.443,lead);
+    }
   }
 }
 
-export function library() {
-  elevation(-0.49, 119.92, 2, northFace);
-  for (const s of sides) {
-    const a = s < 0 ? -16.5 : 3.37,
-      b = s < 0 ? -3.37 : 16.06;
-    elevation((a + b) / 2, 73.88, 0, () => libraryWall((a - b) / 2, (b - a) / 2, 4));
-    const edge = s < 0 ? -16.5 : 16.06,
-      wall = s < 0 ? -19.24 : 18.99;
-    elevation(edge, s < 0 ? 83.02 : 73.88, s < 0 ? 3 : 1, () => libraryWall(0, 9.14, 3));
-    elevation(Math.min(edge, wall), 83.02, 0, () => libraryWall(0, Math.abs(edge - wall), 1));
-    const out = s < 0 ? -17 : 16;
-    elevation(wall, s < 0 ? 117.91 : 83.02, s < 0 ? 3 : 1, () => {
-      libraryWall(0, 34.89, 10);
-      B(0, 0, 24.88, 34.89, 0.46, 25.72, brown);
-    });
-    elevation(Math.max(out, wall), 117.91, 2, () => panel(0, Math.abs(out - wall) + 0.15, 0, -0.13, 25.14, brown));
-    elevation(out, s < 0 ? 119.92 : 117.91, s < 0 ? 3 : 1, () => panel(0, 2.01, 0, -0.13, 25.14, brown));
-    // Half-round projecting stacks on both sides of the library.
-    for (let i = 0; i < 5; i++) {
-      const t = ((i - 2) * Math.PI) / 5,
-        u = new V(s * Math.cos(t), Math.sin(t));
-      place(new V(wall, 95.31).add(u.scale(4.69)), Z.cross(u), () => libraryWall(-1.526, 1.526, 1));
-    }
-    pole(wall, 95.31, 24.91, 25.29, 5.13, lead, 20);
-    B(wall - 0.36, 83.02, 24.84, wall + 0.36, 117.91, 25.52, brown);
-  }
-  panel(-3.37, 3.37, 73.88, 21.65, 25.18, brown);
-  B(-16.51, 73.84, 24.97, 16.12, 118.39, 25.18, lead);
-  B(-19.29, 82.99, 24.97, 19.03, 117.97, 25.17, lead);
-  B(-16.99, 117.88, 24.99, 16.01, 120, 25.24, shadow);
-  B(-3.82, 78.2, 25.17, 3.87, 112.08, 27.22, shadow);
-  B(-4.04, 78, 27.22, 4.09, 112.21, 27.41, lead);
-  for (let j = 0; j < 24; j++) B(-3.75, 78.39 + j * 1.392, 27.4, 3.77, 79.67 + j * 1.392, 27.55, iron);
+export function library(){
+  elevation(-.49,119.92,2,northFace);
+  stacks();
+  plantDeck();
 }

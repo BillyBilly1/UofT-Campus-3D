@@ -1,3 +1,4 @@
+import { gardenBay,windowRoom } from '../buildings/morrison-court.js';
 import { easeBand } from '../../../simulation/campus/scene.js';
 import { M, block, group } from '../../../engine/geometry/context.js';
 import { B, tile, face, quad, rod, PI, ring, pole, iron2, silver } from '../core/geometry.js';
@@ -94,7 +95,6 @@ export function vent(f, left, right, depth, z, top, open, upper) {
     seal = new M(0x1b1f24, 0.064),
     stainless = new M(0x8198ac, 0.516);
   f.frame(left, right, depth - 0.023, depth + 0.091, z, top, 0.047, duplicate(reveal));
-  f.panel(left + 0.04, right - 0.04, depth + 0.014, z + 0.036, top - 0.037, new M(0x1b2026));
   let width = right - left - 0.11,
     height = top - z - 0.11;
   let rise = Math.sqrt(height * height - open * open);
@@ -198,8 +198,8 @@ export function pictureWall() {
   let r = new Dice(30647);
   let dark = new M(0x323437, 0.307),
     metal = new M(0x879298, 0.316);
-  f.part(480.677, 505.09, 0.449, 1.904, 0.142, 7.349, tile('buff', 2.517, 0xb49979));
-  f.part(505.026, 544.108, 0.736, 2.327, 0.143, 10.507, tile('buff', 2.517, 0xb49979));
+  f.part(480.677, 505.09, 1.318, 1.904, 0.142, 7.349, tile('buff', 2.517, 0xb49979));
+  f.part(505.026, 540.027, 1.498, 2.327, 0.143, 10.507, tile('buff', 2.517, 0xb49979));
   for (let [l, b, top, n] of [
     [480.688, 505.06, 7.325, 4],
     [505.06, 538.632, 10.517, 5],
@@ -207,9 +207,6 @@ export function pictureWall() {
     let step = (b - l) / n;
     f.part(l, b, -0.013, 0.886, 0.103, 1.317, tile('buff', 2.316, 0xcdbc9d));
     walkwaySill(f, l, b);
-    f.part(l, b, 0.027, 1.171, 3.503, top, tile('buff', 2.52, 0xe5cfaa));
-    f.bond(l, b, 3.513, 7.183, -0.005, 0xe3c9a8, 0.223, 0.079);
-    f.panel(l, b, 0.0018, 3.513, 7.183, new M(0xa99a88));
     f.part(l, b, -0.063, 2.48, top, top + 0.085, metal);
     for (let i = 0; i < Math.trunc(n); i++) {
       let a = l + i * step,
@@ -230,7 +227,7 @@ export function pictureWall() {
           rosette(p.add(Z.scale(0.208)), r.sample(0.684, 1.154), 22, r);
         }
       }
-      f.panel(a + 0.113, q - 0.113, 0.019, 1.338, h, new M(r.pick([0x272a29, 0x3a3936, 0x2e2e30, 0x3e4140])));
+      gardenBay(f,a,q,top,i);
       for (let j = 0; j < 3; j++) {
         let k = (step - 0.44) / 3,
           d = a + 0.231 + j * k;
@@ -238,13 +235,14 @@ export function pictureWall() {
           f.part(d, d + k, front - 0.008, 0.059, 1.362, h, duplicate(dark));
           f.frame(d, d + k, front - 0.046, front, 1.35, h, 0.041, metal);
         } else {
+          windowRoom(f,d,d+k,1.362,h,false,i+j);
           if (!bay && j == 0 && (i == 1 || i == 3)) {
             vent(f, d, d + k, front, 1.362, h, 0.178, false);
           } else {
             f.glass(d, d + k, front, 1.362, h, 1, 0.073, 0x39424a);
           }
           if (!bay && r.sample() < 0.52) {
-            f.panel(d + 0.057, d + k - 0.079, front + 0.036, h - r.sample(0.358, 1.373), h - 0.046, new M(0x51504a));
+            f.panel(d + 0.057, d + k - 0.079, front + 0.334, h - r.sample(0.358, 1.373), h - 0.046, new M(0x51504a));
           }
         }
       }
@@ -265,6 +263,7 @@ export function pictureWall() {
       f.part(x - 0.792, x + 0.794, -0.172, 0.002, 6.928, 7.04, new M(0xe1cbad, 0.057));
       f.part(x - 0.792, x + 0.794, -0.155, 0.002, 5.053, 5.149, new M(0x9c9894, 0.057));
       let gap = i % 3 == 1 ? 0.277 : i % 3 == 0 ? 0.024 : 0.176;
+      windowRoom(f,x-0.681,x+0.68,5.135,6.943,true,i);
       vent(f, x - 0.681, x + 0.68, -0.038, 5.135, 6.943, gap, true);
       let side = a + 0.046;
       for (let d of [-0.211, -0.189]) {
@@ -274,20 +273,17 @@ export function pictureWall() {
       for (let z of [4.279, 5.693, 6.84]) {
         f.part(side - 0.092, side + 0.093, -0.221, -0.044, z, z + 0.028, new M(0x8298aa, 0.361));
       }
-      if (top > 8) {
-        f.part(a, q, -0.081, 0.064, 7.173, 7.233, new M(0x4d5260));
-        for (let k = 0; k < 4; k++) {
-          let z = 7.229 + ((top - 7.229) * k) / 4;
-          f.part(a + 0.206, q - 0.157, -0.047, 0.086, z, z + (top - 7.229) / 4 - 0.016, new M(0xa0a7ab, 0.063));
-        }
-        f.part(a - 0.03, a + 0.197, -0.19, -0.046, 7.215, top, new M(0x929da4, 0.063));
-      }
       let width = bay ? 2.156 : 3.083;
       grate(mid - width * 0.512, 117.398, width);
     }
   }
-  f.part(538.631, 544.166, 0.021, 0.828, 0.141, 10.519, tile('buff', 2.433, 0xb89977));
-  f.bond(538.623, 544.166, 0.15, 4.717, -0.033, walkwayBrick, 0.229, 0.083);
+  for(const [l,b,h] of [[538.631,541.117,0.141],[542.214,544.166,0.141],[541.117,542.214,4.392]]){
+    f.part(l,b,0.021,0.828,h,10.519,tile('buff',2.433,0xb89977));
+    f.bond(l,b,h+0.009,4.717,-0.033,walkwayBrick,0.229,0.083);
+  }
+  f.part(541.096,542.232,1.818,1.931,0.083,4.558,dark);
+  f.part(541.139,542.199,0.059,1.932,4.376,4.411,metal);
+  f.part(541.132,542.201,0.043,1.887,0.092,0.147,metal);
   f.doors(541.666, -0.186, 0.151, 1.092, 2.771, steelGray, 1);
   f.glass(541.117, 542.211, -0.178, 2.926, 4.409, 1, 0.083, 0x57595c);
   f.part(540.839, 542.498, -0.913, 0.026, 4.393, 4.546, metal);

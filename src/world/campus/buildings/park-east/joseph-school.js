@@ -1,13 +1,15 @@
 // St Joseph's College School, 74 Wellesley W. West court and the
 // spacing of railings follow 25 at 737–797 s. TCDSB's front view
 // places the lettering immediately over four glazed doors, not at roof.
-import { B, M, v, rod, pole, segment, reveal, letters, light, ash, pale, metal, lamp } from './common.js';
+import { B, M, v, rod, pole, segment, reveal, letters, ash, pale, metal, lamp } from './common.js';
+import { schoolCourt } from './joseph-court.js';
+import { schoolRoofs } from './joseph-roofs.js';
 import { block } from '../../../../engine/geometry/context.js';
 import { landing } from '../victoria/landings.js';
 import { southParked } from '../assets.js';
-const brick = new M(0x8d5a47, 0.0215),
-  masonry = new M(0x986c57, 0.0215),
-  stone = new M(0xb7aa94, 0.0214),
+const brick = new M(0x814b3c, 0.0215),
+  masonry = new M(0x8b5949, 0.0215),
+  stone = new M(0xb3a28e, 0.0214),
   deep = new M(0x282b2d, 0.328),
   header = new M(0x655d56, 0.298),
   frame = new M(0xd3d1c4, 0.362),
@@ -57,20 +59,43 @@ function entry(f, x, w) {
     blind: false,
     tint: 0x312f2e,
   });
+  // Interior vestibule and the separate band of lights above the doors.
+  f.ledge(l, r, 3.051, 3.128, -0.862, -0.591, frame);
+  f.ledge(l, r, 3.174, 3.661, -0.927, -0.809, ash);
+  f.ledge(l+0.526,r-0.508,top,top+0.018,-2.529,-0.778,metal);
+  f.ledge(l, r, 3.563, 3.648, -3.869, -0.868, pale);
+  for (const u of [l+1.112, r-1.081]){
+    f.ledge(u-0.145,u+0.146,3.516,3.568,-3.163,-1.681,lamp);
+  }
+  for (let i=0;i<=4;i++){
+    const u=l+i*(r-l)/4;
+    f.ledge(u-0.046,u+0.041,top,3.411,-3.238,-3.164,frame);
+    if(i===4)break;
+    f.panel(u,u+(r-l)/4,top,3.326,-3.217,pane);
+    f.ledge(u,u+(r-l)/4,1.882,1.954,-3.226,-3.113,frame);
+  }
   for (let i = 0; i <= 4; i++) {
     const u = l + (i * (r - l)) / 4;
     f.ledge(u - 0.081, u + 0.083, top, 3.786, -0.779, -0.611, frame);
     if (i === 4) break;
     const q = u + (r - l) / 4;
     f.ledge(u, q, top, top + 0.341, -0.801, -0.568, frame);
-    f.ledge(u, q, 1.432, 1.536, -0.779, -0.552, frame);
+    f.ledge(u, q, 1.857, 1.928, -0.779, -0.552, frame);
     const h = i % 2 ? u + 0.141 : q - 0.143;
-    rod(f.at(h, 1.339, -0.498), f.at(h, 1.804, -0.498), 0.018, metal, 6);
+    rod(f.at(h, 1.727, -0.498), f.at(h, 2.181, -0.498), 0.021, metal, 7);
+    for(const z of [1.763,2.151])rod(f.at(h,z,-0.511),f.at(h,z,-0.776),0.018,metal,6);
+    f.panel(u+0.084,q-0.082,top+0.375,top+0.392,-0.623,deep);
+    f.ledge(q-0.327,q-0.121,2.944,3.011,-0.73,-0.539,metal);
   }
   f.ledge(a - 0.176, b + 0.192, 3.733, 4.507, -0.84, 0.489, stone);
   f.ledge(a - 0.166, b + 0.187, 4.507, 4.582, -0.183, 0.554, joint);
   f.ledge(a, b, 3.681, 3.761, -0.842, 0.458, pale);
-  letters(f, 'ST JOSEPHS COLLEGE SCHOOL', x, 3.953, 6.927, 0.266, 0.501, pale);
+  letters(f, 'ST JOSEPHS COLLEGE SCHOOL', x+0.022, 3.935, 7.153, 0.311, 0.504, deep);
+  letters(f, 'ST JOSEPHS COLLEGE SCHOOL', x, 3.957, 7.153, 0.311, 0.536, frame);
+  const bell = r + 0.145;
+  f.ledge(bell,bell+0.227,1.909,2.326,0.073,0.123,metal);
+  for(let k=0;k<6;k++)f.panel(bell+0.024,bell+0.201,2.164+0.019*k,2.174+0.019*k,0.132,ash);
+  f.panel(bell+0.048,bell+0.174,1.963,2.036,0.134,frame);
   letters(f, '74', b - 0.361, 3.171, 0.371, 0.207, 0.076, deep);
   for (const u of [x - 2.06, x, x + 2.06]) {
     const p = f.at(u, 0, 0.314);
@@ -84,6 +109,9 @@ function entry(f, x, w) {
       [0.171, top, 1.153, top - 0.286],
       [2.692, top - 0.286, 4.052, 0.192],
     ]) {
+      const p0 = f.at(u, z, d), p1 = f.at(u, p, t);
+      block(Math.min(p0.x,p1.x)-0.032,Math.min(p0.y,p1.y)-0.036,
+            Math.max(p0.x,p1.x)+0.032,Math.max(p0.y,p1.y)+0.036);
       rod(f.at(u, z, d), f.at(u, z + 0.926, d), 0.022, metal, 6);
       rod(f.at(u, p, t), f.at(u, p + 0.927, t), 0.022, metal, 6);
       rod(f.at(u, z + 0.918, d), f.at(u, p + 0.92, t), 0.027, metal, 6);
@@ -121,6 +149,17 @@ function elevation(f, z, h) {
       f.panel(l, r, 13.023, h, 0, brick);
     } else f.panel(l, r, 12.008, h, 0, brick);
   }
+  // 746 s places the west number and the window units below the sills.
+  letters(f,'74',w-0.507,3.192,0.354,0.211,0.078,deep);
+  for (const u of [w-2.116,w-4.087,w-10.758,w-12.655,24.114]){
+    f.ledge(u-0.329,u+0.329,0.719,1.201,-0.263,0.343,frame);
+    f.ledge(u-0.265,u+0.269,0.774,1.154,0.334,0.356,deep);
+    for(let j=-5;j<=5;j++)f.ledge(u+0.043*j,u+0.043*j+0.013,0.783,1.148,0.353,0.369,zinc);
+    for (const t of [u-0.243,u+0.247])rod(f.at(t,0.738,0.292),f.at(t,0.443,-0.061),0.024,metal,5);
+  }
+  const centre=4.5*e;
+  letters(f,'ST JOSEPHS COLLEGE SCHOOL',centre+0.024,4.921,7.865,0.294,0.047,deep);
+  letters(f,'ST JOSEPHS COLLEGE SCHOOL',centre,4.963,7.865,0.294,0.083,new M(0x789080,0.471));
   for (let i = 0; i <= n; i++) {
     const x = e * i;
     f.ledge(x - 0.175, x + 0.176, z, 12.023, -0.256, 0.371, stone);
@@ -171,29 +210,17 @@ const iron = new M(0x313031, 0.376);
 function sign(f, y, txt) {
   const blue = new M(y > 8 ? 0x2f6597 : 0x2685a8, 0.257);
   f.ledge(1.671, 8.533, y, y + 1.734, -0.215, 0.314, blue);
+  letters(f,'SPECIALIST HIGH SKILLS MAJOR',5.21,y+1.284,5.164,0.178,0.337,paint);
+  letters(f,'ST JOSEPHS COLLEGE SCHOOL',5.23,y+0.177,3.729,0.139,0.337,pale);
   letters(f, txt, 5.292, y + 0.704, 5.253, 0.396, 0.337, pale);
-  f.panel(2.098, 7.323, y + 0.381, y + 0.428, 0.331, frame);
+  f.panel(2.098, 7.323, y + 0.413, y + 0.439, 0.331, frame);
 }
 export function school(f, z, h, pts, id) {
-  const w = f.width;
-  if (id === 139171) {
-    f.panel(0, w, z, h, 0, masonry);
-    if (w > 21) {
-      for (const [a, n] of [
-        [3.721, 3],
-        [31.183, 2],
-      ])
-        for (let i = 0; i < n; i++) {
-          const l = a + 2.362 * i;
-          f.ledge(l, l + 1.153, z + 1.342, z + 3.147, -0.054, 0.129, joint);
-          for (let k = 0; k < 8; k++)
-            f.ledge(l, l + 1.161, z + 1.351 + k * 0.231, z + 1.456 + k * 0.231, 0.111, 0.241, zinc);
-        }
-    }
-    f.ledge(0, w, h - 0.099, h + 0.084, -0.192, 0.103, zinc);
-  } else if (f.n.y < -0.918) elevation(f, z, h);
+  if (id === 139171) return; // The entire north range is stepped in schoolRoofs.
+  h = 15.39;
+  if (f.n.y < -0.918) elevation(f, z, h);
   else {
-    end(f, z, h, Math.round(w / 8.436));
+    end(f, z, h, Math.round(f.width / 8.436));
     if (f.n.x < -0.92) {
       sign(f, 4.319, 'HEALTH AND WELLNESS');
       sign(f, 7.973, 'MATHEMATICS');
@@ -229,26 +256,7 @@ export function schoolGround() {
     pole(x, 17.182, 0.087, 1.128, 0.094, paint, 7);
     block(x - 0.117, 17.075, x + 0.116, 17.282);
   }
-  // Red, white and black project panels on the eastern fence, as
-  // observed at 785 s. No real students' artwork or names are copied.
-  const red = new M(0xba3c39, 0.217);
-  for (let i = 0; i < 10; i++) {
-    const x = 1230.382 + 1.281 * i;
-    B(x, 16.512, 0.702, x + 1.221, 16.571, 1.758, i % 4 === 1 ? red : pale);
-    for (let j = 0; j < 3; j++) {
-      const c = i % 4 === 1 ? pale : (i + j) % 2 ? deep : red;
-      const a = x + 0.083 + j * 0.356;
-      const p = v(a, 16.507, 0.866 + ((i + j) % 3) * 0.173),
-        q = v(a + 0.262, 16.507, 1.618 - ((i + j) % 3) * 0.123);
-      rod(p, q, 0.046, c, 5);
-      if (i % 2) rod(q, p.add(v(0.189, 0, -0.065)), 0.038, c, 5);
-    }
-  }
-  B(1210.223, 17.694, 0.087, 1210.343, 17.816, 2.742, iron);
-  B(1209.204, 17.646, 1.679, 1211.333, 17.852, 2.806, deep);
-  const panel = segment([1211.28, 17.631], [1209.24, 17.631]);
-  letters(panel, 'ST JOSEPHS', 1.024, 2.539, 1.871, 0.152, 0.018, pale);
-  for (const t of [1.985, 2.079]) panel.panel(0.246, 1.789, t, t + 0.043, 0.012, red);
+  schoolCourt();
   for (const [x, y, col, q] of [
     [1184.168, 21.681, 0xb2362a, 0],
     [1184.228, 31.127, 0x313338, 0],
@@ -260,25 +268,7 @@ export function schoolGround() {
     southParked(v(x, y, 0.182), q, col);
     block(x - (q ? 1.02 : 2.173), y - (q ? 2.188 : 1.03), x + (q ? 1.02 : 2.173), y + (q ? 2.188 : 1.03));
   }
-  // Rooflight arrays and the copper-edged mechanical extension.
-  for (let i = 0; i < 3; i++)
-    for (let j = 0; j < 2; j++) {
-      const x = 1230.54 + i * 3.096,
-        y = 25.422 + j * 3.167;
-      B(x, y, 15.919, x + 0.954, y + 2.261, 16.283, light);
-      B(x + 0.113, y + 0.133, 16.278, x + 0.841, y + 2.148, 16.311, zinc);
-    }
-  for (let i = 0; i < 3; i++)
-    for (let j = 0; j < 2; j++) {
-      const x = 1208.898 + i * 7.153,
-        y = 37.933 + j * 6.213;
-      B(x, y, 15.932, x + 1.156, y + 4.758, 16.663, light);
-    }
-  B(1202.93, 53.048, 22.163, 1212.894, 64.973, 23.201, ash);
-  for (const x of [1194.328, 1197.245, 1223.599, 1226.77, 1229.883]) {
-    B(x, 58.846, 22.182, x + 0.787, 61.11, 22.55, light);
-    B(x + 0.092, 58.981, 22.543, x + 0.669, 60.989, 22.628, zinc);
-  }
+  schoolRoofs();
 }
 const paint = new M(0xdeb435, 0.236);
 import { objects, ObjectValue } from '../../../../simulation/campus/trail-grade.js';

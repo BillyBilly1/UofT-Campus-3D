@@ -241,8 +241,15 @@ function pediment() {
     }
     const a = new V(x, -0.305, z + 0.06),
       b = new V(0, -0.305, peak + 0.073);
-    quad(a, b, b.add(Y.scale(4.02)), a.add(Y.scale(4.02)), roof);
-    face(a, Y.scale(4.01), Z.scale(-0.367), dressed);
+    const back = Y.scale(4.02);
+    if (s < 0) quad(a, b, b.add(back), a.add(back), roof);
+    else quad(b, a, a.add(back), b.add(back), roof);
+    const side = Y.scale(4.01);
+    face(s < 0 ? a : a.add(side), side.scale(-s), Z.scale(-0.367), dressed);
+    for (let i = 1; i <= 7; i++) {
+      const seam = Y.scale(i * 0.51).add(Z.scale(0.009));
+      rod(a.add(seam), b.add(seam), 0.019, lead, 5);
+    }
   }
   const rear = Y.scale(4.052);
   quad(tip.add(rear), right.add(rear), left.add(rear), left.add(rear), dressed);
@@ -534,9 +541,12 @@ function roofLights() {
     const a = new V(x + s * 5.983, y0 - 0.194, eave - 0.124),
       b = new V(x, y0 - 0.194, 15.514);
     const t = Y.scale(y1 - y0 + 0.391);
-    quad(a, b, b.add(t), a.add(t), metal);
-    quad(a, b, new V(x, y0 - 0.194, eave - 0.125), a, lead);
-    quad(a.add(t), b.add(t), new V(x, y1 + 0.197, eave - 0.125), a.add(t), lead);
+    // Both sides of the long raised collector face away from the ridge.
+    const [p, q] = s < 0 ? [a, b] : [b, a];
+    quad(p, q, q.add(t), p.add(t), metal);
+    quad(q, p, new V(x, y0 - 0.194, eave - 0.125), q, lead);
+    quad(p.add(t), q.add(t), new V(x, y1 + 0.197, eave - 0.125), p.add(t), lead);
+    rod(a, a.add(t), 0.064, lead, 6);
     for (let i = 0; i < 53; i++) {
       const dy = Y.scale((i * (y1 - y0 + 0.391)) / 52);
       rod(a.add(dy), b.add(dy), 0.037, cream, 4);
@@ -548,9 +558,10 @@ function roofLights() {
     const a = new V(x + s * 2.203, -198.452, 15.444),
       b = new V(x, -198.452, 16.348);
     const t = Y.scale(16.156);
-    quad(a, b, b.add(t), a.add(t), skyGlass);
-    quad(a, b, new V(x, -198.452, 15.444), a, metal);
-    quad(a.add(t), b.add(t), new V(x, -182.296, 15.444), a.add(t), metal);
+    const [p, q] = s < 0 ? [a, b] : [b, a];
+    quad(p, q, q.add(t), p.add(t), skyGlass);
+    quad(q, p, new V(x, -198.452, 15.444), q, metal);
+    quad(p.add(t), q.add(t), new V(x, -182.296, 15.444), p.add(t), metal);
     for (let i = 0; i < 13; i++) {
       const dy = Y.scale((i * 16.156) / 12);
       rod(a.add(dy), b.add(dy), 0.05, metal, 4);

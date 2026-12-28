@@ -6,6 +6,8 @@ import { M, glazing, quad, rod, B, wall, sign, lid, lamp, black, zinc, shade, v 
 import { boardForm, exposedAggregate } from '../../../../engine/materials/masonry.js';
 import { gallery, pennant } from './athletics-rooms.js';
 import { emitter } from '../design.js';
+import { cafe, harbordLanding } from './athletics-harbord.js';
+import { spadinaEntry } from './athletics-west.js';
 import { athleticsRoof } from './athletics-roof.js';
 
 const graphite = new M(0x403f3e, 0.271);
@@ -179,22 +181,31 @@ export function athleticsWest(f, id, i, z, h) {
   ];
   let cursor = 0;
   for (const [j, [a, b]] of openings.entries()) {
-    pour(f, cursor, a, z, 9.527);
+    if (j === 1) {
+      // The short leg of the projection opens onto a sheltered path.
+      pour(f, cursor, a, 3.13, 9.527, 0, -3.316);
+      spadinaEntry(f, 15.944, a, pour);
+    } else pour(f, cursor, a, z, 9.527);
     if (j === 3) {
-      gallery(f, a, b, 0.178, 9.527, -0.844, 2.237, 'lobby', (a + b) / 2);
+      gallery(f, a, b, 0.217, 9.527, -0.844, 2.237, 'lobby');
+      pour(f, a, b, z, 0.217);
       f.ledge(a, b, 4.537, 4.976, -0.875, 0.021, wine);
       f.ledge(a, b, 4.488, 4.538, -0.901, 0.046, oxide);
       for (const x of [a, b]) f.ledge(x - 0.061, x + 0.062, z, 9.523, -1.04, 0.04, sand);
-      B(168.04, 174.413, 0.054, 173.979, 181.614, 0.137, walkway);
     } else {
-      pour(f, a, b, z, 0.269);
+      if (j !== 0) pour(f, a, b, z, 0.269);
       if (j === 2) {
         pour(f, a, b, 0.269, 6.486);
         pennant(f, (a + b) / 2, 0.523, 0.063, b - a - 0.91, 2.567, false);
       } else {
-        gallery(f, a, b, 0.269, 3.887, -1.43, 1.989, 'pool');
-        pour(f, a, b, 3.887, 6.486);
-        f.ledge(a, b, 3.851, 3.902, -1.526, 0.086, zinc);
+        const end = j === 0 ? 15.944 : b;
+        if (j === 0) {
+          pour(f, a, end, z, 0.269);
+          pour(f, end, b, 3.131, 6.486, 0, -3.367);
+        }
+        gallery(f, a, end, 0.269, 3.887, -1.43, j === 0 ? 1.721 : 1.989, 'pool');
+        pour(f, a, end, 3.887, 6.486);
+        f.ledge(a, end, 3.851, 3.902, -1.526, 0.086, zinc);
       }
       louvers(f, a, b, 6.486, 9.527, -0.87);
     }
@@ -249,13 +260,12 @@ function harbord(f, z, h) {
 function northLobby(f, z, h) {
   const w = f.width;
   const c = 195.59 - f.o.x;
-  pour(f, 0, 0.409, z, h);
-  gallery(f, 0.409, 13.748, 0.141, h, -0.217, 4.207, 'lobby', c);
+  pour(f, 0, 1.944, z, h, 0.146, -1.943);
+  gallery(f, 1.944, 8.716, 0.178, h, -0.614, 6.072, 'harbord', c);
+  cafe(f, 8.716, 13.748, h);
   pour(f, 13.748, 16.114, z, h);
-  gallery(f, 16.114, 29.576, 0.391, h, -0.095, 3.967, 'cafe');
+  gallery(f, 16.114, 29.576, 0.391, h, -0.095, 3.967, 'office');
   pour(f, 16.114, 29.576, z, 0.391);
-  f.ledge(16.114, 29.576, 3.194, 3.981, -0.212, 0.204, paint);
-  sign(f, 'CAFE', 22.845, 3.371, 2.512, 0.403, 0.218, chalkLine);
   for (const [l, r] of [
     [29.576, 32.667],
     [43.529, 46.624],
@@ -299,9 +309,9 @@ function lower(f, z, h, points) {
     }
     return;
   }
-  // Two interior-facing doors in the arc around the hexagonal pier.
+  // Three pairs of powered doors around the concrete pier on Classic Avenue.
   if (f.n.y < -0.65 && w > 3.67 && w < 6 && f.o.x > 235 && f.o.x < 246) {
-    gallery(f, 0, w, 0.121, h, -0.181, 1.895, 'lobby', w / 2);
+    gallery(f, 0, w, 0.168, h, -0.181, 5.313, 'classic', w / 2);
     return;
   }
   if (f.n.x < -0.95 && w > 60) {
@@ -429,16 +439,74 @@ function forecourt() {
     [232.815, 114.823],
   ];
   lid(south, 0.131, walkway);
-  for (let i = 0; i < 6; i++) {
-    const x = 237.124 + i * 1.409;
-    B(x, 117.811, 0.121, x + 0.018, 119.227, 0.135, grout);
+  // The campus paving follows the actual bend 166 mm above datum.
+  // Set the nosing and the lines of drainage slots on that surface.
+  const arc = [
+    [
+      [236.08, 121.6],
+      [231.28, 118.78],
+    ],
+    [
+      [241.15, 122.57],
+      [236.18, 121.64],
+    ],
+    [
+      [245.61, 120.77],
+      [241.33, 122.55],
+    ],
+  ];
+  for (const [a, b] of arc) {
+    const f = wall(a, b),
+      w = f.width / 2;
+    f.ledge(w - 1.429, w + 1.429, 0.124, 0.171, -0.192, 0.334, cutting);
+    f.ledge(w - 1.324, w + 1.324, 0.163, 0.176, 0.337, 0.462, graphite);
+    for (let i = -26; i <= 26; i++)
+      f.ledge(w + i * 0.049 - 0.009, w + i * 0.049 + 0.009, 0.174, 0.181, 0.338, 0.462, zinc);
+    for (const dx of [-1.58, 1.58]) {
+      const u = w + dx;
+      f.ledge(u - 0.065, u + 0.065, 0.334, 0.731, -0.089, 0.085, graphite);
+      f.ledge(u - 0.086, u + 0.086, 0.243, 0.335, -0.089, 0.122, zinc);
+    }
+  }
+  // The pier is solid on the street side. Use the actual clipped faces
+  // to carry its low rubbing course, joints and the lid of the plinth.
+  const pier = [
+    [235.77, 117.54],
+    [237.31, 118.45],
+    [240.88, 119.12],
+    [243.45, 118.05],
+    [243.76, 117.57],
+    [235.77, 117.54],
+  ];
+  for (let i = 1; i < pier.length; i++) {
+    const f = wall(pier[i - 1], pier[i]),
+      w = f.width;
+    f.ledge(0, w, 0.091, 0.32, -0.038, 0.086, gravel);
+    f.ledge(0, w, 0.319, 0.349, 0.031, 0.103, cutting);
+    f.ledge(0, w, 4.53, 4.672, -0.049, 0.067, sand);
+    for (let j = 0; j < 5; j++) {
+      const u = ((j + 0.5) * w) / 5;
+      for (const h of [0.619, 1.844, 3.019, 4.157]) {
+        const p = f.at(u, h, 0.029);
+        rod(p, p.add(f.n.scale(0.012)), 0.021, grout, 8, 0.015);
+      }
+    }
+    if (w > 3 && i !== pier.length - 1) {
+      // Tactile plate and two powered-entry switches set into the pier.
+      for (const x of [0.417, w - 0.417]) {
+        f.ledge(x - 0.109, x + 0.109, 0.841, 1.241, 0.012, 0.07, zinc);
+        f.ledge(x - 0.094, x + 0.094, 0.887, 1.196, 0.061, 0.077, paint);
+        rod(f.at(x, 1.028, 0.073), f.at(x, 1.028, 0.091), 0.062, zinc, 16, 0.057);
+      }
+    }
   }
   B(230.616, 117.577, 4.675, 247.851, 122.588, 4.797, gravel);
   for (let j = 0; j < 8; j++) {
     const x = 231.507 + j * 2.067;
     B(x, 117.704, 4.652, x + 0.053, 122.479, 4.683, graphite);
   }
-  for (const x of [234.328, 239.018, 244.093]) {
+  for (const x of [233.614, 238.916, 244.232]) {
+    for (const dx of [-0.429, 0.429]) B(x + dx - 0.038, 119.454, 4.536, x + dx + 0.038, 119.594, 4.695, graphite);
     B(x - 0.533, 119.413, 4.551, x + 0.533, 119.642, 4.668, black);
     B(x - 0.496, 119.433, 4.536, x + 0.496, 119.623, 4.571, lamp);
   }
@@ -446,6 +514,7 @@ function forecourt() {
 
 export function athleticsFinish() {
   forecourt();
+  harbordLanding();
   athleticsRoof();
   const visor = [
     [176.59, 184.62],
@@ -460,7 +529,7 @@ export function athleticsFinish() {
   for (let j = 0; j < 41; j++) {
     const x = 0.335 + j * 1.702;
     ceiling.ledge(x, x + 0.053, 4.69, 4.762, -3.63, -0.039, cutting);
-    if (j % 3 !== 1) continue;
+    if (j % 3 !== 1 || (x > 9.26 && x < 16.589)) continue;
     ceiling.ledge(x - 0.639, x + 0.641, 4.617, 4.731, -2.386, -2.114, graphite);
     ceiling.ledge(x - 0.603, x + 0.613, 4.596, 4.619, -2.356, -2.144, j % 4 ? lamp : zinc);
     if (j === 7 || j === 19 || j === 31) emitter(ceiling.at(x, 4.412, -2.3), 4.989, 65, 0xffedd1);

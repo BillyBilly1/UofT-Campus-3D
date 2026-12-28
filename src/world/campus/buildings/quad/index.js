@@ -37,4 +37,5 @@ export function surveyedInstances(grove) {
   east.finishEast(grove);
   park.finishPark(grove);
   core.finishCore(grove);
+  west.finishWest(grove);
 }

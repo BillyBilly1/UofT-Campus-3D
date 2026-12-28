@@ -6,7 +6,7 @@ A browser-based, interactive 3D reconstruction of the University of Toronto’s 
 
 The project is still in a relatively rough state and remains under active development and refinement.
 
-The project was developed with OpenAI Codex by a member of the University of Toronto’s Class of 2026.
+Developed by BillyBilly1 with OpenAI Codex.
 
 ## Technology Stack
 
@@ -17,12 +17,18 @@ The project was developed with OpenAI Codex by a member of the University of Tor
 
 See the [modeling API](docs/modeling.md) and [world index](docs/world.md) for development details.
 
-## Offline Play · 9.1.1
+## Offline Play · 9.2.0
+
+Start at M326 and walk west along Harbord to the glass cantilever at Graduate House. Turn north on Spadina, then east on Glen Morris to visit the entrance ramp at No. 7 and the veranda at No. 15. See the [block survey](docs/robarts-west.md) for sources and uncertain details.
+
+This update also revises University College, Trinity, Robarts, the Royal Ontario Museum, the Conservatory, Varsity Arena and entrances around Queen’s Park. M524–M526 cover three sides of the Athletic Centre. M527–M528 lead to Ferguson Dining Hall and its south lawn.
+
+High keeps the 226 m local scene, shadows, glass reflections and 4× MSAA. The 3D pixel budget is 1920 × 1080 at 16∶9 and adapts to the window aspect. Menus and labels stay at the display’s native resolution. See [rendering and performance checks](docs/high.md).
 
 Download **UofT-Campus-3D.zip** from [Releases](https://github.com/BillyBilly1/UofT-Campus-3D/releases/latest). Extract the entire archive, open the **UofT Campus 3D** folder and double-click `UofT Campus 3D.html`. Keep the `data` folder beside it. GitHub’s source archives require a build. No server or internet connection is required. The game prefers WebGPU. Append `?webgl` to the page URL to select WebGL 2 manually.
 
 - Click the globe in the upper right to switch between English and Simplified Chinese at any time. The game starts in your browser’s language and remembers your choice when local storage is available. Both Chinese and English place names work in search.
-- Start at Front Campus (M107). Walk with WASD and hold Shift to sprint at 30 km/h. Look around with the mouse or arrow keys and press Z to toggle zoom. Press F to browse 523 campus destinations and 38 Chinatown destinations. Press Tab to switch districts.
+- Start at Front Campus (M107). Walk with WASD and hold Shift to sprint at 30 km/h. Look around with the mouse or arrow keys and press Z to toggle zoom. Press F to browse 528 campus destinations and 38 Chinatown destinations. Press Tab to switch districts.
 - Press X or click the quadcopter to launch an FPV drone. Enter skips the takeoff sequence. Use WASD for level flight, Space to climb and C to descend. Hold Shift to reach 88 km/h. Look around with the mouse or arrow keys. The display shows local time, flight duration, heading, speed, height relative to takeoff, horizontal distance and unlimited battery. Press X to return to the pilot. Opening the map or place list ends the flight.
 - Press M to open the map. Click a destination or search by name or M number to preview a route. Choose Walk or press Enter to follow it. Double-click the map to teleport. At grandstands and bridges, select a named M destination to choose the correct level. Switching districts teleports you between them.
 - Use J to cycle between five lighting presets and Y to toggle rain. The help panel shows the drawing resolution and frame rate setting.
@@ -49,6 +55,7 @@ npm test
 
 Open `UofT Campus 3D.html` after the build. Run `npm run release` to create the offline ZIP. The build also generates `docs/atlas.html`, a searchable map of the models.
 
+- After building, run `node tests/harbord.mjs`, `node tests/quad-entries.mjs` and `node tests/high.mjs` to check the new buildings, walking routes and rendering changes.
 - Find a building with `node tools/index.js "Convocation Hall"`. Edit [campus](src/world/campus) or [Chinatown](src/world/chinatown) geometry. Try `node tools/preview.js examples/chapel.js --watch` for a standalone example.
 - For controls and movement, see [UI](src/ui) and [simulation](src/simulation). For rendering and streaming, see [engine](src/engine).
 - Fork the repository and open a pull request with the location, what changed, and how you checked it. Keep [asset credits](docs/assets.md) intact. Leave out generated files, personal footage and machine-specific logs.
@@ -61,7 +68,7 @@ Open `UofT Campus 3D.html` after the build. Run `npm run release` to create the 
 
 目前项目尚显粗糙，仍在持续开发与优化中。
 
-项目由多伦多大学 2026 届毕业生使用 OpenAI Codex 开发。
+项目由 BillyBilly1 使用 OpenAI Codex 开发。
 
 ## 技术栈
 
@@ -72,12 +79,18 @@ Open `UofT Campus 3D.html` after the build. Run `npm run release` to create the 
 
 开发文档见 [建模 API](docs/modeling.md) 和 [世界索引](docs/world.md)。
 
-## 离线游玩 · 9.1.1
+## 离线游玩 · 9.2.0
+
+从 M326 沿 Harbord 向西，走到研究生公寓的悬挑玻璃廊桥。沿 Spadina 向北，再向东转入 Glen Morris，可走上 7 号的入口坡道，或登上 15 号的木廊。详见[街区核查与资料出处](docs/robarts-west.md)。
+
+本版还修订了大学学院、三一学院、罗巴茨图书馆、皇家安大略博物馆、皇家音乐学院、校队冰球馆和皇后公园周边入口。新增 M524–M526 体育中心三处入口，以及 M527–M528 弗格森餐厅和南草坪。
+
+精细档保留 226 米近景、阴影、玻璃反射与四倍多重采样抗锯齿。16∶9 窗口的三维画面最高为 1920 × 1080，其他宽高比按相同像素预算适配。菜单和文字保持屏幕原生清晰度。详见[渲染与性能复测](docs/high.md)。
 
 从 [Releases](https://github.com/BillyBilly1/UofT-Campus-3D/releases/latest) 下载 **UofT-Campus-3D.zip**，完整解压，进入 **UofT Campus 3D** 文件夹，双击 `UofT Campus 3D.html`。保留旁边的 `data` 文件夹。GitHub 自动生成的 Source code 压缩包需要先构建。无需服务器或联网。WebGPU 优先，手动选择 WebGL 2 可用同一页面的 `?webgl` 参数。
 
 - 点击右上角的地球图标，随时切换简体中文和英语。首次打开时跟随浏览器语言，浏览器允许本地存储时会记住选择。两种界面都支持用中英文地名搜索。
-- 从前校园（M107）出发。WASD 步行，按住 Shift 以 30 千米/小时疾跑。鼠标或方向键环视，Z 切换放大。F 查阅 523 个校园地点或 38 个唐人街地点，Tab 切换街区。
+- 从前校园（M107）出发。WASD 步行，按住 Shift 以 30 千米/小时疾跑。鼠标或方向键环视，Z 切换放大。F 查阅 528 个校园地点或 38 个唐人街地点，Tab 切换街区。
 - 按 X 或点击右上角的四旋翼图标放飞穿梭机，回车可跳过起飞动画。用 WASD 平飞，空格上升，C 下降，按住 Shift 加速，最高 88 千米/小时。鼠标或方向键控制镜头。屏幕显示本地时间、飞行时长、航向、速度、相对起飞点的高度和水平距离，电量无限。再按 X 回到原地，打开地图或地点列表也会结束飞行。
 - M 打开当前街区地图。单击选点或搜索中英文名称、M 编号预览路线，点“步行”或按回车出发。双击地图传送。看台和桥的上下层优先用具名编号选定。街区之间通过传送切换。
 - J 轮换五种光照，Y 切换晴雨。帮助面板可查看实际绘制分辨率和调整帧率。
@@ -104,6 +117,7 @@ npm test
 
 构建后双击 `UofT Campus 3D.html` 即可游玩。`npm run release` 会生成离线游戏包。构建时还会生成可搜索的建模地图 `docs/atlas.html`。
 
+- 构建后运行 `node tests/harbord.mjs`、`node tests/quad-entries.mjs` 和 `node tests/high.mjs`，检查新增建筑、双向通行与渲染改动。
 - 用 `node tools/index.js "Convocation Hall"` 查找建筑，进入[校园](src/world/campus)或[唐人街](src/world/chinatown)修改模型。运行 `node tools/preview.js examples/chapel.js --watch` 可以单独预览示例。
 - 可运行 `node tests/bloor.mjs`、`node tests/axis.mjs` 和 `node tests/yonge.mjs` 检查三条街道的落点和通行。
 - 操作与移动见[界面](src/ui)和[模拟](src/simulation)，渲染和场景加载见[引擎](src/engine)。

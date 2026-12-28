@@ -1,3 +1,7 @@
+import { sedum } from './robarts/sedum.js';
+import { inscription } from '../../chinatown/buildings/dundas-inscriptions.js';
+import { faceBrick } from '../../../engine/materials/masonry.js';
+import { headers,openPot } from './flues.js';
 import { V, duplicate } from '../../../engine/geometry/math.js';
 import { Y, X, Z } from '../../../simulation/campus/coordinates.js';
 import {
@@ -7,6 +11,7 @@ import {
   upright,
   heritageIronwork,
   heritageSlate,
+  heritagePitch,
   tin,
   brasswork,
   heritageTuft,
@@ -37,6 +42,7 @@ export class Arch {
   }
   surround(band, depth, paint, count = 7) {
     for (let s of [-1, 1]) {
+      const surface=s>0?(a,b,c,d,m)=>quad(d,c,b,a,m):quad;
       for (let i = 0; i < count; i++) {
         let t = i / count,
           b = (i + 1) / count;
@@ -46,11 +52,11 @@ export class Arch {
           d = this.pt(s, t, band);
         let l = Y.scale(depth);
         let stone = duplicate(i % 4 == 2 ? heritageLimestone : paint);
-        quad(a.clone(), e.clone(), e.sub(l), a.sub(l), stone);
-        quad(d.sub(l), c.sub(l), c.clone(), d.clone(), stone);
-        quad(a.sub(l), e.sub(l), c.sub(l), d.sub(l), stone);
+        surface(a.clone(), e.clone(), e.sub(l), a.sub(l), stone);
+        surface(d.sub(l), c.sub(l), c.clone(), d.clone(), stone);
+        surface(a.sub(l), e.sub(l), c.sub(l), d.sub(l), stone);
         if (i) {
-          quad(
+          surface(
             a.sub(l).sub(Y.scale(0.002)),
             d.sub(l).sub(Y.scale(0.002)),
             this.pt(s, t + 0.009, band)
@@ -71,7 +77,8 @@ export class Arch {
         let a = this.pt(s, i / 7),
           b = this.pt(s, (i + 1) / 7),
           mid = new V(this.x, this.y, this.z);
-        quad(mid.clone(), a.clone(), b.clone(), b.clone(), mat);
+        if(s<0)quad(mid,b,a,a,mat);
+        else quad(mid,a,b,b,mat);
       }
     }
   }
@@ -83,14 +90,15 @@ export function heritageSash(x, y, w, base, top, louver = false) {
   let shoulder = top - rise;
   let arch = new Arch(x, y, shoulder, r, rise);
   let wood = new M(0x312c28, 0.28),
-    shadow = new M(0x5f5446, -1.42);
+    shadow = new M(0x524d48, 0.139);
   let reveal = 0.263;
   for (let s of [-1, 1]) {
     for (let i = 0; i < 7; i++) {
       let p = arch.pt(s, i / 7),
         q = arch.pt(s, (i + 1) / 7);
-      quad(p.clone(), q.clone(), new V(q.x, y, top), new V(p.x, y, top), duplicate(heritageBrick));
-      quad(p.clone(), p.add(Y.scale(reveal)), q.add(Y.scale(reveal)), q.clone(), duplicate(heritageLimestone));
+      if(s>0)[p,q]=[q,p];
+      quad(p,q,new V(q.x,y,top),new V(p.x,y,top),heritageBrick);
+      quad(p,p.add(Y.scale(reveal)),q.add(Y.scale(reveal)),q,heritageLimestone);
     }
     let a = x + s * r;
     B(a, y - 0.038, base, a + s * 0.086, y + 0.31, shoulder, duplicate(heritageLimestone));
@@ -105,12 +113,21 @@ export function heritageSash(x, y, w, base, top, louver = false) {
   cap.surround(0.067, 0.086, duplicate(wood), 7);
   if (!louver) {
     face(new V(x - r, y + reveal, base), X.scale(w), Z.scale(shoulder - base), glazing(upperPane));
-    let shade = Math.sin(x * 62 + base * 44) < -0.416 ? new M(0x90795b, -1.42) : duplicate(shadow);
+    let shade = Math.sin(x * 62 + base * 44) < -0.416 ? new M(0x937658,0.37959) : duplicate(shadow);
     B(x - r - 0.031, y + 1.26, base - 0.031, x + r + 0.034, y + 1.36, top + 0.12, duplicate(shade));
     for (let s of [-1, 1]) {
       let p = x + r * s;
-      face(new V(p, y + 0.26, base), Y.scale(1.015), Z.scale(top - base), duplicate(shadow));
+      face(new V(p, y + (s>0 ? 1.275 : 0.26), base), Y.scale(-s*1.015), Z.scale(top-base),shadow);
     }
+    // Worked architrave and glazing beads in front of the glass.
+    for(const s of [-1,1]){
+      const a=x+s*(r-0.074);
+      B(a-0.014,y+0.132,base,a+0.015,y+0.209,shoulder,brasswork);
+      for(const h of [base+0.057,shoulder-0.108])
+        B(a-0.051,y+0.113,h,a+0.051,y+0.189,h+0.063,wood);
+      if(w>0.96)rod(new V(a,y+0.221,shoulder-0.051),new V(x,y+0.221,shoulder+rise*0.691),0.015,wood,4);
+    }
+    B(x-r-0.143,y-0.207,base-0.127,x+r+0.143,y-0.096,base-0.099,new M(0x696158,0.0212));
     B(x - r, y + 0.224, top, x + r, y + 1.29, top + 0.096, duplicate(heritageLimestone));
     B(x - r, y + 0.177, base, x + r, y + 1.27, base + 0.063, duplicate(heritageLimestone));
     let split = base + (shoulder - base) * 0.46;
@@ -178,14 +195,14 @@ export function dial(x, y, z, r, open = false) {
       return new V(x + r * k * Math.cos(t), y - depth, z + r * k * Math.sin(t));
     };
     quad(
-      q(a, 0.807, 0.153),
-      q(b, 0.807, 0.153),
-      q(b, 1, 0.153),
       q(a, 1, 0.153),
+      q(b, 1, 0.153),
+      q(b, 0.807, 0.153),
+      q(a, 0.807, 0.153),
       duplicate(i % 4 ? heritageLimestone : lightStone),
     );
     quad(q(a, 0.807, 0.153), q(b, 0.807, 0.153), q(b, 0.807, 0.009), q(a, 0.807, 0.009), new M(0x534a41));
-    quad(q(a, 1, 0.153), q(b, 1, 0.153), q(b, 1, -0.023), q(a, 1, -0.023), duplicate(heritageBrick));
+    quad(q(a, 1, -0.023), q(b, 1, -0.023), q(b, 1, 0.153), q(a, 1, 0.153), duplicate(heritageBrick));
     if (!open && i % 5 == 1) {
       let p = q(a, 0.384, 0.13),
         o = new V(x, y - 0.13, z);
@@ -220,7 +237,7 @@ export function hip(x, y, z, a, b, h, seam = true) {
         q = p.add(Z.scale(h));
       let e = p.add(u.scale(a * side)),
         f = q.add(u.scale(b * side));
-      quad(e.sub(t.scale(a)), e.add(t.scale(a)), f.add(t.scale(b)), f.sub(t.scale(b)), duplicate(heritageSlate));
+      heritagePitch(e.sub(t.scale(a)), e.add(t.scale(a)), f.add(t.scale(b)), f.sub(t.scale(b)));
       rod(e.add(t.scale(a)), f.add(t.scale(b)), 0.041, duplicate(tin), 5);
       if (seam) {
         for (let i = -2; i <= 2; i++) {
@@ -252,8 +269,10 @@ export function gable(m, y, z, r, h, back) {
     b = new V(m + r, y, z),
     c = new V(m, y, z + h);
   quad(a.clone(), b.clone(), c.clone(), c.clone(), duplicate(heritageBrick));
+  const t=Y.scale(back);
+  quad(b.add(t),a.add(t),c.add(t),c.add(t),heritageBrick);
   for (let p of [a.clone(), b.clone()]) {
-    quad(p.clone(), c.clone(), c.add(Y.scale(back)), p.add(Y.scale(back)), duplicate(heritageSlate));
+    heritagePitch(p,c,c.add(Y.scale(back)),p.add(Y.scale(back)));
     upright(p.sub(Y.scale(0.068)), c.sub(Y.scale(0.068)), 0.157, 0.249, duplicate(lightStone));
     upright(
       p.sub(Y.scale(0.022)).add(Z.scale(0.12)),
@@ -430,17 +449,150 @@ export function heritageVestibule() {
   block(143.23, -225.431, 147.741, -224.118);
 }
 
+// The three return faces of the belfry start above the valleys of
+// the south roof. Their two recessed louvres share the front sill datum.
+function bellChamber(x,y) {
+  const dark=new M(0x343336,0.41), ash=new M(0xbcb3a0,0.0212);
+  const faceY=-2.969;
+  for(let i=0;i<4;i++){
+    const u=new V(Math.cos(PI*i*0.5),Math.sin(PI*i*0.5),0);
+    place(new V(x,y+2.969,0),u,()=>{
+      if(i!==0) {
+        heritageBay(0,faceY,5.931,15.699,26.288,16.874,23.601,1.336,2,false,true);
+        for(let t=-1;t<=1;t++)dial(1.58*t,faceY,24.097,0.236);
+        for(let k=-5;k<=5;k++){
+          const a=k*0.506;
+          new Arch(a,faceY-0.218,25.693,0.174,0.178).surround(0.071,0.038,lightStone,4);
+          B(a-0.072,faceY-0.206,24.944,a+0.072,faceY+0.071,25.712,heritageLimestone);
+          B(a-0.137,faceY-0.225,25.855,a+0.137,faceY+0.046,26.184,ash);
+        }
+        gable(0,faceY,26.522,0.747,0.928,0.861);
+        const hatch=new Arch(0,faceY-0.074,26.664,0.272,0.463);
+        hatch.fill(dark);hatch.surround(0.086,0.081,tin,6);
+      }
+      for(let k=-6;k<=6;k++){
+        const t=k*0.433;
+        B(t-0.085,-3.181,15.865,t+0.085,-2.934,16.287,ash);
+        B(t-0.135,-3.174,16.277,t+0.135,-2.922,16.394,lightStone);
+        B(t-0.096,-3.269,26.052,t+0.096,-3.071,26.196,dark);
+      }
+      for(const [z,w,h,m] of [
+        [16.432,2.964,0.102,heritageLimestone],[16.581,2.113,0.179,ash],
+        [16.718,2.243,0.163,lightStone],[21.943,2.938,0.125,ash],
+        [22.088,3.087,0.161,lightStone],[22.266,3.091,0.056,heritageLimestone],
+        [26.283,3.247,0.118,dark]
+      ]) B(-w,-3.225,z,w,-2.949,z+h,m);
+      for(const s of [-1,1]){
+        const c=s*0.765;
+        const hood=new Arch(c,-3.124,22.335,0.708,1.42);
+        hood.surround(0.139,0.074,ash,9);
+        const niche=new Arch(c,-3.013,22.224,0.627,1.271);
+        niche.fill(heritageBrick);
+        niche.surround(0.064,0.103,heritageLimestone,9);
+        for(const off of [-0.178,0.178]){
+          const lancet=new Arch(c+off,-3.047,22.562,0.167,0.361);
+          lancet.surround(0.055,0.03,ash,6);
+          for(const t of [-1,1])B(c+off+t*0.166-0.018,-3.078,22.248,c+off+t*0.166+0.018,-3.016,22.583,ash);
+        }
+        for(let j=0;j<13;j++){
+          const z=16.922+j*0.381;
+          B(1.661*s-0.096,-3.113,z,1.661*s+0.096,-2.964,z+0.367,j%3?heritageLimestone:lightStone);
+        }
+      }
+      for(const t of [-1.612,0,1.612]){
+        pole(t,-3.124,16.857,21.962,0.086,ash,8);
+        for(const z of [16.892,17.018,21.836,21.938])pole(t,-3.124,z,z+0.079,0.136,lightStone,8);
+      }
+      // Delicate iron bars protect the louvred openings of the lantern.
+      for(let k=-1;k<=1;k++){
+        for(let j=0;j<7;j++){
+          const a=k*0.839,h=29.18+j*0.126;
+          B(a-0.249,-1.532,h,a+0.247,-1.486,h+0.044,dark);
+        }
+        for(const s of [-1,1]){
+          const a=k*0.839+s*0.302;
+          pole(a,-1.596,29.141,30.074,0.047,new M(0x72948d,0.417),7);
+          for(const z of [29.132,29.986,30.063])pole(a,-1.596,z,z+0.062,0.078,new M(0x83a299,0.384),7);
+        }
+      }
+    });
+  }
+}
+
+// Worked label stops and colonnettes at the paired lights of the
+// lower story. The shafts meet the spring line of the outer hood.
+function colonnettes(c,y,z,head,r) {
+  for(const t of [-r,0,r]){
+    const a=c+t,d=y-(t?0.185:0.153),radius=t?0.061:0.073;
+    pole(a,d,z+0.061,head,radius,heritageLimestone,9);
+    for(const [h,s,w] of [[z-0.027,0.157,1.74],[z+0.121,0.091,1.318],[head-0.118,0.068,1.478],[head-0.047,0.119,1.822]]){
+      rod(new V(a,d,h),new V(a,d,h+s),radius*w,lightStone,8,radius*(h<head-0.2?1.16:2.021));
+    }
+    B(a-0.157,d-0.152,head+0.052,a+0.157,y+0.062,head+0.136,heritageLimestone);
+    for(let j=-1;j<=1;j++){
+      rod(new V(a+j*0.037,d-0.053,head-0.093),new V(a+j*0.08,d-0.137,head+0.063),0.022,lightStone,6,0.044);
+    }
+  }
+}
+
+function spadinaStack(x,y,ridge,peak){
+  // Stepped cover flashing follows the south roof fall. The two
+  // square liners are visible independently from above the cap.
+  const brick=new M(0x9d886e,faceBrick);
+  B(x-0.326,y-0.473,ridge-2.436,x+0.326,y+0.473,peak-0.381,brick);
+  for(const s of [-1,1]){
+    for(let j=0;j<5;j++){
+      const u=x+s*0.324, l=y-0.586+j*0.229, h=ridge-0.618+0.206*j;
+      B(u-0.053,l,h,u+0.048,l+0.25,h+0.409,tin);
+      B(u-0.069,l,h+0.399,u+0.061,l+0.25,h+0.439,brasswork);
+    }
+    B(x-0.386,y+0.477*s-0.037,ridge-0.617,x+0.386,y+0.477*s+0.037,ridge+0.547+0.5*s,tin);
+  }
+  for(const [z,r,h,m] of [[ridge+0.727,0.375,0.123,heritageLimestone],
+      [peak-0.783,0.381,0.312,brick],[peak-0.493,0.459,0.138,lightStone],
+      [peak-0.361,0.429,0.093,heritageLimestone]]){
+    B(x-r,y-r-0.141,z,x+r,y+r+0.141,z+h,m);
+  }
+  headers(x,y,peak-0.892,0.339,0.473,brick);
+  for(const side of [-1,1])openPot(x,y+side*0.258,peak-0.287,0.304,0.253,0.211,brick,heritageLimestone);
+}
+
 export function belfry() {
   let y = -224.143,
     x = cx,
     z = 26.291;
-  B(x - 2.939, y + 1.456, 0.045, x + 2.94, y + 5.936, z, duplicate(heritageBrick));
+  B(x-2.939,y+1.456,0.045,x+2.94,y+5.936,15.711,heritageBrick);
+  bellChamber(x,y);
+  inscription('DANIELS BUILDING',x-2.742,y-0.166,9.968,5.484,0.385,new M(0x393433,0.359));
   for (let s of [-1, 1]) {
     B(x + s * 1.312, y, 0.041, x + s * 2.967, y + 1.461, 5.667, duplicate(heritageBrick));
   }
   B(x - 1.32, y, 4.36, x + 1.32, y + 1.462, 5.667, duplicate(heritageBrick));
   heritageBay(x, y, 5.938, 5.598, 10.89, 6.102, 9.728, 1.936, 1, true);
   heritageBay(x, y, 5.938, 10.89, 15.699, 11.306, 14.221, 0.773, 3, false);
+  const frame=new M(0x3c3330,0.273);
+  const z0=6.113;
+  // Leaded glazing above the principal entrance follows the pointed
+  // outline. A small cusped rose sits above two shorter lancets.
+  for(let i=-4;i<=4;i++){
+    const peak=9.527-Math.abs(i)*0.163;
+    B(x+i*0.192-0.013,y+0.116,z0,x+i*0.192+0.013,y+0.17,peak,frame);
+  }
+  for(let j=1;j<9;j++){
+    const h=z0+j*0.239;
+    B(x-0.936,y+0.119,h,x+0.936,y+0.176,h+0.024,frame);
+  }
+  for(let s of [-1,1]){
+    const c=x+s*0.427;
+    new Arch(c,y+0.096,7.823,0.409,0.678).surround(0.067,0.078,frame,9);
+    for(let t of [-1,1])pole(c+t*0.404,y+0.073,z0,7.825,0.036,frame,6);
+  }
+  const centre=(j,r)=>new V(x+r*Math.cos(j),y+0.077,8.781+r*Math.sin(j));
+  for(let i=0;i<36;i++){
+    const p=2*PI*i/36,q=2*PI*(i+1)/36;
+    rod(centre(p,0.329),centre(q,0.329),0.031,frame,5);
+    if(i%6===0)rod(centre(p,0.064),centre(p,0.326),0.023,frame,5);
+  }
   heritageBay(x, y, 5.938, 15.699, 24.388, 16.871, 23.601, 1.336, 2, false, true);
   B(x - 2.969, y, 24.388, x + 2.969, y + 1.492, z, duplicate(heritageBrick));
   for (let s of [-1, 1]) {
@@ -474,7 +626,7 @@ export function belfry() {
   B(x - 3.191, h - 3.176, z - 0.155, x + 3.191, h + 3.176, z + 0.275, duplicate(heritageSlate));
   B(x - 3.298, h - 3.265, z + 0.179, x + 3.298, h + 3.265, z + 0.301, duplicate(tin));
   hip(x, h, z + 0.262, 2.977, 1.468, 2.424);
-  B(x - 1.499, h - 1.499, 28.87, x + 1.499, h + 1.499, 30.977, new M(0x638980, 0.4));
+  B(x - 1.499, h - 1.499, 28.87, x + 1.499, h + 1.499, 30.977, new M(0x587674, 0.4));
   for (let i = 0; i < 4; i++) {
     let u = new V(Math.cos(PI * i * 0.5), Math.sin(PI * i * 0.5), 0);
     place(new V(x, h, 0), u.clone(), () => {
@@ -507,73 +659,180 @@ export function belfry() {
   heritageVestibule();
 }
 
+// Dormers on the long faces interrupt the first two metres of slate.
+// The slope starts behind both sash rebates, leaving the glass clear.
+export function knoxAttic(x, y, pitch, kind, rise=0.887) {
+  const tall=kind==='tall', single=kind==='single';
+  const r=tall?1.592:single?1.069:1.379;
+  const z=tall?14.777:12.473, h=tall?2.786:single?1.764:2.297;
+  const sill=tall?10.914:10.26, head=z-0.358;
+  const eave=10.869;
+  for(const s of [-1,1]){
+    const a=x+s*r,b=x+s*pitch*0.5;
+    B(a,y,9.284,b,y+1.458,eave,heritageBrick);
+    for(const [d,k,m] of [[0.214,10.673,heritageLimestone],[0.318,10.817,tin]]){
+      B(a,y-d,k,b,y+0.059,k+0.115,m);
+    }
+    const n=Math.max(2, Math.round(Math.abs(b-a)/0.274));
+    for(let j=0;j<n;j++){
+      const u=a+(b-a)*(j+0.5)/n;
+      B(u-0.056,y-0.179,10.461,u+0.053,y+0.031,10.707,lightStone);
+    }
+    // Close the joint where the cheeks run into the pitched roof.
+    const d=(z-eave)/rise;
+    const p=new V(a,y,eave),q=new V(a,y,z),w=new V(a,y+d,z);
+    if(s>0)quad(p,w,q,q,heritageBrick);
+    else quad(p,q,w,w,heritageBrick);
+    rod(p,w,0.055,tin,6);
+    const step=new V(a,y-0.071,z);
+    const peak=new V(x,y-0.071,z+h);
+    const rear=new V(x,y+d+h/rise,z+h);
+    heritagePitch(step,w,rear,peak);
+    rod(step,peak,0.129,lightStone,5);
+    rod(step.add(Z.scale(0.131)),peak.add(Z.scale(0.131)),0.061,tin,5);
+    rod(step.add(Z.scale(-0.169)),peak.add(Z.scale(-0.169)),0.047,heritageLimestone,5);
+    rod(w,rear,0.057,tin,5);
+    B(a-0.169,y-0.192,z-0.167,a+0.164,y+0.312,z+0.145,lightStone);
+  }
+  heritageBay(x,y,2*r,9.284,z,sill,head,tall?0.917:single?0.928:0.758,single?1:2);
+  const peak=new V(x,y,z+h);
+  quad(new V(x-r,y,z),new V(x+r,y,z),peak,peak,heritageBrick);
+  rod(peak,peak.add(Y.scale((z+h-eave)/rise)),0.074,tin,6);
+  const arc=new Arch(x,y-0.036,z+0.068,single?0.301:0.476,single?0.384:0.564);
+  arc.surround(0.057,0.064,heritageLimestone,8);
+  if(tall){
+    B(x-1.604,y-0.207,10.76,x+1.609,y+0.039,10.876,lightStone);
+    for(const s of [-1,1])pole(x+s*1.168,y-0.088,10.884,14.712,0.057,heritageLimestone,7);
+  }
+}
+
+function longSlope(){
+  const front=-222.015, eave=10.869, ridge=-214.138, height=17.856;
+  const half=24.869, span=half*2;
+  const slateStart=front+1.456;
+  const at=(y,z)=>new V(cx-half,y,z);
+  const up=at(ridge,height),pitch=(height-eave)/(ridge-front);
+  for(const base of [at(slateStart,eave+(slateStart-front)*pitch),at(-207.396,13.88)]){
+    const far=base.add(X.scale(span));
+    heritagePitch(base,far,up.add(X.scale(span)),up);
+    for(let j=1;j<32;j++){
+      const p=base.add(up.sub(base).scale(j/32)).add(Z.scale(0.013));
+      const shift=up.sub(base).scale(0.0024);
+      heritagePitch(p,p.add(X.scale(span)),p.add(X.scale(span)).add(shift),p.add(shift),tin);
+    }
+    for(let j=1;j<22;j++){
+      const off=X.scale(span*j/22).add(Z.scale(0.003));
+      rod(base.add(off),up.add(off),0.016,tin,4);
+    }
+  }
+  rod(up,up.add(X.scale(span)),0.119,tin,8);
+  // The inner return is capped in zinc and pale gravel, with two
+  // planted setbacks below the steep rear slope of the old college.
+  const west=cx-20.626,east=cx+20.626;
+  B(west,-207.445,13.813,east,-202.794,13.918,new M(0xaca69d,0.0213));
+  for(const side of [-1,1]){
+    const x=cx+side*20.583;
+    const a=cx+side*6.913;
+    const l=Math.min(x,a),r=Math.max(x,a);
+    B(l,-205.886,13.916,r,-202.765,14.113,tin);
+    sedum([[l,-205.838],[l,-202.784],[r,-202.784],[r,-205.838]],14.114,0.253);
+    for(let j=0;j<12;j++){
+      const p=l+(r-l)*j/12;
+      B(p,-207.381,13.921,p+(r-l)/12-0.018,-205.892,13.989,new M(0xbab6ae,0.0214));
+    }
+    // Roof service hatch and screen back to the court.
+    const m=cx+side*4.128;
+    B(m-2.23,-205.658,13.89,m+2.24,-202.793,14.991,heritageLimestone);
+    for(let j=0;j<12;j++){
+      const y=-205.514+0.211*j;
+      B(m-2.167,y,14.989,m+2.16,y+0.174,15.026,tin);
+    }
+    B(m-1.074,-204.889,15.028,m+0.937,-203.627,15.271,lightStone);
+    B(m-1.117,-204.948,15.245,m+0.993,-203.573,15.334,tin);
+  }
+}
+
+function frontWings(){
+  const y=-222.015;
+  const pitch=4.441;
+  for(const side of [-1,1]){
+    const x=cx+side*24.869;
+    const g=y-0.334;
+    for(let j=-1;j<=1;j++){
+      const m=x+j*2.737;
+      heritageBay(m,g,2.739,0,4.855,0.911,4.252,1.478,1);
+      heritageBay(m,g,2.739,4.855,10.869,5.687,8.828,1.421,1);
+      const hood=new Arch(m,g-0.066,7.948,0.858,1.078);
+      hood.surround(0.093,0.078,heritageLimestone,8);
+    }
+    for(let z of [0.684,4.819,10.543])B(x-4.162,g-0.125,z,x+4.162,g+0.24,z+0.164,lightStone);
+    // Two genuine punched lancets inside the great end gable.
+    const bottom=10.869,r=4.126,h=8.418,high=14.151,t=1.589;
+    const apex=new V(x,g,bottom+h);
+    const w=r*(bottom+h-high)/h;
+    for(const k of [-1,1]){
+      const a=new V(x+k*r,g,bottom);
+      const f=new V(x+k*w,g,high);
+      const l=new V(x+k*t,g,bottom),m=new V(x+k*t,g,high);
+      if(k>0)quad(l,a,f,m,heritageBrick);
+      else quad(a,l,m,f,heritageBrick);
+      rod(a.sub(Y.scale(0.103)),apex.sub(Y.scale(0.103)),0.129,lightStone,5);
+      const bit=Y.scale(0.612);
+      heritagePitch(a,apex,apex.add(bit),a.add(bit));
+    }
+    const p=new V(x-w,g,high),q=new V(x+w,g,high);
+    quad(p,q,apex,apex,heritageBrick);
+    heritageBay(x,g,2*t,bottom,high,11.104,13.716,1.129,2,true);
+    new Arch(x,g-0.06,15.141,0.914,1.094).surround(0.103,0.047,heritageLimestone,9);
+    B(x-1.021,g-0.13,15.003,x+1.02,g+0.019,15.143,lightStone);
+    for(let j=0;j<4;j++){
+      const q=cx+side*(2.971+pitch*(j+0.5));
+      heritageBay(q,y,pitch+0.006,0,4.854,0.935,4.212,1.105,2,true);
+      heritageBay(q,y,pitch+0.006,4.854,9.288,5.406,8.517,1.115,2,false);
+      colonnettes(q,y,0.944,3.23,1.442);
+      for(let k of [-1,1]){
+        const t=q+k*0.656;
+        new Arch(t,y-0.063,7.812,0.673,0.849).surround(0.091,0.109,heritageLimestone,8);
+      }
+      if(j===0) {
+        B(q-1.941,y-0.146,9.184,q+1.941,y+0.161,9.361,lightStone);
+        for(let k=-4;k<=4;k++) {
+          const a=q+k*0.341;
+          B(a-0.061,y-0.127,9.401,a+0.069,y+0.134,10.506,heritageLimestone);
+        }
+      }
+      knoxAttic(q,y,pitch,j===0?'tall':'light');
+      // Slate runs into the cheeks below their first raking joint.
+      for(const k of [-1,1]){
+        const a=q+k*(j?1.376:1.588),t=q+k*pitch/2;
+        const o=new V(a,y,10.872),z=new V(t,y,10.872);
+        const d=new V(0,1.471,1.305);
+        heritagePitch(o,z,z.add(d),o.add(d));
+      }
+    }
+    for(const off of [7.412,11.853,16.294,20.735,28.928]){
+      const a=cx+side*off;
+      pier(a,y-0.233,0.138,off<8?14.421:10.716);
+      if(off<8)pinnacle(a,y-0.283,14.418,3.618);
+      if(off>16)heritageDrain(a-side*0.523,y-0.286,10.793);
+    }
+    spadinaStack(cx+side*7.586,-215.326,16.803,19.437);
+    spadinaStack(cx+side*16.219,-215.321,16.803,18.958);
+  }
+}
+
 export function southWall() {
   group('One Spadina / Knox College 1875, southern front and lantern');
-  B(117.908, -220.508, 0.092, 173.05, -202.818, 13.856, duplicate(heritageBrick));
-  B(137.762, -220.513, 13.741, 153.206, -206.03, 15.616, duplicate(heritageBrick));
+  B(117.908,-220.508,0.092,173.05,-202.818,11.873,heritageBrick);
+  B(117.911,-217.998,11.861,173.049,-202.816,13.856,heritageBrick);
+  B(137.762,-216.432,13.741,153.206,-209.579,15.163,heritageBrick);
   block(116.367, -222.13, 174.583, -202.809);
   block(142.511, -224.39, 148.478, -221.97);
-  for (let z of [0.613, 4.855, 9.296, 13.726]) {
+  for (let z of [0.613, 4.855, 9.296]) {
     B(116.328, -222.163, z - 0.119, 174.634, -221.681, z, duplicate(lightStone));
   }
-  for (let side of [-1, 1]) {
-    let edge = new V(120.621, -212.463 + side * 9.807, 13.851);
-    let rise = Y.scale(-side * 9.807).add(Z.scale(5.254));
-    quad(
-      edge.clone(),
-      edge.add(X.scale(49.728)),
-      edge.add(X.scale(49.728)).add(rise),
-      edge.add(rise),
-      duplicate(heritageSlate),
-    );
-    for (let j = 1; j < 34; j++) {
-      let p = edge.add(rise.scale(j / 34)).add(Z.scale(0.016));
-      face(p.clone(), X.scale(49.728), rise.scale(0.0034), j % 3 ? new M(0x36373a, 0.22) : new M(0x48484a, 0.29));
-    }
-    rod(edge.clone(), edge.add(X.scale(49.728)), 0.102, duplicate(tin), 8);
-  }
-  rod(new V(120.617, -212.463, 19.114), new V(170.351, -212.463, 19.114), 0.126, duplicate(tin), 8);
-  for (let side of [-1, 1]) {
-    let x = cx + side * 24.869;
-    let y = -222.349;
-    for (let k = -1; k <= 1; k++) {
-      let m = x + k * 2.718;
-      heritageBay(m, y, 2.727, 0, 4.821, 1.104, 4.113, 1.103, 1);
-      heritageBay(m, y, 2.727, 4.821, 9.257, 5.554, 8.378, 1.132, 1);
-      heritageBay(m, y, 2.727, 9.257, 13.907, 9.918, 12.812, 1.147, 1);
-    }
-    B(x - 4.104, y, 13.907, x + 4.104, y + 1.92, 14.352, duplicate(heritageBrick));
-    gable(x, y, 14.352, 4.102, 5.923, 6.21);
-    for (let dx of [-0.59, 0.59]) {
-      heritageSash(x + dx, y - 0.368, 0.846, 14.655, 17.35);
-    }
-    for (let i = 0; i < 5; i++) {
-      let q = cx + side * (4.784 + 3.514 * i);
-      heritageBay(q, -222.015, 3.519, 0, 4.854, 0.981, 4.053, 1.073, 2, true);
-      heritageBay(q, -222.015, 3.519, 4.854, 9.288, 5.392, 8.217, 1.019, 2, false);
-      heritageBay(q, -222.015, 3.519, 9.288, 13.856, 9.941, 12.926, 0.936, 2, i == 0);
-      if (i == 0 || i == 2) {
-        let z = i == 0 ? 16.176 : 14.683;
-        B(q - 1.779, -222.014, 13.839, q + 1.779, -220.369, z, duplicate(heritageBrick));
-        gable(q, -222.226, z, 1.801, 2.527, 4.192);
-        for (let dx of [-0.486, 0.486]) {
-          heritageSash(q + dx, -222.644, 0.732, z - 0.913, z + 0.969);
-        }
-        dial(q, -222.232, z + 1.319, 0.212);
-        pinnacle(q + side * 1.765, -222.417, z, 1.821);
-      }
-    }
-    for (let off of [6.536, 13.577, 20.565, 28.851]) {
-      let x = cx + side * off;
-      pier(x, -222.337, 0.139, off < 8 ? 16.262 : 13.853);
-      if (off > 20) {
-        heritageDrain(x - side * 0.578, -222.563, 13.823);
-      }
-    }
-    let a = cx + side * 7.586;
-    B(a - 0.327, -216.513, 15.689, a + 0.327, -215.611, 18.86, duplicate(heritageBrick));
-    B(a - 0.423, -216.617, 18.52, a + 0.419, -215.517, 18.93, duplicate(lightStone));
-  }
+  longSlope();
+  frontWings();
   belfry();
   B(143.822, -250.47, 0.096, 147.156, -226.69, 0.154, new M(0x9f998b, 0.0214));
   for (let i = 0; i < 15; i++) {

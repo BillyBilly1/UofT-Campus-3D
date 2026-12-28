@@ -514,35 +514,8 @@ export function east() {
   pavement(495.792, 610.462, 510.26, 613.843, 0.186);
   pavement(505.988, 613.843, 509.001, 616.498, 0.187);
   place(v(510.21, 610.509), X.scale(-1), () => {
-    // The college wall is continuous across the bays of the shop.
-    // Brick return, lintel, soldered flashing and roller blinds sit in
-    // front of the surveyed upper glazing module.
-    const pitch = 50.39 / 18,
-      brick = new M(0xcabfaf, 0.0215);
-    for (let k = 7; k <= 13; k++) {
-      const end = 29.004 - k * pitch,
-        start = end - (k % 4 === 2 ? 0.58 : 0.37) * pitch;
-      for (let i = 0; i < 35; i++) {
-        const z = 3.92 + i * 0.244;
-        B(start, -0.264, z, end, -0.122, z + 0.238, brick);
-        const x = start + (end - start) * (0.29 + 0.423 * (i % 2));
-        panel(x, x + 0.008, -0.269, z, z + 0.238, pewter);
-      }
-      for (const z of [4.124, 8.461]) {
-        const l = end + 0.043,
-          r = end + pitch - (k % 4 === 3 ? 0.58 : 0.37) * pitch - 0.043;
-        B(l, -0.271, z - 0.174, r, -0.048, z + 0.022, iron);
-        for (const x of [l, r]) B(x - 0.032, -0.238, z, x + 0.034, 0.121, z + 3.451, zinc);
-        B(l, -0.253, z + 2.711, r, 0.02, z + 2.771, zinc);
-        if (k % 3 === 0) panel(l, r, -0.213, z + 0.384, z + 3.45, ash);
-        else {
-          B(l, -0.146, z + 0.341, r, 0.096, z + 0.396, oak);
-          for (const dx of [0.103, 0.243, 0.375])
-            B(l + dx, -0.128, z + 0.397, l + dx + 0.112, 0.03, z + 0.773, dx === 0.103 ? zinc : porcelain);
-          panel(l, r, -0.215, z + 2.8, z + 3.446, pewter);
-        }
-      }
-    }
+    // The three levels of masonry, individual window returns and
+    // residential rooms continue above this fascia in quad/core/residence-podium.
     room(0, 14.401, 3.923, 4.172, oak);
     screen(0.174, 14.252, 3.236, 8, 1, iron, 0.132, 0.172);
     B(0, -0.156, 3.167, 14.406, 0.418, 3.943, cream);

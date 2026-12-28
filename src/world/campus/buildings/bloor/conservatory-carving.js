@@ -26,7 +26,7 @@ const stone = new M(0xa89985, 0.0216);
 const shades = [0x89776b, 0x9a8877, 0x9d8e7e, 0x84786b].map((c) => new M(c, 0.0216));
 const blue = new M(0x537573, 0.45),
   gold = new M(0xbc9667, 0.36);
-const rust = [0x85655c, 0x765954, 0x896960, 0x84635a, 0x866b61].map((c) => new M(c, 0.0216));
+
 function ring(x, y, z, r, m, w) {
   const at = (a) => v(x + r * Math.cos(a), y, z + r * Math.sin(a));
   for (let i = 0; i < 18; i++) rod(at((i * Math.PI) / 9), at(((i + 1) * Math.PI) / 9), w, m, 5);
@@ -125,61 +125,6 @@ export function portal() {
     const x = s * 2.782;
     B(x - 0.162, 0.001, 6.879, x + 0.163, 2.568, 7.437, brick);
     B(x - 0.228, -0.052, 7.411, x + 0.221, 2.59, 7.511, stone);
-  }
-}
-export function dressedBay(a, b, y, bays, centre, raised) {
-  const pitch = (b - a) / bays;
-  if (!centre) {
-    for (let j = 0; j < 6; j++) {
-      const z = 0.23 + j * 0.298;
-      for (let i = 0; i < bays; i++) {
-        const x = a + pitch * (i + 0.5),
-          u = pitch * 0.5;
-        for (const s of pair) {
-          const k = (i + j * 3 + 5 + s) % 4;
-          const start = x + s * (u + 0.545) * 0.5;
-          const r = (u - 0.545) * 0.5 - 0.006;
-          panel(start - r, start + r, y - 0.02 - k * 0.007, z, z + 0.287, shades[k]);
-        }
-      }
-    }
-  }
-  for (const z of centre ? [10.886, 14.331, 18.98] : [6.417, 10.886, 14.331]) {
-    const n = Math.ceil((b - a) / 0.294);
-    for (let j = 0; j < n; j++) {
-      const x = a + ((b - a) * (j + 0.5)) / n;
-      B(x - 0.072, y - 0.172, z, x + 0.072, y + 0.012, z + 0.208, red);
-      B(x-.081,y-.184,z+.135,x+.081,y-.169,z+.178,brick);
-      B(x-.063,y-.17,z-.035,x+.063,y-.116,z,basalt);
-    }
-    B(a, y - 0.143, z + 0.19, b, y + 0.047, z + 0.277, brick);
-  }
-  for (let i = 0; i < bays; i++) {
-    const x = a + pitch * (i + 0.5);
-    if (!centre) arch(x, y, 5.366, 0.738, 0.101, 0.072, red, 14);
-    if (!raised) {
-      for (const s of pair) {
-        const u = x + s * (pitch * 0.25 + 0.373);
-        const span = pitch * 0.25 - 0.392;
-        if (span < 0.045) continue;
-        for (let j = 0; j < 34; j++) {
-          const z = 2.181 + 0.356 * j,
-            k = (i * 13 + j * 7 + 11 + s * j) % 5;
-          panel(u - span, u + span, y - 0.027 - k * 0.007, z, z + 0.329, rust[k]);
-        }
-      }
-      arch(x, y, 10.512, 0.376, 0.122, 0.159, brick, 12);
-    }
-    for (const z of [7.452, 11.515]) {
-      const side = x - 0.708;
-      B(side, y - 0.154, z, side + 1.416, y + 0.036, z + 0.071, stone);
-    }
-  }
-  if (raised) {
-    for (const t of [a + 0.143, b - 0.143]) {
-      for (const z of [6.531, 10.736, 14.966, 18.553]) B(t - 0.19, y - 0.194, z, t + 0.19, y + 0.014, z + 0.136, stone);
-      B(t - 0.179, y - 0.174, 18.844, t + 0.179, y + 0.166, 19.092, lead);
-    }
   }
 }
 export function spire() {

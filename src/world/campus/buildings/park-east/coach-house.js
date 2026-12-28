@@ -168,7 +168,25 @@ function west(f, z, h) {
     rod(f.at(t, 0.217, 0.093), f.at(t, 4.536, 0.093), 0.063, iron, 8);
     rod(f.at(t, 0.249, 0.093), f.at(t, 0.176, 0.327), 0.068, lead, 7);
   }
-  f.ledge(6.114, 6.766, 1.411, 1.722, 0.014, 0.041, bronze);
+  // The west plaque is a bronze roundel, below the middle bank of
+  // stable windows. The yellow notice is attached to the next pier.
+  const centre=6.464;
+  rod(f.at(centre,1.368,.009),f.at(centre,1.368,.058),.235,bronze,24);
+  rod(f.at(centre,1.368,.056),f.at(centre,1.368,.076),.202,lead,24);
+  for(let i=0;i<6;i++){
+    const radius=i===0||i===5?.094:.149;
+    f.panel(centre-radius,centre+radius,1.282+i*.035,1.292+i*.035,.079,bronze);
+  }
+  f.ledge(4.169,4.506,1.777,2.332,.005,.062,new M(0xe7c524,.29));
+  for(let i=0;i<4;i++)f.panel(4.217,4.458,1.873+i*.102,1.906+i*.102,.066,lead);
+  // Downpipe returns, collars and angled wall light at the corner.
+  for(const x of [8.443,w-.113]){
+    rod(f.at(x,4.417,.091),f.at(x-.487,4.689,.317),.066,iron,7);
+    for(const z of [.712,2.84,4.031])f.ledge(x-.087,x+.088,z,z+.045,-.016,.182,lead);
+  }
+  f.ledge(10.895,11.245,3.616,3.887,0,.189,iron);
+  for(const x of [10.991,11.156])rod(f.at(x,3.82,.031),f.at(x,3.71,.323),.077,lead,7);
+  f.ledge(10.966,11.181,3.668,3.769,.251,.331,lamp);
   f.ledge(w - 0.106, w - 0.034, 1.877, 4.46, -0.064, 0.899, metal);
   const a = f.at(w - 0.077, 0, 0.912),
     b = f.at(w - 0.079, 0, 0.171);
@@ -192,23 +210,46 @@ function north(f, w, z, h) {
   f.panel(x - 2.539, x + 2.536, 3.326, 3.391, 0, brick);
   f.panel(x - 2.536, x - 1.152, 3.389, h, 0, brick);
   f.panel(x + 1.142, x + 2.538, 3.389, h, 0, brick);
-  for (const u of [x - 2.508, x - 0.982, x + 0.121, x + 1.266]) {
-    const b = u < x - 2 ? x - 0.981 : u < x ? x + 0.123 : u < x + 0.5 ? x + 1.269 : x + 2.536;
-    f.ledge(u, b, 0.074, 3.147, -0.222, -0.113, door);
-    f.ledge(u - 0.071, u + 0.069, 0.153, 3.134, -0.216, 0.052, iron);
-    if (u > x) {
-      f.panel(u + 0.067, b - 0.039, 0.822, 2.923, -0.051, cream);
-      f.ledge(u + 0.043, b - 0.021, 1.291, 1.363, -0.071, 0.063, lead);
-      for (let j = 0; j < 18; j++) f.panel(u + 0.086, b - 0.052, 1.417 + j * 0.082, 1.427 + j * 0.082, -0.026, ash);
+  // On the north face the two cream blinds are on the east (left
+  // looking from the court). The inset door and blank panel lie west.
+  const cuts=[-2.52,-.674,.451,1.489,2.526];
+  for(let k=0;k<4;k++){
+    const a=x+cuts[k],b=x+cuts[k+1];
+    f.ledge(a,b,.074,3.147,-.219,-.119,door);
+    f.ledge(a-.044,a+.048,.123,3.147,-.248,.029,iron);
+    if(k>1){
+      f.ledge(a+.053,b-.047,.898,2.928,-.13,-.053,lead);
+      for(const [z,h] of [[.963,1.416],[1.491,2.867]]){
+        f.panel(a+.081,b-.077,z,h,-.022,cream);
+        for(let i=z+.071;i<h;i+=.072)f.panel(a+.086,b-.087,i-.011,i,-.014,ash);
+      }
+      f.ledge(a+.024,b-.026,1.417,1.493,-.141,.014,iron);
     }
-    if (u < x - 2 || u > x + 1) {
-      f.ledge(u + 0.201, b - 0.136, 0.461, 0.875, -0.142, -0.067, lead);
-      for (let j = 0; j < 4; j++) f.panel(u + 0.239, b - 0.171, 0.479 + j * 0.108, 0.503 + j * 0.108, -0.041, cream);
-      for (let j = 0; j < 5; j++) f.panel(u + 0.229 + j * 0.225, u + 0.254 + j * 0.225, 0.491, 0.81, -0.038, cream);
+    if(k===0||k===3){
+      const c=(a+b)*.5;
+      f.ledge(c-.413,c+.412,.484,.976,-.125,-.068,lead);
+      for(let j=0;j<=3;j++)f.ledge(c-.424,c+.422,.51+j*.141,.542+j*.141,-.076,-.013,cream);
+      for(let j=0;j<=5;j++)f.ledge(c-.417+j*.163,c-.386+j*.163,.507,.965,-.065,-.012,cream);
     }
   }
-  f.panel(x - 0.716, x - 0.134, 1.431, 2.408, -0.029, pane);
-  rod(f.at(x - 0.117, 1.066, 0.044), f.at(x - 0.117, 1.427, 0.044), 0.024, light, 6);
+  f.ledge(x-.368,x+.273,1.329,2.344,-.193,-.054,iron);
+  f.panel(x-.333,x+.238,1.369,2.304,-.039,pane);
+  rod(f.at(x-.541,.887,-.088),f.at(x-.541,1.184,-.088),.022,light,7);
+  for(const z of [.885,1.18])rod(f.at(x-.54,z,-.132),f.at(x-.54,z,-.069),.024,light,7);
+  const conduit=x+2.871;
+  for(const [z,h] of [[.339,.899],[2.671,2.913],[3.078,3.291]]){
+    f.ledge(conduit-.169,conduit+.183,z,h,-.067,.202,ash);
+    f.ledge(conduit-.162,conduit+.168,z+.025,h-.023,.181,.222,pale);
+  }
+  rod(f.at(conduit,.164,.082),f.at(conduit,3.758,.082),.034,lead,7);
+  rod(f.at(conduit,3.758,.082),f.at(x+3.136,3.75,.081),.027,iron,6);
+  for(let i=0;i<21;i++){
+    const t=(i+.5)/21,u=x-1.467+2.934*t;
+    f.ledge(u-.062,u+.063,5.853+.166*Math.sin(Math.PI*t),6.101+.166*Math.sin(Math.PI*t),-.055,.059,burnt);
+  }
+  f.ledge(x-.177,x+.186,4.685,4.785,-.092,-.043,cream);
+  f.ledge(x-1.456,x-1.115,5.454,5.827,-.089,.224,iron);
+  f.ledge(x-1.428,x-1.138,5.489,5.732,.212,.244,lamp);
   f.ledge(x - 1.153, x + 1.149, 3.384, 5.932, -0.314, -0.078, door);
   for (const u of [x - 0.868, x + 0.875])
     reveal(f, u - 0.219, u + 0.222, 3.867, 5.729, {
@@ -252,6 +293,9 @@ function stairs() {
         b = a - step,
         t = top - j * rise;
       B(b + 0.011, -r, t - 0.074, a - 0.007, r, t, lead);
+      // Raised antislip strips on the steel stair.
+      B(b+.014,-r+.013,t-.036,b+.05,r-.013,t+.003,iron);
+      for(let i=0;i<7;i++)B(b+.064,-r+.13+i*.151,t-.012,a-.012,-r+.154+i*.151,t+.002,ashlar);
       if (j % 3 === 1)
         for (const s of [-1, 1]) {
           const p = (a + b) * 0.5,
@@ -279,8 +323,16 @@ function roof() {
     [v(1134.843, 69.636, 4.616), v(1135.316, 55.829, 4.607)],
     [v(1143.711, 69.817, 4.636), v(1144.023, 56.012, 4.614)],
   ]) {
-    if (p.x < a.x) quad(p, q, b, a, slate);
-    else quad(q, p, a, b, slate);
+    // The ridge extends beyond both gable walls. Give each exposed
+    // verge a closed edge and a real underside, visible from the stair.
+    const shell = p.x < a.x ? [p, q, b, a] : [q, p, a, b];
+    const soffit = shell.map(t => t.sub(v(0, 0, .112)));
+    quad(...shell, slate);
+    quad(soffit[3], soffit[2], soffit[1], soffit[0], lead);
+    for (const i of [0, 1, 3]) {
+      const j = (i + 1) % 4;
+      quad(shell[i], soffit[i], soffit[j], shell[j], iron);
+    }
     rod(p, q, 0.133, iron, 7);
     for (let j = 1; j < 12; j++) rod(p.add(a.sub(p).scale(j / 12)), q.add(b.sub(q).scale(j / 12)), 0.018, lead, 4);
     rod(p, a, 0.146, lead, 6);
@@ -292,6 +344,12 @@ function roof() {
   B(1135.687, 68.895, 0.038, 1143.553, 73.028, 0.184, grey);
   for (const x of [1130.761, 1134.829]) B(x, 56.483, 0.176, x + 0.078, 59.977, 0.186, new M(0xb99a4e, 0.291));
   B(1130.757, 59.959, 0.179, 1134.883, 60.031, 0.189, new M(0xbda24f, 0.263));
+  // The small vents on the rear pitch are inferred from the aerial view.
+  for(const y of [61.746,63.423]){
+    B(1142.744,y,5.163,1143.107,y+.43,5.803,burnt);
+    B(1142.692,y-.046,5.776,1143.153,y+.476,5.881,lead);
+    B(1142.742,y+.044,5.872,1143.066,y+.38,5.908,iron);
+  }
   stairs();
 }
 const grey = new M(0xa09c95, 0.0214);

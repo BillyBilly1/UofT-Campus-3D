@@ -12,6 +12,8 @@ export function fit(make,at,yaw=0,xy=1,z=1,reach=65){
 export function install(grove){
   for(const [make,rows] of types) {
     const id=prototype(grove,make);
+    if(!grove.high[id].length||!grove.low[id].length)
+      throw Error('Missing architectural fitting detail level for '+make.name);
     for(const row of rows)grove.placements.push(new Tree(id,...row));
   }
   types.clear();

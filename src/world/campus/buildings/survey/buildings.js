@@ -12,7 +12,7 @@ import { parkProjects } from '../park-east/colleges.js';
 import { group } from '../../../../engine/geometry/context.js';
 import { V } from '../../../../engine/geometry/math.js';
 import { Front } from '../context-skin.js';
-import { donnelly, medical, woodsworth } from './modern.js';
+import { donnelly, medical } from './modern.js';
 import { rosebrugh, roseRoof } from '../park-west/rosebrugh.js';
 import { clinical, clinicalRoof } from '../park-west/clinical.js';
 import { clubhouse, clubRoof } from '../park-west/york-club.js';
@@ -49,7 +49,6 @@ export const projects = [
   ['二百周年纪念馆 · Louis B. Stewart Observatory / Bicentennial House', stewart,[138594,138595],stewartRoof],
   ['Bora Laskin Law Library / limestone fins and stepped forecourt', library, [138571, 138573, 138574], libraryCourt],
   ['Donnelly Centre / interrupted glass tower', donnelly, [137744]],
-  ['Woodsworth College Residence / tower and podium', woodsworth, [138508, 138509]],
   ['Jackman Law Building / limestone screens', jackman, [138575, 138576, 138577, 138578], lawRoof],
   ['Medical Sciences / concrete ribs and west wing', medical, [138698, 138699, 138708]],
   ['Gardiner Museum / framed gallery and terrace', gardiner, [139291], gardinerRoof],

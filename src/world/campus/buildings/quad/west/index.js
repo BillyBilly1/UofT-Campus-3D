@@ -1,3 +1,44 @@
+import { glen } from './glen.js';
+import { massey } from './massey.js';
+import { spadinaRow } from './spadina-row.js';
+import { huggard } from './huggard.js';
+import { wright } from './wright.js';
+import { spadinaNorth } from './spadina-north.js';
+import { utsDrive } from './uts-drive.js';
+import { fasken } from './fasken.js';
+import { spadinaCourts } from './spadina-courts.js';
+import { spadinaVerandas } from './spadina-verandas.js';
+import { daniels } from './daniels.js';
+import { spadinaCorner } from './spadina-bhoj.js';
+import { sussexCondenser } from './sussex-condenser.js';
+import { sussexFortySeven } from './sussex-forty-seven.js';
+import { sussexFortyThree } from './sussex-forty-three.js';
+import { sussexThirtyNine } from './sussex-thirty-nine.js';
+import { sussexThirtyFive } from './sussex-thirty-five.js';
+import { sussexCourts } from './sussex-courts.js';
+import { sussexThirtyThree } from './sussex-thirty-three.js';
+import { sussexThirtyOne } from './sussex-thirty-one.js';
+import { sussexTwentyNine } from './sussex-twenty-nine.js';
+import { sussexLane } from './sussex-lane.js';
+import { sussexBuff } from './sussex-buff.js';
+import { sussexGrey } from './sussex-grey.js';
+import { sussexThirtySix } from './sussex-thirty-six.js';
+import { sussexThirtyEight } from './sussex-thirty-eight.js';
+import { sussexSport } from './sussex-forty.js';
+import { sussexArchedPair } from './sussex-arches.js';
+import { huronPark } from './huron-park.js';
+import { washingtonNorth } from './washington-north.js';
+import { washingtonEighteen } from './washington-eighteen.js';
+import { washingtonFourteen } from './washington-fourteen.js';
+import { washingtonTen } from './washington-ten.js';
+import { washingtonSix } from './washington-six.js';
+import { washingtonTwo } from './washington-two.js';
+import { washingtonPlay } from './washington-play.js';
+import { washingtonLane } from './washington-lane.js';
+import { washingtonOne } from './washington-one.js';
+import { washingtonWest } from './washington-west.js';
+import { washingtonCream } from './washington-cream.js';
+import { washingtonSouth } from './washington-south.js';
 import { parishHall } from './bp-fifty.js';
 import { stThomas } from './thomas.js';
 import { coachHouse } from './coach.js';
@@ -8,6 +49,10 @@ import { uHouse } from './uhouse.js';
 import { cooperative } from './coop.js';
 import { westSurveyRoof } from './mask.js';
 
+import { graduateHouse } from './graduate-house.js';
+import { learning } from './learning.js';
+import { glenCottage } from './glen-cottage.js';
+import { harbordSite } from './harbord-site.js';
 export function buildWest() {
   cooperative();
   uHouse();
@@ -17,9 +62,60 @@ export function buildWest() {
   coachHouse();
   stThomas();
   parishHall();
+  washingtonSouth();
+  washingtonCream();
+  washingtonWest();
+  washingtonOne();
+  washingtonLane();
+  washingtonPlay();
+  washingtonTwo();
+  washingtonSix();
+  washingtonTen();
+  washingtonFourteen();
+  washingtonEighteen();
+  washingtonNorth();
+  utsDrive();
+  spadinaNorth();
+  wright();
+  huggard();
+  spadinaRow();
+  massey();
+  glen();
+  huronPark();
+  sussexArchedPair();
+  sussexSport();
+  sussexThirtyEight();
+  sussexThirtySix();
+  sussexGrey();
+  sussexBuff();
+  sussexLane();
+  sussexTwentyNine();
+  sussexThirtyOne();
+  sussexThirtyThree();
+  sussexCourts();
+  sussexThirtyFive();
+  sussexThirtyNine();
+  sussexFortyThree();
+  sussexFortySeven();
+  sussexCondenser();
+  spadinaCorner();
+  daniels();
+  spadinaVerandas();
+  spadinaCourts();
+  fasken();
+  graduateHouse();
+  glenCottage();
+  learning();
+  harbordSite();
 }
 export function surveyWall(a, b, z, h, family, fidelity, oid, frontage) {
   return westSurveyRoof(oid);
 }
-export function contextWall(f, id, i, base, height, seed) { return false; }
-export function contextRoof(p, site, cityscapeRoof) { return false; }
+// These lots come from context.txt, independently of the surveyed
+// trail roofs. In particular T137753 includes both the clinic and houses.
+const contextLots = new Set([137777, 137768, 137753,
+  137806, 138802, 138803, 138804, 138805, 138806, 138807, 138808,
+  138809, 138810, 138811, 138812, 138813, 138814]);
+export function contextWall(f, id) { return contextLots.has(id); }
+export function contextRoof(p) { return contextLots.has(p.id); }
+export { finishWest } from './washington-lane.js';

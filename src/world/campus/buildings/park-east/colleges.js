@@ -1,10 +1,12 @@
+import { thousandFinish } from './thousand-street.js';
 import { burwash, burwashRoof } from '../victoria/houses.js';
 import { serviceCourt, northRoof, basilRoof } from './yard.js';
 import { thousand, uTowers, townhouses } from './bay.js';
 import { stephenson, houseRoof, one, oneRoof, two, twoRoof, charlesBay } from './thomas.js';
 import { charlesCourt } from './charles55.js';
 import { charlesGarden } from './charles77.js';
-import { garage, offices, terraces } from './wellesley.js';
+import { offices, terraces, bayFinish } from './wellesley.js';
+import { garage, garageRoof } from '../quad/park/whitney-garage.js';
 import { mansion43, rowell, boiler, service, masonRoof } from './returns.js';
 import { frye, birge, fryeGarden, birgeEastRoof } from './north.js';
 import { charles, mcKinseyYard } from './mckinsey.js';
@@ -60,8 +62,8 @@ export const parkProjects = [
   ['St. Michael’s Boiler Plant / service yard', boiler, [139200, 139201], serviceCourt],
   ['St. Basil’s Lane / north service building', service, [137733], northRoof],
   ['St. Basil’s Church / south service building', service, [137740], basilRoof],
-  ['Whitney and Ferguson / covered garage approach', garage, [139150]],
-  ['56 Wellesley West / recessed concrete office grid', offices, [137700, 139189]],
+  ['Whitney and Ferguson / covered garage approach', garage, [139150], garageRoof],
+  ['56 Wellesley West / recessed concrete office grid', offices, [137700, 139189], bayFinish],
   [
     '77 Charles West / terraced glass and curved balconies',
     terraces,
@@ -71,7 +73,7 @@ export const parkProjects = [
   [
     'One Thousand Bay / white balconies and 57 St Joseph lobby',
     thousand,
-    [139233, 139234, 139235, 139236, 139237, 139238, 139239, 139240, 139241, 139242, 139243],
+    [139233, 139234, 139235, 139236, 139237, 139238, 139239, 139240, 139241, 139242, 139243], thousandFinish,
   ],
   ['U Condominiums / glass towers above St Mary and Bay', uTowers, [139212, 139213, 139231, 139232]],
   ['St Mary Street / limestone townhouses', townhouses, Array.from({ length: 17 }, (_, i) => 139214 + i)],
