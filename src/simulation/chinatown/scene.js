@@ -1,5 +1,16 @@
+import {level478} from '../harmony-well.js';
+import {dundasLevel} from '../dundas-entrances.js';
+import {huronLevel} from '../huron-entrances.js';
+import {vintageLevel} from '../kensington-heritage.js';
+import {churchCourt} from '../darcy-church.js';
+import {peterHeight} from '../../world/chinatown/spadina-south/peter20-plan.js';
+import {porchHeight} from '../darcy-terrace.js';
+import {east,north} from '../spadina-origin.js';
+import { marketRowGrade } from '../../world/chinatown/spadina-south/market-row-site.js';
+import { garmentZone, garmentEnd, queenEastLimit } from '../spadina.js';
+import { southGrade } from './queen-stops.js';
 import { transitGrade } from './spadina-stop.js';
-import { rearHeight } from './service.js';
+import { rearHeight, larchGrade } from './service.js';
 import { threshold } from './thresholds.js';
 import { collides } from '../barriers.js';
 import { Spawn } from './coordinates.js';
@@ -134,7 +145,40 @@ export function contact(x, y, dome = 0.0055) {
   return rise + dome * clamp((edge + 0.03) / 0.04, 0, 1);
 }
 
+import {huronHeight} from './huron-levels.js';
 export function surface(x, y) {
+  const split=level478(x,y); if(split!==undefined)return split;
+  const kitchen=dundasLevel(x,y); if(kitchen!==undefined)return kitchen;
+  const stair=huronLevel(x,y);
+  if(stair!==undefined)return stair;
+  const vintage=vintageLevel(x,y);
+  if(vintage!==undefined)return vintage;
+  // 101 Huron is a shared parcel. Only the garden and front path
+  // overlap the author preview. Its older Huron lane has a different
+  // extent from the public walk in the fully assembled district.
+  if(x>=churchCourt.l && x<=churchCourt.r && y>=churchCourt.b && y<=churchCourt.t)
+    return .145;
+  if(x>387-east && x<394-east && y>=-844-north && y<=-838-north){
+    const z=porchHeight(x+east,y+north);
+    if(z!==undefined)return z;
+  }
+  if (x >= 232 && x < 234.32 && y > -566.3 && y < -558.05) {
+    const landing = peterHeight(x,y);
+    if (landing) return landing;
+  }
+  if (x < -152.17 && y >= -2.05 && y <= 60) return marketRowGrade(x, y);
+  if(x>=162.55&&x<166&&y>=29.61&&y<48.92) {
+    const z=huronHeight(x,y);
+    if(z!==undefined)return z;
+  }
+  const lane = larchGrade(x,y);
+  if (lane != null) return lane;
+  if (garmentZone(x,y)) return southGrade(x,y);
+  if (x< -162.55 && y< -12 && y> -13.64) {
+    const driveway=clamp(x< -215?Math.min(x+238.88,-224.84-x)/.63:Math.min(x+174.45,-165.75-x)/.66,0,1);
+    const curb=clamp((-12-y)/.2,0,1), apron=clamp((-12-y)/1.64,0,1);
+    return .145*(curb*(1-driveway)+apron*driveway);
+  }
   if (x < 0.2) {
     const track = transitGrade(x, y);
     if (track !== null) return track;
@@ -154,8 +198,18 @@ export function surface(x, y) {
 
 // Outer edge of the modelled district. Back lanes and forecourts use the
 // same test as the main street, with no hand-drawn permissions inside it.
-export const boundary = { left: -36, right: 209, bottom: -90, top: 72 };
+export const boundary = { left: -289, right: queenEastLimit, bottom: garmentEnd, top: 149 };
+// Follow the 547 Dundas corner, east back lane and two rows of D'Arcy.
+// Limits in this file are always in the Dundas frame.
+export const westEdge = y =>
+  y < -2.15 ? -253.5 : y < 38.43 ? -274.09 :
+    y < 60 ? ((y>31.91&&y<38.62)||(y>51.14&&y<57.29)?-169.04:-168.26) :
+    y < 96 ? -171.5 : y <=112 ? -165.17 : -155;
+export const eastEdge = y => y>=41 ? 259 : 218;
 export function blocked(x, y, boxes) {
   if (x < boundary.left || x > boundary.right || y < boundary.bottom || y > boundary.top) return true;
+  if (((x< -224 || x>259) && y<= -75 || y< -680) && !garmentZone(x,y)) return true;
+  if (y > -75 && (x < westEdge(y) || x > eastEdge(y))) return true;
+  if (y > 112 && x < 150) return true;
   return collides(x, y, boxes);
 }

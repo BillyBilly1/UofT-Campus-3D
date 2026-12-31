@@ -1,3 +1,14 @@
+import {continuationLevel,victoriaKerb} from './yonge-grade-returns.js';
+import {sheardLevel} from './sheard.js';
+import {gouldLevel, gouldZ, precinct} from './gould.js';
+import { samLanding } from '../../world/campus/buildings/yonge-returns/sam-tile.js';
+import {queenWorks} from './queen-works.js';
+import { northNetwork, northHeights } from '../../world/campus/buildings/yonge-north/north-network.js';
+import { seamLevel } from './yonge-seams.js';
+import { walks } from './yonge-walks.js';
+import { inWalton } from './walton.js';
+import { waltonGrade, crossingGrade, eastDeck, atVictoria, victoriaApron } from '../../world/campus/streets/yonge/dundas.js';
+import { inRamsdenLane, laneHeight } from './ramsden-lane.js';
 import {
   gardenRings,
   devonian,
@@ -17,9 +28,21 @@ import * as mid from '../../world/campus/buildings/yonge-mid/plan.js';
 import * as park from '../../world/campus/buildings/yonge-park/plan.js';
 import * as college from '../../world/campus/buildings/yonge-college/plan.js';
 import * as square from '../../world/campus/buildings/yonge-square/plan.js';
-import { bloorGap, branch, profile, rise, roadHeight, armY, intersections } from './yonge-profile.js';
+import { bloorGap, branch, profile, rise, roadHeight, armContains, intersections } from './yonge-profile.js';
 import { sites, masts, parked, trams, protection } from './yonge-furniture.js';
 import { inside } from './axis.js';
+// The paved lanes reach farther than the arterial's parametric arms.
+// Use the offline street cells only inside the established Yonge district.
+// Physical doors, trees, vehicles, hoarding and walls are checked below.
+const returnsByCell = new Map();
+for (const [id,z,ring] of walks) {
+  if (!returnsByCell.has(id)) returnsByCell.set(id,[]);
+  returnsByCell.get(id).push([z,ring]);
+}
+function returnLevel(x,y) {
+  const cell=returnsByCell.get(Math.floor(x/32)+4096*Math.floor(y/32));
+  if (cell) for(const [z,ring] of cell) if(inside(x,y,ring,0)) return rise(y)+z;
+}
 const sections = [north, mid, park, college, square];
 export const yongeRings = [...sections.flatMap((s) => s.rings), ...returns];
 export const yongeStops = sections.flatMap((s) => s.stops);
@@ -114,7 +137,10 @@ for (const [x, y, s, k] of sites) {
     box(x + 1.18 * s, y - 2.85 * s, 0.236, 0.886);
   }
 }
-for (const s of [-1, 1]) box(1586.05 + s * 58, -1443.39, 46, 4.32);
+for(const {fence,drums} of queenWorks){
+  add(fence);
+  for(const [x,y] of drums)box(x,y,.197,.197);
+}
 for (let k = -3; k <= 3; k++) box(1589.1, -864.373 + k * 1.242, 0.087, 0.087);
 function westGarden(x, y) {
   return x > 1407 && x < 1465 && y > -97 && y < 8;
@@ -139,6 +165,8 @@ function devonianSquare(x, y) {
   );
 }
 export function inYonge(x, y) {
+  if(x>=1368&&x<1487.82&&y>=-3.3&&y<468.62&&returnLevel(x,y)!=null)return true;
+  if (seamLevel(x,y)!=null) return true;
   if (collegeGardens(x, y) || westGarden(x, y) || devonianSquare(x, y)) return true;
   if (x < 1440 || x > 1733 || y < -1526 || y > 2162 || bloorGap(y)) return false;
   // Retain the measured campus graph west of the new lots. A rectangular
@@ -149,14 +177,31 @@ export function inYonge(x, y) {
   }
   return true;
 }
-export function yongeBlocked(x, y) {
+// The surveyed street cells predate the west half of the EOR 3628
+// turning loop. Use the same rings as the mesh, including the hole
+// for island 3627. Keep checking building and tree collisions below.
+const scrivener = northNetwork.find(([, name])=>name==='scrivener')[2];
+const turningSurfaces = Object.keys(northHeights);
+function turningLevel(x,y) {
+  if (x<1632 || x>1656 || y<1816 || y>1841) return;
+  for (const k of turningSurfaces) {
+    for (const polygon of scrivener[k]) {
+      if (!inside(x,y,polygon[0],0)) continue;
+      if (polygon.length===2 && inside(x,y,polygon[1],0)) continue;
+      return rise(y)+northHeights[k];
+    }
+  }
+}
+export function yongeBlocked(x, y, district = false) {
   const [c] = profile(y);
-  if (y < -1508 || y > 2146) return true;
+  if (!district && (y < -1508 || y > 2146)) return true;
   if (x > 1678 && x < 1732 && y < -939 && y > -1085)
     return (bins.get(key(x, y)) || []).some((q) => inside(x, y, q.ring));
   if (
-    Math.abs(x - c) > 38 &&
-    !branch(x, y, 4.33) &&
+    !district && Math.abs(x - c) > 38 &&
+    !branch(x, y, 4.33) && !inWalton(x,y) &&
+    !inRamsdenLane(x, y) && samLanding(x,y) == null &&
+    seamLevel(x,y)==null && returnLevel(x,y)==null && turningLevel(x,y)==null &&
     !collegeGardens(x, y) &&
     !westGarden(x, y) &&
     !victoria(x, y) &&
@@ -172,26 +217,50 @@ export function yongeBlocked(x, y) {
   return false;
 }
 export function yongeSurface(x, y) {
+  const sheard=sheardLevel(x,y);
+  if(sheard!=null)return sheard;
+  const stair = samLanding(x,y);
+  if (stair != null) return stair;
+  if(inWalton(x,y))return waltonGrade();
+  const seam=seamLevel(x,y);
+  if (seam!=null) return seam;
+  const turning=turningLevel(x,y);
+  if (turning!=null) return turning;
+  const lane = laneHeight(x, y);
+  if (lane != null) return lane;
   // Short transition from the existing walkway to the raised unit paving.
-  if (devonianSquare(x, y)) {
-    const t = Math.min(1, Math.max(0, (x - 1665) / 10));
-    return roadHeight(y) * (1 - t) + 0.329 * t;
+  const apron = victoriaApron(x, y);
+  if (apron != null) return apron;
+  if (x>=1661 && x<1774 && y>=-943 && y< -843) {
+    const ramp=gouldLevel(x,y);
+    if(ramp!=null)return ramp;
+    // Collision polygons include a body margin. A grade needs the
+    // exact edge instead, especially where the paving meets Bond.
+    if(inside(x,y,precinct,0))return gouldZ;
+    if(inside(x,y,vic,0))return .318;
+    if(inside(x,y,tmuCourt,0))return .325;
   }
   const z = (y > 645 ? north : y < -920 ? square : y < -405 ? college : mid).level(x, y);
   if (z != null) return z;
   const [c, w] = profile(y);
   if (Math.abs(x - c) <= w) return roadHeight(y);
-  if (branch(x, y)) {
-    for (const j of intersections) {
-      const d = x - j.x;
-      if (Math.abs(y - j.y) > 67) continue;
-      for (const a of j.arms) {
-        const end = d * a.s - a.length;
-        if (end > -8 && end <= 0 && Math.abs(y - armY(j, a, d)) < a.r)
-          return roadHeight(y) + 0.017 * (end + 8);
+  const kerb=victoriaKerb(x,y);
+  const deck = eastDeck(x, y);
+  if (deck != null) return kerb??deck;
+  const extension=continuationLevel(x,y);
+  if(kerb!=null)return Math.max(kerb,extension??returnLevel(x,y)??0);
+  if(extension!=null)return extension;
+  for (const j of intersections) {
+    const d = x - j.x;
+    if (Math.abs(y - j.y) > 67) continue;
+    for (const a of j.arms) {
+      const end = d * a.s - a.length;
+      if (atVictoria(a) && d >= 90) continue;
+      if (armContains(j,a,x,y)) {
+        const h = roadHeight(y);
+        return crossingGrade(j, a, d * a.s, h) ?? h + .017 * Math.max(0, Math.min(8,end+8));
       }
     }
-    return roadHeight(y);
   }
-  return rise(y) + 0.19;
+  return returnLevel(x,y) ?? rise(y) + 0.19;
 }

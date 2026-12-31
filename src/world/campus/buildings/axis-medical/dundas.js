@@ -1,4 +1,6 @@
+import {quad,v} from '../park-east/common.js';
 import {
+  edge,
   group,
   M,
   rod,
@@ -241,12 +243,57 @@ function sandwichBoard(f, x, d, name, sub, m, fg) {
 }
 function groundArcade(f, z, h) {
   f.ledge(0, f.width, z, h, -1.654, 0.356, terrazzo);
-  f.ledge(0, f.width, 0.111, 0.215, -1.65, 0.633, stone);
-  f.ledge(0, f.width, 0.212, 0.226, 0.598, 0.685, yellow);
   for (let x = 0; x < f.width - 0.492; x += 0.465) f.ledge(x, x + 0.032, z - 0.049, z, -1.647, 0.333, zinc);
+}
+// 250 Dundas W. OID 141574 and 141571 share a wall. Follow the
+// exposed footprint once, leaving the broad recessed entrance open.
+// The old per-elevation ledges crossed at the angled storefronts and
+// ran a yellow spur out of the party wall into the adjacent doorway.
+function arcadeNosing() {
+  const route=[
+    ...[10,11,12].map(i=>edge('m1574',i)),
+    ...[4,5,6,7,8,9,10,11,0,1,2].map(i=>edge('m1571',i)),
+    ...[0,1,2,3,4,5,6,7,8].map(i=>edge('m1574',i)),
+  ];
+  // Intersection of both parallel offsets at each surveyed corner.
+  const stations=route.map((f,i)=>{
+    const a=i?route[i-1].n:f.n, b=f.n;
+    const d=1+a.x*b.x+a.y*b.y;
+    return (r,z)=>v(f.o.x+r*(a.x+b.x)/d,f.o.y+r*(a.y+b.y)/d,z);
+  });
+  const end=route.at(-1);
+  stations.push((r,z)=>end.at(end.width,z,r));
+
+  // Preserve the 87 mm warning strip and its 11 mm step over stone.
+  // The strip, projecting lip and fascia share edges, including the
+  // two short returns at either side of the main door.
+  function face(a,b,m,u,z,w,h) {
+    quad(a(u,z),b(u,z),b(w,h),a(w,h),m);
+  }
+  for(let i=0;i<route.length;i++){
+    const a=stations[i], b=stations[i+1];
+    face(a,b,stone,-1.65,.215,.598,.215);
+    face(a,b,yellow,.598,.215,.598,.226);
+    face(a,b,yellow,.598,.226,.685,.226);
+    face(a,b,yellow,.685,.226,.685,.212);
+    face(a,b,yellow,.685,.212,.633,.212);
+    face(a,b,stone,.633,.212,.633,.111);
+    face(a,b,stone,.633,.111,-1.65,.111);
+  }
+  for(const f of [stations[0],stations.at(-1)]){
+    function cap(m,u,z,w,h){
+      const ring=[f(u,z),f(w,z),f(w,h),f(u,h)];
+      if(f===stations[0])ring.reverse();
+      quad(...ring,m);
+    }
+    cap(stone,-1.65,.111,.598,.215);
+    cap(stone,.598,.111,.633,.212);
+    cap(yellow,.598,.212,.685,.226);
+  }
 }
 export function dundas250() {
   group('邓达斯西街250号 · 250 Dundas West / Simcoe and Dundas shops');
+  arcadeNosing();
   shell('m1574', (f, i, z, h) => {
     const w = f.width;
     if (i === 5) {

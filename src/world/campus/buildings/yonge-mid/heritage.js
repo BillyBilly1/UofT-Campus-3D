@@ -53,7 +53,7 @@ function cornice(w,z,m,deep,decorated) {
     }
   }
 }
-function dormers(f,w,z,mat) {
+function dormers(f,w,z,mat,shared) {
   const {h,style,id}=f;
   const pitchedGable=style==='gable'||style==='green'||style==='hip';
   const ridge=pitchedGable?Math.min(f.d*.42,5.92):.96;
@@ -65,7 +65,7 @@ function dormers(f,w,z,mat) {
   if(pitchedGable){
     quad(p(0,ridge),p(w,ridge),v(w,ridge*2,z),v(0,ridge*2,z),lead);
     B(0,ridge-.051,h-.06,w,ridge+.049,h+.08,roof);
-    for(const a of [0,w])tri(p(a,eave),p(a,ridge),v(a,ridge*2,z),mat);
+    for(const a of shared?[w]:[0,w])tri(p(a,eave),p(a,ridge),v(a,ridge*2,z),mat);
   }else{
     for(const a of [0,w])tri(p(a,eave),p(a,ridge),v(a,ridge,z),mat);
     B(.012,ridge-.096,h-.092,w-.012,ridge+.161,h+.038,roof);
@@ -164,7 +164,7 @@ function bay(f,pattern,l,r,z,h,mat,trim,course) {
     if(course===2)lintel(x,top,radius,trim);
   }
 }
-export function elevation(f,w,start) {
+export function elevation(f,w,start,shared=false) {
   if(f.style==='caa')return;
   const {id,style,h}=f,end=spring(f);
   const mat=walls[f.wall],trim=['iron','blind','blade','shed','band'].includes(style)?lead:
@@ -200,7 +200,7 @@ export function elevation(f,w,start) {
     });
   }
   if(rows.length)B(0,roofInset,roof,w,roofInset+.34,end,mat);
-  if(pitched.has(style))dormers(f,w,end,mat);
+  if(pitched.has(style))dormers(f,w,end,mat,shared);
   else cornice(w,end,style==='barron'?pale:trim,['italian','postal','odd','barron','urn','roman','checker'].includes(style),
     ['italian','postal','odd','barron','urn','roman','coin','masonic','edward','deco','checker'].includes(style));
   const pilastered=['postal','urn','italian','twin','roman','edward','checker','attic','masonic','step','deco','barron','odd'].includes(style);

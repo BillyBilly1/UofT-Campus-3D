@@ -1,3 +1,5 @@
+import {collegeService} from '../spadina-west/college-west.js';
+import {oldSussex} from '../spadina-west/oak.js';
 import { surveyedElevation } from './quad/index.js';
 import { parkCivic } from './park-east/mask.js';
 import { V, duplicate, clamp } from '../../../engine/geometry/math.js';
@@ -216,6 +218,7 @@ export function trailsWall(a, b, z, h, family, fidelity, oid, frontage) {
   }
   let u = b.sub(a).unit(),
     n = u.cross(Z);
+  if(oldSussex.has(oid)||collegeService(a,b,z,h,oid))return;
   if (surveyedElevation(a, b, z, h, family, fidelity, oid, frontage)) return;
   if (parkCivic(oid)) return;
   if (southLots.has(oid) || (oid === 138699 && n.y > 0.8 && a.y > -187)) return;
@@ -257,6 +260,9 @@ export function trailsWall(a, b, z, h, family, fidelity, oid, frontage) {
   // T138553 repeats T138551 up to 10.70 m, including the oriel cheeks.
   if ((oid === 138551 || oid === 138553) && [a,b].every(p => p.x >= 688.07 && p.x <= 692.42 &&
       p.y >= 305.18 && p.y <= 340.26)) return;
+  // The chapel supplies the masonry, openings and two roof steps here.
+  if (oid === 138549 || ((oid === 138551 || oid === 138553) &&
+    [a,b].every(q => q.x >= 666.57 && q.x <= 672.23 && q.y >= 249.33 && q.y <= 263.59))) return;
   if (oid >= 138550 && oid <= 138553) {
     return solid();
   }

@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spadina 逐门独立复审</title>
+<style>
+:root{font:16px/1.6 system-ui;color:#f3f3ec;background:#102329}body{max-width:1440px;margin:0 auto;padding:1.6em 3vw 4em}*{box-sizing:border-box}h1{margin:.4em 0}.muted,small{color:#b3cbcf}a{color:#92e2ce}nav{display:flex;gap:.48em;flex-wrap:wrap;margin:.8em 0}button,select,input{font:inherit;color:#f8f6ee;border:1px solid #46646d;border-radius:5px;background:#16313a;padding:.33em .55em;max-width:100%}button{cursor:pointer}#item{width:min(100%,42em)}.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1em}figure{margin:0}img{display:block;width:100%;height:auto;aspect-ratio:16/9}figcaption{font-size:.82em;color:#b7cdd2;overflow-wrap:anywhere}article{border-top:1px solid #42606a;padding-top:1em}article h2{margin:.5em 0}strong{color:#ffd590}strong.red{color:#ffaaa2}details{background:#102e35;padding:.9em 1em;border-radius:5px;margin:1em 0}summary{cursor:pointer}code{font-size:.87em}section{overflow:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.5em;border-bottom:1px solid #405a63;font-size:.92em}footer{margin-top:3em;font-size:.9em}@media(max-width:720px){.list{grid-template-columns:1fr}h1{font-size:1.5em}h2{font-size:1.34em}}
+</style>
+<body>
+<nav><a href="README.md">审查说明</a>　<a href="registration/index.html">地界与门牌叠图</a>　<a href="registration/register.csv">来源缺口</a>　<a href="review.csv">541 项判决表</a>　<a href="supplementary.csv">补查判决表</a>　<a href="district-review.csv">Richmond 铺序</a>　<a id="last">上轮结果</a></nav>
+<h1 id="title"></h1><p id="deck"></p>
+<details><summary>分组结果与计数方法</summary><section id="counts"></section><p>同一楼的分户、楼翼及后院会分开审查。主表之外的门和景观单列，补查项目与主表部分重合。判为待实景的项目仍缺当前实景确认，需补证的项目连入口、归属、可见性或资料日期也待查。退回表示在本版实机中能指出需要返工的具体问题。</p></details>
+<nav><input type="search" id="search" placeholder="查门牌、编号、退回原因"><select id="group"><option value="">全部范围</option></select><select id="status"><option value="">全部判定</option><option>退回</option><option>需补证</option><option>待实景复核</option></select><select id="revision"><option value="">所有复查</option><option value="new">更新评语</option><option value="change">改判</option><option value="same">维持原评</option></select></nav>
+<nav><button id="pre">上一项</button><button id="next">下一项</button><select id="item"></select><span id="count"></span></nav>
+<article id="info"></article>
+<details><summary>University College 正门对照</summary><p>对照门洞深度、石材分缝、层级转折、明暗与相邻空间。各户仍须按真实用途、实物高度及现场情况判读。</p><div class="list" id="uc"></div></details>
+<footer>同一编号沿用的是取景位置。所有本轮画面都从这一包的 High 模式实机重新取得。玩家眼高标记仅判断该点能否站立及眼高是否相近。导演机位包含高空、近景、井内或场景边界外位置，不能凭画面证明玩家可达。原评仅供前后比较，原评中其他镜头可以在上轮目录打开。<p><a href="summary.json">统计</a> · <a href="shots.json">机位与帧数</a> · <a href="photo-ids.json">照片散列</a> · <a href="market/access.json">205 个步行目标</a> · <a href="district-contact.json">八户门扇接触</a> · <a href="market/well-sides.json">下行井侧壁</a> · <a href="door-glass.json">玻璃纵深</a> · <a href="sidewalks.json">16 条街道带</a></p></footer>
+<script>
+const {version,summary:s,rows,uc}=__DATA__
+const $=id=>document.getElementById(id),safe=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const link=(url,name)=>url?'<a target="_blank" rel="noopener noreferrer" href="'+safe(url)+'">'+safe(name)+'</a>':''
+const group=t=>t.originalGroup?({'退回':'正街原退回','待实景复核':'正街原待核','需补证':'正街设备','侧街':'侧街'})[t.originalGroup]:t.group
+const listGroups=[...new Set(rows.map(group))]
+const previous='../facades'+(version-1)+'/index.html'
+$('last').href=previous
+$('title').textContent='Spadina 逐门独立复审 · 第 '+version+' 轮'
+$('deck').textContent=s.records+' 项主表，覆盖 '+s.holdings+' 个轮廓。实机退回 '+ (s.decisions['退回']||0) +' 项，需补证 '+ (s.decisions['需补证']||0) +' 项，待实景 '+ (s.decisions['待实景复核']||0) +' 项。当前没有同时达到 University College 正门标准且通过实景核准的项目。共 '+s.distinctViews+' 个独立视点，'+s.images+' 个图像引用。'
+$('counts').innerHTML='<table><tr><th>分组</th><th>总数</th><th>退回</th><th>需补证</th><th>待实景</th></tr>'+listGroups.map(g=>{const a=rows.filter(t=>group(t)===g);return '<tr><td>'+safe(g)+'</td><td>'+a.length+'</td>'+['退回','需补证','待实景复核'].map(j=>'<td>'+a.filter(t=>t.status===j).length+'</td>').join('')+'</tr>'}).join('')+'</table>'
+for(const g of listGroups)$('group').add(new Option(g,g))
+const photo=(path,label)=>'<figure><a href="'+safe(path)+'" target="_blank"><img loading="lazy" alt="'+safe(label)+'" src="'+safe(path)+'"></a><figcaption>'+safe(label)+'</figcaption></figure>'
+const figure=t=>photo(t.path,t.id+' · '+({'Sunset':'黄昏','Day':'白天','Night':'夜间'})[t.period]+' · '+t.priorCamera+' · '+(t.player?'可站点，近眼高':t.player===false?'导演机位':'补拍，未查站位')+(t.earlySurfaces===5?' · 五线均提前碰面':'')+(t.id!==t.captureId?' · 同图 '+t.captureId:''))
+$('uc').innerHTML=uc.map(figure).join('')
+function render(t){
+ if(!t){$('info').textContent='无匹配项';return}
+ const refs=[link(t.index?'registration/index.html#'+t.key:'','市政地界及门牌'),link(t.ortho,'正射图'),link(t.map,'地图入口'),link(t.panorama,'街景定位'),link(t.city,'市府地图服务')].filter(Boolean).join(' · ')
+ const title='<small>'+(t.index?'#'+t.index+'　':'')+safe(group(t))+'　'+safe(t.key)+'　'+safe(t.target)+'</small><h2>'+safe(t.label)+'　<strong class="'+(t.status==='退回'?'red':'')+'">'+safe(t.status)+'</strong></h2><p>'+safe(t.note)+'</p>'
+ const meta=(t.metrics?'<p class="muted">'+safe(t.metrics)+'</p>':'')+'<p>'+refs+'</p>'
+ const last=t.priorNote?'<details><summary>'+safe(t.decision)+'　上一轮 '+safe(t.priorStatus)+'</summary><p>'+safe(t.priorNote)+'</p>'+(t.priorViews?'<div class="list">'+t.priorViews.map(q=>photo(q,'第 '+(version-1)+' 轮')).join('')+'</div>':'')+'<p>'+link(previous+(t.index||version>21?'#'+t.key:''),'上一轮复核表')+'</p></details>':''
+ const poses='<details><summary>实际取景参数</summary><section><table><tr><th>镜头</th><th>相机与目标 xyz、时段</th><th>取景帧数</th><th>图片变化面积</th><th>提前碰面数</th></tr>'+t.views.map(z=>'<tr><td>'+safe(z.id)+'</td><td><code>'+z.pose.join(', ')+'</code></td><td>'+z.frames+'</td><td>'+(z.delta==null?'—':(z.delta*100).toFixed(1)+'%')+'</td><td>'+(z.earlySurfaces==null?'—':z.earlySurfaces+' / 5')+'</td></tr>').join('')+'</table></section>'+(version===22?'<p>向目标点及上、下、左、右各偏 40 厘米发射 5 条观察线。静态不透明正面若在距目标一米以外提前相交，计入提前碰面数。转角、栏杆和屋坡也可能触发。无相交不能证明看到目标，需核对照片。<a href="visibility.json">观察线原始记录</a></p>':'')+'</details>'
+ $('info').innerHTML=title+meta+'<div class="list">'+t.views.map(figure).join('')+'</div>'+last+poses
+}
+let list=[]
+function select(k,change=true){
+ const i=Math.max(0,list.findIndex(t=>t.key===k))
+ $('item').selectedIndex=i
+ $('count').textContent=list.length?(i+1)+' / '+list.length:'0'
+ if(list.length&&change)history.replaceState(null,'','#'+list[i].key)
+ render(list[i])
+}
+function filter(){
+ const q=$('search').value.toLowerCase().trim(),g=$('group').value,s=$('status').value,r=$('revision').value
+ list=rows.filter(t=>(!g||g===group(t))&&(!s||s===t.status)&&(!r||(r==='new'?t.revised:r==='change'?t.priorStatus&&t.priorStatus!==t.status:!t.revised))&&[t.index,t.label,t.key,t.note,t.road,...(t.addressPoints||[])].join(' ').toLowerCase().includes(q))
+ $('item').replaceChildren(...list.map(t=>new Option((t.index?'#'+t.index+' ':'')+t.label+' · '+t.status,t.key)))
+ select(location.hash.slice(1))
+}
+for(const f of ['group','status','revision','search'])$(f).oninput=filter
+$('item').onchange=()=>select($('item').value)
+for(const [id,inc]of [['pre',-1],['next',1]])$(id).onclick=()=>select(list[($('item').selectedIndex+list.length+inc)%list.length]?.key)
+onhashchange=()=>select(location.hash.slice(1),false)
+filter()
+</script></body></html>

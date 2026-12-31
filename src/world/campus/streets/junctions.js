@@ -1,3 +1,4 @@
+import { inlays } from './inlays.js';
 import {
   east,
   corner as _corner,
@@ -45,7 +46,6 @@ import { PI, quad, tile, rod, box, face as _face } from '../core/geometry.js';
 import { M, scene, group } from '../../../engine/geometry/context.js';
 import { Z, X, Y } from '../../../simulation/campus/coordinates.js';
 import { tuft, thinPatch, litter, pavingPlant, Field } from '../landscape/turf.js';
-import { receivingFloor } from '../../../simulation/campus/stair-height.js';
 import { georgeDrain, georgeEast, georgeWest, morrisonCrossing, northernAvenue } from './george.js';
 import { avenue } from './spadina.js';
 
@@ -467,6 +467,9 @@ export function inlet(x, s, b) {
 export function carriageway(b) {
   group('Willcocks / crown, ruts and storm drains');
   let r = new pavingRandom((14001 + b.start) >>> 0);
+  // Inlet spacing differs between the two kerbs. Both halves must meet
+  // the same sequence of 3D vertices at the crown, including axis bends.
+  const crown = [], stations = new Set([64.305, 90.974].filter(x => x > b.start && x < b.end).map(Math.fround));
   for (let side of [1, -1]) {
     let pos = (x, margin) => {
       let d = b.kerb - margin;
@@ -523,7 +526,12 @@ export function carriageway(b) {
           }
           let t = margins[k - 1],
             h = margins[k];
-          pavingCap(pos(a, t), pos(c, t), pos(c, h), pos(a, h), duplicate(binder));
+          if (k === margins.length - 1) {
+            const l = Math.fround(a), r = Math.fround(c);
+            stations.add(l);
+            stations.add(r);
+            crown.push([l, r, pos(a, t), pos(c, t), binder]);
+          } else pavingCap(pos(a, t), pos(c, t), pos(c, h), pos(a, h), duplicate(binder));
         }
       }
     }
@@ -560,6 +568,14 @@ export function carriageway(b) {
         0.81,
       );
     }
+  }
+  const xs = [...stations].sort((x,y) => x-y);
+  const index = new Map(xs.map((x,i) => [x,i]));
+  const centre = xs.map(x => _along(x, 0, groundRoad(x, 0, b)));
+  for (const [l,r,a,c,m] of crown) {
+    const begin = index.get(l), end = index.get(r);
+    wedge(a,c,centre[end],duplicate(m));
+    for (let j = begin; j < end; ++j) wedge(a,centre[j+1],centre[j],duplicate(m));
   }
 }
 
@@ -942,29 +958,107 @@ export function pavingGarage() {
 
 // At the private-property line the road surface changes pitch. Painted
 // strokes stop at the sidewalk and are worn through along the wheel path.
+// The receiving apron turns at the sidewalk and again at the private
+// drainage break. The same wear and paint masks cross all three owners.
+// Reuse their plan, allowing isolated previews to build either side first.
+let apron;
+function garageWear() {
+  if (apron) return apron;
+  const marks = inlays(), r = new pavingRandom(31507039);
+  const inner = east.outer;
+  const p = (x,d) => _along(x,-d,0);
+  let stripe = (x0, d0, x1, d1, width, wear) => {
+    let dx = x1 - x0,
+      dy = d1 - d0,
+      len = Math.hypot(dx, dy);
+    let n = Math.trunc(Math.ceil(len / 0.048));
+    let lanes = 5;
+    let mark = (j, i) => {
+      let q = (i / lanes - 0.5) * width;
+      let x = x0 + (dx * j) / n - (q * dy) / len;
+      let d = d0 + (dy * j) / n + (q * dx) / len;
+      return p(x, d);
+    };
+    for (let j = 0; j < n; j++) {
+      for (let i = 0; i < lanes; i++) {
+        let a = mark(j, i),
+          b = mark(j + 1, i),
+          c = mark(j + 1, i + 1),
+          d = mark(j, i + 1);
+        if (r.get() < wear * (i == 0 || i == lanes - 1 ? 0.34 : 0.12)) {
+          continue;
+        }
+        let tint = shade(r.choose([0xe5a742, 0xecaf44, 0xe7ac44, 0xdba339]), r.get(0.72, 1.08));
+        if (r.get() < 0.048) {
+          marks.add([a,b,c],new M(tint));
+        } else {
+          marks.add([a,b,c,d],new M(tint));
+        }
+      }
+    }
+  };
+  let back = 17.09;
+  stripe(225.76, inner + 0.014, 225.76, back, 0.092, 0.97);
+  stripe(228.48, inner + 0.021, 228.48, back, 0.084, 0.85);
+  stripe(229.95, inner + 0.021, 229.95, back, 0.082, 0.86);
+  stripe(228.525, inner + 0.083, 229.912, inner + 0.083, 0.082, 0.88);
+  for (let i = 0; i < 8; i++) {
+    let d = inner + 0.135 + 0.96 * i;
+    stripe(228.534, d, 229.912, d + 0.886, 0.078, 0.96);
+  }
+  stripe(232.43, inner + 0.017, 232.43, back, 0.081, 0.68);
+  stripe(232.48, inner + 0.066, 235.26, inner + 0.066, 0.092, 0.43);
+  for (let i = 0; i < 118; i++) {
+    let x = r.get(224.21, 235.11),
+      d = r.get(9.395, 16.73);
+    let dx = r.get(0.016, 0.128),
+      dy = r.get(0.041, 0.22);
+    r.get(); // preserve the aggregate seed
+    let centre = p(x, d),
+      prev = new V();
+    let tint = r.choose([0xb5aca8, 0xbbafab, 0x9a8f8e, 0xa9a3a0, 0xa19d98, 0x847d7b]);
+    for (let k = 0; k <= 13; k++) {
+      let a = (2 * PI * k) / 13;
+      let l = k == 0 || k == 13 ? 1 : r.get(0.67, 1.19);
+      let cur = p(x + l * dx * Math.cos(a), d + l * dy * Math.sin(a));
+      if (k) {
+        marks.add([centre,prev,cur],tile('road', 2.47, shade(tint,r.get(0.98,1.03))),1);
+      }
+      prev = cur;
+    }
+  }
+  return apron = { marks, seed:r.seed };
+}
+
+export function receivingDeck(a,b,c,d,material) {
+  // Keep intersections local on the wide sloping panels. Split along
+  // the same two planes as the surveyed property line and the player.
+  const plan = garageWear().marks;
+  function cut(x,y,z) {
+    const xy = x.sub(y).len(), yz = y.sub(z).len(), zx = z.sub(x).len();
+    if (Math.max(xy,yz,zx) <= 0.68) return plan.tile([x,y,z],material,wedge);
+    if (yz > xy && yz >= zx) [x,y,z] = [y,z,x];
+    else if (zx > xy && zx > yz) [x,y,z] = [z,x,y];
+    const mid = x.add(y).scale(0.5);
+    cut(x,mid,z);
+    cut(mid,y,z);
+  }
+  if (b.sub(a).cross(d.sub(a)).z < 0) [b,d] = [d,b];
+  cut(a,b,c);
+  cut(a,c,d);
+}
+
 export function garageRear() {
-  let r = new pavingRandom(31507039);
+  const r = new pavingRandom(garageWear().seed);
   let inner = east.outer,
     outer = east.limit;
-  let p = (x, d, z = 0) => {
-    if (d > outer) {
-      let end = _axis(x) - outer,
-        y = _axis(x) - d;
-      let near = _axis(driveStart) - outer,
-        far = _axis(driveEnd) - outer;
-      let diag = -10.322 + ((far + 10.322) * (x - driveStart)) / (driveEnd - driveStart);
-      let t = y > diag ? (end - y) / (near + 10.322) : (far - y) / (far + 10.322);
-      return new V(x, y, (y < -10.322 ? receivingFloor(y) : 0.138 + 0.006 * unit(t)) + z);
-    }
-    let u = unit((d - inner) / (outer - inner));
-    return _along(x, -d, 0.138 + 0.0051 * (1 - u) + z);
-  };
+  const p = (x, d) => _along(x, -d, 0.138 + 0.0051 * (1 - unit((d - inner) / (outer - inner))));
   let edges = [driveStart, 224.11, 225.34, 228.67, 230.72, 232.71, 233.09, 234.73, 235.04, driveEnd];
   for (let j = 1; j < edges.length; j++) {
     let m = tile('road', 3.1, j == 1 || j == 9 ? 0xb5a59a : j == 7 ? 0xeae5dd : j == 4 ? 0xc8c0bb : 0xd4ccc2);
     let x = edges[j - 1],
       b = edges[j];
-    pavingCap(p(x, inner), p(b, inner), p(b, outer), p(x, outer), m);
+    receivingDeck(p(x, inner), p(b, inner), p(b, outer), p(x, outer), m);
   }
   for (let x of [driveStart, driveEnd]) {
     for (let i = 0; i < 8; i++) {
@@ -988,66 +1082,6 @@ export function garageRear() {
       );
       quad(a.sub(Z.scale(0.019)), b.sub(Z.scale(0.019)), b.add(Z.scale(hi)), a.add(Z.scale(lo)), tile('curb', 1.76));
       quad(c.sub(Z.scale(0.018)), f.sub(Z.scale(0.018)), f.add(Z.scale(hi)), c.add(Z.scale(lo)), tile('curb', 1.76));
-    }
-  }
-  let stripe = (x0, d0, x1, d1, width, wear) => {
-    let dx = x1 - x0,
-      dy = d1 - d0,
-      len = Math.hypot(dx, dy);
-    let n = Math.trunc(Math.ceil(len / 0.048));
-    let lanes = 5;
-    let mark = (j, i) => {
-      let q = (i / lanes - 0.5) * width;
-      let x = x0 + (dx * j) / n - (q * dy) / len;
-      let d = d0 + (dy * j) / n + (q * dx) / len;
-      return p(x, d, 0.00069);
-    };
-    for (let j = 0; j < n; j++) {
-      for (let i = 0; i < lanes; i++) {
-        let a = mark(j, i),
-          b = mark(j + 1, i),
-          c = mark(j + 1, i + 1),
-          d = mark(j, i + 1);
-        if (r.get() < wear * (i == 0 || i == lanes - 1 ? 0.34 : 0.12)) {
-          continue;
-        }
-        let tint = shade(r.choose([0xe5a742, 0xecaf44, 0xe7ac44, 0xdba339]), r.get(0.72, 1.08));
-        if (r.get() < 0.048) {
-          wedge(a.clone(), b.clone(), c.clone(), new M(tint));
-        } else {
-          pavingCap(a.clone(), b.clone(), c.clone(), d.clone(), new M(tint));
-        }
-      }
-    }
-  };
-  let back = 17.09;
-  stripe(225.76, inner + 0.014, 225.76, back, 0.092, 0.97);
-  stripe(228.48, inner + 0.021, 228.48, back, 0.084, 0.85);
-  stripe(229.95, inner + 0.021, 229.95, back, 0.082, 0.86);
-  stripe(228.525, inner + 0.083, 229.912, inner + 0.083, 0.082, 0.88);
-  for (let i = 0; i < 8; i++) {
-    let d = inner + 0.135 + 0.96 * i;
-    stripe(228.534, d, 229.912, d + 0.886, 0.078, 0.96);
-  }
-  stripe(232.43, inner + 0.017, 232.43, back, 0.081, 0.68);
-  stripe(232.48, inner + 0.066, 235.26, inner + 0.066, 0.092, 0.43);
-  for (let i = 0; i < 118; i++) {
-    let x = r.get(224.21, 235.11),
-      d = r.get(9.395, 16.73);
-    let dx = r.get(0.016, 0.128),
-      dy = r.get(0.041, 0.22);
-    let z = 0.00022 + r.get(0, 0.00018);
-    let centre = p(x, d, z),
-      prev = new V();
-    let tint = r.choose([0xb5aca8, 0xbbafab, 0x9a8f8e, 0xa9a3a0, 0xa19d98, 0x847d7b]);
-    for (let k = 0; k <= 13; k++) {
-      let a = (2 * PI * k) / 13;
-      let l = k == 0 || k == 13 ? 1 : r.get(0.67, 1.19);
-      let cur = p(x + l * dx * Math.cos(a), d + l * dy * Math.sin(a), z * 0.61);
-      if (k) {
-        wedge(centre.clone(), prev.clone(), cur.clone(), tile('road', 2.47, shade(tint, r.get(0.98, 1.03))));
-      }
-      prev = cur;
     }
   }
   for (let i = 0; i < 612; i++) {
@@ -1725,7 +1759,55 @@ export function seal(r, joints, width, follow = false) {
   }
 }
 
-export function trench(r, a, u, t, tint) {
+// A surveyed repair shares the actual broken surface, including the steep
+// sides of each rut. Insert the repair edges along the original scan lines.
+// Neighbouring bands see identical intersections, even after Float32 storage.
+function repairedBand(a, b, c, d, material, patches) {
+  const lo = Math.min(a.x, d.x), hi = Math.max(b.x, c.x);
+  const local = patches.filter(p => p.s < d.y && p.n > a.y && p.w < hi && p.e > lo);
+  if (!local.length) return pavingCap(a, b, c, d, material);
+  function row(left, right) {
+    const cuts = [];
+    for (const {ring} of local) {
+      for (let i = 0; i < ring.length; i++) {
+        const u = ring[i], v = ring[(i + 1) % ring.length];
+        if ((u.y > left.y) === (v.y > left.y)) continue;
+        const x = u.x + (v.x - u.x) * (left.y - u.y) / (v.y - u.y);
+        if (x > left.x && x < right.x) cuts.push(x);
+      }
+    }
+    const out = [left];
+    for (const x of cuts.sort((u, v) => u - v)) {
+      if (x - out.at(-1).x < 0.0001 || right.x - x < 0.0001) continue;
+      const h = left.z + (right.z - left.z) * (x - left.x) / (right.x - left.x);
+      out.push(new V(x, left.y, h));
+    }
+    out.push(right);
+    return out;
+  }
+  function emit(u, v, w) {
+    const x = (u.x + v.x + w.x) / 3, y = (u.y + v.y + w.y) / 3;
+    const cell = local.find(({ring}) => ring.every((p, i) => {
+      const q = ring[(i + 1) % ring.length];
+      return (q.x - p.x) * (y - p.y) >= (q.y - p.y) * (x - p.x);
+    }));
+    wedge(u, v, w, cell?.coat ?? material);
+  }
+  const lower = row(a, b), upper = row(d, c);
+  let i = 0, j = 0;
+  while (i + 1 < lower.length || j + 1 < upper.length) {
+    const x = lower[i + 1], y = upper[j + 1];
+    if (!y || (x && Math.abs(x.x - upper[j].x) <= Math.abs(y.x - lower[i].x))) {
+      emit(lower[i], x, upper[j]);
+      i++;
+    } else {
+      emit(lower[i], y, upper[j]);
+      j++;
+    }
+  }
+}
+
+export function trench(r, a, u, t, tint, patches) {
   let nx = 14,
     ny = 11;
   let old = Array.from({ length: 15 }, () => new V()),
@@ -1735,16 +1817,13 @@ export function trench(r, a, u, t, tint) {
       let p = a.add(u.scale(j / nx)).add(t.scale(i / ny));
       p.x += r.get(-0.023, 0.023);
       p.y += r.get(-0.018, 0.018);
-      let wear = i && i < ny && j && j < nx ? 0.00194 : 0.0008;
-      row[j] = p.add(Z.scale(roadEdge + wear + r.get(-0.00055, 0.00055)));
+      r.get(); // retain the random stream of the sealant and worn edge
+      row[j] = p;
       if (i && j) {
-        pavingCap(
-          old[j - 1].clone(),
-          old[j].clone(),
-          row[j].clone(),
-          row[j - 1].clone(),
-          tile('road', 2.9, shade(tint, r.get(0.971, 1.024))),
-        );
+        const coat = tile('road', 2.9, shade(tint, r.get(0.971, 1.024)));
+        const ring = [old[j - 1].clone(), old[j].clone(), row[j].clone(), row[j - 1].clone()];
+        const x = ring.map(p => p.x), y = ring.map(p => p.y);
+        patches.push({ring, coat, s:Math.min(...y), n:Math.max(...y), w:Math.min(...x), e:Math.max(...x)});
       }
     }
     copyRows(row, nx + 1, old);
@@ -1752,10 +1831,10 @@ export function trench(r, a, u, t, tint) {
   seal(r, [a.clone(), a.add(u), a.add(u).add(t), a.add(t), a.clone()], 0.024);
 }
 
-export function huronRepairs() {
+export function huronRepairs(patches) {
   let r = new pavingRandom(470031);
-  trench(r, new V(316.87, -3.51), new V(1.563, 0.187), new V(-0.34, 2.031), 0xcfc9c1);
-  trench(r, new V(317.02, 3.87), new V(0.738, 0.01), new V(-0.014, 1.482), 0xe6dfd8);
+  trench(r, new V(316.87, -3.51), new V(1.563, 0.187), new V(-0.34, 2.031), 0xcfc9c1, patches);
+  trench(r, new V(317.02, 3.87), new V(0.738, 0.01), new V(-0.014, 1.482), 0xe6dfd8, patches);
   seal(
     r,
     [new V(314.507, -7.33), new V(315.78, -6.43), new V(319.66, -5.75), new V(321.34, -4.17), new V(322.95, -3.84)],
@@ -1904,6 +1983,8 @@ export function pavingThroat(r, grate, dir) {
 // kerb. Give each fracture two shoulders, a steep torn edge and a dark bed.
 export function huronCrossing() {
   group('Huron / asphalt breaks and inlet');
+  const patches = [];
+  huronRepairs(patches);
   let r = new pavingRandom(840062);
   marking(r, 306, 306.36, -4.21, -0.054, 0.00215, 0.056, 0xe7e4da, true);
   marking(r, 296.21, 306.36, -0.054, 0.054, 0.00215, 0.026, 0xe7ac41, true);
@@ -1950,7 +2031,7 @@ export function huronCrossing() {
             : (m == 3 || m == 6) && y > -9 && y < 8
               ? new M(r.choose([0x514743, 0x453e3b, 0x615550]))
               : duplicate(k < 6 ? repair : road);
-        pavingCap(a[k - 1].clone(), a[k].clone(), b[k].clone(), b[k - 1].clone(), mat);
+        repairedBand(a[k - 1], a[k], b[k], b[k - 1], mat, patches);
       }
     }
     copyRows(b, cols, a);
@@ -1959,7 +2040,6 @@ export function huronCrossing() {
     opposite = new V(left + 0.359, 7.993, roadEdge);
   pavingThroat(r, grate.clone(), 1);
   pavingThroat(r, opposite.clone(), -1);
-  huronRepairs();
   for (let j = 0; j < 24; j++) {
     let x = r.get(left + 0.73, right - 0.73),
       y = r.get(-11, 11);
@@ -2373,14 +2453,23 @@ export function sideRoad(centre, half, length, pathWidth, outerLeft, outerRight)
           q = _along(edge, b, top);
         let l = _along(aside, a, top),
           h = _along(aside, b, top);
+        const slab = tile('sidewalk', 2.1, r.choose([0xebe7e3, 0xf6f4ee, 0xf7f7f3]));
+        if (centre === huron && dir < 0 && side < 0) {
+          // Meet both brick edges of the arcade (passage in arcade.js).
+          // Share the last normal with the ramp and end the kerb there.
+          // The brick bed already carries this 6.408 m opening.
+          const halfBay = (length - first) / (2 * n);
+          const distance = u => u.y + 99.637 - .00505 * (u.x - 203.1);
+          for (const u of [p, q, h, l]) {
+            const d = distance(u);
+            if (Math.abs(Math.abs(d) - 3.204) < halfBay)
+              u.y += Math.sign(d) * 3.204 - d;
+            u.z = .0234 + (top - .0234) * clamp((Math.abs(distance(u)) - 3.204) / 3.15, 0, 1);
+          }
+          if (Math.abs(distance(p) + distance(q)) < 6.408) continue;
+        }
         quad(p.sub(Z.scale(0.152)), q.sub(Z.scale(0.152)), q.clone(), p.clone(), tile('curb', 2));
-        pavingCap(
-          p.clone(),
-          q.clone(),
-          h.clone(),
-          l.clone(),
-          tile('sidewalk', 2.1, r.choose([0xebe7e3, 0xf6f4ee, 0xf7f7f3])),
-        );
+        pavingCap(p.clone(), q.clone(), h.clone(), l.clone(), slab);
         let y = _axis(edge) + a;
         if (j && Math.abs(y) < 42) {
           rib(_along(edge, a, 0.146), _along(aside, a, 0.146), 0.004, new M(0x6a5f56));

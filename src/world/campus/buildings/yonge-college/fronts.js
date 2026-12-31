@@ -1,3 +1,4 @@
+import { frontEdge,serviceEdge } from '../../downtown/blocks/service-plan.js';
 import { lettering } from '../yonge-letters.js';
 const label = lettering(fallbackRun,false);
 import {dominionFront,dominionReturn} from './dominion.js';
@@ -383,7 +384,7 @@ function books(w,id){
 export function lowrise(){
  for(const [id,args] of Object.entries(details)){
    const r=blocks[id], [h,z,l,n,m,t,k]=args;
-   const front=id==='bmv'?0:id==='books'?2:r[0][0]<1570?1:['bbq','spirit','shaw','pita'].includes(id)?3:0;
+   const front=frontEdge(id,r);
    if(id==='montreal')group('378 / 380 Yonge • Former Dominion Bank and Gerrard return');
    else group((shops[id]?.map(q=>q[1]).join(' / ')||id)+' Yonge • '+(shops[id]?.map(q=>q[2]).join(' • ')||id));
    perimeter(r,(w,index)=>{
@@ -409,8 +410,7 @@ export function lowrise(){
        historic(w,h,z,l,Math.max(2,Math.floor(w/2.721)),m,t,k);
      }else{
        panel(0,w,.017,.12,h,m);
-       const rear=id==='gerrard'?3:(front+2)%r.length;
-       if((index===rear||id==='games'&&index===4)&&w>3.44)service(id,w,z,h,l,m);
+       if(serviceEdge(id,r,index,w))service(id,w,z,h,l,m);
      }
    });
    crown(r,h+.042,lead,.226);

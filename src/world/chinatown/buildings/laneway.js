@@ -1,6 +1,13 @@
+import { replacedAxisContext } from './axis-context.js';
+import { arcyReturn } from "../spadina-south/darcy-75.js";
+import { mccaulLofts } from './mccaul-193.js';
+import { alignDundas, kensingtonEnd } from '../spadina-south/dundas-west.js';
+import { courtFront } from '../spadina-south/darcy-houses.js';
+import { dragonWest } from '../spadina-south/dragon-condos.js';
+import {northShop} from './spadina-north-door.js';
 import { dragonSpadina } from './dragon-city.js';
 import { V } from '../../../engine/geometry/math.js';
-import { M } from '../../../engine/geometry/context.js';
+import { M, scene } from '../../../engine/geometry/context.js';
 import { X, Y, Z } from '../../../simulation/chinatown/coordinates.js';
 import { B, face, pole, rod, quad } from '../core/geometry.js';
 import { glazing, shopPane, upperPane } from './interiors.js';
@@ -166,7 +173,7 @@ function ventBay(w, h, m) {
   B(0, -0.097, h - 0.112, w, 0.034, h + 0.026, zinc);
 }
 
-function windowCell(l, r, z, h, skin, seed, depth, store, upstairs, warehouse) {
+function windowCell(l, r, z, h, skin, seed, depth, store, upstairs, warehouse,serviceRoom=-1) {
   const center = (l + r) * 0.5;
   const radius = (r - l) * (store ? 0.422 : warehouse ? 0.242 : 0.243 + 0.034 * (seed % 4));
   const a = center - radius,
@@ -189,6 +196,11 @@ function windowCell(l, r, z, h, skin, seed, depth, store, upstairs, warehouse) {
     face(new V(a, 0.038, base), X.scale(b - a), Z.scale(top - base), glass);
     if (store || (warehouse && seed % 3 === 1)) {
       display(a, b, base, top, seed);
+    } else if (serviceRoom>=0 && !upstairs && serviceRoom!==1 && serviceRoom!==7){
+      // Cut the lower blind short in the occupied service bays.
+      const low=top-(serviceRoom===3?.382:.164);
+      face(new V(a,.217,low),X.scale(b-a),Z.scale(top-low),lintel);
+      B(a+.009,.191,low-.024,b-.013,.26,low+.016,zinc);
     } else if (seed % 3 !== 1) {
       const low = top - (top - base) * (0.173 + 0.123 * (seed % 5));
       face(new V(a, 0.203, low), X.scale(b - a), Z.scale(top - low), new M(seed % 3 === 0 ? 0xab9d81 : 0x9d9587, 0.21));
@@ -203,6 +215,45 @@ function windowCell(l, r, z, h, skin, seed, depth, store, upstairs, warehouse) {
           Z.scale(top - base - 0.047),
           i % 2 ? lintel : plinth,
         );
+      }
+    }
+    if(serviceRoom>=0&&!store&&depth>.68&&b-a>1.02){
+      const right=serviceRoom===1||serviceRoom===4;
+      const p=right?b-.218:a+.212;
+      B(p-.074,.432,base,p+.073,depth,top,right?zinc:soot);
+      B(a+.048,.561,base,b-.062,depth,base+.27,right?lead:lintel);
+      if(serviceRoom===2||serviceRoom===5){
+        B(center-.262,.427,base+.263,center+.242,.742,base+.694,metal);
+        B(center-.177,.421,base+.462,center+.117,.438,base+.524,soot);
+      }
+      if(!upstairs){
+        const u=right?a+.279:b-.254;
+        B(u-.147,.431,base+.262,u+.154,.647,base+.873,aluminium);
+        B(u-.128,.417,base+.384,u+.139,.449,base+.762,plinth);
+        for(const z of [.538,.731])B(u-.058,.391,base+z,u+.072,.437,base+z+.022,zinc);
+        B(a+.126,.476,top-.178,b-.142,depth,top-.126,zinc);
+        B(a+.172,.491,top-.209,b-.188,.602,top-.175,lamp);
+      }
+      if(upstairs&&serviceRoom>=4){
+        const p=serviceRoom===4?b-.422:a+.393;
+        B(p-.137,.386,base+.267,p+.146,.69,top-.201,zinc);
+        for(let y=base+.38;y<top-.49;y+=.32)
+          B(p-.116,.371,y,p+.127,.391,y+.213,soot);
+      }else if(!upstairs&&serviceRoom!==2&&serviceRoom!==5){
+        const q=right?center+.109:center-.142;
+        B(q-.259,.559,base+.261,q+.261,.81,base+.771,soot);
+        B(q-.228,.552,base+.337,q+.226,.578,base+.71,metal);
+        B(q-.233,.491,base+.764,q+.24,.836,base+.821,lintel);
+        B(q-.159,.567,base+.819,q+.083,.729,base+.897,zinc);
+        if(serviceRoom===3||serviceRoom===6){
+          B(q-.042,.554,base+.897,q+.081,.706,base+1.189,aluminium);
+          B(q-.009,.581,base+1.174,q+.043,.663,base+1.304,lead);
+        }
+      }
+      if(!upstairs&&serviceRoom===1){
+        B(l+.087,-.102,1.071,l+.407,.037,1.594,metal);
+        B(l+.14,-.129,1.312,l+.34,-.094,1.537,soot);
+        pole(l+.159,-.063,1.542,h-.092,.019,zinc,5);
       }
     }
     if (store) {
@@ -236,12 +287,24 @@ function windowCell(l, r, z, h, skin, seed, depth, store, upstairs, warehouse) {
   }
 }
 
-function utilityBay(l, r, z, h, skin, seed, wide) {
+function utilityBay(l, r, z, h, skin, seed, wide,id) {
   face(new V(l, 0, z), X.scale(r - l), Z.scale(h), skin);
   const x = (l + r) / 2;
   if (wide) shutter(l + 0.327, r - 0.327, Math.min(3.618, h - 0.276), seed);
   else {
-    serviceDoor(x - 0.546, paints[seed % paints.length]);
+    serviceDoor(x - 0.546, id===141343?0x445661:paints[seed % paints.length]);
+    if(id===141343||id===141354){
+      for(const p of [x-.624,x+.58])B(p,-.129,.179,p+.049,.021,2.509,zinc);
+      B(x-.542,-.112,.283,x+.559,-.083,.428,aluminium);
+      if(id===141343){
+        B(x-.168,-.123,1.291,x+.263,-.082,2.013,zinc);
+        B(x-.129,-.131,1.333,x+.225,-.117,1.967,soot);
+        B(x-.127,-.137,1.592,x+.228,-.114,1.621,metal);
+      }else{
+        B(x-.741,-.306,2.443,x+.795,.121,2.543,soot);
+        for(const p of [x-.693,x+.706])B(p,-.229,2.204,p+.042,.024,2.466,zinc);
+      }
+    }
     if (r - l > 2.42 && h > 3.078 && seed % 3 !== 0) electrical(r - 0.349, seed);
   }
   const top = Math.min(h - 0.127, wide ? 3.954 : 2.817);
@@ -281,9 +344,9 @@ function loadingFront(site, w, skin, k) {
         face(new V(l, 0, z), X.scale(span), Z.scale(h), skin);
       } else if (j === 0 && (i === entrance || (warehouse && i % 4 === 2)) && h > 2.879) {
         if (road && span > 2.158) shopDoor(l, r, h, skin, v, indent);
-        else utilityBay(l, r, z, h, skin, v, warehouse && span > 2.864 && i % 3 !== 0);
+        else utilityBay(l, r, z, h, skin, v, warehouse && span > 2.864 && i % 3 !== 0,id);
       } else {
-        windowCell(l, r, z, h, skin, v, indent, j === 0 && road, j > 0, warehouse);
+        windowCell(l,r,z,h,skin,v,indent,j===0&&road,j>0,warehouse,id===141354&&j<2?i:-1);
         if (j === 0) B(l, -0.047, 0.021, r, 0.026, 0.367, plinth);
       }
     }
@@ -372,6 +435,12 @@ function upperStoreys(site, w, skin, k) {
 }
 
 export function lanewayBlock(site, sites) {
+  // Keep the source sites in the adjacency table and the colour stream.
+  // The measured podium replaces the old solid at the RCMI entrance,
+  // eastern court stair at 361 University and 525 University soffit.
+  if (replacedAxisContext(site, scene.campusContext)) return;
+  if (site.id >= 141764 && site.id <= 141768) return mccaulLofts(site);
+  site = alignDundas(site);
   const { id, height, ring, paint } = site;
   const high = height > 17;
   const colors = [0x986449, 0x8b5542, 0xbe986d, 0x775244, 0xaa734e, 0x965d4e, 0x8f4b37, 0x9c8875, 0xa4886a];
@@ -392,13 +461,21 @@ export function lanewayBlock(site, sites) {
       b = ring[(i + 1) % ring.length];
     const d = b.sub(a).len();
     if (d < 0.005) continue;
+    // Short returns beside the one-storey additions on Kensington.
+    if ((+id===140130 && [0,1,22].includes(i)) || (+id===140624 && [0,1,2,3,18,19,20].includes(i))) {
+      face(a,b.sub(a),Z.scale(+id===140130?3.86:3.725),skin);
+      continue;
+    }
     if (d < 1.57 || height < 2.664) {
       face(a, b.sub(a), Z.scale(height), skin);
       continue;
     }
     const k = frontage(site, sites, a, b);
     section(a, b, (w) => {
-      if (id === 140671 && k.normal.x > 0.98 && k.midpoint.x > -26) dragonSpadina(w);
+      if (+id === 141296 && arcyReturn(i,w,height,k,skin)) return;
+      if (kensingtonEnd(site,k,w,height) || dragonWest(+id,i,d,height) || courtFront(+id,i,w,height,k)) return;
+      if ((id === 140619 || id === 140647) && k.normal.x > .99 && k.midpoint.x > -26) northShop(id,w,height,skin);
+      else if (id === 140671 && k.normal.x > 0.98 && k.midpoint.x > -26) dragonSpadina(w);
       else if (k.distance < 16 && w > 2.148 && height < 32) {
         loadingFront(site, w, skin, k);
         if (id === 141317 && k.normal.x < -0.92) {

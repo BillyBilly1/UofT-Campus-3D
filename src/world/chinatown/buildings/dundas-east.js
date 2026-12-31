@@ -1,3 +1,5 @@
+import {jeanLumb} from '../downtown/lumb.js';
+import { eastRoom } from '../spadina-south/dundas-rooms.js';
 // Dundas W looking east after the church. Local +X goes right when facing
 // each shop. The footage establishes the shop sequence, not cadastral widths.
 import { M, block, scene } from '../../../engine/geometry/context.js';
@@ -89,6 +91,14 @@ function details(index, side) {
 
 export function eastShop(p, s) {
   const idx = (p.a - 188.75) / 8.25;
+  if(s<0){
+    const before=scene.gen.s.slice(),cursor=scene.gen.i;
+    jeanLumb(idx);
+    scene.gen.s.set(before);
+    scene.gen.i=cursor;
+    for(let n=4*Math.max(1,Math.round((p.h-4.3)/3.1));n;n--)scene.gen.sample();
+    return;
+  }
   const {
     h,
     door: [l, r, d],
@@ -117,7 +127,7 @@ export function eastShop(p, s) {
     B(0, 1.235, 4.51, w, 6.58, h, wall);
     for (const a of [0, w - 0.24]) B(a, 0, 0.09, a + 0.24, 1.247, h, wall);
     B(0.24, -0.01, 2.877, w - 0.24, 1.28, 3.197, charcoal);
-    entry(l, r, d, colour);
+    entry(l, r, d, colour, !(s === 1 && idx === 2));
     for (const [a, b] of [
       [0.24, l],
       [r, w - 0.24],
@@ -127,6 +137,7 @@ export function eastShop(p, s) {
       vitrine(a, b, 0.091, sill, Math.max(1, Math.round((b - a) / 1.37)), colour);
     }
     details(idx, s);
+    eastRoom(idx, s);
     const levels = h > 9 ? 2 : 1,
       pitch = (h - 4.51) / levels;
     for (let j = 0; j < levels; j++) {

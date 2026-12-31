@@ -125,12 +125,17 @@ function level(f, z, h, id) {
   if (w / n > 1.93) {
     for (let j = 0; j < n; j++) {
       const t = (w * (j + 0.5)) / n;
-      const x = south ? w / 2 + (j - 1) * 4.867 : t;
+      let x = south ? w / 2 + (j - 1) * 4.867 : t;
       const r = Math.min(0.743, (w / n) * 0.274);
       if (south && j === 1) holes.push([x, 1.217, 6.992, 11.733, false, true]);
       else if (lower) holes.push([x, r, 5.897, 8.036]);
       else if (major) {
-        if (z < 7.168) holes.push([x, r, 7.168, 10.543]);
+        // The Pratt bridge terminates on this floor at +6.40 m.
+        // Keep the upper light on the same axis as the glazed doors.
+        const p = f.at(x, 0);
+        const bridge = Math.abs(p.x - 590.68) < 1.28 && Math.abs(p.y + 295.38) < 0.2;
+        if (bridge) x = (590.68 - f.o.x) / f.u.x;
+        if (z < 7.168) holes.push(bridge ? [x, 0.966, 6.4, 9.292, true] : [x, r, 7.168, 10.543]);
         if (z < 12.092) holes.push([x, r - 0.069, 12.092, 14.731]);
         else if (z < 15 && h - z > 4.4) holes.push([x, r - 0.083, 15.167, 16.995]);
       } else holes.push([x, r, 7.528, 10.737]);

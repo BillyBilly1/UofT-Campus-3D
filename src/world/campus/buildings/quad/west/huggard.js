@@ -1,3 +1,4 @@
+import {stoneStep} from '../../../streets/stone-step.js';
 // 699 Spadina Avenue, looking east from the Washington crossing.
 // The west and north loggia arches are open. The third one holds a
 // large sash. Upper timber bays with sunbursts project on both streets.
@@ -46,12 +47,10 @@ function portal(light,depth,open){
 }
 function steps(){
   const {top,front,rear,count,rise,flights}=f,[,u,span,going]=flights[0];
-  B(f.a,front,0.058,f.b,rear,top,block);
-  B(f.a,front-0.035,top-0.096,f.b,rear,top,stone);
+  stoneStep(f.a,front,.058,f.b,rear,top,block,stone,.096,.035);
   for(let i=1;i<count;i++){
     const z=top-i*rise,y=front-i*going;
-    B(u-span/2,y,0.047,u+span/2,y+going+0.014,z,chip);
-    B(u-span/2-0.021,y-0.024,z-0.048,u+span/2+0.024,y+going,z,stone);
+    stoneStep(u-span/2,y,.047,u+span/2,y+going,z,chip,stone,.048,.024,.021,.024);
   }
   for(const k of directions){
     const x=u+(span/2+0.197)*k;

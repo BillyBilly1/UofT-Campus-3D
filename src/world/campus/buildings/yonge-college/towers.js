@@ -1,3 +1,4 @@
+import { panda } from '../../downtown/blocks/panda.js';
 import {returning} from './interiors.js';
 import {v,B,M,X,Y,Z,rod,span,place,group,tri,quad,face,brass,chalk,oak,pewter,lead,lamp,ink,red,clay,cream,wine,ice,stone,iron,concrete,linen,ash,slate,fern,zinc,pair,awning,canopy,label,glazing,emitter,pane,plant,crown,perimeter,grille,panel,door,curtain,plate,rail} from '../axis-north/fabric.js';
 import {arch} from '../bloor/detail.js';
@@ -172,26 +173,25 @@ function park(){
 }
 function distant(id,h,levels){
  const r=blocks[id];
- group(({met:'21 Carlton • The Met',library:'TMU Library',podium:'TMU Podium',hall:'Jorgenson Hall',panda:'20 Edward • Panda',podiumEast:'Yonge-Dundas service wing'})[id]);
- if(id==='met'||id==='panda'){
-   const panda=id==='panda',z=panda?16.99:14.58;
+ group(({met:'21 Carlton • The Met',library:'TMU Library',podium:'TMU Podium',hall:'Jorgenson Hall',podiumEast:'Yonge-Dundas service wing'})[id]);
+ if(id==='met'){
+   const z=14.58;
    perimeter(r,(w,i)=>{
      if(w<4){panel(0,w,0,.19,z,slate);return}
      curtain(0,w,.099,.069,z,Math.ceil(w/2.614),3,[2,3],3.71);
-     for(let j=0;j<4;j++)B(0,-.276,j*z/3,w,.101,j*z/3+.393,panda?chalk:steel);
+     for(let j=0;j<4;j++)B(0,-.276,j*z/3,w,.101,j*z/3+.393,steel);
    });
    crown(r,z+.43);
-   const upper=panda?rect(1466.42,-892.3,1521.37,-863.38):
+   const upper=
     [[1623.8,-447.31],[1626.09,-462.98],[1631.36,-469.91],[1641.26,-470.11],[1648.88,-465.14],[1651.31,-458.21],[1650.04,-447.81],[1646.19,-439.95],[1642.47,-437.94],[1627.18,-433.73],[1624.04,-436.66]];
    perimeter(upper,(w,i)=>{
      const n=Math.max(2,Math.ceil(w/2.184)),dy=(h-z)/levels;
      for(let j=0;j<levels;j++){
        const low=z+j*dy;
-       B(0,0,low,w,.39,low+.66,panda?navy:clad);
-       pane(0,w,low+.66,low+dy,n,panda?black:steel,.086,j,1.179,.657);
-       if(panda&&i%2===1)for(let k=0;k<n;k+=2)B(w*k/n,-.168,low,w*k/n+.228,.321,low+dy,navy);
-       else{
-         B(0,-1.047,low,w,.416,low+.172,panda?steel:chalk);
+       B(0,0,low,w,.39,low+.66,clad);
+       pane(0,w,low+.66,low+dy,n,steel,.086,j,1.179,.657);
+       {
+         B(0,-1.047,low,w,.416,low+.172,chalk);
          panel(0,w,-1.042,low+.172,low+1.133,glazing(-7));
          B(0,-1.088,low+1.131,w,-.962,low+1.193,lead);
          for(let k=0;k<n;k++)B(k*w/n,-1.057,low,k*w/n+.037,-.968,low+1.183,zinc);
@@ -199,7 +199,7 @@ function distant(id,h,levels){
      }
    });
    crown(upper,h,steel);
-   capped(panda?rect(1476,-883,1516,-869):rect(1631.37,-466.82,1647.82,-444.55),h,h+(panda?4.32:5.1),clad);
+   capped(rect(1631.37,-466.82,1647.82,-444.55),h,h+5.1,clad);
  }else{
    perimeter(r,(w,i)=>{
      const n=Math.max(2,Math.round(w/(id==='library'?7.02:3.29))),dy=h/levels;
@@ -225,5 +225,5 @@ function distant(id,h,levels){
 export function towers(){
  ellington();
  ridge('office');ridge('college');park();
- for(const [name,h,l] of [['hall',44.91,15],['podium',20.71,5],['library',55.8,10],['met',122.21,36],['panda',96.1,26],['podiumEast',37.9,7]])distant(name,h,l);
+ for(const [name,h,l] of [['hall',44.91,15],['podium',20.71,5],['library',55.8,10],['met',122.21,36],['panda'],['podiumEast',37.9,7]])name==='panda'?panda():distant(name,h,l);
 }

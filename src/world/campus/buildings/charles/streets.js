@@ -1,5 +1,8 @@
 // Local walks, end of Charles and Sultan, between the four surveyed blocks.
 // Bloor and the road west of 1193 already have their own traffic surfaces.
+import { quad } from '../../core/geometry.js';
+import { cutSlab } from '../../streets/survey-cuts.js';
+import { origin, along, across, irwinCut } from '../../../../simulation/campus/irwin.js';
 import { hedge } from '../design.js';
 import { Tree } from '../../landscape/grove.js';
 import { Linden, Plane, Sugar, Elm } from '../../landscape/tree-sites.js';
@@ -67,7 +70,7 @@ const eastPits = [
   [1352.44, 209.2],
   [1352.31, 216.37],
   [1353.17, 247.4],
-  [1353.04, 263.2],
+  [1353.04, 270.56],
   [1348.01, 307.45],
   [1347.88, 347.11],
   [1344.76, 389.34],
@@ -258,23 +261,30 @@ export function streets() {
   // Block aprons close the gaps in the old ground cover at the east margin.
   for (const [a, b, x, y] of [
     [1140, 551, 1197.43, 620],
-    [1206.58, 552, 1322, 620],
+    [1206.58, 552, 1318.16, 620],
     [1153, 461.52, 1197.43, 541.77],
     [1206.58, 461.56, 1322, 541.77],
     [1267, 539, 1320, 554],
   ])
     B(a, b, 0.006, x, y, 0.152, cement);
   B(1264.53, 537.34, 0.154, 1282.29, 556.78, 0.163, asphalt);
-  B(1194, 447, 0.012, 1343, 642, 0.088, asphalt);
+  B(1194, 447, 0.012, 1318.16, 620, 0.088, asphalt);
+  B(1318.16, 447, 0.012, 1343, 613.12, 0.088, asphalt);
   B(1119, 537, -0.11, 1197, 557, 0.084, cement);
-  B(1155, 640, 0.04, 1233, 695, 0.12, stone);
-  B(1230, 620, 0.031, 1320, 644, 0.104, asphalt);
+  // Continue the Renaissance service walk from its rear sill to the
+  // sloping south boundary of EOR 24941. The shops stop at y=693.699.
+  cutSlab(1137.9651, 693.699, 0.04, 1155, 695, 0.12, stone);
+  cutSlab(1155, 640, 0.04, 1233, 695, 0.12, stone);
+  // Bloor now owns the full carriageway north of this sidewalk.
   B(1142.22, 616.61, 0.11, 1197.42, 620.68, 0.181, cement);
-  for (const [x, y] of pits) {
+  for (const pit of pits) {
+    const [x,y]=pit;
+    block(x - 0.153, y - 0.15, x + 0.153, y + 0.15);
+    // The east walk has its own nine-slat grate, sized for this strip.
+    if(eastPits.includes(pit))continue;
     B(x - 0.73, y - 0.74, 0.151, x + 0.73, y + 0.76, 0.195, iron);
     for (let k = -5; k <= 5; k++)
       B(x - 0.66, y + k * 0.119 - 0.029, 0.195, x + 0.66, y + k * 0.119 + 0.026, 0.206, ash);
-    block(x - 0.153, y - 0.15, x + 0.153, y + 0.15);
   }
   const north = [
     [461.52, 541.69],
@@ -301,29 +311,25 @@ export function streets() {
   place(v(0, 454.09), X, () =>
     road(
       1194.36,
-      1334.77,
+      1290,
       5.7,
       [
         [1194.4, 1197.43],
-        [1206.57, 1320.4],
+        [1206.57, 1290],
       ],
-      [[1194.41, 1320.4]],
-      [1208.12, 1316.31],
+      [[1194.41, 1290]],
+      [1208.12],
       0.172, // above the 0.166 m pedestrian strip in the earlier survey
     ),
   );
   B(1264, 541.73, 0.16, 1271, 551, 0.17, asphalt);
-  // At Bay only the west curb lies in the playable tile.
-  place(v(1330.93, 0), Y, () => {
-    road(447, 621.28, 9.67, [[460.12, 620]], [], [462.2, 616.9]);
-    for (let y = 466; y < 614; y += 6.7) B(y, -0.06, 0.109, y + 3.36, 0.06, 0.114, cream);
-  });
+  // The western handover and the Bloor normal belong to bay-junctions.
   for (const [x, y, label] of [
     [1196.64, 551.93, 'SULTAN ST'],
     [1207.26, 540.45, 'ST THOMAS ST'],
     [1207.5, 460.88, 'CHARLES ST W'],
     [1196.4, 617.96, 'ST THOMAS ST'],
-    [1319.65, 461, 'BAY ST'],
+    [1318.15, 462.48, 'BAY ST'],
   ])
     post(x, y, label);
   for (const y of [481.26, 509.77, 532.82, 574.21, 596.88]) post(1207.64, y, '', true);
@@ -334,57 +340,15 @@ export function streets() {
 // At St. Joseph the forecourt is about ten metres deep, with bands
 // of white paving running across the original MBTW planter layout.
 function bayStreet() {
-  const x = 1342.38,
-    angle = 0.0237;
   const deck = new M(0xb7b4a8, 0.0214),
     face = new M(0x7b7e77, 0.0214);
-  place(v(x, 150), v(-Math.sin(angle), Math.cos(angle)), () => {
-    road(
-      -145,
-      297,
-      8.76,
-      [
-        [-145, 2.5],
-        [12.5, 223.1],
-        [232.45, 297],
-      ],
-      [
-        [-145, 1.6],
-        [12.9, 109.23],
-        [117.2, 218.4],
-        [229, 297],
-      ],
-      [-2.83, 14.21, 222.76, 232.64],
-      0.116,
-    );
-    for (let u = -143; u < 293; u += 6.7) {
-      if ((u >= -5 && u <= 17) || (u >= 218 && u <= 234)) continue;
-      for (const y of [-4.38, 4.38]) B(u, y - 0.059, 0.116, u + 3.42, y + 0.06, 0.12, white);
-    }
-    for (const [a, b] of [
-      [-144, -5],
-      [18, 219],
-      [237, 297],
-    ]) {
-      B(a, -0.063, 0.116, b, 0.063, 0.122, new M(0xe0b663, 0.25));
-      for (const s of [-1, 1])
-        for (let u = a + 1; u < b - 1; u += 23) {
-          const d = 6.68 * s;
-          for (const k of [-1, 1]) rod(v(u, d + k * 0.413, 0.123), v(u + s * 0.72, d, 0.123), 0.047, white, 4);
-        }
-    }
-  });
-  B(1296.5, 139.29, 0.048, 1332.98, 152.58, 0.178, deck);
-  B(1329.39, 77.17, 0.021, 1333.66, 139.35, 0.179, deck);
-  B(1322.37, 163.13, 0.031, 1330.36, 237.2, 0.146, deck);
-  B(1317.67, 237.23, 0.031, 1327.51, 373.24, 0.145, deck);
-  B(1316.13, 381.86, 0.031, 1324.88, 449.12, 0.145, deck);
-  B(1262.41, 152.31, 0.037, 1336.32, 162.81, 0.106, asphalt);
-  B(1282.93, 149.3, 0.031, 1332.32, 152.51, 0.164, deck);
-  B(1277.08, 162.74, 0.031, 1332.32, 166.06, 0.173, deck);
+  B(1299.83, 139.29, 0.048, 1332.98, 152.58, 0.178, deck);
+  // The lower head of St Basil Lane is cut to the garage angle.
+  B(1329.39, 84.02, 0.021, 1333.66, 139.29, 0.179, deck);
+  B(1282.93, 149.3, 0.031, 1294.78, 152.01, 0.164, deck);
   for (let i = 0; i < 14; i++)
     B(1301.42 + i * 2.04, 139.35, 0.177, 1302.11 + i * 2.04, 152.54, 0.183, i % 2 ? white : face);
-  for (let j = 0; j < 36; j++) B(1298.13, 139.64 + 0.362 * j, 0.178, 1332.51, 139.65 + 0.362 * j, 0.184, ash);
+  for (let j = 0; j < 36; j++) B(1299.83, 139.64 + 0.362 * j, 0.178, 1332.51, 139.65 + 0.362 * j, 0.184, ash);
   for (const [u, w, a, b] of [
     [1303.41, 144.51, 1308.25, 145.85],
     [1303.41, 147.77, 1308.27, 149.11],
@@ -409,62 +373,36 @@ function bayStreet() {
       B(a - 0.081, y - 0.107, 0.896, a + 0.081, y + 0.107, 1.13, lamp);
       block(a - 0.078, y - 0.1, a + 0.078, y + 0.1);
     }
-  post(1332.22, 151.03, 'ST JOSEPH ST');
-  post(1327.16, 372.1, 'ST MARY ST');
-  for (const y of [89, 118, 180, 239, 279, 345, 394, 430]) post(x - 9.73 - 0.0237 * (y - 150), y, '', true);
+  post(1330.64, 151.12, 'ST JOSEPH ST');
+  post(1322.68, 373.1, 'ST MARY ST');
+  for (const [x,y] of [[1333.75,89],[1333.44,118],[1332.58,180],[1330.34,239],
+    [1328.71,279],[1326.19,345],[1324.29,394],[1322.97,430]])post(x,y,'',true);
 }
 
 // East sidewalk and the service streets visible through gaps in the towers.
 // The player boundary still follows the existing Campus survey raster.
 function eastWalks() {
   const base = new M(0x9c9b95, 0.0214);
-  place(v(1342.38, 150), v(-Math.sin(0.0237), Math.cos(0.0237)), () => {
-    for (const [a, b, w] of [
-      [-132, -74, 13.88],
-      [-63, 2, 16.8],
-      [13, 77, 13.1],
-      [85, 108, 16.2],
-      [115, 140.1, 16.08],
-      [146, 207.9, 12.85],
-      [227, 294, 11.55],
-    ]) {
-      B(a, -w, 0.036, b, -10.98, 0.167, cement);
-      for (let t = a; t < b; t += 2.13) B(t, -w, 0.166, t + 0.023, -11.66, 0.171, base);
-    }
-  });
-  for (const [a, b] of [
-    [464.2, 580.9],
-    [582, 618.32],
-  ]) {
-    B(1340.5, a, 0.032, 1352.79, b, 0.17, cement);
-    B(1340.49, a, 0.041, 1340.78, b, 0.189, stone);
-    for (let j = a; j < b; j += 2.16) B(1340.72, j, 0.166, 1349.24, j + 0.029, 0.175, base);
-  }
-  B(1352.48, 82, 0.035, 1369.94, 150.89, 0.154, cement);
-  B(1352.77, 165, 0.045, 1369.22, 214.34, 0.15, base);
-  B(1345.21, 375, 0.06, 1349.27, 444.81, 0.165, cement);
-  B(1347.51, 278, 0.06, 1351.69, 353.69, 0.16, cement);
-  for (const [a, b, y, w] of [
-    [1352.82, 1421.03, 81.47, 4.37],
-    [1350.89, 1463.71, 157.26, 5.02],
-    [1350.26, 1375.6, 229.29, 4.19],
-    [1409.6, 1465.22, 293.19, 2.68],
-    [1346.2, 1465.11, 367.85, 5.51],
-    [1340.52, 1461, 452.79, 5.69],
-  ]) {
-    B(a, y - w, 0.028, b, y + w, 0.128, asphalt);
-    for (const d of [-1, 1]) {
-      const l = y + d * w;
-      B(a, Math.min(l, l + 2.57 * d), 0.051, b, Math.max(l, l + 2.57 * d), 0.178, cement);
-      B(a, l - 0.11, 0.093, b, l + 0.11, 0.188, stone);
-    }
-    for (let i = -3; i <= 3; i++) B(a + 0.49, y + i * 0.86, 0.126, a + 3.24, y + i * 0.86 + 0.391, 0.138, white);
-  }
+  B(1343.7, 613.12, 0.032, 1352.79, 614.79, 0.17, cement);
   // Irwin switches alignment as it passes the rear of Polo Club II.
-  place(v(1411.27, 245.72), v(0.9289, -0.3703).unit(), () =>
-    road(0, 58.78, 3.94, [[0, 58.78]], [[0, 58.78]], [], 0.131),
-  );
-  place(v(1411, 166.61), Y, () => road(0, 129.45, 3.342, [[0, 129.45]], [[0, 129.45]], [], 0.12));
+  // Cut both mouths on the normal of the north-south crossing. Each
+  // side of the angled street reaches that plane at a different station.
+  const edge=(d,z,last=false)=>origin.add(along.scale(last?8:irwinCut(d))).add(across.scale(d)).add(v(0,0,z));
+  const ribbon=(a,b,z,h,m)=>quad(edge(a,z),edge(a,h,true),edge(b,h,true),edge(b,z),m);
+  ribbon(-3.94,3.94,.120,.131,asphalt);
+  for(const s of [-1,1]) {
+    const kerb=(a,b,h,m)=>ribbon(s>0?a:-b,s>0?b:-a,h,h,m);
+    kerb(3.94,4.17,.192,stone);
+    kerb(4.17,7.04,.176,cement);
+    const d=s*3.94;
+    const face=[edge(d,.12),edge(d,.131,true),edge(d,.192,true),edge(d,.192)];
+    quad(...(s>0?face:face.reverse()),stone);
+  }
+  place(origin.clone(), along.clone(), () =>
+    road(8, 58.78, 3.94, [[8, 58.78]], [[8, 58.78]], [], 0.131));
+  const runs=(a,b)=>[[0,a-166.61],[b-166.61,129.45]];
+  place(v(1411,166.61), Y, () => road(0,129.45,3.342,runs(243.17,251.12),
+    runs(edge(-3.94,0).y-1.24,edge(3.94,0).y),[],.120));
   for (const [x, y, u, t] of [
     [1415.2, 162.31, 1435.53, 170.1],
     [1436.54, 161.94, 1444.96, 171.83],
@@ -486,12 +424,12 @@ function eastWalks() {
       B(x - 0.546, y + 0.18 * j - 0.045, 0.193, x + 0.546, y + 0.18 * j + 0.045, 0.208, lead);
   }
   for (const [x, y, label] of [
-    [1352.32, 149.79, 'ST JOSEPH ST'],
-    [1350.18, 223.57, 'IRWIN AVE'],
-    [1347.34, 360.83, 'ST MARY ST'],
-    [1342.18, 462.16, 'CHARLES ST W'],
+    [1354.59, 149.02, 'ST JOSEPH ST'],
+    [1351.85, 258.62, 'IRWIN AVE'],
+    [1347.34, 360.45, 'ST MARY ST'],
+    [1343.23, 461.18, 'CHARLES ST W'],
   ])
     post(x, y, label);
   for (const y of [34, 72, 123, 190, 272, 324, 393, 432, 499, 521, 567, 607])
-    post(y > 447 ? 1341.7 : 1352.45 - 0.0237 * (y - 150), y, '', true);
+    post(y > 447 ? 1341.7 : y < 150 ? 1353.41 - .013 * y : 1352.15 - .037 * (y-150), y, '', true);
 }

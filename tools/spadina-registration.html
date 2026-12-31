@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spadina · 建筑实景复核</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#131b1b;font:15px/1.55 -apple-system,BlinkMacSystemFont,sans-serif;color:#e8ede8;max-width:1740px;padding:20px}h1,h2,p{margin:.44em 0}h1{letter-spacing:-.03em;font-size:1.68em}small,.muted{color:#b5c2bc}a{color:#8edbda;text-underline-offset:4px}button,select,input{background:#203030;color:inherit;border:1px solid #506762;padding:.54em .8em;font:inherit;border-radius:.35em;max-width:100%}button{cursor:pointer}button:hover{background:#43534e}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:0;background:#131b1bf7;padding:9px 0;z-index:2}#entry{flex:1;max-width:550px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,30%);gap:24px}aside{background:#1b2927;border-radius:8px;padding:16px}
+#plan{position:relative;margin:auto;max-width:420px}#plan img,svg{width:100%;display:block}svg{position:absolute;inset:0}#viewer{width:100%;background:#0a1010;aspect-ratio:16/9;object-fit:contain;display:block}#thumbs{display:flex;gap:10px;overflow:auto;margin:9px 0}#thumbs button{flex:none;width:23%;padding:.3em;line-height:1.8}
+#thumbs img{width:100%;display:block}#thumbs .active{border-color:#ffcf88;color:#ffcf88}#title{font-weight:600}#refs a{margin-right:13px}
+strong{color:#fed18c}footer{border-top:1px solid #3e4c49;margin:18px 0;padding-top:14px;color:#b5c2bc}
+@media(max-width:840px){main{grid-template-columns:1fr}nav{position:static}#entry{flex:auto;width:100%}body{padding:10px}}
+#browse{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:.65rem 0}
+#browse button{font-size:.92rem;padding:.3rem .74rem}
+#browse .chosen{background:#ffce89;color:#202b26}
+#screens{display:grid;grid-template-columns:1fr;gap:12px}
+#screens.split{grid-template-columns:1fr 1fr}
+#screens a{display:block}#screens img{width:100%;aspect-ratio:16/9;object-fit:contain;display:block}
+#screens [hidden]{display:none}
+#screens small{display:block;margin:.25rem 0}
+#summary{color:#cbe8e0}
+h2{line-height:1.35;font-size:1.23rem;overflow-wrap:anywhere}
+#verdict{padding:.63em .86em;background:#203730;border-left:3px solid #84cbb9;line-height:1.6}
+#verdict[data-state="退回"]{border-color:#ef9676;background:#402923}
+#verdict[data-state="需补证"]{border-color:#edbf60;background:#3d3323}
+#thumbs button{width:clamp(119px,18%,225px);font-size:13px}
+#refs{display:flex;flex-wrap:wrap;gap:7px;overflow-wrap:anywhere}
+#refs a{max-width:100%}#entry{min-width:185px;text-overflow:ellipsis}
+@media(max-width:1050px){#screens.split{grid-template-columns:1fr}#screens.split img{max-height:33vh}nav{position:static}}
+</style>
+<h1>Spadina <span style="font-weight:300">· 逐栋复核</span></h1>
+<div class="muted">第 9 轮的 137 个主街项目和 404 个侧街项目分别保留原判与最新结论。← → 换建筑，↑ ↓ 换视角。待实景复核仍未验收。<div id="summary"></div><a hidden id="market" target="_blank">另看新增街廓逐门复核</a></div>
+<nav><select id="group"><option value="">全部 541 项</option><option value="退回">正街退回 · 31</option><option value="待实景复核">正街待复核 · 105</option><option value="需补证">设备院 · 1</option><option value="侧街">侧街 · 404</option></select>
+<select id="latest" aria-label="最新结论"><option value="">全部最新结论</option><option>退回</option><option>需补证</option><option>待实景复核</option></select>
+<input type="search" id="q" placeholder="街名、门牌、OID"><button id="prev">←</button><select id="entry"></select><button id="next">→</button><span id="num"></span></nav>
+<main><article>
+<h2 id="title"></h2><p id="verdict"></p>
+<div id="browse"><button id="old">原判图</button><button id="new">本轮正面</button><button id="oblique">本轮斜看</button><button id="uc">UC 正门</button>
+<select id="compare" aria-label="并排对照"><option value="">单图</option><option value="uc">并排看 UC 正门</option><option value="before">并排看原判图</option><option value="last">并排看上一轮</option></select></div>
+<div id="screens"><a id="full" target="_blank"><img id="viewer" alt="游戏画面"><small id="caption"></small></a><a hidden id="other" target="_blank"><img id="paired" alt="对照画面"><small id="second"></small></a></div><div id="thumbs"></div>
+<p id="history"></p><p id="result" style="white-space:pre-line"></p><p id="visit" style="color:#f7cf98"></p><p id="note"></p><details id="log"><summary>历次返工和依据</summary><div id="updates"></div></details>
+<details id="tenancy"><summary>同地块的营业记录</summary><p>同一地块可有多个单元。这些日期来自市政记录，不能单独确定店牌的安装时间或所在门洞。</p><div id="licences"></div></details>
+<div id="refs"></div>
+</article>
+<aside><div id="plan"><img id="ortho" alt="2025 Toronto 市政正射影像"><svg viewBox="0 0 252 252" id="vectors"></svg></div>
+<p><label><input type="checkbox" id="lines" checked> 叠加轮廓</label>　<b style="color:#8cfff0">市政</b>　<strong>游戏</strong>　● 门牌点</p>
+<p class="muted">36 米见方，图上为游戏 +Y。中央十字为取景目标。高楼会有视差。</p>
+<p id="shape"></p><p id="address"></p><small>仅列游戏轮廓覆盖的市政地址点。共墙、退台和商铺可共用点位，不能据此认定租户。</small></aside></main>
+<footer>Contains information licensed under the <a href="https://open.toronto.ca/open-data-licence/">Open Government Licence – Toronto</a>. <a href="https://open.toronto.ca/dataset/3d-massing/">3D Massing 2025</a> · <a href="https://open.toronto.ca/dataset/address-points-municipal-toronto-one-address-repository/">One Address</a> · <a href="https://gis.toronto.ca/arcgis/rest/services/basemap/cot_ortho_2025_color_8cm/MapServer">市政正射影像 2025</a>。Google 实景链接仅作在线核查入口。未将链接或航片算作已核实的立面。</footer>
+<script>
+const {manifest,plans,current,market}=__SURVEY__;
+const by=id=>document.getElementById(id),txt=(id,str)=>by(id).textContent=str;
+if(market){
+ const a=by('market');
+ a.href='../'+market+'/market/index.html';a.hidden=false;
+ a.textContent='另看第 '+market.slice(7)+' 轮新增街廓逐门复核';
+}
+let items,changePhoto;
+txt('summary',current.replace('facades','第 ')+' 轮 · '+Object.entries(Object.groupBy(manifest,r=>r.latest)).map(([k,v])=>k+' '+v.length).join('　'));
+function filter(){
+ const q=by('q').value.trim().toLowerCase(),g=by('group').value;
+ items=manifest.filter(a=>(!g||g===a.group)&&(!by("latest").value||by("latest").value===a.latest)&&[a.key,a.road,a.label,a.oldLabel,...plans[a.owner].points.map(p=>p[2])].join(' ').toLowerCase().includes(q));
+ by('entry').replaceChildren(...items.map(a=>new Option(a.key+' · '+a.label.slice(0,78),a.key)));
+ by('entry').disabled=!items.length;document.querySelector('main').hidden=!items.length;
+ document.querySelector('main').style.display=items.length?'':'none';
+ if(!items.length){txt('num','没有匹配项');return}
+ if(items.some(a=>a.key===location.hash.slice(1)))by('entry').value=location.hash.slice(1);
+ update();
+}
+function update(){
+ const i=by('entry').selectedIndex,r=items[i];if(!r)return;
+ const p=plans[r.owner],m=r.mass;
+ location.replace('#'+r.key);
+ txt('num',i+1+' / '+items.length);txt('title',r.label+' · '+r.road);
+ const xy=([x,y])=>[126+(x-r.x)*7,126-(y-r.y)*7];
+ by('ortho').src=r.ortho||'ortho/'+r.key+'.jpg';
+ const poly=(ring,color,dash)=>'<polygon fill="none" stroke="'+color+'" stroke-dasharray="'+dash+'" points="'+ring.map(xy).join(' ')+'"/>';
+ by('vectors').innerHTML=p.city.map(c=>poly(c,'#62ffed','none')).join('')+poly(p.wall,'#ffc26a','4 2')+
+   p.points.map(pt=>{const [x,y]=xy(pt);return '<circle fill="white" stroke="black" r="2.5" cx="'+x+'" cy="'+y+'"/>'}).join('')+
+   '<path stroke="white" d="M119 126h14 M126 119v14"/>';
+ txt('shape',m.oid?'OID '+m.oid+' · 市政平均 '+m.height+' m · 游戏调查值 '+m.surveyHeight+' m。平面交并比 '+(m.iou*100).toFixed(1)+'%，中心差 '+m.centreOffset+' m。':'没有对应的独立市政编号，需结合相邻体块核对。');
+ txt('address',[...new Set(p.points.map(q=>q[2]))].join('、')||'轮廓内没有市政门牌点。');
+ txt('verdict',r.latest+'　'+r.latestNote);
+ by('verdict').dataset.state=r.latest;
+ txt('history','原判　'+r.status+' · '+(r.prev||''));txt('result',r.judgements.slice(0,-1).map(j=>j.join(' · ')).join('\n')||'');
+ const mode={number:'页面门牌对应，未核准具体铺面',near:'邻近路段或同一楼群，须确认目标立面',area:'仅定位到地区，未定位到门牌',place:'商户、室内或第三方全景，须另找街面视角'};
+ txt('visit',r.visit?'Google 街景 · '+r.visit.date+' · '+mode[r.visit.match]+'。仅核对定位和年代。'+(r.visit.via||''):'');
+ txt('note',r.detail||'立面仍须结合地面实拍核查。');
+ const lines=(name,rows)=>{
+   const el=by(name);
+   el.parentElement.hidden=!rows.length;
+   el.replaceChildren(...rows.map(line=>{
+     const p=document.createElement('p');p.textContent=line;return p;
+   }));
+ };
+ lines('updates',r.updates.map(([n,body])=>'第 '+n+' 轮 · '+body));
+ lines('licences',r.licences.flatMap(a=>['food','permit'].flatMap(field=>
+   a[field].map(([label,day])=>[a.address,field==='food'?'DineSafe':'营业许可',label,day].join(' · ')))));
+ const refs=by('refs');refs.replaceChildren();
+ for(const [url,name] of [[r.map,'地图'],[r.pan,'街景'],...r.refs.map((u,n)=>[u,(n+1)+' · '+new URL(u).hostname.replace(/^www\./,'')])]){
+   if(typeof url!=='string'||!url.startsWith('https://'))continue;
+   const a=document.createElement('a');a.target='_blank';a.href=url;a.textContent=name;refs.append(a);
+ }
+ const t=by('thumbs');t.replaceChildren();
+ const list=[...r.views,{file:'../'+current+'/auc.jpg',caption:'University College 正门'}];
+ const first=list.findIndex(v=>v.round===current);
+ const previous=list.find(v=>v.round===('facades'+(Number(current.slice(7))-1)))||list[0];
+ const keys={old:0,new:first,oblique:first+1,uc:list.length-1};
+ let photo=first;
+ function show(n){
+   photo=(n+list.length)%list.length;
+   const v=list[photo],view=by('compare').value;
+   const other=view==='uc'?list.at(-1):view==='before'?list[0]:previous;
+   const pair=!!view&&other.file!==v.file;
+   for(const [id,num] of Object.entries(keys))by(id).classList.toggle('chosen',num===photo);
+   for(const b of t.children)b.classList.toggle('active',b===t.children[photo]);
+   by('viewer').src=by('full').href=v.file;txt('caption',v.caption);
+   by('other').hidden=!pair;by('screens').classList.toggle('split',pair);
+   if(pair){by('paired').src=by('other').href=other.file;txt('second',other.caption)}
+   t.scrollLeft=Math.max(0,t.children[photo].offsetLeft-t.offsetLeft-65);
+ }
+ for(const [n,{file,caption}] of list.entries()){
+   const b=document.createElement('button'),img=new Image();img.loading='lazy';img.src=file;img.alt=caption;
+   b.append(img,caption);b.onclick=()=>show(n);t.append(b);
+ }
+ changePhoto=d=>show(photo+d);
+ for(const [id,n] of Object.entries(keys))by(id).onclick=()=>show(n);
+ by('compare').onchange=()=>show(photo);
+ show(first);
+}
+by('lines').onchange=e=>by('vectors').style.visibility=e.target.checked?'visible':'hidden';
+by('group').onchange=by('latest').onchange=by('q').oninput=filter;
+by('entry').onchange=update;
+function move(d){if(!items.length)return;by('entry').selectedIndex=(by('entry').selectedIndex+items.length+d)%items.length;update()}
+by('prev').onclick=()=>move(-1);by('next').onclick=()=>move(1);
+document.onkeydown=e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);if(items.length&&['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();changePhoto(e.key==='ArrowUp'?-1:1)}};
+filter();
+</script></html>

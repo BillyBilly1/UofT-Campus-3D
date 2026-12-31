@@ -1,3 +1,4 @@
+import { orderStreet } from './street-range.js';
 import { screens } from './screens.js';
 import { restoreGeometry } from '../geometry/codec.js';
 import { measurePanes } from './panes.js';
@@ -155,7 +156,7 @@ function readMesh(input, { firstWalker, stride, campus }) {
         campus &&
         ((Math.abs(x - 1555.91) < 12 && Math.abs(y - 626.75) < 12) ||
           (Math.abs(x - 1579.09) < 13 && Math.abs(y + 988.73) < 13));
-      const side = yonge ? 5 : positions[i * 3] < (campus ? 250 : 50) ? 8 : 9;
+      const side = campus && y < -880 && x < 560 ? (x < 202.17 ? 6 : 7) : yonge ? 5 : positions[i * 3] < (campus ? 250 : 50) ? 8 : 9;
       const channel = Math.round(-finish[i] * 100),
         key = channel * 10 + side;
       if (!signals.has(key)) signals.set(key, { side, channel, pixels: [] });
@@ -236,5 +237,6 @@ export async function unpack({ encoded, layout, raw }) {
   if (count < 0 || count > (buffer.byteLength - 4) / 16) throw Error('模型批次数量异常');
   const meshes = Array.from({ length: count }, () => readMesh(input, layout));
   input.check();
+  if (layout.street) for (const part of meshes) orderStreet(part, layout.campus);
   return meshes;
 }

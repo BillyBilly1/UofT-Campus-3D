@@ -407,11 +407,14 @@ export function college() {
   span(seam, eaton[4], (w) => arcade(w, 7, false));
   span(eaton[4], eaton[5], (w) => arcade(w, 9, true));
   span(eaton[5], eaton[0], (w) => flank(w, 0.11, 30.71, 4.31, 6, warm));
-  span(eaton[0], eaton[1], (w) => flank(w, 0.11, 30.71, 4.3, 6, warm));
+  // 141848 shares its north wall with Eaton’s. Carry only the parapet over it.
+  const gallery = [1497.4,-477.3];
+  span(eaton[0], gallery, (w) => flank(w, 0.11, 30.71, 4.3, 6, warm));
+  span(gallery, eaton[1], w => panel(0,w,0,29.5,30.81,warm));
   roof([eaton[0], eaton[1], seam, eaton[4], eaton[5]], 30.828);
   group('424 Yonge / College Park Apartments');
   span(eaton[3], seam, wing);
-  span(eaton[1], eaton[2], (w) => flank(w, 0.12, 25.79, 4.31, 6, cream));
+  span([1514.02,-489], eaton[2], (w) => flank(w, 0.12, 25.79, 4.31, 6, cream));
   span(eaton[2], eaton[3], (w) => {
     shop(0.14, w - 0.14, 'COLLEGE PARK', bronze, lumen, 18, [11, 12]);
     flank(w, 4.49, 25.78, 5.11, 4, warm);

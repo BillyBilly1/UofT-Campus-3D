@@ -1,0 +1,43 @@
+id,address,building_or_area,street_businesses,upper_or_ad_only,evidence,qualification
+YS01,302–316 Yonge,Atrium on Bay,Rogers | Foot Locker | Bluenotes,,Atrium+Rogers+OSM+BIA+OAR,316归595 Bay。租期、铺宽和陈列推定，Edward入口按商场导览，后勤面推定
+YS02,10 Dundas E / 327–323 Yonge,The Tenor,Presotea | Winners | Chipotle | Rolltation | Little Canada | Shake Shack | Starbucks | Tim Hortons,Cineplex | Dollarama | Spring Sushi | Jack Astor's | The Ballroom,Tenor+DineSafe+6ix+OAR+Tenor2025,321/319/317/311为辅址。西侧顺序按2025图，Dundas侧三处过渡铺面遮板推定
+YS03,279 Yonge,Former Hard Rock Café,Shoppers Drug Mart,,Global+OSM+OAR,含283/281。北窗、药妆架数量及退距推定
+YS04,275 Yonge,Pub,3 Brewers,,DineSafe+OSM+OAR,含277。发酵罐与桌位推定
+YS05,273 Yonge,Restaurant,Popeyes,,DineSafe+OSM,点餐机与上层窗框推定
+YS06,271 Yonge,Restaurant,Alforat,,DineSafe+LoopNet,旧照只用于楼体。转角柜台推定
+YS07,267–269 Yonge,Retail,EB Games,,EB+OSM,竖屏和游戏展台数量待核
+YS08,263 Yonge / 244 Victoria,CAA Ed Mirvish Theatre,,,Mirvish+MirvishPhoto,双入口及后台分建。拱廊、售票口、舞台塔高度及分窗推定
+YS09,261 Yonge,Restaurant,Khazana,,DineSafe+OSM+OAR,含261A。桌位和吊灯推定，菜单未复刻
+YS10,257 Yonge,Retail,Downtown Jewellery Mart,Giovanna's Psychic Studio,OSM+BIA+Giovanna,珠宝橱窗和楼上招牌分列。标志时期与具体楼层待核
+YS11,253 Yonge,Gabled brick restaurant,Paramount,,DineSafe+OSM+CityHeritage,2026年9月照片核四拱窗、双老虎窗及烟囱。首层折门细部及陈设推定
+YS12,247 Yonge,Two front bays,Octo Zone,,Octo+TMU+OSM,双色机柜、框架及灯条按照片推定，数量不确定
+YS13,245 Yonge,Restaurant,Alpha's Shawarma,,DineSafe+LoopNet,按2026年5月餐饮检查名，烤炉与柜台推定
+YS14,243 Yonge,Restaurant,Burger King,,DineSafe+OSM+CityHeritage,小红门楣和上方深色百叶按241邻楼照片推定
+YS15,241 Yonge,Art Metropole,Money Mart,,OSM+CityHeritage+MoneyGram,参照2025正面照重建拱窗与金属带。MoneyGram为同店服务牌
+YS16,239 Yonge,Retail,Stag Shop | INBLACK Escape Room,,OSM+CityHeritage+INBLACK,地下商铺街面入口与首层分开。门窗比例和上方广告右半推定
+YS17,237 Yonge,Restaurant,Haidilao,,DineSafe+OSM+JLL+OAR,含237A。四层。入口、上楼动线和窗边座位推定
+YS18,225–235 Yonge,Shuter corner,Urban Outfitters | Sweat and Tonic,,LoopNet+OSM+DineSafe+OAR,235/235A/227/227A同归229。Shuter转角、衣架和接待区推定
+YS19,221 Yonge / Shuter,Shuter shops,easyfinancial | H&R Block | Diamonds for Less,,OSM+City+OAR,含223。Shuter两铺相邻关系及办公桌位置待核
+YS20,211–219 Yonge,Adams Building,Circle K | Clutch Vape,Magic Tailor,DineSafe+OSM+OAR+CityHeritage+ACO+TTC+BIA,219/219A/215归211。七层，地铁口按TTC文字位置。二层目录、店界和出入口形式待核
+YS21,207–209 Yonge,Yonge Suites,Firkin on Yonge | Yonge Suites,,Firkin+DineSafe,大堂入口和吧台陈设待核
+YS22,205 Yonge,Former Bank of Toronto,,,LoopNet+City+OHT,参考2005年正面和俯拍补中央拱窗、花环、无字匾。穹顶及柱础尺寸推定
+YS23,197–199 Yonge,Massey Tower and heritage bank,,,HP+City+OAR+HeritageToronto,197双柱、凹框端墩、褐牌、三级石窗与台阶按修复后照片。含199连接体，201为197辅址
+YS24,193–195 Yonge,Retail and offices,HomeSense,,HomeSense+OSM,店内布置推定，办公层及193门牌待核
+YS25,189 Yonge,Elgin and Winter Garden Theatre,,,DesignWorkshop+Tourism+ParksCanada,售票亭饰件、舞台塔及Victoria立面疏散梯推定
+YS26,21 Dundas Sq,HNR Building,,,City+OSM,入口、装卸面和门牌位置推定
+YS27,220 Victoria,Opus,,,City+OSM,首层雨棚、阳台、后巷百叶和机房推定
+YS28,200–210 Victoria,Pantages,,,City+OSM,首层雨棚、幕墙分格及设备层推定
+YS29,178 Victoria / Shuter,Massey Hall,,,City+OSM+MasseyHall+TorontoLife+KPMB,Shuter正面三组双门、上层三拱及霓虹。两翼、侧面玻璃和坡顶尺寸推定
+YS30,220 Yonge,CF Toronto Eaton Centre,H&M | BMO | Eataly | Simons | Roots | Club Monaco | Milestones,Sephora | RW&CO,CF+Gensler+私人视频+Zeidler+OAR,294归1 Dundas W。七组陈列和屋面设备推定，南侧品牌外招与店位关系待核
+YS31,250 Yonge,Office tower,,,CF+City,大堂及连廊估计
+YS32,2 Queen W,Heritage corner,,,Zeidler+Heritage Toronto,2 Queen West入口和中性陈列。新铺位待核
+YS33,20 Queen W,Office tower,,,CF+City,塔身和连桥高程估计
+YS34,176 Yonge,Former Hudson's Bay,,,City+OSM+RetailInsider,停业拆牌，按2025年10月照片作三组内退双门、TTC金属门斗和椭圆铭牌。Simpsons旧痕位置推定
+YS35,Queen W west of Yonge,Office behind former Bay,,,City,轮廓级
+YS36,2 Queen E / 181 Yonge,Manulife and former Bank of Montreal,BMO,,BMO+TTC+City+OAR,179经177归2 Queen E。银行外牌和取款机位置待核
+YS37,1 Queen E,Queen East tower,CIBC,,CIBC+TTC+City,含南侧后排。银行取款机布置推定
+YS38,60 Queen W,Old City Hall,,,CreateTO+私人视频,重点东南轮廓
+YS39,277 Victoria,Sam the Record Man rooftop sign,,,TMU+City,霓虹静态分段
+YS40,285 Victoria,Victoria Building,,,City+OSM,轮廓级
+YS41,33 Dundas E,Citytv,,,City+OSM,转角屏尺寸估计
+P01,1 Dundas E,Sankofa Square,,,Brown+Sankofa+OSM,广场地铁口车库亭及舞台单列

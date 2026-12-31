@@ -1,3 +1,4 @@
+import {baySurvey} from './bay-survey.js';
 // Toronto Centreline and © OpenStreetMap contributors (ODbL). Values are in
 // the rotated Campus frame. Station y, centre x, estimated kerb, through lanes
 // plus turn pockets. Keep the existing Bloor stop bars and scramble intact.
@@ -145,12 +146,15 @@ const raw = [
   [116.4, '', 'Dundonald St', 0, 2.89, 0, 0.039, 0, 0, 85],
   [11.04, 'Wellesley St W', 'Wellesley St E', 5.32, 5.47, -0.007, -0.013, 1, 102, 109],
   [-112.03, 'Breadalbane St', 'Maitland St', 3.38, 2.85, -0.021, -0.051, 1, 86, 89],
-  [-217.4, 'Grosvenor St', 'Alexander St', 3.39, 3.03, -0.032, -0.019, 1, 91, 95],
-  [-314.06, 'Grenville St', '', 3.48, 0, -0.004, 0, 1, 101, 0],
-  [-326.26, '', 'Wood St', 0, 3.39, 0, 0.005, 1, 0, 91],
+  // The two pairs of side streets do not meet on a common axis.
+  // EOR 6020, 6022, 6765 and 6747, including the Wood taper.
+  [-210.27, 'Grosvenor St', '', 5.185, 0, .00159, 0, 1, 43, 0],
+  [-224.84, '', 'Alexander St', 0, 4.153, 0, .004, 1, 0, 90],
+  [-315.05, 'Grenville St', '', 6.24, 0, -.01084, 0, 1, 44, 0],
+  [-326.7, '', 'Wood St', 0, 7.308, 0, .0059, 1, 0, 91],
   [-402.48, 'College St', 'Carlton St', 6.78, 6.66, -0.008, -0.29, 1, 113, 108],
   [-667.38, 'Gerrard St W', 'Gerrard St E', 5.32, 5.03, -0.018, 0.006, 1, 110, 102],
-  [-715.6, 'Walton St', '', 3.04, 0, -0.005, 0, 0, 51, 0],
+  [-715.6, 'Walton St', '', 3.04, 0, -0.005, 0, 0, 30, 0],
   [-806.7, 'Elm St', '', 3.66, 0, -0.013, 0, 0, 95, 0],
   [-864.42, '', 'Gould St', 0, 4.54, 0, 0.004, 1, 0, 92],
   [-909.9, 'Edward St', '', 3.77, 0, -0.002, 0, 0, 97, 0],
@@ -175,7 +179,52 @@ export const intersections = raw.map(([y, west, east, l, r, sl, sr, lights, a, b
       .map(([s, name, r, k, length]) => ({ s, name, r, k, length })),
   };
 });
+// St Joseph changes direction and widens for parking. Fit both sides
+// of EOR 18787. The last normal is shared with the return survey.
+const joseph = [
+  [1498,138.837829465,145.397829465], [1489,136.1919,146.9987],
+  [1480,136.986,148.2549], [1475,137.8289,149.053],
+  [1467,139.5201,150.8705], [1463.068784,140.4252,151.7709],
+];
+function josephEdge(x,k) {
+  let i=1;
+  while (i<joseph.length-1 && x<joseph[i][0]) i++;
+  const a=joseph[i-1], b=joseph[i];
+  return a[k]+(b[k]-a[k])*(x-a[0])/(b[0]-a[0]);
+}
+import { waltonRadius, waltonCentre } from './walton.js';
+function courtBlend(d) {
+  // Ease between complete two-metre sections. Reuse the same knots
+  // on both sides of the return and in the continuous collision query.
+  const step=Math.max(0,Math.min(10,(-d-12)/2));
+  const k=Math.floor(step), t=step-k;
+  const f=n=>n*n*(30-2*n)/1000;
+  return (1-t)*f(k)+t*f(k+1);
+}
+const transfer=new Map([
+  ['Wellesley St W',baySurvey.mouths[3]],['St Mary St',baySurvey.mouths[4]],['Charles St W',baySurvey.mouths[5]],
+  ['Breadalbane St',baySurvey.mouths[2]],['Grosvenor St',baySurvey.mouths[0]],['Grenville St',baySurvey.mouths[1]]
+]);
+export function pairedJunction(j) {
+  return j.y===-210.27||j.y===-224.84||j.y===-315.05||j.y===-326.7;
+}
+export function armRadius(j,a,d) {
+  const end=transfer.get(a.name);
+  if(end)return a.r+((end[3]-end[2])/2-a.r)*Math.min(1,Math.max(0,(-d-12)/(j.x-end[1]-12)));
+  if(a.name==='Wood St'&&d>64)return a.r-(a.r-4.215)*Math.min(1,(d-64)/29);
+  if(a.name==='Alexander St'&&d>82)return a.r-(a.r-3.53)*Math.min(1,(d-82)/10);
+  if (j.y===-715.6 && d< -12) return a.r+(waltonRadius-a.r)*courtBlend(d);
+  const x=j.x+d;
+  if (j.y===140.8 && d<0 && x<1498)
+    return (josephEdge(x,2)-josephEdge(x,1))/2;
+  return a.r;
+}
 export function armY(j, arm, d) {
+  const end=transfer.get(arm.name);
+  if(end)return j.y+((end[2]+end[3])/2-j.y)*d/(end[1]-j.x);
+  if (j.y===-715.6 && d< -12) return j.y+d*arm.k+(waltonCentre-j.y+32*arm.k)*courtBlend(d);
+  if (j.y===140.8 && d<0 && j.x+d<1498)
+    return (josephEdge(j.x+d,2)+josephEdge(j.x+d,1))/2;
   if (d > 0) {
     // At the ravine Aylmer swings to the south. Baxter ends at the
     // service drive, on the west side of the subway cutting.
@@ -189,13 +238,30 @@ export function armY(j, arm, d) {
   if (d < -44 && j.y === 931.23) return j.y + 12.41 - (d + 44) * 0.38256;
   return j.y + d * arm.k;
 }
+// Length is the end of the last measured bay. The rendered arm owns
+// the short normal transition beyond it as well. Use the same endpoint
+// for geometry, collision, height queries and the inspection routes.
+export function armTaper(j,a) {
+  const end=transfer.get(a.name);
+  if(end)return j.x-end[1]-a.length;
+  if(a.name==='Alexander St'||a.name==='Wood St')return 2;
+  if (j.y===-715.6 && a.s<0) return 2;
+  if (j.y===140.8 && a.s<0) return 1.685;
+  if ((j.y===-988.73 && a.s>0)||j.y===-1443.39||a.name==='Gould St') return 0;
+  const d=a.s*a.length;
+  return Math.min(8,1.58+1.25*Math.abs(armY(j,a,d)-armY(j,a,d-4*a.s)));
+}
+export function armContains(j,a,x,y,extra=0) {
+  const d=x-j.x,s=d*a.s;
+  if (s<0||s>a.length+8)return false;
+  if (s>a.length && s>a.length+armTaper(j,a)+.0002)return false;
+  return Math.abs(y-armY(j,a,d))<=armRadius(j,a,d)+extra;
+}
 export const bloorGap = (y) => y >= 607.75 && y <= 645.75;
 export function branch(x, y, extra = 0) {
   for (const j of intersections) {
     if (Math.abs(y - j.y) > 67) continue;
-    const d = x - j.x;
-    for (const arm of j.arms)
-      if (d * arm.s >= 0 && Math.abs(d) < arm.length && Math.abs(y - armY(j, arm, d)) < arm.r + extra) return true;
+    for (const arm of j.arms) if (armContains(j,arm,x,y,extra)) return true;
   }
   return false;
 }
@@ -274,4 +340,28 @@ export function yongeStreets() {
       roads.push([labels[a.name] ? labels[a.name] + ' · ' + a.name : a.name, a.r + 3.25, points]);
     }
   return roads;
+}
+
+// Through-road equipment and markings stop before the *entire* skew
+// crossing, not the centre station of a stripe. The .11 m allowance
+// is measured beyond the 4.51 m stop bar or 2.96 m crosswalk edge.
+export function clearApproach(a,b) {
+  const mid=(a+b)/2;
+  for (const j of intersections) {
+    if (Math.abs(j.y-mid)>32) continue;
+    if (Math.abs(j.y-mid)<Math.max(2,...j.arms.map(q=>q.r))+5.38) return [a,a];
+    if (!j.lights) continue;
+    const s=mid>j.y?1:-1;
+    for (const side of [-1,1]) {
+      const arm=j.arms.find(q=>q.s===side);
+      const radius=arm?.r??j.arms[0]?.r??0;
+      for(const d of [0,.5*j.w,j.w]) {
+        const centre=arm?armY(j,arm,d*side):j.y;
+        const edge=centre+s*(radius+(side===-s?4.62:3.07));
+        if(s>0) a=Math.max(a,edge);
+        else b=Math.min(b,edge);
+      }
+    }
+  }
+  return [a,Math.max(a,b)];
 }

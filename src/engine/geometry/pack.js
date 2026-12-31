@@ -322,8 +322,16 @@ export function compile(mesh, meta, write, trace = false) {
       let batches = cells.get(key);
       if (!batches) {
         batches = new Map();
+        batches.extent = [l,d,r,t];
         cells.set(key, batches);
       }
+      // The key is the centroid, not the coverage. A diagonal face can
+      // reach up to 32 m beyond either edge of its 64 m cell.
+      const box = batches.extent;
+      box[0] = Math.min(box[0], l);
+      box[1] = Math.min(box[1], d);
+      box[2] = Math.max(box[2], r);
+      box[3] = Math.max(box[3], t);
       bucket(batches, tx, ty, 0, pane, j, 0, trace ? g : undefined);
     }
     bounds.push({ name, start, end, triangles: (vertices - before) / 3, bounds: [minX, minY, minZ, maxX, maxY, maxZ] });
@@ -331,6 +339,8 @@ export function compile(mesh, meta, write, trace = false) {
   console.log('Geometry', vertices, 'vertices', skipped, 'degenerate', duplicates, 'duplicates', cells.size, 'cells');
   meta.vertices = vertices;
   meta.cells = [...cells.keys()].map((key) => key.split('_').map(Number)).sort(([x, y], [a, b]) => x - a || y - b);
+  meta.cellBounds = meta.cells.map(([a,b]) =>
+    cells.get(a + '_' + b).extent.map((v,k) => k < 2 ? Math.floor(v) : Math.ceil(v)));
   const encode = (source, row) => part(source, row, layers, walker);
   const index = (row, key, i) => {
     if (trace && row.spans)

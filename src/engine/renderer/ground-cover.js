@@ -193,6 +193,7 @@ export class GroundCover {
     mesh.matrixAutoUpdate = false;
     mesh.castShadow = mesh.receiveShadow = true;
     mesh.layers.enable(3);
+    mesh.layers.enable(6);
     mesh.layers.enable(5);
     mesh.visible = false;
     group.add(mesh);

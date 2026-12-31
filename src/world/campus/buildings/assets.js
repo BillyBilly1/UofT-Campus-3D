@@ -28,7 +28,7 @@ export class Parked {
 
 export const motors = [];
 
-export function southParked(pos, yaw, paint) {
+export function southParked(pos, yaw, paint, detailDistance = 0) {
   let it = motors.find((a) => {
     return a.colour == paint;
   });
@@ -50,7 +50,9 @@ export function southParked(pos, yaw, paint) {
     resize(scene.v, mark, () => new Vertex());
     it = motors.at(-1);
   }
-  it.sites.push(new ParkedSite(pos.clone(), yaw));
+  const site = new ParkedSite(pos.clone(), yaw);
+  site.detailDistance = detailDistance;
+  it.sites.push(site);
   place(pos.clone(), new V(Math.cos(yaw), Math.sin(yaw), 0), () => {
     extend(scene.v, it.panes, it.panes.length);
   });
@@ -65,7 +67,7 @@ export function fleet(g) {
     append(g.low, scene.v.slice(k));
     resize(scene.v, k, () => new Vertex());
     for (let s of m.sites) {
-      g.placements.push(new Tree(index, s.p.clone(), s.yaw, 1, 1, 0, true));
+      g.placements.push(new Tree(index, s.p.clone(), s.yaw, 1, 1, s.detailDistance, true));
     }
   }
   motors.length = 0;

@@ -85,25 +85,19 @@ export function serviceRamp(s) {
 
 export function classic() {
   group('Classic Avenue / asphalt turn, iron inlet and loading door');
-  let p = new V(261.611, 101.6, 0.079);
-  let pt = (j, r, h = 0) => {
-    let a = PI * (j / 24 - 0.5);
-    return p.add(new V(Math.cos(a) * r, Math.sin(a) * r, h));
+  // Short service landing aligned with the last tangent of Classic Ave.
+  // The pedestrian return to the loading door stays open on the south.
+  const landing=[[0,-2.16],[1.36,-2.16],[1.77,-1.99],[1.94,-1.58],
+                 [1.94,1.58],[1.77,1.99],[1.36,2.16],[0,2.16]];
+  const pt=(i,k=1,h=0)=>{
+    const [u,v]=landing[i];
+    return new V(261.61+k*(u-.0058938073*v),101.6+k*(.0058938073*u+.99998263*v),.079+h);
   };
-  for (let i = 0; i < 24; ++i) {
-    let a = pt(i, 2.16),
-      b = pt(i + 1, 2.16);
-    quad(p.clone(), a.clone(), b.clone(), b.clone(), new M(0x656363, 0.0213));
-    if (i > 2) {
-      quad(
-        pt(i, 1.99, 0.022),
-        pt(i, 2.158, 0.022),
-        pt(i + 1, 2.158, 0.022),
-        pt(i + 1, 1.99, 0.022),
-        new M(0xaa9d88, 0.0216),
-      );
-    }
-    quad(a.clone(), b.clone(), b.sub(Z.scale(0.143)), a.sub(Z.scale(0.143)), new M(0x7b6f64, 0.0216));
+  for(let i=1;i<landing.length-1;i++)
+    quad(pt(0),pt(i),pt(i+1),pt(i+1),new M(0x656363,.0213));
+  for(let i=0;i<landing.length-1;i++){
+    if(i>0)quad(pt(i,.923,.022),pt(i,1,.022),pt(i+1,1,.022),pt(i+1,.923,.022),new M(0xaa9d88,.0216));
+    quad(pt(i),pt(i,1,-.143),pt(i+1,1,-.143),pt(i+1),new M(0x7b6f64,.0216));
   }
   for (let y of [94.539, 97.547]) {
     let k = new V(257.291, y, 0.063);

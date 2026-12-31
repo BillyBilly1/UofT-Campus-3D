@@ -12,6 +12,7 @@ button:focus-visible,input:focus {outline:2px solid #d16039;outline-offset:2px}
 svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #street,#loading,#hud {position:fixed;inset:0;width:100%;height:100%;outline:none}
 #street {cursor:grab;touch-action:none}
+#studio {position:fixed;inset:0;width:100%;height:100%;border:0;z-index:10;background:#101416}
 #hud {pointer-events:none;user-select:none;padding:clamp(14px,2vw,26px);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
 nav,#toast,#place {background:rgba(14,28,32,.71);backdrop-filter:blur(10px);border-radius:10px}
 nav {align-self:flex-end;display:flex;pointer-events:auto;padding:2px}
@@ -137,10 +138,11 @@ progress::-webkit-progress-value {background:#fd835c;transition:width .2s}
   .link {font-size:13px;gap:7px}
   .link b {display:none}
   .link time {padding:0;border:0}
+  #launch:has([data-text=flightPaused]) {top:68px}
 }
 @media(max-width:360px){
   #launch {padding:5px}
-  #launch span {display:none}
+  #launch [data-text=launch] {display:none}
 }
 @media(max-height:470px){
   .flightKeys,.bearing {display:none}

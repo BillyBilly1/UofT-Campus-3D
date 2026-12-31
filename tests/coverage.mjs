@@ -22,6 +22,12 @@ const survey = JSON.parse(read('assets/Campus/survey/facades.json'));
 const counts = {};
 for (const [zone, meta] of Object.entries(model)) {
   const groups = JSON.parse(read('.cache/' + zone + '-groups.json'));
+  if (meta.streetStart !== undefined) {
+    const market = JSON.parse(read('.cache/' + zone + '-market-groups.json'));
+    assert(market.length && market.every(g => g.triangles === 0 ||
+      g.bounds.every(Number.isFinite) || g.spans.every(([key]) => key.startsWith('shared'))));
+    groups.push(...market);
+  }
   const context = read('assets/' + zone + '/context.txt')
     .trim()
     .split('\n');

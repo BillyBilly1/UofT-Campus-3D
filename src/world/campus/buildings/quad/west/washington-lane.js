@@ -92,9 +92,15 @@ export function finishWest(grove) {
     grove.placements.push(new Tree(model,new V(x,y,0.101),yaw,w,h,63));
   }
 }
-export function drive(a,b,c,d,z,kind) {
+export function drive(a,b,c,d,z,kind,tree) {
   const paint=[fading,cast,course,crushed,sand][kind];
-  B(a,b,0.067,c,d,z,paint);
+  if(tree){
+    // An open end bay in the last slab, preserving all the joint lines.
+    const [l,r,t]=tree;
+    B(a,b,.067,c,t,z,paint);
+    B(a,t,.067,l,d,z,paint);
+    B(r,t,.067,c,d,z,paint);
+  }else B(a,b,0.067,c,d,z,paint);
   if (kind===0 || kind===3) {
     for(const x of [a+0.043,c-0.046])
       face(new V(x,b+0.021,z+0.004),X.scale(0.027),Y.scale(d-b-0.042),border);

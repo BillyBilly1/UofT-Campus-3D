@@ -1,0 +1,754 @@
+massing_id,area_m2,height_m,near_approach,osm_way,osm_name,design,osm_material,osm_compatible_levels,roof_x,roof_y,front_edge
+360311,467.9,212.27,Yorkville Ave,1336674397,,tower,,,1418.06,794.06,-1
+360310,147.1,210.67,Cumberland St,1336674397,,tower,,,1418.05,772.76,-1
+360637,288.5,206.5,Yorkville Ave,148646768,Four Seasons,office,glass,,1362.26,851.09,-1
+360636,289.9,200.4,Yorkville Ave,148646768,Four Seasons,office,glass,52,1351.51,859.49,-1
+360636,236.6,200.4,Yorkville Ave,148646768,Four Seasons,office,glass,52,1373.47,862.96,-1
+360308,317.9,200.27,Yorkville Ave,1336674397,,tower,,,1408.75,809.14,-1
+360635,89.9,196.0,Yorkville Ave,148646768,Four Seasons,office,glass,52,1353.74,869.65,-1
+360634,80.1,195.9,Yorkville Ave,148646768,Four Seasons,office,glass,52,1354.48,838.65,2
+170117,401.9,186.0,Charles St E,762956030,Casa II,tower,glass,56,1729.08,474.87,2
+142094,685.3,154.3,College St,34111106,Residences of College Park North,flats,metal,51,1372.45,-492.17,2
+171479,531.3,151.3,Charles St E,151526368,Chaz,tower,,,1732.07,402.6,5
+142093,37.3,150.9,College St,34111106,Residences of College Park North,flats,metal,51,1372.86,-505.66,0
+142092,38.0,150.1,College St,34111106,Residences of College Park North,flats,metal,51,1372.27,-478.91,-1
+171324,112.5,148.8,Charles St E,151526369,Casa I,wrap,glass,46,1686.03,403.23,-1
+171323,415.4,148.4,Charles St E,151526369,Casa I,wrap,glass,46,1676.34,402.34,-1
+171323,638.8,148.4,Charles St E,151526369,Casa I,wrap,glass,46,1693.4,390.11,-1
+142091,40.6,147.6,College St,34111106,Residences of College Park North,flats,metal,51,1381.57,-479.34,-1
+142090,43.6,147.3,College St,34111106,Residences of College Park North,flats,metal,51,1359.09,-505.08,4
+142089,41.6,147.0,College St,34111106,Residences of College Park North,flats,metal,51,1381.83,-504.66,4
+142088,41.0,146.5,College St,34111106,Residences of College Park North,flats,metal,51,1362.16,-479.7,-1
+171478,47.1,146.1,Charles St E,151526368,Chaz,tower,,,1722.79,407.46,2
+171477,220.1,145.8,Charles St E,151526368,Chaz,tower,,,1736.06,391.8,8
+360306,342.0,142.9,Cumberland St,1336674397,,tower,,,1389.08,754.43,-1
+142087,828.1,141.8,Gerrard St W,34111110,Residences of College Park South,flats,metal,46,1373.69,-556.77,9
+360305,174.8,141.3,Cumberland St,1336674397,,tower,,,1389.61,771.91,-1
+141887,369.9,139.41,Gerrard St W,24589759,The Livmore,tower,glass,,1379.95,-690.0,-1
+141889,249.4,137.91,Gerrard St W,24589759,The Livmore,tower,glass,,1401.05,-691.46,-1
+141885,388.6,136.11,Gerrard St W,24589759,The Livmore,tower,glass,,1397.61,-701.44,-1
+142085,47.8,136.0,Gerrard St W,34111110,Residences of College Park South,flats,metal,46,1387.08,-572.26,-1
+142084,45.9,136.0,Gerrard St W,34111110,Residences of College Park South,flats,metal,46,1360.46,-541.39,3
+142083,45.4,135.5,Gerrard St W,34111110,Residences of College Park South,flats,metal,46,1386.51,-540.9,4
+360304,362.2,134.52,Cumberland St,1336674397,,tower,,,1404.04,771.66,17
+141886,54.8,132.9,Gerrard St W,24589759,The Livmore,tower,glass,,1376.01,-701.56,-1
+141840,236.3,122.29,College St,32773281,,office,,,1413.5,-442.59,-1
+141841,64.3,120.39,College St,32773281,,office,,,1426.65,-452.0,-1
+141862,276.2,119.61,College St,32773281,,office,,,1406.34,-434.36,-1
+171146,64.1,116.58,Charles St E,204337997,,tower,,,1700.38,500.06,2
+171145,223.2,116.17,Charles St E,204337997,,tower,,,1701.69,482.42,0
+170422,374.2,115.6,Wellesley St E,993204183,,tower,,,1703.32,33.24,3
+171321,515.8,114.5,Wellesley St E,993204177,50 at Wellesley Station,tower,,37,1741.17,37.13,5
+141851,839.0,109.92,College St,32773281,,office,,30,1400.5,-454.36,-1
+141851,705.5,109.92,College St,32773281,,office,,30,1441.67,-453.3,3
+170425,85.8,108.95,Wellesley St E,993204183,,tower,,,1703.05,48.84,-1
+171144,34.7,108.1,Charles St E,204337997,,tower,,,1700.55,474.62,-1
+171320,174.7,107.98,Wellesley St E,993204177,50 at Wellesley Station,tower,,37,1746.5,52.75,-1
+359162,561.5,106.43,Davenport Rd,255624850,The Yorkville Condos,flats,,31,1408.81,1011.95,-1
+170424,48.5,105.0,Wellesley St E,993204183,,tower,,,1703.0,52.86,-1
+171319,99.3,102.5,Wellesley St E,993204177,50 at Wellesley Station,tower,,37,1746.59,62.53,7
+170423,79.8,101.75,Wellesley St E,993204183,,tower,,,1702.95,56.59,-1
+142120,542.9,99.5,Elm St,27778415,International Business University,office,,,1422.21,-766.52,-1
+173580,54.3,99.3,Carlton St,209082416,Encore at The Met Condos,tower,,33,1676.59,-464.96,-1
+173579,137.1,98.9,Carlton St,209082416,Encore at The Met Condos,tower,,33,1673.48,-456.15,10
+173579,174.1,98.9,Carlton St,209082416,Encore at The Met Condos,tower,,33,1680.39,-474.04,-1
+140026,304.1,97.6,Wellesley St W,33822364,The Bay Club,flats,,32,1377.06,-31.07,-1
+142119,203.3,95.9,Elm St,27778415,International Business University,office,,,1409.83,-759.44,-1
+142119,449.8,95.9,Elm St,27778415,International Business University,office,,,1425.93,-781.94,-1
+142118,2163.4,95.5,Elm St,27778415,International Business University,office,,,1400.79,-784.08,43
+359160,74.8,95.37,Davenport Rd,255624850,The Yorkville Condos,flats,,31,1407.95,1032.55,-1
+177394,289.6,94.9,Asquith Ave,19852787,Hudson's Bay Centre,flats,,,1750.69,729.3,25
+173525,51.0,94.5,Gerrard St E,30979352,,tower,,35,1732.78,-628.3,-1
+173578,87.5,93.8,Carlton St,209082416,Encore at The Met Condos,tower,,33,1686.06,-459.88,2
+358045,503.2,93.63,Scollard St,239616642,Four Seasons,office,glass,,1413.57,885.73,1
+140025,146.2,93.3,Wellesley St W,33822364,The Bay Club,flats,,32,1369.5,-28.41,7
+140025,186.5,93.3,Wellesley St W,33822364,The Bay Club,flats,,32,1387.04,-19.23,-1
+173523,807.9,91.8,Gerrard St E,30979352,,tower,,,1717.11,-623.33,3
+173523,524.0,91.8,Gerrard St E,30979352,,tower,,,1744.21,-634.73,10
+139513,163.5,91.67,Grosvenor St,32773278,The George Drew Building,office,,,1462.34,-246.32,5
+139511,45.3,89.3,Grosvenor St,32773278,The George Drew Building,office,,,1487.57,-242.45,-1
+359161,61.3,88.87,Davenport Rd,255624850,The Yorkville Condos,flats,,31,1413.65,998.72,-1
+140024,56.2,88.4,Wellesley St W,61592387,The Bay Club,flats,,,1379.8,-41.22,1
+139504,156.3,88.13,Grosvenor St,32773278,The George Drew Building,office,,,1470.54,-242.14,-1
+140023,48.7,87.9,Wellesley St W,33822364,The Bay Club,flats,,32,1379.43,-10.48,1
+170768,91.8,87.43,Wood St,150506088,Carlton Court Apartments,flats,,30,1728.28,-352.37,5
+139851,267.4,87.4,Wellesley St W,33822424,Century Plaza,flats,,29,1448.44,49.45,-1
+170752,38.1,86.76,Wood St,150506088,Carlton Court Apartments,flats,,30,1731.98,-347.23,-1
+359158,646.6,85.39,Davenport Rd,229484372,The Florian Residences of Upper Yorkville,flats,,25,1369.6,1031.22,-1
+170769,39.8,85.33,Wood St,150506088,Carlton Court Apartments,flats,,30,1722.45,-348.58,-1
+170749,38.3,84.91,Wood St,150506088,Carlton Court Apartments,flats,,30,1741.61,-348.37,-1
+140015,263.6,84.5,Breadalbane St,33822365,Alegro,flats,,27,1377.48,-72.64,-1
+173576,109.3,84.3,Carlton St,209082416,Encore at The Met Condos,tower,,,1687.91,-475.84,2
+139849,282.2,82.2,Wellesley St W,33822424,Century Plaza,flats,,29,1437.15,54.26,12
+140014,43.0,82.1,Breadalbane St,33822365,Alegro,flats,,27,1381.18,-80.65,-1
+140013,147.6,80.5,Breadalbane St,33822365,Alegro,flats,,27,1369.77,-69.57,-1
+140013,182.0,80.5,Breadalbane St,33822365,Alegro,flats,,27,1387.59,-85.16,-1
+172872,151.0,80.5,Queen St E,,,flats,,,1711.81,-1381.48,-1
+172848,100.8,80.23,Shuter St,,,flats,,,1709.82,-1306.21,-1
+142155,287.1,80.2,Edward St,54777879,,flats,brick,26,1399.03,-880.68,1
+139555,59.1,79.8,Grenville St,61760100,The Gallery,flats,,26,1441.17,-341.86,-1
+359157,106.3,79.69,Davenport Rd,229484372,The Florian Residences of Upper Yorkville,flats,,25,1386.1,1033.72,12
+359157,114.6,79.69,Davenport Rd,229484372,The Florian Residences of Upper Yorkville,flats,,25,1371.41,1014.39,-1
+360633,382.7,79.2,Yorkville Ave,148646768,Four Seasons,office,glass,,1348.96,873.48,1
+139566,260.1,79.15,Grenville St,61760100,The Gallery,flats,,26,1455.03,-340.22,-1
+139522,903.7,78.96,Grosvenor St,32773278,The George Drew Building,office,,,1494.46,-233.09,2
+170363,77.1,78.5,Isabella St,30986903,33 Isabella Street,flats,,28,1718.04,278.41,-1
+139503,64.5,78.39,Grosvenor St,32773278,The George Drew Building,office,,20,1463.79,-235.26,1
+170771,206.4,78.12,Wood St,55031046,The Maples North,flats,,26,1680.28,-351.79,2
+172874,253.7,77.6,Queen St E,,,flats,,,1705.05,-1394.39,-1
+170767,42.7,77.5,Wood St,55031046,The Maples North,flats,,26,1690.51,-347.97,-1
+172868,136.1,77.2,Queen St E,,,flats,,,1717.34,-1422.58,-1
+139848,72.8,77.2,Wellesley St W,33822424,Century Plaza,flats,,29,1430.03,55.88,5
+140012,48.6,76.5,Breadalbane St,33822365,Alegro,flats,,27,1380.26,-92.97,-1
+172875,199.7,76.3,Queen St E,,,flats,,,1706.53,-1407.49,-1
+140011,48.7,75.5,Breadalbane St,33822365,Alegro,flats,,27,1379.9,-62.7,-1
+170772,542.4,74.12,Wood St,150506088,Carlton Court Apartments,flats,,,1746.66,-341.07,2
+170362,363.8,73.98,Isabella St,30986903,33 Isabella Street,flats,,28,1699.08,279.48,3
+170362,316.5,73.98,Isabella St,30986903,33 Isabella Street,flats,,28,1730.12,279.7,7
+142151,448.7,73.2,Edward St,54777879,,flats,brick,26,1377.88,-876.15,19
+142151,54.9,73.2,Edward St,54777879,,flats,brick,26,1390.8,-869.4,0
+142151,779.9,73.2,Edward St,54777879,,flats,brick,26,1427.77,-883.6,34
+139515,181.8,73.0,Grosvenor St,32773278,The George Drew Building,office,,20,1504.51,-241.51,3
+359156,79.6,72.11,Davenport Rd,229484372,The Florian Residences of Upper Yorkville,flats,,25,1377.55,1011.74,-1
+172871,512.3,71.87,Queen St E,,,flats,,,1705.03,-1422.65,11
+172873,101.5,71.87,Queen St E,,,flats,,,1721.59,-1381.85,-1
+142105,837.1,71.6,Elm St,27778415,International Business University,office,,,1372.02,-758.85,-1
+139845,54.7,69.5,Wellesley St W,33822424,Century Plaza,flats,,,1459.03,46.41,-1
+139844,32.1,69.4,Wellesley St W,33822424,Century Plaza,flats,,,1446.03,34.28,-1
+170753,41.9,66.86,Carlton St,55031045,Holiday Inn,tower,,23,1732.67,-410.41,-1
+139843,58.7,66.6,Wellesley St W,33822424,Century Plaza,flats,,,1462.56,40.72,-1
+139842,52.5,66.5,Wellesley St W,33822424,Century Plaza,flats,,,1451.65,29.23,-1
+170750,489.9,65.62,Wood St,55031046,The Maples North,flats,,,1704.78,-343.82,2
+142104,142.2,65.6,Elm St,27778415,International Business University,office,,17,1361.99,-786.09,-1
+142103,240.8,65.2,Elm St,27778415,International Business University,office,,17,1363.07,-744.06,-1
+142103,238.7,65.2,Elm St,27778415,International Business University,office,,17,1384.97,-775.98,-1
+142102,131.6,64.5,Gerrard St W,27778415,International Business University,office,,17,1365.26,-738.67,-1
+170407,71.0,64.32,Dundonald St,105496852,,flats,,,1674.33,86.62,-1
+139560,260.1,64.16,Grenville St,61760100,The Gallery,flats,,,1453.87,-330.4,2
+139841,300.6,63.7,Wellesley St W,33822424,Century Plaza,flats,,,1463.07,27.23,6
+139808,227.2,62.6,Charles St W,991682203,,flats,,,1425.88,415.29,4
+172210,360.3,61.85,Carlton St,71368686,Lexington Condominiums,tower,,20,1751.35,-458.31,-1
+170754,383.1,60.74,Carlton St,55031045,Holiday Inn,tower,,23,1720.3,-410.45,1
+170754,518.6,60.74,Carlton St,55031045,Holiday Inn,tower,,23,1744.96,-410.66,10
+171189,34.7,60.6,Gloucester St,30986906,,flats,,,1679.11,238.94,-1
+141834,3105.5,59.11,Gerrard St W,32773284,The Liberties on Bay,flats,,19,1369.49,-607.59,47
+142206,144.1,58.7,Dundas St W,34545829,Marriott,flats,,18,1426.85,-1114.77,-1
+173575,40.4,58.7,Carlton St,,,tower,,,1691.4,-450.29,6
+139807,612.5,58.4,St Mary St,991682203,,flats,,,1444.5,405.61,4
+139806,440.6,58.2,Charles St W,991682203,,flats,,,1406.97,415.33,-1
+170398,231.9,58.15,Dundonald St,105496852,,flats,,,1667.55,93.02,2
+142101,61.9,58.1,Elm St,27778415,International Business University,office,,17,1368.53,-792.7,-1
+172876,2099.9,58.08,Shuter St,,,flats,,,1704.25,-1274.21,0
+172876,2830.7,58.08,Shuter St,,,flats,,,1745.39,-1296.05,40
+142100,60.8,57.4,Gerrard St W,27778415,International Business University,office,,17,1368.09,-732.14,-1
+139535,121.0,57.03,Grenville St,22913989,Toronto Police Headquarters,flats,,,1367.72,-340.08,-1
+171186,366.3,56.8,Gloucester St,30986906,,flats,,,1664.43,238.8,1
+171186,478.8,56.8,Gloucester St,30986906,,flats,,,1693.76,239.08,14
+142528,46.0,56.6,Elm St,115433911,,flats,brick,17,1463.19,-832.99,-1
+142529,563.4,56.29,Elm St,115433911,,flats,brick,17,1451.72,-827.76,0
+142529,969.6,56.29,Elm St,115433911,,flats,brick,17,1480.52,-831.66,19
+171330,1226.1,56.2,Alexander St,30635277,Village Green 2,flats,,19,1688.8,-192.28,0
+171326,42.1,55.8,Maitland St,30635278,Village Green 3,flats,,19,1765.28,-143.73,-1
+173554,268.3,55.1,Dundas St E,61014137,Bond Place Hotel homeless shelter,flats,,19,1763.89,-1087.73,15
+173553,159.1,55.0,Dundas St E,61014137,Bond Place Hotel homeless shelter,flats,,19,1753.4,-1072.53,-1
+173552,42.2,54.9,Dundas St E,61014137,Bond Place Hotel homeless shelter,flats,,19,1758.99,-1080.66,-1
+172212,677.3,54.2,Carlton St,71368686,Lexington Condominiums,tower,,20,1731.95,-459.26,3
+172212,1276.3,54.2,Carlton St,71368686,Lexington Condominiums,tower,,20,1793.85,-458.77,3
+142205,430.1,53.3,Dundas St W,34545829,Marriott,flats,,18,1416.49,-1115.38,-1
+362293,221.7,52.6,Queen St E,62058587,Queen Victoria Building,flats,,,1709.95,-1468.44,-1
+171147,32.3,52.1,Hayden St,204337997,,flats,,,1670.91,507.09,3
+172861,86.5,51.96,Queen St E,,,flats,,,1735.68,-1392.38,-1
+171325,653.4,51.9,Maitland St,30635278,Village Green 3,flats,,19,1750.82,-143.16,7
+171325,542.0,51.9,Maitland St,30635278,Village Green 3,flats,,19,1784.45,-143.02,1
+139985,206.6,51.0,Breadalbane St,33822368,Opera Place,flats,,17,1378.42,-147.74,-1
+170399,103.6,50.95,Dundonald St,105496852,,flats,,,1681.22,98.39,1
+139984,206.5,50.9,Grosvenor St,33822368,Opera Place,flats,,17,1378.79,-171.12,-1
+172860,117.2,50.08,Queen St E,,,flats,,,1733.24,-1418.76,-1
+170775,39.3,49.88,Carlton St,150506089,The Maples South,tower,,15,1691.29,-408.57,-1
+172854,447.2,49.57,Queen St E,,,flats,,,1732.24,-1407.44,-1
+172854,239.1,49.57,Queen St E,,,flats,,,1742.32,-1423.65,-1
+170756,116.5,49.54,Carlton St,150506089,The Maples South,tower,,15,1694.12,-416.16,4
+139505,168.7,48.96,Grenville St,305364571,Peregrine Co-Op,flats,,16,1496.79,-286.09,-1
+139983,39.0,48.9,Grosvenor St,33822368,Opera Place,flats,,17,1380.97,-159.42,-1
+176395,44.9,48.52,Asquith Ave,44076547,Asquith Park,flats,brick,17,1733.06,770.09,-1
+171131,303.1,48.45,Hayden St,204337997,,flats,,,1687.81,511.9,0
+171136,234.8,48.45,Hayden St,204337997,,flats,,,1680.03,501.11,3
+171138,102.8,48.45,Charles St E,204337997,,tower,,,1694.2,471.77,4
+359430,31.1,48.38,Davenport Rd,98741017,40 Scollard,flats,,15,1411.6,930.74,-1
+176392,38.7,48.13,Asquith Ave,44076547,Asquith Park,flats,brick,17,1727.15,761.44,-1
+139982,184.8,48.1,Grosvenor St,33822368,Opera Place,flats,,17,1371.45,-127.96,-1
+139982,115.8,48.1,Grosvenor St,33822368,Opera Place,flats,,17,1376.28,-135.72,-1
+139982,112.0,48.1,Grosvenor St,33822368,Opera Place,flats,,17,1376.28,-190.02,-1
+139982,73.5,48.1,Grosvenor St,33822368,Opera Place,flats,,17,1376.28,-159.49,-1
+139982,659.3,48.1,Grosvenor St,33822368,Opera Place,flats,,17,1385.58,-186.82,-1
+139565,257.6,47.9,Grenville St,22913989,Toronto Police Headquarters,flats,,,1357.31,-335.13,4
+139565,662.4,47.9,Grenville St,22913989,Toronto Police Headquarters,flats,,,1395.99,-347.26,3
+362292,334.3,47.9,Queen St E,62058587,Queen Victoria Building,flats,,13,1701.39,-1479.4,2
+359422,89.8,47.61,Scollard St,98741017,40 Scollard,tower,,15,1415.01,926.0,-1
+172869,79.1,47.2,Queen St E,,,flats,,,1723.27,-1412.15,-1
+142441,505.6,46.4,Shuter St,25823475,Bell Trinity Square,office,,,1422.29,-1258.14,32
+139521,241.0,46.04,Grenville St,305364571,Peregrine Co-Op,flats,,16,1475.1,-296.81,4
+176387,241.2,45.55,Church St,35834516,,flats,brick,15,1718.38,876.8,-1
+170727,59.5,45.01,Wood St,30679656,City Park Co-op,flats,,14,1683.24,-275.57,-1
+139506,384.9,44.84,Grenville St,305364571,Peregrine Co-Op,flats,,16,1488.63,-295.71,-1
+170730,63.6,44.36,Alexander St,30679658,City Park Co-op 2,flats,,14,1757.48,-274.88,-1
+170726,148.8,43.3,Wood St,30679656,City Park Co-op,flats,,14,1683.14,-264.63,-1
+176391,396.7,41.9,Asquith Ave,44076547,Asquith Park,flats,brick,,1717.47,778.34,3
+176391,532.7,41.9,Asquith Ave,44076547,Asquith Park,flats,brick,,1749.84,767.03,12
+170761,1710.8,41.85,Carlton St,301975876,,flats,,,1683.08,-384.67,18
+170761,2562.3,41.85,Carlton St,301975876,,flats,,,1730.35,-377.05,12
+139570,951.7,41.81,College St,55033252,The Royalton,flats,,,1366.61,-372.24,13
+172867,209.7,41.8,Queen St E,,,flats,,,1720.27,-1398.52,1
+359435,171.6,41.47,Davenport Rd,98741017,40 Scollard,flats,,15,1401.3,932.46,7
+359435,227.0,41.47,Davenport Rd,98741017,40 Scollard,flats,,15,1421.96,929.87,8
+359475,76.0,41.07,Cumberland St,80378497,,office,,,1356.35,757.76,-1
+359478,436.9,41.06,Cumberland St,80378497,,office,,,1346.59,768.08,5
+359478,357.5,41.06,Cumberland St,80378497,,office,,,1358.47,744.74,8
+172444,2723.5,40.96,Shuter St,88172341,Li Ka Shing Knowledge Institute,flats,,,1711.44,-1206.41,11
+176388,85.2,40.95,Church St,35834516,,flats,brick,15,1708.55,872.01,5
+176388,159.6,40.95,Church St,35834516,,flats,brick,15,1734.11,864.47,1
+176388,172.6,40.95,Church St,35834516,,flats,brick,15,1732.46,880.32,-1
+176388,127.2,40.95,Church St,35834516,,flats,brick,15,1741.62,869.03,10
+362291,683.2,40.4,Queen St E,62058586,The Victorian,flats,,14,1708.85,-1506.33,1
+176389,90.5,40.0,Church St,35834516,,flats,brick,15,1728.41,859.42,0
+169756,811.3,39.81,Wood St,30679656,City Park Co-op,flats,,14,1679.67,-244.13,10
+169756,678.5,39.81,Wood St,30679656,City Park Co-op,flats,,14,1690.53,-302.76,3
+142436,1062.9,39.5,Shuter St,25823475,Bell Trinity Square,office,,,1443.36,-1248.15,5
+169757,802.2,39.2,Wood St,30679658,City Park Co-op 2,flats,,14,1754.07,-246.67,10
+169757,690.9,39.2,Wood St,30679658,City Park Co-op 2,flats,,14,1764.59,-310.99,5
+172845,29.8,39.11,Shuter St,,,flats,,,1746.76,-1320.29,1
+172838,233.4,38.67,Queen St E,,,flats,,,1753.15,-1425.71,-1
+139502,73.5,38.64,Grenville St,61760232,Simon Apartments,flats,,11,1415.43,-299.19,2
+170118,1167.1,38.62,Charles St E,325044058,Casa III,flats,glass,,1767.13,505.81,4
+139538,553.7,38.57,Grenville St,22913989,Toronto Police Headquarters,flats,,12,1405.08,-356.43,7
+139501,207.3,38.1,Grenville St,61760232,Simon Apartments,flats,,11,1412.33,-290.77,3
+142137,169.6,37.8,Dundas St W,27778593,Atrium,flats,,,1447.19,-949.59,-1
+172862,318.5,37.7,Queen St E,,,flats,,,1728.68,-1364.68,-1
+142136,1638.3,37.3,Dundas St W,27778593,Atrium,flats,,,1432.05,-933.85,49
+142136,591.5,37.3,Dundas St W,27778593,Atrium,flats,,,1456.64,-949.56,5
+172837,78.1,37.29,Queen St E,,,flats,,,1738.14,-1373.35,-1
+170741,140.9,37.25,Carlton St,55031876,Toronto Hydro,office,,,1637.15,-378.43,1
+139544,76.8,37.16,College St,22913989,Toronto Police Headquarters,flats,,12,1387.76,-365.6,-1
+139540,99.0,37.11,Grenville St,22913989,Toronto Police Headquarters,flats,,12,1432.86,-338.16,2
+137701,1197.1,37.05,St Joseph St,33822602,,flats,,,1470.55,100.4,3
+360632,1336.4,36.5,Scollard St,148646768,Four Seasons,office,glass,,1379.14,889.19,0
+139499,62.1,36.08,Grenville St,61760232,Simon Apartments,flats,,11,1409.97,-303.31,0
+171139,52.8,35.7,Charles St E,204337997,,flats,,,1700.18,468.01,2
+359418,32.5,35.48,Davenport Rd,98741014,,flats,,,1356.36,979.69,-1
+172839,106.3,35.19,Queen St E,,,flats,,,1763.91,-1424.67,5
+362233,77.5,34.9,Queen St E,178090074,Confederation Life Building,office,brick,,1673.33,-1512.85,6
+142429,66.8,34.9,Dundas St W,10443759,Ted Rogers School of Management,flats,,,1454.88,-1076.42,-1
+141845,320.5,34.51,College St,32773281,,office,,,1455.78,-443.45,2
+172858,340.8,34.17,Queen St E,,,flats,,,1765.69,-1399.41,21
+139556,73.9,34.13,College St,22913989,Toronto Police Headquarters,flats,,12,1396.64,-365.44,-1
+359479,205.4,34.04,Yorkville Ave,98231203,,office,,9,1352.96,803.64,5
+172835,757.1,33.96,Shuter St,,,flats,,,1750.39,-1334.82,28
+170319,68.6,33.71,Isabella St,55029900,Isabella Apartments,flats,,10,1754.67,342.07,-1
+173538,32.3,33.7,Gould St,23447438,Heaslip House,flats,,,1713.69,-932.88,3
+139545,78.5,33.44,College St,22913989,Toronto Police Headquarters,flats,,12,1387.99,-374.29,-1
+139514,459.2,33.22,Grenville St,305364571,Peregrine Co-Op,flats,,,1505.13,-270.97,16
+170320,43.6,32.81,Isabella St,55029900,Isabella Apartments,flats,,10,1755.31,348.53,-1
+360303,639.3,32.7,Cumberland St,1336674397,,flats,,,1416.09,753.63,-1
+139539,91.5,32.43,Grenville St,22913989,Toronto Police Headquarters,flats,,12,1414.51,-338.28,2
+170675,784.6,32.33,Wellesley St E,43810889,,flats,,10,1757.55,-14.05,0
+139541,82.9,32.11,Grenville St,22913989,Toronto Police Headquarters,flats,,12,1414.52,-347.88,-1
+139567,1786.0,31.98,Grenville St,22913989,Toronto Police Headquarters,flats,,12,1420.28,-362.66,11
+170747,166.7,31.81,Carlton St,55031876,Toronto Hydro,office,,9,1627.11,-375.48,3
+172855,481.8,31.68,Queen St E,,,flats,,,1760.6,-1417.82,18
+141906,298.0,31.51,Elm St,357765053,,flats,brick,,1486.44,-772.3,2
+177488,146.4,31.2,Collier St,59036052,Twenty Collier,flats,,,1629.31,861.31,1
+177488,80.8,31.2,Church St,59036052,Twenty Collier,flats,,,1602.94,888.31,5
+140001,727.1,30.5,Wellesley St W,33822365,Alegro,flats,,,1376.05,-52.28,3
+140001,58.0,30.5,Wellesley St W,33822365,Alegro,flats,,,1384.31,-6.7,3
+140001,681.5,30.5,Wellesley St W,33822365,Alegro,flats,,,1399.19,-20.04,23
+142198,298.6,30.2,Dundas St W,34545829,Marriott,flats,,,1454.24,-1110.51,-1
+173536,360.1,30.1,Gould St,23447438,Heaslip House,flats,,,1708.61,-920.24,4
+359482,172.7,29.99,Yorkville Ave,98231203,,office,,9,1343.22,810.3,3
+359482,323.7,29.99,Yorkville Ave,98231203,,office,,9,1360.57,798.7,3
+176324,37.6,29.74,Lane,42741367,Arbour Glen,flats,,8,1729.05,1078.69,2
+359467,31.5,29.73,Yorkville Ave,1369976228,11 Yorkville Condo,flats,,,1484.16,805.27,-1
+170366,538.3,29.62,Isabella St,55029553,,flats,,,1766.44,279.73,3
+170318,380.0,29.3,Isabella St,55029900,Isabella Apartments,flats,,10,1753.37,360.62,13
+170318,202.6,29.3,Isabella St,55029900,Isabella Apartments,flats,,10,1762.45,339.64,3
+170368,24.3,28.74,Isabella St,55029553,,flats,,,1772.68,295.16,0
+176313,47.0,28.69,Lane,42741366,Fontainebleu,flats,,9,1764.85,1018.39,-1
+359420,397.9,28.65,Davenport Rd,98741014,,flats,,,1365.22,982.84,16
+139969,368.5,28.5,Grosvenor St,33822368,Opera Place,flats,,,1366.79,-122.35,15
+139969,389.1,28.5,Grosvenor St,33822368,Opera Place,flats,,,1393.16,-159.35,23
+169989,2245.0,28.43,Isabella St,26950468,Children's Aid Society of Toronto,flats,,,1677.65,346.66,6
+139460,155.5,28.35,Wellesley St W,1081236397,Wellesley on the Park Condominium,flats,glass,,1473.62,-52.35,3
+170744,36.8,28.13,Wood St,55031876,Toronto Hydro,office,,9,1643.9,-370.38,2
+141839,513.8,27.78,College St,32773281,,office,,,1385.72,-442.11,1
+359189,59.8,27.27,Frichot Ave,,,flats,,,1385.28,1185.73,0
+360630,434.0,27.1,Scollard St,60703250,,flats,,7,1466.67,892.57,-1
+360302,2089.8,26.9,Yorkville Ave,1336674397,,masonry,,,1386.38,795.72,30
+359181,59.2,26.88,Frichot Ave,,,masonry,,,1393.49,1158.6,6
+170743,1458.5,26.82,Carlton St,55031876,Toronto Hydro,office,,9,1648.26,-397.38,6
+170673,51.7,26.43,Wellesley St E,105497058,,masonry,,8,1727.48,-26.7,-1
+139507,79.1,26.28,Grenville St,305364571,Peregrine Co-Op,flats,,,1467.36,-286.06,-1
+141837,702.7,26.19,College St,32773281,,office,,,1384.79,-425.21,1
+356512,1252.8,26.07,Frichot Ave,58946738,,flats,,,1376.91,1104.72,1
+142195,813.9,26.0,Dundas St W,10443759,Ted Rogers School of Management,masonry,,,1439.73,-1094.01,-1
+359466,152.1,25.76,Yorkville Ave,1369976228,11 Yorkville Condo,flats,,,1477.76,807.58,3
+359466,263.9,25.76,Yorkville Ave,1369976228,11 Yorkville Condo,flats,,,1486.03,797.66,3
+173535,111.3,25.6,Gould St,23447438,Heaslip House,masonry,,7,1700.39,-920.69,1
+176382,577.3,25.4,Church St,229484373,Milan Condominiums,flats,,,1645.19,914.71,2
+170765,161.4,25.37,Carlton St,20060888,Maple Leaf Gardens,masonry,brick,,1769.13,-417.84,-1
+170676,122.2,24.43,Wellesley St E,105497058,,masonry,,8,1733.57,-31.52,-1
+170679,178.7,24.36,Wellesley St E,43810889,,masonry,,,1720.31,-20.37,0
+170679,553.2,24.36,Wellesley St E,43810889,,masonry,,,1738.54,-18.49,13
+176393,473.6,24.26,Asquith Ave,44076547,Asquith Park,flats,brick,,1712.54,763.12,6
+171140,58.4,23.9,Charles St E,204337997,,flats,,,1700.2,464.54,3
+176315,486.0,23.81,Lane,42741366,Fontainebleu,flats,,9,1750.74,1029.61,7
+176315,554.8,23.81,Lane,42741366,Fontainebleu,flats,,9,1780.17,998.15,0
+172863,213.8,23.8,Queen St E,,,masonry,,,1694.72,-1431.1,0
+360629,367.3,23.5,Scollard St,60703250,,flats,,7,1440.37,891.5,1
+360629,98.0,23.5,Scollard St,60703250,,flats,,7,1468.3,900.26,1
+360629,172.9,23.5,Scollard St,60703250,,flats,,7,1452.01,883.79,5
+360629,148.9,23.5,Scollard St,60703250,,flats,,7,1487.81,891.94,0
+141903,161.2,23.43,Elm St,357765053,,masonry,brick,,1490.3,-784.31,-1
+359106,106.7,23.17,Frichot Ave,55675332,,flats,,,1452.71,1137.07,-1
+359172,104.9,23.02,Belmont St,,,masonry,,,1383.15,1205.29,-1
+173622,31.6,23.0,Gerrard St E,,,masonry,,,1634.17,-706.64,4
+172438,101.3,22.48,Shuter St,127288045,,masonry,,,1761.69,-1161.42,0
+141904,36.8,22.48,Elm St,357765053,,masonry,brick,,1487.35,-794.28,3
+359183,141.0,22.41,Frichot Ave,,,masonry,,,1378.13,1192.24,-1
+172857,183.6,22.25,Shuter St,,,masonry,,,1756.0,-1267.56,1
+172095,262.3,21.71,Dundas St E,261789398,,masonry,,,1738.66,-1082.89,1
+139421,70.1,21.7,St Joseph St,103953729,,masonry,glass,,1490.88,111.03,0
+359199,64.3,21.66,Belmont St,,,masonry,,,1395.84,1205.51,-1
+139456,265.5,21.6,Wellesley St W,1081236397,Wellesley on the Park Condominium,flats,glass,,1498.13,-58.99,5
+359198,316.4,21.32,Frichot Ave,,,masonry,,,1391.69,1176.92,22
+172285,82.1,20.51,Gerrard St E,115433803,,flats,,7,1670.16,-640.37,-1
+139510,260.1,20.46,Grosvenor St,32773278,The George Drew Building,office,,,1454.45,-234.28,-1
+170404,50.6,20.45,Dundonald St,105496852,,masonry,,,1688.57,80.85,1
+171473,26.8,20.3,Charles St E,151526368,Chaz,flats,,,1720.83,423.8,2
+171473,27.5,20.3,Charles St E,151526368,Chaz,flats,,,1741.4,424.01,2
+171473,100.5,20.3,Charles St E,151526368,Chaz,flats,,,1721.22,389.69,10
+139520,75.5,19.97,Grenville St,61760232,Simon Apartments,flats,,,1415.55,-282.18,2
+359197,214.8,19.91,Frichot Ave,,,masonry,,,1383.57,1148.11,4
+356508,1757.2,19.82,Frichot Ave,55675333,,flats,,,1485.86,1187.8,5
+172844,102.4,19.68,Shuter St,,,masonry,,,1739.47,-1328.58,-1
+172450,469.1,19.51,Shuter St,127288046,,masonry,,5,1717.02,-1175.46,2
+169801,501.8,19.44,Dundonald St,105496854,,masonry,,7,1703.42,77.41,7
+361093,3094.6,19.35,Queen St E,25822881,,service,,6,1747.35,-1477.75,-1
+359190,51.3,19.27,Belmont St,,,masonry,,,1402.59,1212.13,11
+139532,201.4,19.15,Grenville St,990220834,YC Condos,flats,glass,,1519.97,-352.44,1
+173596,123.9,19.0,Gould St,907813229,,masonry,,,1629.13,-830.36,3
+172306,121.7,19.0,Gould St,23447478,Kerr Hall South,masonry,,,1729.43,-834.13,3
+176383,152.5,18.76,Church St,229484373,Milan Condominiums,flats,,,1657.05,912.41,-1
+139497,394.6,18.57,Grosvenor St,32773277,Metro Central YMCA,masonry,,,1478.21,-168.98,11
+173533,558.7,18.3,Gould St,1281062696,The Image Centre,masonry,,,1747.37,-881.54,-1
+139455,131.5,18.1,Wellesley St W,1081236397,Wellesley on the Park Condominium,flats,glass,,1507.01,-57.58,10
+172435,243.7,17.84,Dundas Sq,965490262,,masonry,,,1699.35,-1088.61,3
+140086,94.6,17.8,Charles St W,90305164,Crystal Blu,flats,glass,,1472.2,533.28,4
+173534,72.3,17.7,Gould St,23447438,Heaslip House,masonry,,,1697.89,-934.48,4
+139441,336.7,17.56,Wellesley St W,103953727,9 St Nicholas St,masonry,,6,1503.49,62.43,2
+359417,218.9,17.51,Davenport Rd,98741014,,masonry,,,1372.08,966.07,0
+359193,158.1,17.48,Frichot Ave,,,masonry,,,1370.6,1148.77,9
+172303,276.0,17.45,Gerrard St E,23447474,Kerr Hall West,masonry,,,1714.62,-739.7,2
+172853,391.2,17.3,Shuter St,,,masonry,,,1736.46,-1341.91,-1
+170358,808.2,17.27,Gloucester St,,,masonry,,,1601.76,227.85,4
+172055,521.3,17.23,Carlton St,105502702,,masonry,,,1703.69,-453.92,2
+172207,150.2,17.19,Carlton St,,,masonry,,,1715.22,-464.4,2
+139495,164.6,17.16,Breadalbane St,32773277,Metro Central YMCA,masonry,,,1504.6,-128.72,0
+171322,393.7,17.1,Charles St E,151526369,Casa I,wrap,glass,,1666.95,424.23,1
+171322,431.7,17.1,Charles St E,151526369,Casa I,wrap,glass,,1674.8,425.41,2
+139420,449.8,17.1,St Joseph St,103953729,,masonry,glass,,1514.47,126.38,14
+139425,331.6,17.1,St Joseph St,103953729,,masonry,glass,,1499.15,78.42,-1
+359141,856.6,17.08,Davenport Rd,59036051,,masonry,,,1456.03,987.7,2
+359178,71.0,17.08,Belmont St,,,masonry,,,1376.49,1204.94,4
+173610,103.6,17.0,Gould St,907813229,,masonry,,,1634.24,-809.48,3
+170694,43.4,16.74,Maitland St,164717308,,masonry,,,1609.7,-65.06,0
+172452,1216.7,16.65,Shuter St,524525044,,masonry,brick,,1710.0,-1150.64,3
+173532,2029.7,16.6,Gould St,23447437,School of Image Arts,masonry,,,1747.67,-909.71,6
+139496,169.2,16.52,Breadalbane St,32773277,Metro Central YMCA,masonry,,,1494.83,-136.45,7
+141908,475.7,16.34,Elm St,357765053,,lintel,brick,,1507.99,-788.85,10
+172281,92.2,16.26,Gerrard St E,,,lintel,,,1649.18,-625.6,2
+170418,58.9,16.2,Wellesley St E,993204183,,flats,,,1714.93,27.69,0
+170416,47.3,16.2,Wellesley St E,993204183,,flats,,,1714.52,51.78,-1
+360770,45.7,16.06,Birch Ave,1267236731,,flats,brick,,1389.03,1948.39,-1
+360770,30.4,16.06,Birch Ave,1267236731,,flats,brick,,1422.42,1951.36,-1
+360770,30.3,16.06,Birch Ave,1267236731,,flats,brick,,1430.42,1950.14,-1
+360770,30.2,16.06,Birch Ave,1267236731,,flats,brick,,1398.0,1950.38,-1
+360770,29.2,16.06,Birch Ave,1267236731,,flats,brick,,1406.12,1950.27,-1
+172280,33.2,15.9,Gerrard St E,,,lane,,,1652.02,-632.79,-1
+172289,1100.3,15.89,Gerrard St E,115433803,,flats,,,1633.08,-643.5,1
+172289,126.3,15.89,Gerrard St E,115433803,,flats,,,1658.73,-632.32,6
+172289,225.2,15.89,Gerrard St E,115433803,,flats,,,1668.27,-630.0,4
+172289,187.3,15.89,Gerrard St E,115433803,,flats,,,1671.95,-651.39,8
+172304,225.9,15.68,Gerrard St E,20061267,Kerr Hall North,lintel,,,1723.22,-698.98,0
+139485,92.0,15.5,Grosvenor St,32773277,Metro Central YMCA,lane,,,1489.11,-179.76,-1
+359108,137.9,15.48,Frichot Ave,55675332,,flats,,,1445.85,1136.14,-1
+139482,2339.8,15.38,Grosvenor St,32773277,Metro Central YMCA,lintel,,,1442.07,-179.71,4
+141838,137.7,15.14,College St,32773281,,office,,,1361.93,-423.41,1
+141882,255.5,15.1,Gerrard St W,24589759,The Livmore,flats,glass,,1358.06,-699.08,1
+141882,799.0,15.1,Gerrard St W,24589759,The Livmore,flats,glass,,1416.41,-688.48,1
+171318,317.3,15.0,Wellesley St E,993204177,50 at Wellesley Station,lane,,,1723.58,44.86,-1
+171298,55.9,14.5,Dundonald St,103954347,The Clover on Yonge,flats,,,1616.72,130.4,8
+172208,1152.4,14.35,Carlton St,105502702,,lintel,,,1726.96,-481.31,4
+170690,321.7,14.31,Maitland St,105496605,,lane,,,1683.66,-83.51,-1
+173530,198.0,14.2,Gould St,1281062696,The Image Centre,lane,,,1765.8,-875.68,3
+359462,77.0,14.2,Cumberland St,202622600,,lintel,,,1474.11,743.18,3
+359438,50.3,14.14,Davenport Rd,,,masonry,,,1442.1,937.64,3
+171308,63.1,14.02,Dundonald St,1292763089,,bay,brick,,1731.09,100.45,3
+355482,128.5,13.94,Walker Ave,804497704,,gables,,,1393.62,2115.8,3
+359155,123.0,13.91,Davenport Rd,229484372,The Florian Residences of Upper Yorkville,bay,,,1385.31,1011.22,-1
+359150,112.2,13.72,Davenport Rd,255624850,The Yorkville Condos,bay,,,1399.62,999.76,4
+359150,406.0,13.72,Davenport Rd,255624850,The Yorkville Condos,masonry,,,1409.72,1052.31,-1
+359150,107.8,13.72,Davenport Rd,255624850,The Yorkville Condos,bay,,,1418.76,992.02,4
+171316,138.7,13.44,Wellesley St E,993204168,,bay,brick,,1736.65,79.75,2
+139490,66.0,13.38,Breadalbane St,32773277,Metro Central YMCA,lane,,,1468.93,-157.55,-1
+360767,134.1,13.21,Birch Ave,1267236731,,bay,brick,4,1387.23,1957.78,15
+360767,152.2,13.21,Birch Ave,1267236731,,bay,brick,4,1395.38,1943.43,7
+360767,147.6,13.21,Birch Ave,1267236731,,bay,brick,4,1403.94,1957.59,3
+360767,303.7,13.21,Birch Ave,1267236731,,bay,brick,4,1414.45,1945.44,-1
+360767,110.2,13.21,Birch Ave,1267236731,,bay,brick,4,1425.8,1942.14,1
+360767,211.8,13.21,Birch Ave,1267236731,,bay,brick,4,1435.77,1942.89,4
+176333,208.2,13.15,Price St,104073130,,bay,brick,,1592.53,1714.29,1
+170338,127.4,13.07,Isabella St,122082975,,lintel,,,1604.26,356.11,1
+170417,77.6,13.0,Wellesley St E,993204183,,lane,,,1714.61,41.88,-1
+170352,82.9,12.98,Charles St E,122083090,,lintel,,,1595.39,399.22,0
+139815,288.1,12.9,St Mary St,151632530,St. Nicholas Residences,lintel,,,1499.43,317.05,0
+139492,93.1,12.62,Breadalbane St,32773277,Metro Central YMCA,lane,,,1489.11,-158.27,0
+176345,71.6,12.62,Lane,35042801,,office,,,1599.76,1946.24,0
+176334,61.4,12.55,Price St,104073130,,bay,brick,,1596.38,1702.88,5
+171141,135.8,12.5,Charles St E,204337997,,lintel,,,1695.83,459.29,6
+173724,261.7,12.4,Dundas St E,,,lintel,,,1713.07,-1020.25,4
+139395,696.9,12.3,Irwin Ave,60782174,St. Joseph Court,lintel,,4,1469.14,166.97,10
+169940,143.4,12.26,Dundonald St,,,lane,,,1650.51,139.24,9
+359464,164.5,12.12,Yorkville Ave,1369976228,11 Yorkville Condo,masonry,,,1476.5,782.52,0
+139524,78.6,12.0,Grenville St,336922730,John Irwin House,lane,brick,,1507.8,-334.67,2
+169994,1219.5,11.98,Maitland St,105496602,,lintel,,,1724.75,-84.77,53
+359473,225.3,11.91,Yorkville Ave,1369976228,11 Yorkville Condo,masonry,,,1458.99,797.4,1
+359474,669.3,11.88,Yorkville Ave,,,masonry,,,1447.14,787.29,2
+176154,287.4,11.86,Rowanwood Ave,804498570,,gables,,,1696.22,1633.22,1
+175689,189.3,11.82,Church St,124701027,The Studio Building,masonry,brick,,1700.07,935.48,1
+359136,188.9,11.82,Lane,124703561,,bay,,,1475.49,1042.55,2
+360617,74.5,11.8,Yorkville Ave,98231532,Toronto Public Library - Yorkville,civic,brick,,1462.76,844.1,-1
+358628,239.7,11.78,Alcorn Ave,124945690,,bay,,,1477.46,1968.45,-1
+359185,106.2,11.77,Belmont St,,,gables,,,1383.63,1213.32,3
+174923,585.6,11.76,Price St,104077668,,masonry,,,1687.94,1716.6,1
+172423,329.4,11.74,Dundas St E,,,lintel,,,1738.33,-1006.31,0
+170700,82.8,11.73,Maitland St,,,lintel,,,1606.63,-72.51,1
+359023,42.8,11.73,Belmont St,104077623,,gables,brick,,1513.54,1258.24,3
+359151,768.4,11.7,Davenport Rd,229484372,The Florian Residences of Upper Yorkville,masonry,,,1350.05,1047.19,2
+356582,250.8,11.7,Macpherson Ave,804497535,,gables,,,1373.03,1673.31,9
+358917,69.2,11.7,Macpherson Ave,239501515,,gables,,,1512.24,1671.94,0
+175820,227.2,11.6,Rowanwood Ave,104073104,,gables,,3,1593.62,1638.2,1
+356700,161.3,11.59,Macpherson Ave,804497472,,gables,,,1427.62,1637.52,1
+355209,388.2,11.54,Alcorn Ave,,,masonry,,,1455.9,1987.49,11
+170689,184.1,11.46,Maitland St,105496605,,lintel,,,1671.95,-75.36,1
+170689,387.9,11.46,Maitland St,105496605,,lintel,,,1694.61,-93.86,19
+139518,1340.6,11.43,Grenville St,61760280,,lane,,,1450.7,-283.83,5
+139840,407.4,11.4,Wellesley St W,33822424,Century Plaza,lintel,,,1435.24,26.27,1
+139840,918.2,11.4,Wellesley St W,33822424,Century Plaza,lintel,,,1464.96,57.64,11
+139840,73.9,11.4,Wellesley St W,33822424,Century Plaza,lane,,,1455.93,36.71,-1
+169860,277.8,11.37,Dundonald St,105496856,,bay,,,1708.81,100.97,0
+359426,296.3,11.32,Davenport Rd,146416646,,masonry,,,1401.23,945.38,1
+359423,211.5,11.28,Davenport Rd,,,masonry,,,1428.21,951.61,1
+170364,296.4,11.26,Isabella St,115937916,,lintel,,,1651.17,258.51,2
+359463,125.9,11.2,Cumberland St,202622639,,lintel,,3,1468.35,746.67,2
+173568,80.1,11.1,Carlton St,209082417,,lintel,,,1693.35,-487.9,4
+356631,205.9,11.03,Macpherson Ave,804497512,,gables,,,1475.38,1635.67,1
+356518,781.4,11.0,Frichot Ave,1435918125,,bay,brick,3,1407.69,1096.86,26
+356830,101.9,11.0,Macpherson Ave,804497424,,gables,,,1388.85,1635.74,5
+172859,955.8,10.99,Queen St E,,,lintel,,,1749.71,-1373.16,13
+169848,316.4,10.98,Isabella St,122082972,,lintel,,,1619.15,340.83,7
+356885,48.8,10.93,Gibson Ave,804497600,,bay,,,1501.76,1484.77,3
+172419,488.0,10.85,Dundas St E,193613797,Creative Innovation Studio,lintel,,3,1757.36,-990.34,6
+355565,104.3,10.85,Birch Ave,106179603,,bay,,,1379.68,1878.82,2
+139397,157.5,10.81,Irwin Ave,60782174,St. Joseph Court,lintel,,4,1477.62,192.29,0
+358634,2522.7,10.76,Alcorn Ave,,,masonry,,,1469.09,2031.49,4
+175543,612.4,10.75,Roxborough St E,804498621,,masonry,,,1678.29,1540.33,9
+356577,255.5,10.64,Roxborough St W,1435142569,,gables,brick,,1392.61,1575.58,4
+175596,272.8,10.6,Collier St,1443987666,Parkroad,masonry,,,1726.85,819.58,10
+137710,715.4,10.59,Irwin Ave,34121863,,lintel,,,1468.8,240.5,3
+358992,32.2,10.57,Belmont St,106472351,,gables,brick,,1449.61,1256.23,3
+355201,480.3,10.51,Alcorn Ave,804497390,,masonry,,,1411.09,2020.15,25
+359469,271.0,10.5,Yorkville Ave,1369976228,11 Yorkville Condo,masonry,,,1467.4,791.1,3
+139488,128.1,10.44,Breadalbane St,32773277,Metro Central YMCA,lane,,,1501.7,-120.86,2
+173528,140.5,10.4,Gould St,23447437,School of Image Arts,lane,,3,1729.07,-889.53,1
+173528,223.0,10.4,Gould St,23447437,School of Image Arts,lane,,3,1766.52,-943.77,1
+173556,114.8,10.4,Carlton St,,,lintel,,,1598.5,-440.27,9
+356651,192.3,10.37,Macpherson Ave,804497495,,gables,,,1406.47,1635.22,0
+170785,393.8,10.34,Gloucester St,112961147,,lane,,,1725.18,184.8,1
+356593,232.9,10.33,Marlborough Ave,1433689698,,gables,,,1401.79,1727.91,5
+359460,261.9,10.27,Cumberland St,202622639,,lintel,,3,1459.72,752.85,3
+141907,252.7,10.24,Elm St,115433893,The Arts & Letters Club of Toronto,lane,,,1504.54,-772.02,-1
+356682,167.9,10.23,Roxborough St W,804497483,,gables,brick,,1422.68,1580.0,2
+169817,459.6,10.21,Charles St E,71187095,St. Charles Court,lintel,brick,,1675.08,467.75,7
+142096,1263.1,10.2,Elm St,27778415,International Business University,office,,,1404.33,-731.71,53
+139523,106.8,10.2,Grenville St,991389381,,lane,,,1471.1,-326.55,3
+169792,564.5,10.18,Dundonald St,112961143,,lane,,,1730.63,138.19,2
+356602,228.5,10.14,Roxborough St W,1435142567,,gables,brick,,1437.67,1574.05,11
+356720,153.5,10.12,Macpherson Ave,804497627,,gables,,,1437.74,1635.08,5
+174908,3982.8,10.11,Price St,83793089,,masonry,,,1702.05,1767.71,14
+356852,81.1,10.06,Macpherson Ave,804497609,,gables,,,1362.86,1636.55,0
+360769,68.7,10.04,Birch Ave,1267236731,,bay,brick,,1414.98,1937.65,28
+139371,716.3,10.0,St Mary St,151633612,,lintel,,,1499.67,406.25,0
+359036,48.2,9.98,Belmont St,106472352,,gables,brick,,1433.52,1266.37,2
+355202,470.0,9.95,Alcorn Ave,804497389,,masonry,,,1366.6,2021.14,10
+358924,543.0,9.91,Macpherson Ave,104073105,,masonry,brick,3,1478.13,1691.46,13
+172136,148.9,9.87,Dundas Sq,965490261,,lintel,,,1708.69,-1095.59,3
+356586,242.7,9.86,Roxborough St W,1435142563,,gables,brick,,1498.51,1575.07,5
+170113,592.9,9.85,Charles St E,762956030,Casa II,lintel,glass,,1727.84,504.04,1
+170113,94.8,9.85,Charles St E,762956030,Casa II,lintel,glass,,1739.01,456.56,0
+169897,229.4,9.85,Gloucester St,112963095,Bumpkin's,lane,,,1649.38,168.12,15
+137736,133.6,9.83,Breadalbane St,204497157,,lane,,,1518.08,-71.41,2
+169846,327.0,9.8,Gloucester St,112963096,,bay,,,1666.81,183.14,0
+169800,505.1,9.79,Isabella St,115937957,Brownley Apartments,lintel,,,1731.82,334.79,4
+359139,75.7,9.71,Lane,124703561,,bay,,,1508.38,1039.76,-1
+142127,3552.2,9.7,Dundas St W,27778593,Atrium,lintel,,,1389.57,-948.4,14
+175622,235.6,9.69,Rowanwood Ave,804498598,,gables,,,1658.44,1620.27,7
+172269,1367.9,9.65,Carlton St,,,lintel,,,1716.8,-523.44,1
+169872,192.3,9.65,Gloucester St,103954382,,lane,,,1615.87,181.75,2
+359121,174.3,9.64,Lane,124703561,,bay,,,1493.84,1042.55,-1
+169863,274.7,9.63,Isabella St,204494127,,lintel,,,1719.2,340.64,5
+356723,152.3,9.61,Macpherson Ave,804497461,,gables,,,1396.72,1636.03,5
+169840,347.3,9.56,Maitland St,105496105,,office,,,1699.5,-133.51,8
+356674,172.4,9.53,Macpherson Ave,804497619,,gables,,,1417.62,1636.26,13
+170670,133.9,9.51,Wellesley St E,105497055,,lintel,,,1690.1,-18.96,1
+139483,962.2,9.5,Breadalbane St,32773277,Metro Central YMCA,lane,,,1477.19,-142.64,0
+356652,192.0,9.5,Marlborough Ave,1433689700,,gables,,,1441.74,1726.33,0
+175033,176.5,9.49,Summerhill Ave,115219383,,gables,,,1709.27,2140.69,5
+176379,103.4,9.48,Lane,59036011,,bay,brick,,1603.11,1077.8,0
+175574,312.7,9.45,Roxborough St E,804500103,,gables,,,1678.37,1483.04,11
+355421,151.7,9.44,Birch Ave,106179606,,bay,brick,3,1364.78,1903.52,2
+356731,147.6,9.42,Marlborough Ave,804497456,,gables,,,1414.26,1728.06,11
+142186,183.1,9.4,Dundas St W,34545829,Marriott,lane,,,1457.47,-1118.58,-1
+175132,115.4,9.4,Summerhill Ave,115219412,,gables,,,1681.26,2139.67,7
+355566,104.3,9.38,Birch Ave,106179604,,bay,,,1388.82,1878.67,2
+169799,505.5,9.35,Maitland St,105496102,,lintel,,,1680.89,-131.02,10
+356689,165.3,9.34,Macpherson Ave,804497491,,gables,,,1464.39,1637.21,0
+355235,258.0,9.31,Walker Ave,804497753,Woodlawn,gables,,,1393.2,2158.3,-1
+356567,266.9,9.28,Roxborough St W,1435142568,,gables,brick,,1409.46,1581.71,7
+169902,213.4,9.28,Isabella St,122082973,,lintel,,,1604.07,333.85,5
+356702,161.2,9.28,Macpherson Ave,804497468,,gables,brick,,1498.17,1635.21,3
+356655,189.2,9.26,Marlborough Ave,804497505,,gables,,,1430.62,1726.6,0
+355461,135.0,9.26,Alcorn Ave,804497389,,bay,,,1388.52,2024.34,0
+172425,1282.0,9.25,Dundas St E,,,lintel,,,1745.71,-1028.52,11
+356703,159.8,9.25,Macpherson Ave,124945542,,gables,plaster,,1460.56,1677.98,4
+355439,144.4,9.25,Walker Ave,124945706,,gables,,,1463.96,2070.11,3
+355524,114.5,9.24,Walker Ave,124945698,,gables,,,1439.32,2068.25,0
+356854,80.7,9.24,Marlborough Ave,804497608,,gables,,,1422.11,1727.85,4
+137719,425.8,9.22,Irwin Ave,103954351,,lintel,,,1507.63,231.69,4
+359101,219.8,9.19,Frichot Ave,55675332,,bay,,,1443.77,1151.67,3
+359433,490.8,9.18,Davenport Rd,146416646,,masonry,,,1413.06,955.81,1
+356568,265.7,9.17,Roxborough St W,1435142570,,gables,brick,,1375.68,1578.23,8
+356596,233.9,9.15,Macpherson Ave,804497633,,gables,,,1449.32,1636.94,3
+356846,85.8,9.15,Macpherson Ave,804497428,,gables,,,1381.62,1639.6,0
+356591,236.4,9.14,Roxborough St W,804497527,,gables,brick,,1359.43,1575.85,2
+359044,44.7,9.13,Belmont St,104077620,,gables,,,1503.54,1258.31,3
+137714,584.1,9.12,St Joseph St,103954459,,lintel,,,1507.67,159.18,4
+172443,646.7,9.11,Shuter St,127288044,Music Division,civic,,,1759.38,-1179.98,17
+137721,377.6,9.1,Charles St W,151633613,,lintel,,,1498.77,435.49,0
+359043,47.4,9.08,Belmont St,104077617,,gables,brick,,1498.26,1258.34,3
+175619,239.8,9.07,Roxborough St E,804498601,,gables,,,1705.35,1579.43,3
+356826,104.7,9.07,Cumberland St,202622601,,lintel,,,1481.32,744.44,2
+355239,252.6,9.03,Birch Ave,124945689,,bay,,,1370.93,1942.45,3
+169954,115.3,9.03,Dundonald St,112964125,,lane,,,1661.22,132.8,5
+358990,45.2,9.03,Belmont St,104077626,,gables,brick,,1487.95,1256.7,2
+175211,59.9,9.02,Summerhill Ave,804498414,,gables,,,1715.62,2095.23,0
+355187,3357.9,9.0,Marlborough Ave,24159341,York Racquets Club,masonry,,,1309.98,1776.12,9
+362227,300.8,9.0,Queen St E,61698598,,office,stone,,1666.41,-1479.78,0
+139491,107.7,8.99,Grosvenor St,216566919,Toronto Fire Station 314,service,,,1500.61,-180.33,0
+355615,85.2,8.99,Alcorn Ave,804497688,,bay,,,1381.24,1990.4,1
+359040,36.0,8.99,Belmont St,104077619,,gables,brick,,1467.64,1257.82,2
+175722,168.6,8.95,Roxborough St E,804499971,,gables,,,1707.75,1483.12,0
+359009,43.5,8.95,Belmont St,104077616,,gables,brick,,1508.59,1258.27,3
+358637,365.4,8.94,Walker Ave,,,masonry,,,1433.51,2132.75,-1
+172064,234.6,8.91,Gerrard St E,105500735,,lintel,,,1694.49,-557.56,6
+356599,232.5,8.89,Cumberland St,202622528,,lintel,,3,1490.99,748.14,3
+170365,197.5,8.86,Isabella St,115937915,,office,,,1651.25,295.8,0
+356654,189.4,8.85,Roxborough St W,804497508,,gables,brick,,1486.05,1575.84,6
+358997,30.6,8.83,Belmont St,106472349,,gables,brick,,1439.28,1260.03,2
+356634,205.1,8.79,Roxborough St W,804497513,,gables,brick,,1473.98,1574.14,3
+175214,54.8,8.76,Summerhill Ave,804498568,,gables,,,1708.31,2094.86,4
+358970,44.8,8.76,Belmont St,104077618,,gables,brick,,1482.74,1258.43,0
+356680,168.3,8.72,Macpherson Ave,804497488,,gables,brick,,1487.41,1635.0,3
+359041,46.9,8.72,Belmont St,104077621,,gables,brick,,1477.49,1258.46,3
+360614,43.2,8.7,Yorkville Ave,98231532,Toronto Public Library - Yorkville,civic,brick,,1470.6,842.92,2
+170688,155.0,8.69,Maitland St,105496604,,bay,,,1662.32,-91.5,2
+169816,460.4,8.66,Wellesley St E,105497054,OPSEU SEPFO,office,,3,1701.43,-22.53,6
+355559,106.2,8.65,Birch Ave,106179605,,bay,,,1398.22,1880.14,4
+359428,362.6,8.64,Davenport Rd,139497242,,masonry,,,1388.6,952.94,1
+356625,213.4,8.6,Marlborough Ave,1433689703,,gables,,,1453.05,1729.78,1
+360613,61.9,8.6,Yorkville Ave,98231532,Toronto Public Library - Yorkville,civic,brick,,1467.32,838.82,1
+359439,471.1,8.57,Yorkville Ave,202622533,Toronto Fire Station 312,service,brick,,1442.32,850.26,9
+356536,409.5,8.57,Macpherson Ave,124945545,,masonry,brick,3,1432.45,1672.55,3
+356613,219.2,8.57,Marlborough Ave,1433689696,,gables,,,1384.44,1729.67,4
+175112,125.1,8.57,Price St,804498455,,bay,,,1721.13,1721.76,1
+359042,43.3,8.57,Belmont St,104077622,,gables,,,1493.07,1258.37,3
+356571,262.7,8.55,Macpherson Ave,804497537,,gables,,,1384.52,1672.0,12
+175657,210.2,8.52,Roxborough St E,804498594,,gables,,,1704.87,1531.49,12
+176144,285.6,8.51,Rowanwood Ave,804498571,,gables,,,1676.15,1632.85,2
+139512,68.2,8.51,Grosvenor St,45513922,,service,,,1428.39,-238.17,-1
+175563,336.4,8.49,Roxborough St E,804498603,,gables,,,1684.08,1575.81,12
+355263,233.5,8.47,Walker Ave,1431723320,,gables,,,1380.13,2121.49,3
+355593,95.1,8.46,Walker Ave,804497674,,gables,,,1432.38,2069.68,0
+170003,188.5,8.45,Isabella St,204494128,,lintel,,,1706.62,340.25,3
+139486,151.8,8.41,Grosvenor St,216566919,Toronto Fire Station 314,service,,,1499.52,-189.66,1
+169960,100.5,8.39,Dundonald St,112964123,,lane,,,1669.26,137.79,6
+359039,34.5,8.39,Belmont St,104077615,,gables,brick,,1472.44,1257.81,3
+174973,218.7,8.37,Summerhill Ave,115219409,,gables,,,1694.8,2136.11,2
+170405,101.8,8.35,Dundonald St,105496852,,lane,,,1666.17,71.68,4
+356581,250.4,8.31,Roxborough St W,804497538,,gables,brick,,1460.5,1574.38,8
+176340,512.4,8.29,Shaftesbury Ave,,,masonry,,,1663.95,1943.97,28
+359077,33.0,8.27,Belmont St,124701851,,gables,,,1485.32,1230.21,1
+355365,179.5,8.26,Walker Ave,804497730,,gables,,,1423.31,2068.47,3
+169874,258.8,8.24,Dundonald St,112964124,,lane,,,1680.78,142.9,2
+355219,318.5,8.23,Alcorn Ave,1433648326,,bay,,,1403.66,1993.21,14
+355517,116.1,8.23,Walker Ave,804497547,,gables,,,1413.41,2066.32,6
+355580,98.8,8.19,Walker Ave,804497686,,gables,,,1474.27,2071.23,3
+358989,34.4,8.14,Belmont St,104077624,,gables,brick,,1462.75,1257.87,3
+141911,1447.8,8.11,Elm St,117894646,,lintel,brick,,1420.18,-830.34,23
+360612,47.1,8.1,Yorkville Ave,98231532,Toronto Public Library - Yorkville,civic,brick,,1454.19,843.89,2
+175154,103.6,8.07,Summerhill Ave,804498443,,gables,,,1722.97,2093.89,4
+169815,462.3,8.04,Charles St E,55846294,The Sanctuary,civic,brick,3,1653.31,398.33,10
+175090,144.0,8.03,Shaftesbury Ave,1433661833,,gables,,,1752.49,2002.24,4
+359088,30.2,8.03,Belmont St,124701851,,gables,,,1478.89,1230.21,-1
+356483,72.2,8.0,Birch Ave,106179600,,bay,,,1385.51,1908.3,2
+176151,160.4,7.99,Roxborough St E,804499903,,gables,,,1718.42,1483.98,1
+358046,506.5,7.98,Davenport Rd,238469268,,masonry,,3,1376.93,930.43,5
+358639,129.8,7.96,Walker Ave,804497416,,gables,,,1403.46,2116.39,3
+355214,355.9,7.95,Alcorn Ave,1433648330,,masonry,,,1422.57,1991.48,1
+356726,150.5,7.95,Macpherson Ave,804497481,,gables,,,1372.14,1635.43,0
+175045,170.3,7.93,Summerhill Ave,804498503,,gables,,,1732.46,2091.62,12
+172305,68.6,7.92,Gould St,,,lane,,,1723.61,-787.79,2
+170723,286.0,7.87,Alexander St,114354962,,lane,,,1668.43,-190.03,5
+355203,457.7,7.85,Walker Ave,,,masonry,,,1483.37,2139.77,60
+356611,220.6,7.84,Macpherson Ave,804497522,,gables,brick,2,1416.54,1674.03,8
+175098,137.6,7.83,Summerhill Ave,115219392,,gables,,,1733.99,2138.01,2
+358974,34.9,7.82,Belmont St,106472278,,gables,,,1370.76,1259.39,3
+359085,47.1,7.81,Belmont St,124701851,,gables,,,1472.93,1226.36,0
+140084,125.4,7.8,Hayden St,90305164,Crystal Blu,lintel,glass,,1487.88,533.03,4
+169958,101.4,7.79,Maitland St,,,lintel,,,1712.59,-93.84,1
+355291,217.9,7.75,Walker Ave,804497743,,gables,,,1402.55,2065.56,1
+170409,34.3,7.75,Wellesley St E,105496732,,lane,,,1666.44,54.81,-1
+356683,166.3,7.74,Macpherson Ave,804497482,,gables,brick,2,1403.34,1672.86,2
+175713,172.0,7.73,Roxborough St E,804499974,,gables,,,1650.43,1480.14,4
+169775,732.3,7.67,Alexander St,114354961,,lane,,2,1628.67,-193.16,2
+355241,246.9,7.67,Marlborough Ave,106179419,,gables,,,1487.75,1766.55,2
+356663,182.8,7.66,Marlborough Ave,804497624,,gables,,,1373.59,1728.24,15
+172440,521.2,7.65,Shuter St,965490270,,lane,,2,1743.31,-1216.82,3
+355315,205.3,7.62,Walker Ave,1431723328,,gables,,,1442.95,2110.05,3
+175088,145.0,7.61,Rowanwood Ave,804498473,,gables,,,1661.04,1680.77,4
+141835,1737.6,7.6,Gerrard St W,979739841,,lintel,,2,1413.53,-621.44,1
+355244,243.6,7.6,Walker Ave,,,gables,,,1422.43,2111.23,15
+171385,153.2,7.6,Wood St,114355045,,lane,,,1643.39,-296.71,-1
+175005,186.9,7.58,Summerhill Ave,115219387,,gables,,,1721.48,2136.86,6
+356855,80.3,7.56,Belmont St,124701851,,gables,,,1484.82,1222.54,0
+359087,49.1,7.54,Belmont St,124701851,,gables,,,1477.81,1221.36,4
+172153,99.6,7.53,Carlton St,105500734,,lintel,,,1646.74,-523.23,1
+175194,80.9,7.51,Summerhill Ave,804498410,,gables,,,1700.49,2088.07,1
+360611,65.7,7.5,Yorkville Ave,98231532,Toronto Public Library - Yorkville,civic,brick,,1458.84,849.31,-1
+359468,60.9,7.5,Yorkville Ave,1369976228,11 Yorkville Condo,masonry,,,1468.08,805.28,1
+175747,136.6,7.49,Rowanwood Ave,104073106,,gables,brick,2,1581.67,1644.07,8
+355318,205.3,7.47,Walker Ave,1431723325,,gables,,,1462.7,2110.17,14
+355207,404.4,7.45,Marlborough Ave,,,masonry,,,1464.52,1803.61,7
+175201,73.6,7.45,Summerhill Ave,804498423,,gables,,,1682.47,2094.42,1
+174942,310.7,7.44,Shaftesbury Ave,,,gables,,,1729.46,2036.18,7
+356484,134.3,7.41,Birch Ave,106179602,,bay,,,1376.52,1910.44,4
+358913,68.3,7.41,Marlborough Ave,435193171,,gables,brick,,1490.76,1705.95,2
+169896,231.1,7.4,Gloucester St,112962232,,lane,,,1692.46,184.32,9
+358993,41.8,7.4,Belmont St,106472351,,gables,brick,2,1448.87,1265.86,3
+356482,58.7,7.39,Birch Ave,106179600,,bay,,,1390.79,1912.36,-1
+355317,205.1,7.36,Walker Ave,1431723323,,gables,,,1482.61,2109.91,3
+355226,282.2,7.35,Marlborough Ave,1433689660,,gables,,,1484.23,1803.27,20
+175717,169.4,7.35,Roxborough St E,804500149,,gables,,,1695.21,1486.14,0
+137708,761.9,7.33,Irwin Ave,103954364,,lintel,,,1499.48,264.41,7
+355378,172.9,7.31,Walker Ave,804497715,,gables,,,1385.06,2068.99,11
+358905,1628.1,7.23,Marlborough Ave,804497584,,masonry,,,1413.5,1781.22,4
+139516,31.2,7.23,Grosvenor St,45513922,,service,,,1406.02,-239.54,2
+174978,211.3,7.18,Shaftesbury Ave,,,gables,,,1707.66,2029.22,1
+359436,122.6,7.17,Davenport Rd,205297733,,masonry,,,1446.39,946.09,0
+175135,113.3,7.16,Summerhill Ave,804498440,,gables,,,1691.5,2095.07,1
+169963,93.1,7.12,Dundonald St,112964121,,lane,,,1692.37,139.57,2
+175163,98.5,7.11,Shaftesbury Ave,1431410717,,gables,,,1676.91,2049.43,3
+355601,91.3,7.11,Walker Ave,804497670,,gables,,,1393.78,2056.45,4
+170415,315.3,7.1,Wellesley St E,993204183,,lintel,,,1692.48,62.0,6
+137717,528.0,7.08,Irwin Ave,103954460,,lintel,,,1506.62,197.49,12
+169942,136.3,7.05,Gloucester St,112961145,,lane,,,1705.55,182.67,0
+359047,37.6,7.05,Belmont St,106472282,,gables,,,1374.81,1259.36,0
+355216,343.4,7.02,Marlborough Ave,106179069,,masonry,,,1448.72,1766.61,7
+355281,221.8,6.98,Walker Ave,124945700,,gables,,,1372.7,2068.56,2
+359035,38.7,6.96,Belmont St,104077625,,gables,brick,2,1457.79,1257.91,3
+141991,136.1,6.95,Elm St,115433907,,lintel,,,1508.42,-827.66,3
+141992,117.2,6.95,Elm St,115433904,,lintel,,,1514.62,-826.73,0
+359159,193.3,6.9,Davenport Rd,255624850,The Yorkville Condos,bay,,,1399.22,1058.36,0
+360643,49.2,6.9,Scollard St,241194501,,masonry,,,1453.16,922.24,4
+359057,48.4,6.9,Belmont St,106472350,,gables,brick,2,1443.72,1260.07,4
+175807,445.6,6.87,Asquith Ave,99453331,,lintel,,,1676.49,799.68,5
+358981,57.3,6.86,Belmont St,106472276,,gables,,,1379.77,1259.86,3
+141912,198.5,6.85,Elm St,261789374,,lintel,brick,2,1498.84,-843.55,0
+356786,121.8,6.85,Macpherson Ave,1265929489,,gables,brick,2,1491.16,1674.95,5
+356481,599.3,6.83,Birch Ave,106179599,,masonry,,,1412.26,1897.93,10
+175129,118.1,6.83,Rowanwood Ave,804498627,,gables,,,1683.07,1682.62,2
+175172,94.8,6.82,Shaftesbury Ave,1431410716,,gables,,,1696.05,2049.43,2
+359066,32.2,6.82,Belmont St,124701848,,gables,,,1438.56,1233.07,1
+360768,372.6,6.72,Birch Ave,1267236731,,masonry,brick,,1397.47,1965.0,4
+360609,375.5,6.7,Yorkville Ave,98231532,Toronto Public Library - Yorkville,civic,brick,,1462.6,867.71,8
+359052,80.2,6.66,Belmont St,106472270,,gables,,,1386.63,1259.8,3
+170695,352.2,6.6,Maitland St,,,lintel,,,1606.31,-87.71,1
+360641,85.7,6.6,Scollard St,98741012,,bay,,2,1433.89,930.17,3
+358978,38.9,6.58,Belmont St,106472268,,gables,,,1392.84,1259.97,3
+170335,272.8,6.54,Charles St E,55036397,Comfort Hotel,lintel,brick,,1602.99,394.6,1
+139519,104.8,6.53,Grosvenor St,45513922,,service,,,1417.95,-268.15,3
+139519,515.8,6.53,Grosvenor St,45513922,,service,,,1414.29,-251.43,1
+139519,1393.0,6.53,Grosvenor St,45513922,,service,,,1439.39,-249.15,-1
+359084,31.9,6.53,Belmont St,124701850,,gables,,,1466.7,1219.59,3
+359434,153.1,6.5,Davenport Rd,139497242,,masonry,,,1387.26,975.16,3
+356598,232.9,6.43,Macpherson Ave,124945546,,gables,plaster,2,1445.84,1683.62,5
+360640,32.0,6.4,Scollard St,205297732,,masonry,,,1443.05,927.51,0
+177110,121.0,6.34,Price St,804498446,,bay,,,1711.93,1683.28,3
+360639,175.8,6.3,Scollard St,241194501,,masonry,,,1453.23,931.17,9
+355464,134.8,6.25,Walker Ave,124945707,,gables,,,1451.9,2071.75,3
+172422,418.1,6.19,Dundas St E,193613054,First Evangelical Lutheran Church,civic,,,1738.98,-966.9,0
+177108,125.0,6.08,Rowanwood Ave,804498458,,gables,,,1670.64,1681.62,6
+175199,76.1,6.06,Shaftesbury Ave,1213750322,,gables,,,1732.02,2051.5,0
+177318,187.4,5.95,Lane,804498588,,bay,,,1646.65,1603.72,1
+175060,163.7,5.9,Rowanwood Ave,804498640,,gables,,,1648.06,1683.62,12
+174977,214.1,5.89,Shaftesbury Ave,124940526,,gables,,,1696.34,2023.6,6
+359064,63.0,5.89,Belmont St,1435918123,,gables,,,1457.16,1232.79,1
+359069,41.3,5.89,Belmont St,,,gables,,,1459.41,1223.12,4
+359065,29.9,5.89,Belmont St,124701851,,gables,,,1496.99,1232.74,0
+359071,55.1,5.85,Belmont St,1435918120,,gables,,,1444.98,1232.93,2
+172271,178.9,5.83,Carlton St,,,works,,,1605.27,-531.88,0
+359470,59.7,5.8,Yorkville Ave,1369976228,11 Yorkville Condo,works,,,1473.16,800.13,1
+359461,343.9,5.76,Cumberland St,,,works,,,1446.67,747.32,-1
+359063,32.3,5.63,Belmont St,124701851,,gables,,,1492.72,1232.77,2
+171317,41.7,5.5,Wellesley St E,993204177,50 at Wellesley Station,works,,,1727.16,25.52,12
+358633,64.2,5.45,Alcorn Ave,,,bay,,,1506.92,2014.29,3
+175817,657.9,5.4,Shaftesbury Ave,106178252,,service,,,1697.24,1937.5,5
+171184,451.4,5.4,Isabella St,993266579,,works,,,1687.32,264.84,8
+170406,107.3,5.4,Wellesley St E,105496852,,works,,,1677.36,67.8,-1
+175208,66.3,5.37,Rowanwood Ave,804498417,,gables,,,1701.8,1648.86,0
+175206,67.6,5.31,Rowanwood Ave,804498420,,gables,,,1678.53,1649.29,0
+139418,228.0,5.3,St Joseph St,103953729,,works,glass,,1528.36,122.82,4
+359194,475.5,5.28,Frichot Ave,,,works,,,1349.96,1182.39,14
+175215,54.4,5.24,Shaftesbury Ave,804498567,,gables,,,1680.7,2034.31,0
+139805,1205.2,5.2,Charles St W,991682203,,works,,,1423.13,432.94,10
+139804,339.8,5.1,Charles St W,991682203,,works,,,1452.43,391.29,6
+175573,313.5,5.1,Asquith Ave,157957982,,works,brick,,1691.26,762.18,1
+173561,141.8,5.0,Carlton St,,,works,,,1693.01,-471.41,2
+177316,187.2,4.98,Roxborough St E,804500000,,gables,,,1719.04,1532.82,2
+358982,34.0,4.95,Belmont St,106472282,,gables,,,1374.88,1268.07,-1
+170408,236.8,4.8,Wellesley St E,105496732,,works,,,1682.4,59.94,-1
+358910,96.4,4.78,Macpherson Ave,104073118,,gables,,,1512.05,1691.86,3
+358915,1033.2,4.77,Marlborough Ave,435193171,,works,brick,,1500.67,1721.9,2
+177461,52.5,4.6,Collier St,,,works,,,1619.13,837.23,0
+171185,261.3,4.3,Isabella St,993266579,,works,,,1694.59,253.57,1
+177296,227.2,4.27,Crescent Rd,804500049,,bay,,,1662.1,1429.41,5
+356858,78.8,4.17,Macpherson Ave,104073131,,gables,brick,,1499.69,1674.22,2
+139494,230.0,4.09,Grosvenor St,216566919,Toronto Fire Station 314,service,,,1500.66,-166.5,1
+359086,55.1,4.07,Belmont St,124701851,,gables,,,1475.08,1234.35,3
+358906,353.0,4.05,Marlborough Ave,106178518,,works,,,1490.79,1821.25,1
+177107,127.2,3.85,Price St,804498636,,bay,,,1702.1,1683.34,8
+359437,98.3,3.84,Davenport Rd,205297735,,works,,,1454.87,947.03,2
+358632,45.4,3.66,Alcorn Ave,,,bay,,,1508.47,2027.02,3
+175213,59.2,3.38,Lane,804498413,,bay,,,1642.73,1885.39,3
+177109,124.9,3.32,Rowanwood Ave,804498449,,gables,,,1692.41,1682.12,5
+176349,41.2,3.14,Summerhill Ave,,,gables,,,1596.64,2085.85,0
+139801,106.1,3.1,Charles St W,,,works,,,1391.47,413.43,0
+139800,81.1,3.0,St Mary St,,,works,,,1471.26,396.35,3

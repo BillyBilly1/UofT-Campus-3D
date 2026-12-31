@@ -28,12 +28,13 @@ export function launch(district, view) {
   ground ??= new FlightGround(view);
   ground.attach(view.city, district);
   district.w.stop();
-  return new DroneView(space, site);
+  return new DroneView(space, site, view.city);
 }
 
 export class DroneView extends Flight {
-  constructor(space, site) {
+  constructor(space, site, city) {
     super(space, site);
+    this.city = city;
     this.showMode('launch');
   }
 
@@ -47,7 +48,18 @@ export class DroneView extends Flight {
     button.setAttribute('aria-label', (button.title = t(button.dataset.label)));
     $('launch').hidden = mode !== 'launch';
     $('instruments').hidden = mode !== 'fly';
-    if (mode !== 'launch') rig.remove();
+    if (mode === 'launch') this.launchStatus(false);
+    else rig.remove();
+  }
+
+  launchStatus(paused) {
+    // The normal flight warning is inside the still-hidden instruments.
+    const label = $('launch').querySelector('span');
+    const key = paused ? 'flightPaused' : 'launch';
+    if (label.dataset.text !== key) {
+      label.dataset.text = key;
+      label.textContent = t(key);
+    }
   }
 
   skip() {
@@ -56,12 +68,14 @@ export class DroneView extends Flight {
 
   end() {
     ground.mesh.removeFromParent();
+    this.city.dirty = true;
     this.showMode(null);
   }
 
   frame(view, district, state, seconds, mask, paused) {
     if (!paused) this.update(seconds, mask);
     if (this.launching) {
+      this.launchStatus(paused);
       const pose = rig.stage(view, district, this, state);
       this.zoom = rig.zoom;
       return pose;

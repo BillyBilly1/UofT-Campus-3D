@@ -1,6 +1,7 @@
 // Match the existing municipal roof triangles by OID via tools/bloor.js.
 // Only include sites with fully rebuilt roofs and closures.
 const lids = new Set([
+  137767, 137769, 137802, 138485, 138502, 138503, 138504, 138505, 138506, 138507,
   138809, 137789, 138476, 137805, 137795,
   137771, 137756, 137791, 137760, 137763, 137761, 137764, 138495, 137787,
   137812,

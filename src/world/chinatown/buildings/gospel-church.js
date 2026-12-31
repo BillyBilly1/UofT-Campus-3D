@@ -169,5 +169,5 @@ export function gospelChurch() {
   }
   block(176.79,5.51,177.05,6.562);
   block(180.218,4.982,180.51,6.127);
-  block(164.09,29.554,180.541,48.97);
+  // The next block shares the measured flights of 75–81 Huron.
 }

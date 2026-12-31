@@ -132,11 +132,11 @@ export function stepThrough(origin, axis, r) {
   });
 }
 
-export function dockLine(x, y, axis, n, full) {
+export function dockLine(x, y, axis, n, full, level = 0.145) {
   let r = new Dice((53 * x + 19 * y) >>> 0);
   let pitch = 0.824;
   let normal = axis.cross(Z);
-  let start = new V(x, y, 0.145);
+  let start = new V(x, y, level);
   for (let j = 0; j < n; j++) {
     let o = start.add(axis.scale(pitch * j));
     let bike = full ? j % 6 != 1 && j % 5 != 2 : j == 1 || j == 5;

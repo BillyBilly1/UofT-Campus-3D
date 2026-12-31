@@ -1,13 +1,14 @@
 import { Vector3, Triangle, MathUtils } from 'three/webgpu';
 import { surface as campusGrade } from './campus/grade.js';
 import { surface as streetGrade, boundary } from './chinatown/scene.js';
+import { verandaContact } from './campus/quad-west.js';
 import { sweep, collides } from './barriers.js';
 
 const { clamp, degToRad, smoothstep } = MathUtils;
 export const topSpeed = 88 / 3.6;
 export const liftoff = 3.25, handoff = 6.25;
 const clearance = 0.21;
-const campusLimits = { left: -640, right: 1728, bottom: -1530, top: 2151 };
+const campusLimits = { left: -640, right: 1728, bottom: -1680, top: 2151 };
 const cell = (x) => Math.floor(x / 8);
 const key = (x, y) => x + 2048 * y;
 
@@ -23,17 +24,39 @@ export class Airspace {
     this.positions = positions;
     this.triangle = new Triangle();
     this.nearest = new Vector3();
-    const p = positions;
-    for (let i = 0; i < p.length; i += 9) {
-      const x0 = cell(Math.min(p[i], p[i + 3], p[i + 6]) - clearance);
-      const x1 = cell(Math.max(p[i], p[i + 3], p[i + 6]) + clearance);
-      const y0 = cell(Math.min(p[i + 1], p[i + 4], p[i + 7]) - clearance);
-      const y1 = cell(Math.max(p[i + 1], p[i + 4], p[i + 7]) + clearance);
+    // The outline worker already partitions more than a million faces.
+    // Index only the blocks a flight visits, once per district. The
+    // unindexed form is also supported by independent model previews.
+    const blocks = district.outline?.blocks;
+    this.pending = blocks ? blocks.bins.slice() : [];
+    this.indices = blocks?.indices;
+    if (!blocks) this.indexFaces(0, positions.length / 3);
+    // A regional parcel has no local triangles. Include precisely the
+    // indexed mesh used by the backdrop, with the same omissions and caps.
+    // The synchronous path may have constructed the mesh in Skyline.stage.
+    const geo = district.background?.mesh?.geometry;
+    this.regional = district.campus && (district.outline?.city ?? (geo?.index && {
+      positions: geo.attributes.position.array, ids: geo.index.array,
+    }));
+    if (this.regional) this.indexFaces(0, this.regional.ids.length, true);
+  }
+
+  indexFaces(start, count, regional = false) {
+    const p = regional ? this.regional.positions : this.positions;
+    const indices = regional ? this.regional.ids : this.indices;
+    for (let k = start; k < start + count; k += 3) {
+      const i = (indices ? indices[k] : k) * 3;
+      const b = indices ? 3*indices[k+1] : i+3;
+      const c = indices ? 3*indices[k+2] : i+6;
+      const x0 = cell(Math.min(p[i], p[b], p[c]) - clearance);
+      const x1 = cell(Math.max(p[i], p[b], p[c]) + clearance);
+      const y0 = cell(Math.min(p[i + 1], p[b+1], p[c+1]) - clearance);
+      const y1 = cell(Math.max(p[i + 1], p[b+1], p[c+1]) + clearance);
       for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
         const id = key(x, y);
         let group = this.grid.get(id);
         if (!group) this.grid.set(id, (group = []));
-        group.push(i);
+        group.push(regional ? ~k : k);
       }
     }
   }
@@ -41,19 +64,37 @@ export class Airspace {
   obstruction(point) {
     const { x, y, z } = point, { left, right, bottom, top } = this.limits;
     if (x < left || x > right || y < bottom || y > top || z > 72) return 'flightLimit';
+    // Check sub-grid balcony screening in metres before the skyline
+    // broad phase. The distant packet cannot represent millimetre mesh.
+    if (this.limits === campusLimits && z < 9 && verandaContact(x,y,z,clearance)) return 'obstacle';
     if (z < 10 || (x>1440 && y>1400 && z<20)) {
       const ground = this.grade(x, y, z - clearance);
       if (z < ground + 0.32 || (z < ground + 2.4 && collides(x, y, this.boxes))) return 'obstacle';
     }
+    // A face can extend well beyond the block containing its first vertex.
+    // Test every overlapping padded bound before consulting the fine grid.
+    for (let i = this.pending.length - 1; i >= 0; i--) {
+      const { box: { min, max }, start, count } = this.pending[i];
+      if (x < min.x - clearance || x > max.x + clearance ||
+          y < min.y - clearance || y > max.y + clearance) continue;
+      this.indexFaces(start, count);
+      this.pending.splice(i, 1);
+    }
     const faces = this.grid.get(key(cell(x), cell(y)));
     if (!faces) return;
-    const { triangle, positions: p, nearest } = this;
-    for (const i of faces) {
-      if (z > Math.max(p[i + 2], p[i + 5], p[i + 8]) + clearance ||
-          z < Math.min(p[i + 2], p[i + 5], p[i + 8]) - clearance) continue;
+    const { triangle, nearest } = this;
+    for (const offset of faces) {
+      const k = offset < 0 ? ~offset : offset;
+      const p = offset < 0 ? this.regional.positions : this.positions;
+      const indices = offset < 0 ? this.regional.ids : this.indices;
+      const i = (indices ? indices[k] : k) * 3;
+      const b = indices ? 3*indices[k+1] : i+3;
+      const c = indices ? 3*indices[k+2] : i+6;
+      if (z > Math.max(p[i + 2], p[b+2], p[c+2]) + clearance ||
+          z < Math.min(p[i + 2], p[b+2], p[c+2]) - clearance) continue;
       triangle.a.fromArray(p, i);
-      triangle.b.fromArray(p, i + 3);
-      triangle.c.fromArray(p, i + 6);
+      triangle.b.fromArray(p, b);
+      triangle.c.fromArray(p, c);
       triangle.closestPointToPoint(point, nearest);
       if (nearest.distanceToSquared(point) < clearance ** 2) return 'obstacle';
     }

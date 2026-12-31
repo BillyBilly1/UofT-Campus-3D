@@ -1,3 +1,9 @@
+import {cityStops} from '../simulation/campus/downtown/streets.js';
+import {marketBase,marketCount,east,north} from '../simulation/spadina-origin.js';
+import {linkStops} from '../simulation/spadina-corridor.js';
+import {linkEntries} from '../world/campus/spadina-link/plan.js';
+import { northNames, southNames } from './spadina-search.js';
+import { northStops, southStops } from '../simulation/spadina.js';
 import { civicByName } from './yonge-civic.js';
 import {shopNames} from './yonge-search.js';
 import { yongeStops } from '../simulation/campus/yonge.js';
@@ -314,9 +320,13 @@ const yongeBase=axisBase+axisStops.length;
 yongeStops.forEach(([zh,en],i)=>{Campus[yongeBase+i+1]=zh+' · '+en;});
 const collegeBase = yongeBase + yongeStops.length;
 collegeViews.forEach(([en,zh],i)=>{Campus[collegeBase+i+1]=zh+' · '+en.replaceAll(' · ', ' / ');});
+const northBase = collegeBase + collegeViews.length, southBase = 38;
+northStops.forEach(([zh,en],i)=>{Campus[northBase+i+1]=zh+' · '+en;});
+southStops.forEach(([zh,en],i)=>{Chinatown[southBase+i+1]=zh+' · '+en;});
 const titles = { Campus, Chinatown };
 const aliases = {
   Campus: {
+    ...northNames(northBase),
     ...Object.fromEntries(collegeViews.map((q,i)=>[collegeBase+i+1, q[6]])),
     ...Object.fromEntries(yongeStops.map((q,i)=>[yongeBase+i+1,'央街 Yonge Street '+shopNames[i].join(' ')+' '+(q[6]||'')])),
     ...Object.fromEntries(frontageKeywords.map((q,i)=>[axisBase+i+1,q+(i<13?' Avenue Road':' University Avenue 大学大道')])),
@@ -358,8 +368,28 @@ const aliases = {
     223: 'Museum House Bloor McDonalds 麦当劳',
     224: '地铁 地铁站 TTC Line 1 Subway 岛式站台', 225: '地下站厅 闸机 地铁 TTC Subway',
     184: '59 St George', 185: '14 Queen’s Park Crescent West Archives' },
-  Chinatown: { 3: '唐人街百貨商場', 5: 'RBC Bank RBC银行', 38: '龙城商场 Dragon City Mall' },
+  Chinatown: { ...southNames(southBase), 3: '唐人街百貨商場', 5: 'RBC Bank RBC银行', 38: '龙城商场 Dragon City Mall' },
 };
+for(let id=1;id<=marketCount;id++){
+  Campus[marketBase+id]=Chinatown[id];
+  aliases.Campus[marketBase+id]='唐人街 Chinatown H'+id+' '+(aliases.Chinatown[id]??'');
+}
+const linkBase=marketBase+marketCount;
+linkStops.forEach(([zh,en,,,,,key],i)=>{
+  Campus[linkBase+i+1]=zh+' · '+en;
+  aliases.Campus[linkBase+i+1]='Spadina Avenue 士巴丹拿 '+key;
+});
+for (const {no,store,x,y} of linkEntries) {
+  const distance=([,,u,v])=>(u-x)**2+(v-y)**2;
+  const i=linkStops.indexOf(linkStops.reduce((a,b)=>distance(a)<distance(b)?a:b));
+  aliases.Campus[linkBase+i+1]+=' '+(no||'')+' Spadina '+(store||'');
+}
+const downtownBase=linkBase+linkStops.length;
+cityStops.forEach(([zh,en],i)=>{
+  const id=downtownBase+i+1;
+  Campus[id]=zh.replace('James 街','詹姆斯街').replaceAll(' · ','／')+' · '+en.replaceAll(' · ',' / ');
+  aliases.Campus[id]='Downtown Toronto 多伦多市中心 '+zh+' '+en;
+});
 export function placesFor(zone, stops) {
   return stops.map(([x, y], index) => ({
     x, y, index, code: 'M' + (index + 1), title: titles[zone][index + 1], alias: aliases[zone][index + 1],
@@ -438,12 +468,17 @@ const landmarks = {
 };
 export function labelsFor(zone, places) {
   const extra = zone === 'Campus' ? [
+    ...landmarks.Chinatown.map(([x,y,id,label,u=x,v=y])=>[x+east,y+north,id?marketBase+id:null,label,u+east,v+north]),
+    ...southStops.map((q,i)=>[q[2]+east,q[3]+north,marketBase+southBase+i+1]),
+    ...linkStops.map((q,i)=>[q[2],q[3],linkBase+i+1]),
+    ...cityStops.map((q,i)=>[q[2],q[3],downtownBase+i+1]),
+    ...northStops.map((q,i)=>[q[2],q[3],northBase+i+1]),
     ...collegeViews.flatMap(([en,zh,,,,,,pin],i)=>pin ?
       [[...pin,collegeBase+i+1,zh.replace(/[东西南北]门$/, '')+' · '+en.split(' · ')[0]]] : []),
     ...yongeStops.map((q,i)=>[q[2],q[3],yongeBase+i+1]),
     ...axisStops.map((q,i)=>[q[2],q[3],axisBase+i+1]),
     ...bloorViews.map(([x,y],i)=>[x,y,bloorFirst+i]),
-  ] : [];
+  ] : southStops.map((q,i)=>[q[2],q[3],southBase+i+1]);
   return [...landmarks[zone],...extra].map(([cx, cy, number, text, x = cx, y = cy]) => {
     const stop = number ? places[number - 1] : null;
     return { ...(stop ?? { x, y }), cx, cy, title: text ?? stop.title };
@@ -494,7 +529,9 @@ export function currentPlace(zone, streets, { x, y, floor }, nearest, squaredDis
   for (const [cx, cy, number, text, px = cx, py = cy] of landmarks[zone]) {
     if (!number && Math.hypot(x - px, y - py) < (zone === 'Campus' ? 10 : 3) && squaredDistance > 4) return text;
   }
-  if (zone === 'Chinatown') {
+  if (zone === 'Chinatown' || (x>=east-155 && x<east+218 && y>=north-75 && y<north+76)) {
+    if(zone==='Campus'){ x-=east; y-=north; }
+    if (y < -75) return stop;
     if (squaredDistance < 3 ** 2) return stop;
     if (x > -26 && x < 15) return Chinatown[38];
     if (y >= -15 && y <= 4) return Chinatown[6];
@@ -503,6 +540,7 @@ export function currentPlace(zone, streets, { x, y, floor }, nearest, squaredDis
     if (y < -37 && y > -57) return Chinatown[37];
     return squaredDistance < 10 ** 2 ? stop : districts.Chinatown;
   }
+  if ((y>745.76 && x<328) || (y < -439 && x < 480)) return stop;
   if (overlap(x, y)) return onDeck(x, y, floor) ? Campus[161] : Campus[160];
   if (aboveStand(x, y) || stackedFlight(x, y)) return upperFloor(x, y, floor) ? Campus[166] : Campus[167];
   if (squaredDistance < 6 ** 2) return stop;

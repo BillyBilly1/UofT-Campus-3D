@@ -1,3 +1,5 @@
+import { serviceReturns } from '../../downtown/blocks/service-plan.js';
+import { ground } from '../../downtown/blocks/panda-cut.js';
 import {beds,trees,lowMcGill} from './parks.js';
 // Survey in Campus coordinates. CCW frontages start at the left jamb when
 // seen from outside. Keep station doors, side street returns and the court
@@ -40,7 +42,7 @@ export const blocks={
   daves:rect(1547.49,-882.32,1567.88,-875.37),
   planet:rect(1547.49,-898.27,1568.19,-882.32),
   bmv:rect(1529.01,-898.37,1547.48,-867.94),
-  panda:rect(1453.14,-897.95,1528.87,-853.94),
+  panda:ground,
   books:rect(1517.89,-836.49,1529.44,-816.58),
   snail:[[1587.62,-891.41],[1588.61,-918.93],[1625.98,-918.93],[1625.82,-891.41]],
   podiumEast:rect(1626.41,-919.77,1674.8,-872.01),
@@ -63,10 +65,11 @@ export function level(x,y){
  }
  return null;
 }
+export const mcGillLights=[[1595.41,-582.29],[1608.22,-569.73],[1623.48,-566.93]];
 export const rings=[
- ...Object.values(blocks),...beds,...lowMcGill,
+ ...Object.values(blocks),...serviceReturns(blocks),...beds,...lowMcGill,
  ...trees.map(([x,y])=>rect(x-.14,y-.14,x+.14,y+.14)),
- ...[[1595.41,-582.29],[1608.22,-569.73],[1621.79,-569.73]].map(([x,y])=>rect(x-.079,y-.079,x+.079,y+.079)),
+ ...mcGillLights.map(([x,y])=>rect(x-.079,y-.079,x+.079,y+.079)),
  ...booths.map(([x,y,w])=>rect(x,y-4.47,x+w,y)),
  ...[1596.85,1602.186,1607.522,1612.858].flatMap(x=>[-878.032,-881.518].map(y=>rect(x-.09,y-.1,x+.09,y+.1))),
  ...chairs.map(([x,y])=>rect(x-1.42,y-.91,x+1.42,y+.91)),

@@ -210,9 +210,9 @@ function shaft() {
 }
 export function bedford() {
   group('贝德福德一号 · One Bedford / office facade, garden and projecting bay');
-  pavement(670.05, 636.81, 735.67, 641.48);
+  pavement(675.86, 636.81, 735.67, 641.48);
   pharmacyWalk();
-  pavement(670.05, 641.48, 675.86, 700.47);
+  // The EOR 6415 walk now ends at this podium and the open garden.
   podium(rect(675.87, 641.44, 716.81, 659.96), 16.76, 3);
   podium(rect(716.81, 641.39, 735.35, 660.06), 28.31, 7);
   podium(rect(675.9, 683.91, 690.1, 697.45), 22.35, 5);

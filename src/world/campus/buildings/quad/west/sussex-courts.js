@@ -82,8 +82,9 @@ export function sussexCourts(){
     if(a===c&&a>257)lattice(a,b,d,h);
   }
   for(const [x,y,theta,paint] of sussexOldParked)southParked(new V(x,y,0.171),theta,paint);
-  for(const [x,y] of sussexOldTrees){
-    line(x,y,0.083,x,y,0.183,0.522,soil,16);
+  for(const [x,y,,,,,bed] of sussexOldTrees){
+    if(bed)B(x-bed[0],y-bed[1],.083,x+bed[0],y+bed[2],.183,soil);
+    else line(x,y,0.083,x,y,0.183,0.522,soil,16);
   }
   woodFence(212.983,377.541,212.983,380.742,1.159);
   woodFence(212.983,380.742,209.918,380.742,1.159);

@@ -1,3 +1,4 @@
+import { hyattBlocks } from './hyatt-layout.js';
 import {pavement} from '../bloor/detail.js';
 // Hotel court opposite the Royal Conservatory. The 2024 survey has a
 // three-sided hotel with an open west court. 208/210 are the existing
@@ -192,16 +193,7 @@ function hyatt() {
   // A low green roof behind the old Park Plaza joins a taller north block.
   // 360322-327 were only present in the distant skyline at this latitude.
   const roof = new M(0x687548, 0.0217);
-  for (const [x, y, r, t, h] of [
-    [880.3, 661.69, 891.93, 672.06, 5.06],
-    [880.55, 672.77, 893.54, 719.39, 21.57],
-    [893.57, 678.43, 916.16, 685.82, 19.17],
-    [893.61, 685.85, 922.21, 709.87, 16.14],
-    [893.53, 709.91, 901.37, 719.4, 19.19],
-    [901.42, 709.9, 922.27, 727.18, 13.31],
-    [922.31, 673.32, 926.45, 727.72, 13.29],
-    [916.4, 673.3, 922.29, 685.81, 13.31],
-  ]) {
+  for (const [x, y, r, t, h] of hyattBlocks) {
     const p = rect(x, y, r, t);
     perimeter(p, (w, i) => {
       // Clip 53 at 1445–1475. The dark colonnade continues along Avenue

@@ -1,3 +1,4 @@
+import {branch268,collegeRooms} from '../spadina-west/college-courts.js';
 import { edge as _edge } from '../../../simulation/campus/paths.js';
 import { Dice, label } from './design.js';
 import { M, block } from '../../../engine/geometry/context.js';
@@ -5,6 +6,23 @@ import { duplicate } from '../../../engine/geometry/math.js';
 import { glazing, shopPane, upperPane, railPane } from './interiors.js';
 import { rod } from '../core/geometry.js';
 import { Z } from '../../../simulation/campus/coordinates.js';
+
+// The stone fin between the College shop bays is just 570 mm across.
+// Keep each recess inside its own half and seat the long members behind
+// the east arris. Full-depth backs would project out of the opposite face.
+function collegeFin(wall) {
+  const face = Object.create(wall);
+  const depth = d => d < 0 ? d * 0.21 : d;
+  face.panel = (a, b, z, t, d, m) => wall.panel(a, b, z, t, depth(d), m);
+  face.ledge = (a, b, z, t, back, d, m) => {
+    if (b - a > 0.3) {
+      if (wall.n.y < 0) a = Math.max(a, 0.018);
+      else b = Math.min(b, wall.width - 0.018);
+    }
+    wall.ledge(a, b, z, t, depth(back), depth(d), m);
+  };
+  return face;
+}
 
 // Stacked city volumes share datum heights. Continue a floor across
 // adjoining fragments, even when another parcel masks its lower storeys.
@@ -28,11 +46,32 @@ export function verticalProfile(f, id, l, h, seed) {
   let metal = new M(0x434a50, 0.38),
     ash = new M(lab ? 0xc4bdae : west ? 0xd3ccc0 : 0xd7d3cc, 0.0214);
   let shadow = new M(lab ? 0x4a413c : 0x4b5356, 0.32);
+  // The last 620 mm of the long north wall turn back only 460 mm
+  // before the 486 service entrance. The full 1.21 m deep plinth AND
+  // the display cabinets would otherwise cross the door from behind.
+  if (id===139579 && f.n.y>.999 && l<.2 && f.o.x<125.94 && f.at(w,0).x>126.58) {
+    // Continue the shallow return past the inside plane of the leaf
+    // (x=125.85), including the 338 mm deep frame on its reverse.
+    const jamb=Math.max(0,(125.589-f.o.x)/f.u.x);
+    f.ledge(jamb,w,l-.047,h,-.438,.028,duplicate(ash));
+    f.ledge(jamb,w,.097,.416,-.449,.048,duplicate(shadow));
+    const a=f.at(jamb,.15,.028), b=f.at(w,.15,.028);
+    block(a.x,a.y,b.x,b.y);
+    w=jamb;
+  }
   if (w < 0.593 || h - l < 0.55) {
     f.panel(0, w, l - 0.08, h, 0.01, duplicate(ash));
     return true;
   }
-  f.panel(0, w, l - 0.091, h, -1.154, duplicate(shadow));
+  if (id === 139581 && Math.abs(f.n.y) > 0.999) f = collegeFin(f);
+  // Only the two east-facing ground-floor rooms continue beyond the
+  // shallow upper façade. Their backs, side returns and slab edges are
+  // fitted in collegeRooms using the actual width of each parcel.
+  const streetRoom=(id===139580||id===139582)&&f.n.x>.98&&l<.15&&h>4.5&&w>1.1;
+  if(streetRoom){
+    f.panel(0,w,l-.091,.512,-1.154,duplicate(shadow));
+    f.panel(0,w,4.461,h,-1.154,duplicate(shadow));
+  }else f.panel(0, w, l - 0.091, h, -1.154, duplicate(shadow));
   if (plant) {
     f.ledge(0, w, l - 0.042, h, -1.19, 0, new M(lab ? 0x535654 : 0x93918c, 0.0219));
     for (let t = 0.041; t < w; t += 2.214) {
@@ -61,12 +100,17 @@ export function verticalProfile(f, id, l, h, seed) {
         block(a.x, a.y, b.x, b.y);
       }
     }
+    if(west && f.n.x>.98 && l<.15 && h>4.5 && w>1.1)collegeRooms(f,id);
     f.ledge(0, w, Math.min(h, base) - 0.675, Math.min(h, base), -1.201, 0.449, duplicate(lab ? shadow : ash));
     for (let k = 0; k < count; k++) {
       let a = k * dw,
         b = a + dw,
         m = (a + b) * 0.5;
-      f.ledge(a, a + 0.241, l - 0.089, Math.min(h, base), -1.235, 0.215, duplicate(ash));
+      // One pier on the splayed northern end of 139580 abuts the
+      // service door of 486. Its nose must die into the stone reveal.
+      const endPier=id===139580 && f.n.y>.99 && f.at(a,0).x>125.62 &&
+        f.at(a,0).x<126.36 && f.at(a,0).y>-321.31;
+      f.ledge(a, a + 0.241, l - 0.089, Math.min(h, base), -1.235, endPier ? 0.079 : 0.215, duplicate(ash));
       f.panel(a + 0.24, b, l + 0.071, Math.min(h, base) - 0.668, -0.438, glazing(shopPane));
       f.panel(m - 0.051, m + 0.047, l + 0.13, Math.min(h, base) - 0.593, -0.39, metal);
       f.ledge(a, b, 2.712, 2.811, -0.577, -0.338, metal);
@@ -163,6 +207,7 @@ export function bank268(f, l, h) {
     return false;
   }
   let n = Math.max(2, Math.trunc(Math.round(w / 3.117)));
+  if(east&&w>15)branch268(f);
   let pitch = w / n;
   f.panel(0, w, -0.133, h, -2.816, new M(0x564e48));
   f.ledge(0, w, 4.011, 5.026, -2.82, 0.351, duplicate(cream));

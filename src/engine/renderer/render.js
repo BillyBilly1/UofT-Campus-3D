@@ -1,4 +1,3 @@
-import { shift } from './history.js';
 import { Visibility } from '../streaming/visibility.js';
 import { marquee } from '../materials/marquee.js';
 import { shower } from './rain.js';
@@ -239,14 +238,14 @@ export class View {
     this.light(0);
   }
 
-  async init({ direct = false } = {}) {
+  async init({ direct = false, forceWebGL = new URLSearchParams(location.search).has('webgl') } = {}) {
     this.renderer = new T.WebGPURenderer({
       canvas: this.canvas,
       // HDR geometry and skyline explicitly request 4x. The presentation
       // triangle has no interior edges that need another MSAA resolve.
       antialias: direct,
       powerPreference: 'high-performance',
-      forceWebGL: new URLSearchParams(location.search).has('webgl'),
+      forceWebGL,
     });
     await this.renderer.init();
     trackDraws(this.renderer);
@@ -458,12 +457,12 @@ export class View {
       this.city = new Skyline(this);
       this.city.resize(this);
     }
-    this.city.draw(this, district);
-    if (this.gpu && this.quality === 2) shift(cam, this);
+    if (this.quality === 2) this.air.history?.shift(cam, this);
+    const redrewSky = this.city.draw(this, district);
     this.activeDistrict = district;
     this.visibility.select(district, cam, false, this.range);
     this.cascades ??= new SunCache(this);
-    const staticUpdate = this.cascades.update(this, district, x, y, z);
+    const staticUpdate = this.cascades.update(this, district, x, y, z, redrewSky);
     this.lanterns.assign(district.irradiance);
     if (this.frame % 3 === 0) lightRig(this, district, x, y, z);
     const enabled = this.reflections && this.quality > 0;

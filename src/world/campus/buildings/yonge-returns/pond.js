@@ -1,3 +1,4 @@
+import {gouldRows,gouldRamp,precinct,gouldZ} from '../../../../simulation/campus/gould.js';
 // Two lateral views, one from Breadalbane, the other looking down Gould.
 // Footprints, trails and six outcrops from OSM. Individual rock contours,
 // path widths and spring water level are estimates. See yonge-returns.md.
@@ -26,7 +27,6 @@ import {
 import {
   devonian,
   tmuCourt,
-  gould,
   vic,
   outcrops,
   refuse,
@@ -69,14 +69,28 @@ function rock(x, y, id, length, w, h) {
     tri(section(2, i), section(2, k), v(x + 0.29, y - 0.24, 0.25 + h), granite[(id + i) % 4]);
   }
 }
+function gouldThreshold(){
+  const l=gouldRamp[0][0],r=gouldRamp[1][0];
+  for(let i=0;i+1<gouldRows.length;i++){
+    const [a,b,z]=gouldRows[i], [c,d]=gouldRows[i+1];
+    quad(v(l,a,z),v(r,b,gouldZ),v(r,d,gouldZ),v(l,c,z),stone);
+    if(i){
+      const prev=gouldRows[i-1][2];
+      if(prev!==z)tri(v(l,a,prev),v(r,b,gouldZ),v(l,a,z),ash);
+    }
+  }
+  for(const idx of [0,gouldRows.length-1]){
+    const [a,b]=gouldRows[idx],z=idx?.18:gouldRows[0][2];
+    const ring=[v(l,a,.18),v(r,b,.18),v(r,b,gouldZ),v(l,a,z)];
+    if(!idx)quad(...ring,ash);
+    else tri(ring[0],ring[2],ring[1],ash);
+  }
+}
 function devonianSquare() {
   group('德文郡广场与浅池 · Devonian Square and Lake Devo');
   // Respect the original west apron and the steps of the Learning Centre.
-  plate(
-    gould.filter(([x]) => x > 1670),
-    0.312,
-    stone,
-  );
+  gouldThreshold();
+  plate(precinct,gouldZ,stone);
   plate(vic, 0.318, stone);
   plate(tmuCourt, 0.325, ash);
   for (let i = 0; i < 20; i++) {

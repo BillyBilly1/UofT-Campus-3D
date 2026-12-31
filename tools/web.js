@@ -1,22 +1,8 @@
 import { rollup } from 'rollup';
 import fs from 'node:fs';
 import path from 'node:path';
-import { bloorFront } from '../src/world/campus/buildings/bloor/sites.js';
-import { inside } from '../src/simulation/campus/axis.js';
-import { yongeRings } from '../src/simulation/campus/yonge.js';
-// Exclude only the surveyed skyline pieces already inside a replacement
-// footprint. Distant towers in a different lot remain visible from the road.
-function replaced(row) {
-  if([173836,173842].includes(row[0]))return true;
-  if(row[3]<14200 || row[3]>17700)return false;
-  let x=0,y=0,n=0;
-  for(let i=3;i<row.length;i+=2){x+=row[i]; y+=row[i+1]; n++}
-  x/=10*n; y/=10*n;
-  return yongeRings.some(r=>inside(x,y,r,0));
-}
-import { bloorLot } from './bloor.js';
-import { alignRoofs } from './sky-datum.js';
-export async function bundle(input, defines = {}, alias = {}) {
+import { resolveSkyline } from './skyline-ownership.js';
+export async function bundle(input, defines = {}, alias = {}, skyline) {
   const deps = {
     'three/webgpu': 'three/build/three.webgpu.min.js',
     'three/tsl': 'three/build/three.tsl.min.js',
@@ -36,12 +22,13 @@ export async function bundle(input, defines = {}, alias = {}) {
         },
         load(id) {
           if (id.endsWith('/assets/skyline.json')) {
+            if (skyline) return skyline;
+            // The isolated model viewer also runs in a bare source tree.
+            // It has no district, horizon or near/far ownership to resolve.
+            if (input === 'src/ui/studio.js' && !fs.existsSync('data/Campus/outline.js'))
+              return 'export default ' + fs.readFileSync(id,'utf8');
             const sky = JSON.parse(fs.readFileSync(id, 'utf8'));
-            alignRoofs(sky);
-            // The local silhouette is generated from the new roofs. The older
-            // 2025 blocks include a demolished structure in the ROM footprint.
-            sky.Campus.rows = sky.Campus.rows.filter(row => !bloorLot(row[0]) && !bloorFront(row[0]) && !replaced(row));
-            return 'export default ' + JSON.stringify(sky);
+            return 'export default ' + JSON.stringify(resolveSkyline(sky));
           }
           if (id.endsWith('.json')) return 'export default ' + fs.readFileSync(id, 'utf8');
         },
@@ -62,7 +49,12 @@ export async function web() {
   const css = fs.readFileSync('src/ui/walk.css', 'utf8');
   const font = fs.readFileSync('src/ui/UofTCampus3DUI.woff2', 'base64');
   fs.writeFileSync('data/walk.css', css.replace('UofTCampus3DUI.woff2', 'data:font/woff2;base64,' + font));
-  const worker = await bundle('src/engine/streaming/worker.js');
-  const code = await bundle('src/ui/main.js', { PACKET_WORKER: worker });
+  const skyline = 'export default ' + JSON.stringify(resolveSkyline(JSON.parse(fs.readFileSync('assets/skyline.json'))));
+  const worker = await bundle('src/engine/streaming/worker.js', {}, {}, skyline);
+  const code = await bundle('src/ui/main.js', { PACKET_WORKER: worker }, {}, skyline);
   fs.writeFileSync('data/walk.js', code);
+  // The studio is an isolated, on-demand file:// document. It shares no
+  // frame loop, shaders, workers or GPU objects with the live renderer.
+  fs.writeFileSync('data/photo.js', await bundle('src/ui/photo/studio.js', { PACKET_WORKER: worker }, {}, skyline));
+  fs.copyFileSync('src/ui/photo/studio.css', 'data/photo.css');
 }

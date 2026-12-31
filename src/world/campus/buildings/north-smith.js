@@ -135,7 +135,10 @@ export function smithRamp() {
       q = new V(b, y, z),
       u = new V(a, end, top),
       v = new V(b, end, top);
-    quad(p.clone(), q.clone(), v.clone(), u.clone(), duplicate(smithStone));
+    // The upper run returns toward the street. Keep its walking face
+    // and the movement joints upward on both halves of the switchback.
+    if(end>y) quad(p.clone(),q.clone(),v.clone(),u.clone(),duplicate(smithStone));
+    else quad(p.clone(),u.clone(),v.clone(),q.clone(),duplicate(smithStone));
     for (let x of [a + 0.072, b - 0.072]) {
       let lo = new V(x, y, z),
         hi = new V(x, end, top);
@@ -148,7 +151,8 @@ export function smithRamp() {
     }
     for (let j = 1; j < 8; ++j) {
       let k = p.add(u.sub(p).scale(j * 0.125)).add(Z.scale(0.002));
-      face(k.clone(), q.sub(p), u.sub(p).unit().scale(0.008), new M(0x837b6e, 0.0216));
+      const across=q.sub(p),along=u.sub(p).unit().scale(.008);
+      face(k.clone(),end>y?across:along,end>y?along:across,new M(0x837b6e,.0216));
     }
   };
   run(340.438, 342.307, 86.88, 95.52, 0.155, 0.958);

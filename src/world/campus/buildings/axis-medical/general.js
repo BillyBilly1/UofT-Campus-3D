@@ -19,7 +19,6 @@ import {
   plant,
   coping,
   screen,
-  vents,
   spanLink,
   zinc,
   metal,
@@ -38,6 +37,7 @@ import {
   aluminium,
   concrete,
 } from './components.js';
+import { baySouthReturn, northServiceConnection, sharedHospitalFace } from '../survey/bay-south-return.js';
 
 const clay = new M(0xb58b55, 0.0215),
   sunny = new M(0xb98e55, 0.0215),
@@ -147,6 +147,7 @@ export function general() {
   group('多伦多综合医院 · Toronto General Hospital / 585 & 621 University, Norman Urquhart Wing');
   shell('m2411', (f, i, z, h) => {
     const w = f.width;
+    if (i === 1 || i === 2) return northServiceConnection(f,i,z,h);
     if (i === 5) norman(f);
     else if (w > 2.91)
       bays(f, z, h, 13, Math.max(1, Math.round(w / 3.287)), clay, {
@@ -166,6 +167,7 @@ export function general() {
   });
   spanLink([1028.97, -510.2], [1029.17, -530.07], 4.68, 28.451, 36.143, 10, teal);
   shell('pmCourt', (f, i, z, h) => {
+    if (sharedHospitalFace('pmCourt', f, i, z, h)) return;
     if (i === 5) mcewen(f);
     else ribbon(f, z, h, 3, aluminium, prism);
     coping(f, h);
@@ -196,16 +198,13 @@ export function general() {
     } else f.panel(0, f.width, z, h, 0, sand);
     coping(f, h);
   });
-  for (const name of ['tgh', 'pmService', 'm2416', 'm2419', 'w1055', 'w1064', 'w1065', 'w1072']) {
+  for (const name of ['tgh', 'pmService', 'w1055', 'w1064', 'w1065', 'w1072']) {
     shell(name, (f, i, z, h) => {
       const w = f.width;
-      if (name === 'm2419') vents(f, z, h);
-      else if (w > 3.02) {
+      if (sharedHospitalFace(name, f, i, z, h)) return;
+      if (w > 3.02) {
         if (name === 'tgh') bays(f, z, h, 12, Math.max(1, Math.round(w / 3.387)), clay, { ratio: 0.593, bar: 2 });
-        else if (name === 'm2416') {
-          ribbon(f, z, h, 15, light, teal, 1.508, metal, 0.553);
-          for (let j = 0; j < w; j += 5.828) f.ledge(j, j + 0.215, z, h, -0.097, 0.322, stone);
-        } else
+        else
           ribbon(
             f,
             z,
@@ -251,4 +250,5 @@ export function general() {
     rod(v(x, -549.725, 0.159), v(x, -549.725, 0.957), 0.091, zinc, 7);
     rod(v(x, -549.725, 0.858), v(x, -549.725, 0.914), 0.099, gold, 7);
   }
+  baySouthReturn();
 }

@@ -9,8 +9,11 @@ export const spring = (v) => 3.91 - 0.19 * (v / 9) ** 2;
 // on each side. The southern road curves to the east before the merge.
 export const toe = 10.8;
 const section = [westFace - toe, westFace, 833.89, 842.89, eastFace, eastFace + toe];
-const south = [820.18, 830.98, 835.13, 844.59, 847.16, 857.96];
-const north = [819.18, 829.98, 833.47, 842.43, 844.76, 855.56];
+// Intersections of the skew terminal planes with both walk edges
+// and both asphalt edges of the local UTSG survey. Take the geometry
+// all the way to that common normal, leaving the underpass independent.
+const south = [820.132, 830.932, 834.927, 844.507, 847.048, 857.848];
+const north = [819.169, 829.969, 833.404, 842.427, 844.816, 855.616];
 function mix(t) {
   t = Math.max(0, Math.min(1, t));
   return t * t * (3 - 2 * t);
@@ -31,12 +34,29 @@ function bend(x, v, inverse) {
   }
 }
 export const approachX = (x, v) => bend(x, v, false);
-export const curbRise = (v) => 0.14 - 0.109 * mix((Math.abs(v) - 59.2) / 9);
+export const curbRise = (v) => 0.14 - 0.103 * mix((Math.abs(v) - 59.2) / 9);
+// Builder-only outline of the two on-grade approaches. Follow the
+// same one metre longitudinal stations as the actual tessellation.
+export function crescentApproach(x,y){
+  const v=y-bridgeY(x);
+  if(Math.abs(v)<46.2||Math.abs(v)>68.2)return false;
+  const u=bend(x,v,true);
+  return u>=westFace && u<=eastFace;
+}
+export function crescentLandings() {
+  return [-1,1].map(sign=>{
+    const edge=x=>Array.from({length:17},(_,j)=>{
+      const t=sign*(52.2+j),u=approachX(x,t);
+      return [u,bridgeY(u,t)];
+    });
+    return [...edge(westFace),...edge(eastFace).reverse()];
+  });
+}
 export function deck(x, v) {
   const run = Math.max(0, Math.abs(v) - 10.2);
   // A shallow vertical curve at each end of the 58 m approach.
   const rise = run < 4 ? (run * run) / 8 : run < 54 ? run - 2 : run < 58 ? 54 - (58 - run) ** 2 / 8 : 54;
-  const z = 4.48 - (rise * (4.48 - 0.141)) / 54;
+  const z = 4.48 - (rise * (4.48 - 0.141)) / 54 - .012*mix((run-54)/4);
   return x < 833.89 || x > 842.89 ? z + curbRise(v) : z;
 }
 

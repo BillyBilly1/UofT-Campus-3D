@@ -12,7 +12,7 @@ export function addRanges(spans, group, owner) {
   }
 }
 
-export function* campusTriangles(read, catalogue, spans) {
+export function* campusTriangles(read, catalogue, spans, prototype) {
   for (const [key, batch] of spans) {
     const packet = readPacket(Buffer.from(read('data/Campus/' + key + '.js').split('"')[1], 'base64'));
     const input = new Reader(packet.buffer.slice(packet.byteOffset, packet.byteOffset + packet.length));
@@ -27,7 +27,12 @@ export function* campusTriangles(read, catalogue, spans) {
       const material = input.array(Float32Array, count);
       if (tag === catalogue.firstWalker) input.array(Uint32Array, count);
       const indices = input.array(Uint32Array, len);
-      if (batch.has(j)) yield { p, rgb, material, indices, pane, runs: batch.get(j) };
+      if (tag < 0 && prototype) prototype(-1-tag, material);
+      // A null selection requests all static surfaces, even when
+      // an authoring group has no recorded range in this packet.
+      if (batch === null) {
+        if (tag === 0) yield { p, rgb, material, indices, pane, key, part: j };
+      } else if (batch.has(j)) yield { p, rgb, material, indices, pane, runs: batch.get(j) };
     }
     input.check();
   }

@@ -66,6 +66,32 @@ if (fresh) {
     } else if (entry.parcel) {
       const parcel = (await import(pathToFileURL(entry.parcel))).default();
       fn(parcel, entry.name.startsWith('S / ') ? -1 : 1);
+    } else if (entry.file.includes('/campus/dupont/')) {
+      if (mod.escarpment) mod.escarpment();
+      else if (mod.dupontEdges) mod.dupontEdges();
+      else (await import('../src/world/campus/dupont/index.js')).dupont();
+    } else if (entry.file.includes('/campus/spadina-link/')) {
+      // The public entrance for a parcel emits its shared roof first and
+      // then any independently streamed shops with their own transforms.
+      const { spadinaLink } = await import('../src/world/campus/spadina-link/index.js');
+      spadinaLink(entry.name);
+    } else if (entry.file.includes('/campus/spadina-north/')) {
+      const { spadinaNorth } = await import('../src/world/campus/spadina-north/index.js');
+      spadinaNorth(entry.name);
+    } else if (entry.file.includes('/chinatown/spadina-south/')) {
+      if (mod.queenEdges) mod.queenEdges();
+      else (await import('../src/world/chinatown/spadina-south/index.js')).spadinaSouth();
+    } else if (entry.fn==='southPlatforms' || entry.name.startsWith('TTC / 510 Spadina at Sullivan')) {
+      // The 510 has a different destination, an island-relative origin
+      // and a 90-degree turn from the east/west Dundas vehicle.
+      (await import('../src/world/spadina/rail.js')).southRails();
+    } else if (entry.file.includes('/world/spadina/')) {
+      const { northRoads, southRoads } = await import('../src/simulation/spadina.js');
+      const campus=zone==='Campus',roads=campus?northRoads:southRoads;
+      if (entry.file.endsWith('/paving.js')) mod.paving(roads,campus);
+      if (entry.file.endsWith('/furniture.js')) mod.furnishings(roads,campus);
+      if (entry.file.endsWith('/trees.js')) mod.treePits();
+      if (entry.file.endsWith('/rail.js')) mod.southRails();
     } else if (entry.file.includes('/streets/yonge/')) {
       // Crossings and pavement segments take their inputs from the road
       // profile. Recreate the parent pass before selecting the named group.

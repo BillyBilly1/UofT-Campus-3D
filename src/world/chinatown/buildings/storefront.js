@@ -1,3 +1,5 @@
+import {landing,highSoffit} from './magic-landing.js';
+import {heyWindow} from './hey-noodles.js';
 import { portalStart } from '../../../simulation/chinatown/thresholds.js';
 import {
   B,
@@ -384,6 +386,7 @@ export function northGround(p) {
               let hey = k === 'hey';
               a.portal(l + 0.159, r - 0.16, hey ? 0 : 1, hey ? 0.69 : 1.18, 0x532819, new M(0x734436));
               if (hey) {
+                heyWindow(l,r,y);
                 a.fascia('hey', 3.264, 3.91, 0xbd8429, -0.77);
                 a.panel(l + 0.02, r - 0.02, -0.77, 0.05, 3.21, 3.267, new M(cream));
                 for (let x = l + 0.11; x < r - 0.1; x += 0.095) {
@@ -411,16 +414,10 @@ export function northGround(p) {
                 part(l, l + 0.138, 0, 3.14, tile('wine', 3.1), -0.119);
                 B(a0, start - 0.005, 0, b0, start + 0.02, 0.151, new M(0x8a4f3f));
                 B(a0, stair.end(), 0, b0, stair.end() + 0.72, stair.level(), new M(0x4e3229));
-                B(a0, stair.end() + 0.59, stair.level(), b0, stair.end() + 0.65, 3.18, new M(0x292427));
-                B(
-                  a0 + 0.154,
-                  stair.end() + 0.562,
-                  stair.level(),
-                  b0 - 0.108,
-                  stair.end() + 0.594,
-                  3.149,
-                  new M(0x1b171a),
-                );
+                landing(a0,b0,stair.end()+.59,stair.level());
+                B(l,y+.302,3.188,a0,y+2.288,highSoffit,new M(0x252124));
+                B(b0,y-.032,3.248,r,y+2.279,highSoffit,new M(0x813d33));
+                B(l,y-.02,3.247,r,y+.322,highSoffit,new M(0x54332d));
                 let outer = new V(b0 - 0.079, start + 0.06, 1.154),
                   inner = outer.add(new V(0, 1.86, 1.03));
                 rod(outer.clone(), inner.clone(), 0.029, new M(iron));
@@ -455,7 +452,8 @@ export function northGround(p) {
                   rod(new V(x, 4.219, 0.297), new V(x, 4.21, 0.297), 0.047, new M(steel, 0.32), 10);
                 }
                 block(l + 0.13, 4.216, a0, start + 0.09);
-                block(a0, stair.end()+0.562, b0, y+2.83);
+                block(a0,stair.end()+.511,b0,y+2.83);
+                block(b0-.23,stair.end()+.393,b0-.188,stair.end()+.555);
                 B(b0 - 0.024, y - 0.038, 2.152, b0 + 0.006, y + 1.329, 2.95, new M(0x403931));
                 let first = scene.v.length;
                 xf(b0 - 0.025, y + 0.646, 2.167, 1.337, 0.768, 'herbal', -1);

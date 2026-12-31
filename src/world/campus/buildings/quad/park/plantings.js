@@ -20,7 +20,7 @@ export function finishPark(grove) {
     ...deckTrees.map(([x,y,h])=>new Tree(Linden,v(x,y,52.546),.426,h*.927,h*1.131,76)),
     ...plazaTrees.map(([x,y,z,h])=>new Tree(Linden,v(x,y,z),.246,h*.786,h,56)),
     ...whitneyTrees.map(([x,y,h])=>new Tree(h>.78?Elm:Linden,v(x,y,.166),.204,h*.872,h*1.193,59)),
-    ...bridgeTrees.map(([x,y,h])=>new Tree(Linden,v(x,y,.172),.131,h*.762,h,47)),
+    ...bridgeTrees.map(([x,y,h,z=.181])=>new Tree(Linden,v(x,y,z-.009),.131,h*.762,h,47)),
     ...innerTreeSites.map(([x,y,h])=>new Tree(Linden,v(x,y,.391),.151,h*.666,h,47)),
     ...southTreeSites.map(([x,y,h])=>new Tree(Elm,v(x,y,.292),-.276,h*.733,h,52)),
     ...northTreeSites.map(([x,y,h])=>new Tree(Linden,v(x,y,.272),.213,h*.782,h,53)),

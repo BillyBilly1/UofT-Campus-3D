@@ -167,6 +167,7 @@ export function forecourt() {
 }
 
 export function planting() {
+  block(1239.002,232.076,1239.210,232.284);
   // Re-site the procedural grid on the two lawns according to the 2024
   // ortho and the spring walk. The two original specimens on the east
   // steps stood directly across the paired arches.
@@ -208,7 +209,9 @@ export function planting() {
     if (target) Object.assign(item, { tag: 1, x: target[2], y: target[3], k: target[4], w: target[5] });
   }
   for (const [x, y, z, model, h] of [
-    [1236.388, 237.991, 0.122, BlueSpruce, 6.994],
+    // The north driveway meets the entrance path at the old planting
+    // point. Keep the spruce in the turf wedge south of the walk.
+    [1239.106, 232.18, 0.095, BlueSpruce, 6.994],
     [1258.679, 236.97, 0.113, Plane, 3.728],
     [1123.152, 468.134, 0.998, Crimson, 3.143],
     [1194.87, 446.236, 0.227, Budding, 8.413],

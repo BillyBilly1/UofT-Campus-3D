@@ -112,8 +112,9 @@ export function entryFlight(e){
   B(l,-landing,.079,x+r,.473,level,stone);
   for(let i=0;i<count;i++){
     const y=toe+i*going,z=base+rise*(i+1);
-    B(l,y,.091,x+r,y+going+.029,z,foot);
-    B(l-.026,y-.027,z-.038,x+r+.021,y+going+.021,z+.007,stone);
+    // The last tread terminates at the landing, with its own nosing.
+    B(l,y,.091,x+r,i===count-1?-landing:y+going+.029,z,foot);
+    B(l-.026,y-.027,z-.038,x+r+.021,i===count-1?-landing:y+going+.021,z+.007,stone);
   }
   if(count===1)return;
   for(const side of [-1,1]){

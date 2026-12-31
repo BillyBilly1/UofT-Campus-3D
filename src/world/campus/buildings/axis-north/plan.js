@@ -1,5 +1,6 @@
 // Ground-level outlines shared with collision and routing. Survey coordinates
 // retained for the major plan breaks. Recesses under towers are open at grade.
+import { hyattBase, hyattFront } from '../charles/hyatt-layout.js';
 import { sides } from './sidestreets.js';
 export const box = (x, y, r, t) => [
   [x, y],
@@ -211,8 +212,8 @@ export const rings = [
   one55,
   kings,
   bays,
-  box(880.43, 719.46, 923, 751.39),
-  box(922.26, 673.32, 923, 719.46),
+  box(880.43, hyattFront.join, hyattFront.x, hyattFront.end),
+  hyattBase,
   ...hyattColumns.map((y) => box(925.17, y - 0.44, 926.24, y + 0.44)),
   box(952.13, 701.65, 957.01, 718.38),
   ...sites.map((a) => box(...a)),

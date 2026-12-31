@@ -66,6 +66,7 @@ export class FlightRig {
     camera.aspect = displayWidth / displayHeight;
     camera.near = cam.near;
     camera.far = cam.far;
+    camera.coordinateSystem = cam.coordinateSystem;
     camera.zoom = flightZoom * Math.min(1, camera.aspect / cam.aspect);
     camera.updateProjectionMatrix();
     this.osd.opacity = 1 - smoothstep(push, 0.65, 0.94);
@@ -73,7 +74,10 @@ export class FlightRig {
     const previous = renderer.getRenderTarget();
     try {
       sky.position.copy(camera.position);
-      city.draw({ cam: camera, renderer, sky, time: view.time }, district);
+      city.draw(view, district, camera, this.feed);
+      // The pilot zooms into the radio while the feed stays wide. Reusing
+      // the pilot's visibility masks cuts off buildings during the handoff.
+      view.visibility.select(district, camera, false, view.range);
       renderer.setRenderTarget(this.feed);
       renderer.render(scene, camera);
     } finally {

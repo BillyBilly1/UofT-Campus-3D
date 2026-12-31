@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UofT Campus 3D · 实时光影与帧时间</title>
+<style>
+:root{color-scheme:dark;--ink:#edece6;--dim:#a6b6bf;--brass:#f2c997;--mint:#94e3c5;--line:#31404b}
+*{box-sizing:border-box}
+body{background:#0c141b;color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;margin:auto;max-width:1500px;padding:0 clamp(16px,4vw,70px) 60px}
+header,footer,.controls,.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer{padding:22px 0;border-bottom:1px solid var(--line)}
+header strong{font:24px Georgia,serif}
+a{color:var(--brass);text-underline-offset:4px}
+header a{margin-left:16px}
+h1{font:500 clamp(31px,4vw,58px)/1.24 Georgia,"Songti SC",serif;margin:.6em 0 .25em}
+h2{font-size:25px;margin:0} h3{font-size:18px;margin:30px 0 10px}
+p,footer{color:var(--dim);margin-top:6px}
+section{margin-top:48px}
+small,.tag{color:var(--brass);font:12px ui-monospace,monospace;letter-spacing:.055em}
+nav,.nav{display:flex;justify-content:start;gap:7px;flex-wrap:wrap}
+button,select{background:#16242e;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px 13px;font:inherit;cursor:pointer}
+button[aria-pressed=true],button:hover{background:var(--brass);color:#111d27}
+#viewer{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#172633;margin:15px 0 8px;border-radius:10px;--pos:45%}
+#viewer img{position:absolute;left:-.11574%;top:-.13717%;width:100.27006%;height:100.27435%}
+#viewer img.original,#viewer img.street{inset:0;width:100%;height:100%}
+#left{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#split{position:absolute;inset:0 auto 0 var(--pos);width:2px;background:white;box-shadow:0 0 6px #282829}
+#split:after{content:'‹ ›';position:absolute;top:50%;left:0;transform:translate(-50%,-50%);background:#0d141bf0;border:2px solid #fff;border-radius:50%;width:42px;text-align:center;font-size:24px}
+#viewer input{width:100%;height:100%;position:absolute;inset:0;margin:0;opacity:0;cursor:ew-resize}
+#viewer:focus-within{outline:2px solid var(--brass)}
+#viewer span{position:absolute;top:13px;left:14px;background:#111c26df;color:#fff;padding:5px 10px;border-radius:6px;font-size:13px;pointer-events:none}
+#viewer #r{left:auto;right:14px}
+#note{margin:7px 0;color:var(--dim)}
+#score{font:14px ui-monospace,monospace;color:var(--mint)}
+.box{overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;font-size:13px;font-variant-numeric:tabular-nums;border-spacing:0;white-space:nowrap}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid #253642}
+th{color:var(--dim);font-weight:500;background:#172732}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#101c25}
+tr.after{background:#12232a}
+tr.after td:first-child{background:#162832}
+.good{color:var(--mint)}.miss{color:#ffbd94}
+#summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:20px 0}
+#summary div{border-top:1px solid var(--line);padding:13px 0;color:var(--dim)}
+#summary b{display:block;font:30px/1.5 Georgia,serif;color:var(--ink)}
+code{color:var(--brass)}
+details{margin:18px 0}
+summary{cursor:pointer;color:var(--brass)}
+#chart{display:block;width:100%;margin:14px auto 0;background:#101c25;border-radius:10px}
+#chart text{fill:var(--dim);font:14px ui-monospace,monospace}
+#scrub{width:100%;accent-color:var(--mint)}
+#slice{font-variant-numeric:tabular-nums}
+@media(max-width:700px){button,select{padding:7px;font-size:13px}body{font-size:14px}header a{margin-left:0;margin-right:12px}td,th{padding:5px}#viewer span{font-size:11px;top:6px}}
+</style>
+<header><strong>UofT Campus 3D</strong><div><a href="../../UofT%20Campus%203D.html">打开游戏</a><a id="archive" href="Toronto%20Walk.zip" hidden>实测版 ZIP</a><a href="results.csv">导出 CSV</a><a href="../../docs/realtime.md">复测说明</a></div></header>
+<main>
+<h1>校园光影实测</h1>
+<p>Apple M5 Pro · 48 GB　/　Chromium 148 · WebGPU　/　以同一份街区数据回放</p>
+<p><strong style="color:var(--mint)">建议日常使用平衡档，开启反射，目标 60 FPS。</strong>拍摄可选精细档。精细档的高空路线未达到两项 Low 目标。</p>
+<nav id="scenes" aria-label="选择拍摄位置"></nav>
+<div id="viewer"><img id="b" alt="优化后"><div id="left"><img id="a" alt="参考图"></div><div id="split"></div>
+<span id="l"></span><span id="r">优化后 · 实时</span><input id="slide" type="range" min="0" max="100" value="45" aria-label="左右拖动比较画面"></div>
+<div class="controls"><nav id="versions" aria-label="选择对照画面"></nav><div><a id="fileA">左侧原图</a>　<a id="fileB">右侧原图</a></div></div>
+<div id="note"></div><div id="score"></div>
+<p>前七处复现宣传片机位，精细档 2599 × 1462，按原片裁边显示。旧版无晨光和暮光，额外提供只校准太阳方向的旧版对照。其余为平衡档路线起点。拖动分界线，或用方向键移动。</p>
+<section>
+<small>01　/　FRAME TIME</small>
+<h2>帧率和尾部延迟</h2>
+<p>平衡档 1678 × 944，156 米近景，4× MSAA，开启反射。每条路线至少 60 秒，连续漫游 300 秒。点场景名可下载压缩的原始帧记录。</p>
+<div id="summary"></div>
+<div class="nav" id="switch"></div>
+<div class="box" id="measure"></div>
+<p>帧时间以毫秒计。Low 取最慢 1% 或 0.1% 帧的平均间隔再换算 FPS。绿色表示达到 55 和 45 的对应门槛。主线程数值为渲染进程主线程 CPU 时间，提交包括模拟和绘制调用。GPU 为每七帧抽样一次的各 pass 时间区间并集。各项有重叠。</p>
+<details><summary>精细档压力测试 · 2599 × 1462</summary><div class="box" id="detail"></div></details>
+<details id="repeat" hidden><summary>复测说明与首次原始记录</summary><p id="reason"></p><div class="box" id="originals"></div></details>
+<h3>逐秒查看最长帧</h3>
+<div class="controls"><select id="track" aria-label="选择帧时间路线"></select>
+<span><span style="color:var(--brass)">● 优化前</span>　　 <span style="color:var(--mint)">● 优化后</span></span></div>
+<svg id="chart" viewBox="0 0 1000 188" role="img" aria-label="优化前后逐秒最长帧，纵轴为毫秒对数刻度"></svg>
+<input id="scrub" type="range" min="0" aria-label="定位到路线中的一秒">
+<output id="slice" for="track scrub"></output>
+<p>按每个帧间隔的起始秒分组，纵轴为对数刻度。拖动滑块或使用左右键查看。灰色虚线表示 60 FPS 的单帧预算。</p>
+<h3>街区切换</h3>
+<div id="travel"></div>
+<div id="annexCheck" hidden>
+<h3>Bloor 西段 · 第 19 轮模型补测</h3>
+<p>两版各 60 秒，从 X = −447 m 向东移动 540 米，依次转向商铺和路口。此处使用<a href="r19/world.sha256">新建模数据</a>，其余表格使用<a href="world.sha256">第 18 轮数据</a>。补测独立列出，不计入上方汇总。</p>
+<div class="box" id="west"></div>
+</div>
+<h3>连续漫游 · Bloor 往返约 4.4 公里</h3>
+<div class="box" id="memory"></div>
+<details><summary>每 30 秒检查一次帧率和资源驻留</summary><div class="box" id="legs"></div></details>
+<p>依次为起点、采样峰值和终点。JS 堆含缓冲与测量记录，几何数和驻留分块按秒抽样。两端的浏览器进程树 RSS 含共享映射，不能当作独占显存。</p>
+</section>
+<section><small>02　/　STARTUP &amp; PROFILING</small>
+<h2>启动与线程采样</h2>
+<div class="box" id="boots"></div>
+<p>单位为毫秒。新配置指独立浏览器进程和空用户目录，未清空 macOS 文件缓存。重载在同一标签页内进行。总耗时包括首次绘制等未拆分的工作。</p>
+<h3>打开校园时的 CPU 并行任务</h3>
+<div class="box" id="jobs"></div>
+<p>每个 Worker 栏以任务数显示解码分布。跟踪中的 Worker CPU 总时间可与其他线程重叠，不等同于加载墙钟时间。点击版本可查看任务起止时间。</p>
+<h3>行进中的线程负载</h3>
+<div class="box" id="threads"></div>
+<p>单独短测的顶层任务 CPU 毫秒／帧，部分任务没有线程时间戳。GPU 进程主线程在 CPU 上工作，硬件执行时间见上表。测试采用无头浏览器的动画回调间隔，无法据此确认面板实际扫描时间。</p>
+<div id="clockControl" hidden>
+<h3>去除计时开销的独立对照</h3>
+<div class="box" id="clock"></div>
+<p>两个样本只记录回调时间戳。第一组暂停场景绘制，第二组重走大礼堂路线，保留正式绘制，去掉各阶段计时与 GPU 查询。均不计入主表。</p>
+</div>
+<div id="paceControl" hidden>
+<h3>帧率菜单实测</h3>
+<div class="box" id="pacing"></div>
+<p>按实测的浏览器回调频率做整数分频。固定 60 和 120 Hz 不提供 48 FPS，以免交替出现长短帧。</p>
+</div>
+<h3>跨区调优过程</h3>
+<div class="box" id="iterations"></div>
+<p>这些是早期独立副本上的五次 60 秒诊断，分辨率为 1600 × 900。第三次和多项浏览器任务并行。各轮有后台负荷差异，正式前后对照以上方平衡档数据为准。</p>
+</section>
+</main>
+<footer>UofT Campus 3D · © OpenStreetMap contributors · ODbL · Open Government Licence – Toronto<a href="../campus-film-light/index.html">原宣传片布光拆解</a></footer>
+<script>
+const data=/*MEASUREMENTS*/;
+const by=id=>document.getElementById(id);
+by('archive').hidden=!data.archive;
+const labels={college:'University College',rotunda:'Convocation Hall',trinity:'Trinity College',vault:'纪念塔石拱',dial:'钟盘',tower:'士兵纪念塔',finale:'前校园全景',dense:'建筑密集区',bloor:'Bloor Street',air:'高空俯瞰',rain:'雨夜反射',pond:'Lake Devo',speed:'地面高速',turn:'快速转向',cross:'跨区切换',roam:'连续漫游'};
+const notes={college:'看门拱、窗框和塔楼背光侧。',rotunda:'大礼堂屋顶重建后，铜穹顶在这一高度被檐口挡住。',trinity:'成片后重建了塔楼、门廊与前庭。',vault:'原片对这一镜另加了 7% 曝光。',dial:'看指针和罗马数字投在石面上的阴影。',tower:'看斜阳下石墙的亮部和缝隙。',finale:'看远处屋顶与树冠的层次。'};
+const controls=(id,choices,fn,first)=>{
+ const nav=by(id);nav.replaceChildren();
+ for(const [k,name] of Object.entries(choices)){
+   const b=document.createElement('button');b.textContent=name;nav.append(b);
+   b.onclick=()=>{for(const c of nav.children)c.setAttribute('aria-pressed',c===b);fn(k)};
+ }
+ nav.children[Math.max(0,Object.keys(choices).indexOf(first))].click();
+};
+by('slide').oninput=e=>by('viewer').style.setProperty('--pos',e.target.value+'%');
+let version='before';
+if(data.annex)labels.annex='Bloor 西段';
+controls('scenes',Object.fromEntries([...Object.keys(data.frames),'dense','bloor','air','rain','pond',...(data.annex?['annex']:[])].map(k=>[k,labels[k]])),k=>{
+ const f=data.frames[k];
+ const sources=f?{before:'优化前',sun:'优化前 · 同太阳方向',film:'宣传片'}:{before:'优化前'};
+ const photo=(id,filename,source=false)=>{
+    const img=by(id);
+    img.className=source?'original':f?'':'street';
+    img.src=filename;
+    by(id==='a'?'fileA':'fileB').href=filename;
+ };
+ const shotPath=v=>(k==='annex'?'r19/'+v+'-annex':(f?'frames-':'street-')+v)+'/'+k+'.png';
+ photo('b',shotPath('after'));
+ controls('versions',sources,v=>{
+   if(f)version=v;
+   by('l').textContent=sources[v];
+   photo('a',v==='film'?'../campus-film-light/'+k+'-film.png':shotPath(v),v==='film');
+ },version);
+ by('note').textContent=f?[f.time.toFixed(2)+' 秒',f.fov+'°',f.xyz.map(n=>n.toFixed(2)).join(', ')+' m',notes[k]].join('　·　'):'晴天午后，路线起点。';
+ if(k==='rain')by('note').textContent='雨夜 · Sankofa Square';
+ if(k==='annex')by('note').textContent='第 19 轮独立补测 · Bloor 西段，朝向南侧商铺。';
+ by('score').textContent=f?'对原片的亮度平均绝对误差（0–255）　旧版 '+f.values[0]+'　同光向旧版 '+f.values[1]+'　新版 '+f.values[2]:'';
+},'college');
+const print=(id,fields,rows)=>by(id).innerHTML='<table><thead><tr>'+fields.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr class="'+(row[1]==='后'?'after':'')+'">'+row.map(q=>'<td>'+q+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const num=(n,d=2)=>n==null?'—':n.toFixed(d);
+const tag=a=>a.run.split('/').at(-1).startsWith('after')?'后':'前';
+const test=(n,t)=>'<span class="'+(n>=t?'good':'miss')+'">'+num(n)+'</span>';
+const id=a=>['<a href="'+a.run+'/'+a.k+'.json.gz" download>'+labels[a.k]+'</a>',tag(a)];
+const fps=['平均 FPS','1% Low','0.1% Low','P95','P99','P99.9','最长','>40 ms','帧数'];
+const speed=a=>[num(a.fps),test(a.low1,55),test(a.low01,45),a.p95,a.p99,a.p999,a.max,a.over40,a.n];
+const workload=a=>[num(a.threadMs),num(a.cpu),num(a.cpu99),num(a.gpu),num(a.gpu99),a.samples,Math.round(a.calls),num(a.tris/1e6),a.startRSS+' → '+a.endRSS,a.load,a.stream];
+const columns=['主线程','提交','提交 P99','GPU','GPU P99','GPU 样本','绘制','百万三角形','RSS MiB','到位含预热','分块等待'];
+const passes=['sky','sun','wind','far','spot','glass','water','main','Contact and air','post'];
+controls('switch',{timing:'帧间隔',cpu:'负载与内存',gpu:'GPU 分阶段'},mode=>{
+ const timing=mode==='timing',cpu=mode==='cpu';
+ print('measure',['场景','版本',...timing?fps:cpu?columns:['远景','静态阴影','动态阴影','远影','灯影','玻璃','积水','主场景','空气与 AO','后处理']],data.runs.map(a=>[...id(a),...timing?speed(a):cpu?workload(a):passes.map(p=>num(a.stages['g.'+p],3))]));
+},'timing');
+const fresh=data.runs.filter(a=>tag(a)==='后');
+const track=by('track'),scrub=by('scrub'),chart=by('chart');
+for(const {k} of fresh)track.add(new Option(labels[k],k));
+track.onchange=()=>{
+ const [a,b]=data.runs.filter(r=>r.k===track.value).map(r=>r.peaks);
+ const n=a.length,top=Math.max(35,...a,...b)*1.05;
+ const x=i=>68+908*i/(n-1),y=t=>159-142*Math.log(Math.max(t,15)/15)/Math.log(top/15);
+ const ticks=[16.67,20.83,25,33.33,50,100,200,400,800].filter(t=>t<top&&(top<100||![20.83,25].includes(t)));
+ const line=(points,colour,w)=>'<polyline fill="none" stroke="'+colour+'" stroke-width="'+w+'" points="'+points.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>';
+ chart.innerHTML=ticks.map(t=>'<path d="M68 '+y(t)+'h908" stroke="'+(t===16.67?'#81909b':'#31404b')+'" stroke-dasharray="'+(t===16.67?'6 5':'none')+'"/><text x="9" y="'+(y(t)+5)+'">'+t+'</text>').join('')+
+  Array.from({length:7},(_,i)=>'<text x="'+x(i*(n-1)/6)+'" y="180" text-anchor="middle">'+i*n/6+'s</text>').join('')+
+  line(a,'#f2c997',3.8)+line(b,'#94e3c5',2)+'<path id="cursor" stroke="#fff"/>';
+ scrub.max=n-1;
+ scrub.value=a.indexOf(Math.max(...a));
+ scrub.oninput=()=>{
+   const i=+scrub.value;
+   by('cursor').setAttribute('d','M'+x(i)+' 10v149');
+   by('slice').value=i+'–'+(i+1)+' 秒　　优化前 '+num(a[i],1)+' ms　　优化后 '+num(b[i],1)+' ms';
+ };
+ scrub.oninput();
+};
+track.value='cross';track.onchange();
+if(data.clock){
+ by('clockControl').hidden=false;
+ print('clock',['条件','秒',...fps.slice(0,7),'帧数'],Object.entries(data.clock).map(([k,a])=>[k==='idle'?'空回调':'Convocation Hall',num(a.seconds),...speed(a).slice(0,7),a.n]));
+}
+if(data.pacing){
+ by('paceControl').hidden=false;
+ print('pacing',['设置','回调 Hz','回调数','绘制帧数','中位 ms','最长 ms'],data.pacing.map(a=>[a.limit||'显示同步',num(a.hz),a.callbacks,a.frames,num(a.median),num(a.max)]));
+}
+const sum=(items,k)=>items.reduce((x,a)=>x+a[k],0);
+const saved=k=>num(100*(1-sum(fresh,k)/sum(data.runs.filter(a=>tag(a)==='前'),k)),1)+'%';
+by('summary').innerHTML=[['新版两项 Low 同时达标',fresh.filter(a=>a.low1>=55&&a.low01>=45).length+' / '+fresh.length],['等权场景平均绘制次数降幅',saved('calls')],['等权场景平均三角形降幅',saved('tris')],['新版实测帧数',sum(fresh,'n').toLocaleString()]].map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('');
+if(data.diagnostics.length)print('detail',['场景','版本',...fps,...columns],data.diagnostics.map(a=>[...id(a),...speed(a),...workload(a)]));else by('detail').parentNode.hidden=true;
+if(data.annex){
+ by('annexCheck').hidden=false;
+ print('west',['场景','版本',...fps,...columns],data.annex.map(a=>[...id(a),...speed(a),...workload(a)]));
+}
+if(data.originals.length){
+ by('repeat').hidden=false;
+ by('reason').textContent=data.originals.map(a=>a.k==='cross'?'新版首次跨区存在 33.3 ms 长帧，调整抵达前的管线预热后单独重跑了 60 秒。':'旧版精细档密集区首次测量与后台构建重叠约 15 秒，因此在空闲时独立复测。').join('')+'主表和 CSV 采用复测值。下面保留首次数据。';
+ print('originals',['场景','版本',...fps,...columns],data.originals.map(a=>[...id(a),...speed(a),...workload(a)]));
+}
+by('travel').innerHTML=data.runs.filter(a=>a.k==='cross').map(a=>'<p>优化'+tag(a)+'三次传送到可操作分别用时 '+a.transfers.map(t=>num(t,0)).join(' / ')+' ms，最长帧 '+a.max+' ms。</p>').join('')+'<p>新版加载目标街区时，原街区继续渲染，移动输入暂时锁定。首次到达和复用上一区分别计时。</p>';
+print('memory',['路线','版本','分块','几何对象','JS 堆 MiB','RSS MiB'],data.runs.filter(a=>a.k==='roam').map(a=>[...id(a),...[a.memory.cells,a.memory.geom,a.memory.heap].map(m=>m.join(' / ')),a.startRSS+' → '+a.endRSS]));
+print('boots',['启动','版本','初始化','打开街区','分块','预编译','可操作','RSS MiB'],['before','after'].flatMap(run=>['cold','warm'].map(mode=>{const a=data[run][mode];return [mode==='cold'?'新配置':'重载',tag({run}),...['init','open','refresh','prepare'].map(k=>num(a.phases[k],1)),num(a.ms,1),a.rss]})));
+print('legs',['秒','版本','FPS','1% Low','0.1% Low','最长帧','分块','几何对象','JS 堆 MiB'],data.legs.map(a=>[a.start+'–'+(a.start+30),tag(a),num(a.avg),num(a.low1),num(a.low01),num(a.max),a.cells,a.geometries,a.heap]));
+print('jobs',['记录','版本','逻辑核','有任务的 Worker','任务数','各 Worker 完成数','首末任务跨度 ms','Worker CPU ms'],data.jobs.map(a=>['<a href="threads-'+a.run+'/startup-jobs.json">启动记录</a>',tag(a),a.cores,a.counts.filter(x=>x).length,a.counts.reduce((n,x)=>n+x,0),a.counts.join(' / '),num(a.span,1),a.cpu.length?num(a.cpu.reduce((n,x)=>n+x,0),1):'—']));
+print('threads',['场景','版本','秒','渲染主线程','GPU 进程主线程','Viz 合成','页面合成','Worker 合计','主线程 GC 次数','GC 最大 ms'],data.traces.map(a=>[labels[a.k],tag(a),a.seconds,...a.cpu.map(t=>num(t,3)),a.collections,num(a.maxGC)]));
+if(!data.iterations)by('iterations').previousElementSibling.hidden=by('iterations').nextElementSibling.hidden=true;
+else print('iterations',['阶段',...fps],data.iterations.map((a,i)=>['<a download href="iterations/cross-'+(i+1)+'.json.gz">'+['同步切换','保留原区绘制','并发压力','远景移入 Worker','预热共享模型'][i]+'</a>',...speed(a)]));
+</script></html>

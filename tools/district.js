@@ -1,3 +1,6 @@
+import { compactLightGrid } from '../src/engine/geometry/light-pages.js';
+import {southSource,joinCity} from './join-city.js';
+import {marketBase} from '../src/simulation/spadina-origin.js';
 import { outline } from './outline.js';
 import { lawn } from './lawn.js';
 import { lighting } from './light-field.js';
@@ -17,7 +20,7 @@ if (!['Campus', 'Chinatown'].includes(zone)) throw Error('Unknown zone');
 prepare(zone);
 const { generateCity } = await import('../src/world/' + id + '/core/district.js');
 const { list } = await import('../src/simulation/' + id + '/locations.js');
-const { firstEntry, firstWalker, jointsPerPerson, Traffic } = await import('../src/simulation/' + id + '/traffic.js');
+const { firstEntry, firstWalker, firstMarket, jointsPerPerson, Traffic } = await import('../src/simulation/' + id + '/traffic.js');
 mkdirSync('data', { recursive: true });
 mkdirSync('.cache', { recursive: true });
 const dir = mkdtempSync('.cache/pack-' + zone + '-') + '/';
@@ -32,6 +35,7 @@ const sources = [];
 // Snapshot the procedural random stream at each group boundary. Only the
 // authoring cache needs this, never the distributed game or public index.
 const snapshots = [];
+const linked = zone === 'Campus' && southSource();
 const mesh = generateCity(() => {
   snapshots.push({ cursor: scene.gen.i, stream: Buffer.from(scene.gen.s.buffer).toString('base64') });
   const frame = new Error().stack.split('\n').find((line) => /\/src\/(world|modeling|simulation)\//.test(line));
@@ -43,7 +47,9 @@ const mesh = generateCity(() => {
   );
 });
 console.timeLog(zone, 'modeled', mesh.core.length, mesh.placements.length, mesh.prototypes.length);
-walkable(zone, mesh, list);
+const marketSource = linked ? await linked : null;
+walkable(zone, mesh, zone==='Campus' ? list.slice(0,marketBase) : list,marketSource?.marketWalls);
+if (marketSource) joinCity(mesh,marketSource,firstMarket);
 const meta = {
   width: 64,
   npcEnabled,
@@ -61,8 +67,10 @@ const meta = {
       })
     : [],
   prototypes: mesh.prototypes.map((p) => p.length / 3),
-  models: mesh.grove?.high.length ?? 1,
-  far: mesh.grove ? mesh.prototypes.length - 2 * mesh.grove.high.length : 1,
+  streetStart: mesh.cityModels ? mesh.grove.high.length : undefined,
+  streetFar: mesh.streetFar,
+  models: mesh.cityModels ?? mesh.grove?.high.length ?? mesh.propModels ?? 1,
+  far: mesh.prototypes.length - (mesh.streetFar||0) - 2 * (mesh.cityModels ?? mesh.grove?.high.length ?? mesh.propModels ?? 1),
   boxes: mesh.boxes.length,
   instances: mesh.placements.length,
 };
@@ -73,9 +81,18 @@ if (zone === 'Campus') {
   write('lawn', lawn(zone, mesh));
   meta.lawn = true;
 }
-write('lighting', lighting(mesh, meta, zone));
+const illumination = lighting(mesh, meta, zone);
+const probes = illumination.byteLength > 64 * 1024 * 1024 ? compactLightGrid(illumination) : illumination;
+if (probes.byteLength > 256 * 1024 * 1024) throw Error('Lighting packet too large');
+console.log(zone,'lighting packet bytes',probes.byteLength,'atlas',illumination.byteLength);
+write('lighting', probes);
 if (mesh.grove) for (let key of ['paths', 'guide']) store(key, readFileSync('.cache/survey/live-' + key + '.gz'));
-const groups = compile(mesh, meta, (key, raw) => write(key, filterGeometry(raw, firstWalker)), true).map((g, i) => ({
+const built = compile(mesh, meta, (key, raw) => write(key, filterGeometry(raw, firstWalker)), true);
+if(linked)writeFileSync('.cache/Campus-market-groups.json',JSON.stringify(built.slice(sources.length)));
+const groups = built
+  // Chinatown retains independent author previews at its original coordinates.
+  // Its translated spans are rendered from the same Campus cells at runtime.
+  .slice(0,sources.length).map((g, i) => ({
   ...g,
   ...sources[i],
   snapshot: snapshots[i],

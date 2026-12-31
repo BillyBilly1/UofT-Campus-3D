@@ -1,0 +1,152 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>央街 · 建筑与门牌复核</title>
+<style>
+*{box-sizing:border-box} body{margin:0;color:#173b38;background:#f8f6ef;font:15px/1.45 system-ui}
+header,nav,.key,footer{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+header{justify-content:space-between;background:#123a39;color:#fcfaf5;padding:13px 3%}
+header a{color:#fbefc4}header span{font:italic 21px Georgia;color:#ffddac;margin-left:10px}h1{font-size:21px;margin:0}
+main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(330px,1fr);gap:22px;padding:1.2% 3%}
+section,aside{min-width:0} input,button,select{padding:.43rem .7rem;font:inherit;background:#fffefa;border:1px solid #a7b3aa;border-radius:5px;color:#163c3b;min-width:0;cursor:pointer}
+button:hover,button.active{background:#20554e;color:white}input[type=search]{width:100%;margin-bottom:.5rem;cursor:text}a{color:#135d5b}
+.map{position:relative;overflow:auto;background:#e8ece4;border:1px solid #c7cfc4;height:calc(100dvh - 207px);min-height:360px;overscroll-behavior:contain}
+svg{display:block;width:100%;height:auto;max-width:none}svg polygon{vector-effect:non-scaling-stroke}#rings{fill:#bac9bd;stroke:#f9faf3;stroke-width:.45}
+#ways{stroke:#216460;stroke-width:1;fill:#17655f;fill-opacity:.07}#ways polygon.new{stroke:#994825;fill:#cb763c;fill-opacity:.16}
+#ways polygon,#dots circle,#cameras path{cursor:pointer}
+#ways polygon:hover,#ways polygon.chosen{stroke-width:2.8;fill:#f8c564;fill-opacity:.66}
+#dots circle{stroke:#fffef7;stroke-width:.53;fill:#275653}#dots .c1{fill:#a93224}#dots .c2{fill:#734aa0}
+#dots circle:hover,#dots .chosen,#cameras .chosen{stroke:#172b2e;stroke-width:1.6;fill:#ffc342}
+#labels,#roads{pointer-events:none}#labels text{font-size:8px;fill:#425953;stroke:#e8ece4;stroke-width:2;paint-order:stroke;stroke-linejoin:round}#cameras{stroke:#fff;stroke-width:.6;fill:#296b9e}
+#locator{pointer-events:none;stroke-width:1.25;stroke:#862e1d;fill:none;stroke-dasharray:3 1}
+.key{font-size:13px;margin:9px 0}label{white-space:nowrap}input{accent-color:#215e58}
+h2{font-size:22px;margin:.7rem 0 .2rem;line-height:1.2}h3{margin:.35rem 0;font-size:16px}
+p{margin:.4rem 0}small,footer{font-size:13px;color:#526960}
+aside{max-height:calc(100dvh - 98px);overflow-y:auto}#matches{max-height:22vh;overflow:auto;margin-top:7px}
+#matches button{border:none;border-radius:0;width:100%;text-align:left;border-bottom:1px solid #d2d6cb;padding:.38em .5em;font-size:14px}
+#detail{margin-top:.65rem;border-top:2px solid #164542;padding-bottom:1rem}
+#detail img{display:block;width:100%;aspect-ratio:1.8;object-fit:contain;background:#e1e6e1;margin:.6rem 0 .2rem}
+#detail a{display:inline-block;margin-right:9px}
+footer{justify-content:space-between;margin-top:8px}.id{color:#99431f;font-weight:650}
+@media(max-width:780px){main{grid-template-columns:1fr;gap:14px}header span{display:none}h1{font-size:18px}.map{height:43vh;min-height:215px}aside{max-height:none}nav{margin-top:8px}nav button,select{font-size:13px}.key{gap:4px}}
+</style>
+<header><h1>央街 · 地块复核 <span>Summerhill — Queen</span></h1><nav><a href="../UofT%20Campus%203D.html">游戏</a>　<a href="../qa/yonge2/index.html">实机相册</a>　<a href="yonge-returns.md">复核说明</a></nav></header>
+<main><section>
+<nav><select id="jump" aria-label="街区">
+<option value="1992">Summerhill</option><option value="1475">Roxborough</option><option value="1250">Rosedale</option>
+<option value="923">Davenport</option><option value="627">Bloor</option><option value="11">Wellesley</option>
+<option value="-402">College</option><option value="-864">Gould / TMU</option><option value="-988">Dundas</option><option value="-1443">Queen</option>
+</select><button id="less" aria-label="缩小">−</button><button id="more" aria-label="放大">＋</button><button id="home">全宽</button>
+<label><input type="checkbox" checked data-group="rings">游戏轮廓 1,257</label>
+<label><input type="checkbox" checked data-group="ways">OSM 915</label>
+<label><input type="checkbox" checked data-group="cameras">横街与屋顶机位</label></nav>
+<div class="key"><span style="color:#216460">▧ 首轮 437</span><span style="color:#994825">▧ 新增 478</span>
+<span style="color:#a93224">● 逐址 114</span><span style="color:#734aa0">● 地址段 68</span><span>● 其他门牌</span>
+<select id="mode" aria-label="市政地址图层"><option value="all">全部 662 点</option><option value="1">仅 114 点</option><option value="2">仅 68 点</option><option value="off">隐藏地址</option></select></div>
+<div class="map" id="map" tabindex="0"><svg viewBox="1230 -2250 636 3850" aria-label="校园米制坐标内的央街地块与市政门牌"><g id="roads"></g><g id="rings"></g><g id="ways"></g><g id="labels"></g><g id="cameras"></g><g id="dots"></g><circle id="locator" r="7" visibility="hidden"/></svg></div>
+<footer><span>上方沿央街北行　·　<span id="scale"></span></span>
+<span>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL　<a href="https://open.toronto.ca/open-data-licence/">City of Toronto</a></span></footer>
+</section>
+<aside><input type="search" placeholder="搜索 1234A、MINERAL、门牌点号或 OSM 编号" aria-label="搜索地址或建筑">
+<small id="summary"></small><div id="matches"></div><div id="detail"></div>
+<small>每个轮廓按游戏中的地面范围绘制。彩色描边显示与模型相交超过自身面积一半的 OSM 建筑面。交叠比例只能说明平面覆盖。图中没有表示未匹配建筑的全部轮廓。市政点可能指向同一栋楼的不同入口。图像用于定位，店名和装修仍需对照分区记录。</small></aside></main>
+<script>
+const [rings,ways,points,cameras,streets]=__SURVEY__;
+const $=q=>document.querySelector(q),map=$('#map'),svg=$('svg'),search=$('input[type=search]'),mode=$('#mode');
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const polygon=p=>p.map(([x,y])=>x+','+(-y)).join(' ');
+$('#roads').innerHTML=streets.map(([name,sign,pts])=>'<polyline fill="none" stroke="#fdfbf4" stroke-width="'+(sign?5.3:11.8)+'" points="'+polygon(pts)+'"/>').join('');
+$('#labels').innerHTML=streets.filter(a=>a[1]).map(([name,sign,pts])=>{
+ const [x,y]=pts[0];
+ return '<text x="'+(sign===1?1859:1237)+'" y="'+(-y+2.9)+'" text-anchor="'+(sign===1?'end':'start')+'">'+esc(name)+'</text>';
+}).join('')+'<text x="1237" y="-628">Bloor St W</text><text x="1859" y="-628" text-anchor="end">Bloor St E</text>';
+const categories={north:'夏山至布洛尔',mid:'布洛尔至学院街',park:'学院公园',college:'学院街以南',square:'广场至皇后街',returns:'横街与后排'};
+const kinds={S:'建筑',SE:'入口',L:'土地'};
+const records=new Map();
+function entry(key,x,y,title,more){
+ records.set(key,{key,x,y,title,index:(title+' '+more+' '+key).toLowerCase()});
+}
+$('#rings').innerHTML=rings.map(p=>'<polygon points="'+polygon(p)+'"/>').join('');
+$('#ways').innerHTML=ways.map(([id,name,kind,x,y,ratio,section,fresh,ring])=>{
+ const title=name||('OSM '+id);
+ entry('w'+id,x,y,title,kind+' '+categories[section]);
+ return '<polygon class="'+(fresh?'new':'')+'" id="w'+id+'" points="'+polygon(ring)+'"><title>'+esc(title)+'</title></polygon>';
+}).join('');
+$('#dots').innerHTML=points.map(([id,address,sign,x,y,land,parcel,status,detail,k,stage,code])=>{
+ const title=address+(sign?' · '+sign:'');
+ entry('p'+id,x,y,title,land+' '+parcel+' '+status+' '+detail);
+ return '<circle id="p'+id+'" class="c'+code+'" cx="'+x+'" cy="'+(-y)+'" r="'+(code?2:1.32)+'"><title>'+esc(title)+'</title></circle>';
+}).join('');
+$('#cameras').innerHTML=cameras.map(([id,title,img,x,y])=>{
+ entry(id,x,y,title,'机位');
+ return '<path id="'+id+'" d="M'+x+' '+(-y-3)+'l3 3 -3 3 -3 -3Z"><title>'+esc(title)+'</title></path>';
+}).join('');
+function filterDots(){
+ for(const item of $('#dots').children)item.style.display=mode.value==='all'||item.classList.contains('c'+mode.value)?'':'none';
+}
+mode.onchange=filterDots;
+const unit=()=>svg.getBoundingClientRect().width/636;
+function center(x,y){
+ map.scrollLeft=(x-1230)*unit()-map.clientWidth/2;
+ map.scrollTop=(2250-y)*unit()-map.clientHeight/2;
+ $('#scale').textContent='100 米约 '+Math.round(unit()*100)+' 像素';
+}
+let zoom=1;
+function resize(z){
+ const x=1230+(map.scrollLeft+map.clientWidth/2)/unit(),y=2250-(map.scrollTop+map.clientHeight/2)/unit();
+ zoom=Math.max(1,Math.min(6,z));
+ svg.style.width=zoom*100+'%';
+ center(x,y);
+}
+$('#more').onclick=()=>resize(zoom*1.5);
+$('#less').onclick=()=>resize(zoom/1.5);
+$('#home').onclick=()=>resize(1);
+$('#jump').onchange=e=>center(1560,+e.target.value);
+for(const c of document.querySelectorAll('[data-group]'))c.onchange=()=>$('#'+c.dataset.group).style.display=c.checked?'':'none';
+const titles=Object.fromEntries(__TITLES__);
+function imageLink([id,file],caption){
+ return '<a href="../qa/yonge2/index.html#'+id+'"><img src="../qa/yonge2/'+file+'" alt="'+id+'">'+esc(caption)+' · '+id+' ↗</a>';
+}
+function pick(key,move=true){
+ const row=records.get(key);
+ if(!row)return;
+ const {x,y,title}=row;
+ $('.chosen')?.classList.remove('chosen');
+ document.getElementById(key).classList.add('chosen');
+ const mark=$('#locator');
+ mark.setAttribute('cx',x);mark.setAttribute('cy',-y);mark.setAttribute('visibility','visible');
+ if(move)center(x,y);
+ let html='<h2>'+esc(title)+'</h2>';
+ if(key.startsWith('p')){
+  const [id,address,sign,,,land,parcel,status,detail,k,stage,code,photos]=points.find(r=>r[0]===key.slice(1));
+  html+='<p class="id">'+kinds[k]+' '+id+' · '+esc(status)+(stage==='RESERVED'?' · 预留':'')+'</p><p>土地号 '+land+'　'+esc(parcel)+'</p><p>'+esc(detail)+'</p>';
+  const query=search.value.trim().toLowerCase();
+  const sorted=!query?photos:photos.slice().sort(([a],[b])=>Number(titles[b]?.toLowerCase().includes(query)||false)-Number(titles[a]?.toLowerCase().includes(query)||false));
+  if(sorted.length) html+=imageLink(sorted[0],titles[sorted[0][0]]||'附近街面')+'<p>'+sorted.slice(1).map(([k])=>'<a href="../qa/yonge2/index.html#'+k+'">'+esc(titles[k]||k)+' ↗</a>').join('')+'</p>';
+  else html+='<p>此点没有单列门面图。</p>';
+  const others=points.filter(r=>r[5]===land&&r[0]!==id);
+  if(others.length)html+='<p>同地号　'+others.map(r=>'<a href="#p'+r[0]+'">'+esc(r[1])+'</a>').join('')+'</p>';
+ } else if(key.startsWith('w')){
+  const [id,name,kind,,,ratio,section,fresh]=ways.find(r=>r[0]===key.slice(1));
+  html+='<p class="id">'+categories[section]+' · '+(fresh?'新增匹配':'首轮已有')+'</p><p>OSM '+id+'　'+esc(kind)+'　平面交叠 '+(ratio*100).toFixed(1)+'%</p>';
+  const adjacent=points.filter(p=>Math.hypot(p[3]-x,p[4]-y)<48).sort((a,b)=>Math.hypot(a[3]-x,a[4]-y)-Math.hypot(b[3]-x,b[4]-y)).slice(0,6);
+  if(adjacent.length)html+='<h3>中心附近的地址点</h3><p>'+adjacent.map(r=>'<a href="#p'+r[0]+'">'+esc(r[1])+'</a>').join('')+'</p><small>按距离列出，未据此认定物业归属。</small>';
+  html+='<p><a href="https://www.openstreetmap.org/way/'+id+'">OSM 建筑记录 ↗</a></p>';
+ } else {
+  const c=cameras.find(r=>r[0]===key);
+  html+=imageLink([key,c[2]],key.startsWith('R')?'屋顶与后排':'横街');
+ }
+ $('#detail').innerHTML=html+'<p><small>校园坐标　'+x.toFixed(1)+'，'+y.toFixed(1)+' 米</small></p>';
+}
+function select(key,move=true){history.replaceState(null,'','#'+key);pick(key,move)}
+svg.onclick=e=>{const id=e.target.closest('polygon,circle,path')?.id;if(id)select(id,false)};
+window.onhashchange=()=>pick(location.hash.slice(1));
+search.oninput=()=>{
+ const q=search.value.trim().toLowerCase().replace(/^央街/,'');
+ const hits=q?[...records.values()].filter(r=>r.index.includes(q)):[];
+ $('#summary').textContent=q?hits.length+' 个匹配项'+(hits.length>30?'，显示前 30 个':''):'点选门牌、建筑面或蓝色相机标记';
+ $('#matches').innerHTML=hits.slice(0,30).map(r=>'<button data-k="'+r.key+'">'+esc(r.title)+'</button>').join('');
+};
+$('#matches').onclick=e=>{if(e.target.dataset.k)select(e.target.dataset.k)};
+search.onkeydown=e=>{if(e.key==='Enter')$('#matches button')?.click()};
+search.oninput();
+pick(records.has(location.hash.slice(1))?location.hash.slice(1):'p'+points.find(p=>p[1].startsWith('1234A '))[0]);
+</script></html>

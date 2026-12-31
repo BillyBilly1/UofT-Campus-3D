@@ -172,7 +172,7 @@ export function table(x,y,z=.194) {
   }
 }
 // Recessed splayed windows, continuous head, shadowed return and individual panes.
-export function ribbon(w,base,top,n,bays,div,mat,frame,sill=1.1,pier=.4,inset=.18){
+export function ribbon(w,base,top,n,bays,div,mat,frame,sill=1.1,pier=.4,inset=.18,shared=false){
   const dx=w/bays,dy=(top-base)/n;
   for(let k=0;k<n;k++) {
     const z=base+k*dy;
@@ -184,7 +184,7 @@ export function ribbon(w,base,top,n,bays,div,mat,frame,sill=1.1,pier=.4,inset=.1
       if((j*13+k*7)%8===1)panel(a,b,inset+.22,z+dy-.89,z+dy-.11,ash);
     }
   }
-  for(let j=0;j<=bays;j++) {
+  for(let j=shared?1:0;j<=bays;j++) {
     const x=dx*j;
     B(x-pier*.5,-.092,base,x+pier*.5,inset+.27,top,mat);
     if(pier>.42)panel(x-.023,x+.023,-.097,base,top,ash);

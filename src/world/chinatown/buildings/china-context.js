@@ -67,7 +67,7 @@ export function tower(x, y, h, style) {
 // Keep one set of fascia panels. The bilingual row is surveyed in #164.
 export function furtherShops() {
   group('East Dundas / articulated bays beyond the surveyed corner');
-  for (let side of [1, -1]) {
+  for (let side of [1]) {
     for (let i = 3; i < 6; i++) {
       let x = 164 + i * 8.25,
         y = side == 1 ? 5 : -16.6;

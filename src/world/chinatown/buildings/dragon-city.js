@@ -1,3 +1,4 @@
+import { dragonArcade } from '../spadina-south/dundas-rooms.js';
 import { V } from '../../../engine/geometry/math.js';
 import { M, choose } from '../../../engine/geometry/context.js';
 import { X, Y, Z } from '../../../simulation/chinatown/coordinates.js';
@@ -256,10 +257,17 @@ export function dragonParcel(parcel) {
   B(a, -24.146, 22.771, b, -18.607, 22.921, metallic);
   section(new V(b, -18.64), new V(a, -18.64), (w) => {
     arcade(w, j, true);
+    dragonArcade(w, j);
     highStreet(w, tone);
     if (j === 1) inscription('JUICY DUMPLING', 0.838, -0.183, 3.539, w - 1.625, 0.487, white);
     else if (j === 2) inscription('DRAGON CITY MALL', 0.925, -0.183, 3.583, w - 1.838, 0.462, white);
-    else
+    else if (j === 3) inscription('CANTEEN', 1.121, -.204, 3.56, w-2.241, .45, gold);
+    else if (j === 5) {
+      B(.25,-.204,3.433,5.821,-.172,4.189,maroon);
+      inscription('PHO PASTEUR', .478, -.218, 3.589, 5.064, .378, white);
+      B(5.834,-.204,3.433,w-.232,-.172,4.189,white);
+      inscription('VITA', 6.105, -.224, 3.598, 1.775, .347, throat);
+    } else
       for (let i = 0; i < 7; i++) {
         const x = 0.505 + i * 1.068;
         B(x, -0.198, 3.544, x + 0.823, -0.149, 4.113, steel);

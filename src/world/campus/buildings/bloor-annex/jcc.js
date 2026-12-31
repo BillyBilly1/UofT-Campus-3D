@@ -1,3 +1,5 @@
+import {southWindows,coffee} from './jcc-east.js';
+import {origin,end as farCorner,sidewalk,rise} from '../../../../simulation/campus/jcc.js';
 // Strong change in street grid at Spadina. The east curtain wall is on
 // the measured diagonal rather than aligned to the rest of the shops.
 import { upper } from './masonry.js';
@@ -98,40 +100,68 @@ function teaching(a, b, z, h, deep) {
   }
   for (let u = z + 0.593; u < h - 0.135; u += 0.688) B(a, -0.093, u, b, 0.183, u + 0.047, metal);
 }
+// Al Green Theatre venue guide, p. 5. The paving continues to the
+// glazing, with a parallel ramp to the south of the low steps. Joint
+// spacing and the grade of the accessible route are estimated.
+function approach(w){
+  const span=1.87,concrete=mat(0xaba59b,.021),nosings=mat(0x4c5152,.237);
+  for(let i=0;i<28;i++){
+    const a=i*w/28,b=(i+1)*w/28;
+    const at=(u,t,z)=>v(u,-sidewalk(u)*t,z);
+    quad(at(a,1,.211),at(b,1,.211),at(b,0,.211),at(a,0,.211),concrete);
+    quad(at(a,1,.094),at(b,1,.094),at(b,1,.211),at(a,1,.211),ash);
+    B(a,-sidewalk(a),.209,a+.012,.001,.213,ash);
+    for(const t of [.333,.667])
+      quad(at(a,t+.003,.213),at(b,t+.003,.213),at(b,t,.213),at(a,t,.213),ash);
+  }
+  // Landing and two exposed risers with darker anti-slip edges.
+  B(31.65,-span,.145,38.37,1.24,.58,ash);
+  for(const [d,z] of [[2.71,.322],[2.415,.451],[2.12,.58]]){
+    B(32.568,-d,.138,38.37,-d+.31,z,ash);
+    B(32.568,-d-.004,z-.023,38.37,-d+.041,z+.003,nosings);
+  }
+  for(const x of [32.568,38.264]){
+    rod(v(x,-2.755,1.231),v(x,-1.847,1.539),.036,metal,8);
+    if(x>38)rod(v(x,-1.847,1.539),v(x,-.437,1.539),.036,metal,8);
+    for(const [d,z] of [[.47,1.54],[1.847,1.54],[2.619,1.274]])
+      if(x>38||d>1)rod(v(x,-d,.269),v(x,-d,z),.03,zinc,7);
+  }
+  const p=(u,d,h=0)=>v(u,-d,rise(u)+h);
+  for(const [a,b] of [[22.6,31.65],[31.65,32.568]]){
+    quad(p(a,span),p(b,span),p(b,.141),p(a,.141),facing);
+    quad(v(a,-span,.205),v(b,-span,.205),p(b,span),p(a,span),stone);
+    for(const h of [.092,.686,.966])rod(p(a,span,h),p(b,span,h),h<.1?.054:.034,metal,8);
+    if(a===22.6)rod(p(a,.222,.966),p(b,.222,.966),.034,metal,8);
+  }
+  for(let j=0;j<=8;j++){
+    const u=22.6+j*9.05/8;
+    for(const d of [span,.222])rod(p(u,d),p(u,d,.97),.026,zinc,7);
+  }
+  // Stone plinth, engraved donor plaque and window-mounted directory.
+  B(42.72,-.201,.191,42.811,.044,1.196,zinc);
+  B(42.264,-.253,1.056,43.31,-.178,1.478,metal);
+  B(42.294,-.27,1.078,43.281,-.251,1.453,nosings);
+  for(let k=0;k<5;k++)B(42.42,-.276,1.136+k*.058,43.18,-.268,1.146+k*.058,cream);
+}
 function east(w) {
   // Project photographs by ARK: tall vertical stone fins to the south,
   // entrance glass canopy, stacked reading rooms and horizontal rails.
-  const cut = w * 0.546,
-    side = cut / 12;
-  for (let i = 0; i < 12; i++) {
-    const a = i * side,
-      b = a + side,
-      top = 6.134 + 0.196 * i;
-    cladding(a, a + 0.925, 0.143, top, 1, 8);
-    lights(a + 0.919, b, 0.332, top, 1, zinc, 0.11, 1.974);
-    B(a + 0.904, 0.003, 0.159, b, 0.344, 0.402, metal);
-    for (let t = 0.823; t < top - 0.176; t += 0.759) B(a + 0.893, -0.04, t, b, 0.325, t + 0.039, white);
-    for (const t of [1.108, 3.226, 5.382]) B(a + 0.943, 0.413, t, b, 0.562, t + 0.533, patina);
-    lights(a, b, top, 10.423, 2, metal, 0.043, 1.43);
-    for (let t = 9.733; t > top; t -= 0.616) B(a, -0.137, t, b, 0.178, t + 0.053, metal);
-    B(a, -0.177, top - 0.087, b, 0.076, top + 0.143, stone);
-  }
+  const cut=w*.546;
+  southWindows(cut);
   cladding(cut, cut + 1.691, 0.149, 8.752, 2, 10);
   lights(cut, cut + 1.68, 8.744, 10.403, 2, zinc);
   const end = cut + 8.622;
   room(cut + 1.691, end, 4.342, 6.178, patina);
   screen(cut + 1.714, end - 0.233, 4.237, 3, 1, metal, 0.912, 0.329, 0.541);
-  for (let j = 0; j < 3; j++) B(cut + 1.52, -1.106 + 0.343 * j, 0.133, end + 0.065, 1.216, 0.312 + j * 0.134, ash);
-  for (const x of [cut + 1.911, end - 0.303]) {
-    rod(v(x, -1.283, 1.166), v(x, 0.914, 1.741), 0.037, zinc, 7);
-    for (let i = 0; i < 3; i++)
-      rod(
-        v(x, -1.031 + 0.844 * i, 0.264 + 0.139 * i),
-        v(x, -1.031 + 0.844 * i, 1.248 + 0.221 * i),
-        0.025,
-        zinc,
-        6,
-      );
+  approach(w);
+  title('750',cut+4.93,-.129,3.39,1.368,.678,lit);
+  for(const x of [cut+3.8,cut+6.04,cut+8.13]){
+    B(x-.032,-.064,.56,x+.033,.031,4.17,metal);
+  }
+  for(const z of [2.72,3.988])B(cut+1.691,-.059,z,end-.237,.051,z+.064,metal);
+  for(const x of [cut+3.87,cut+5.968]){
+    B(x-.096,-.119,1.163,x+.09,-.061,1.39,zinc);
+    B(x-.072,-.14,1.196,x+.071,-.117,1.356,trafficBlue);
   }
   for (let i = 0; i < 4; i++) {
     const x = cut + 2.044 + 1.495 * i;
@@ -160,12 +190,8 @@ function east(w) {
   }
   for (const z of [1.987, 2.753, 3.406]) B(end + 0.162, -0.097, z, w, 0.251, z + 0.059, metal);
   for (const z of [4.187, 7.117, 10.272]) B(end, -0.191, z, w, 0.391, z + 0.245, zinc);
-  for (let j = 0; j < 5; j++) {
-    const x = end + 0.429 + j * 1.984;
-    B(x, -0.104, 1.47, x + 1.916, 0.168, 2.004, [trafficBlue, wine, maple, green, trafficBlue][j]);
-    title(['PROGRAMS', 'CULTURE', 'FAMILY', 'GYM', 'FITNESS'][j], x + 0.958, -0.119, 1.724, 1.244, 0.163, white);
-  }
-  for (let j = 0; j < 4; j++) {
+  coffee(w,end);
+  for (let j = 2; j < 4; j++) {
     const x = end + 1.066 + j * 2.481;
     B(x - 0.463, 1.491, 1.427, x + 0.477, 2.449, 1.562, maple);
     B(x - 0.027, 1.856, 0.11, x + 0.057, 2.163, 1.519, zinc);
@@ -314,14 +340,102 @@ function terraceShop(l, r, i) {
     roundel(l + 1.049, -0.013, 1.133, 0.437, cream, 17, 0.63);
   }
 }
+// The narrow roof penthouse is City 3D Massing 2025, OID 138448.
+// Different footprint from the large west plant room. Colours,
+// ventilation details and duct heights inferred from the city ortho.
+function roofCourt(){
+  const wall=[[100.748,599.111],[103.729,599.062],[103.733,603.905],[100.846,604]];
+  const blue=mat(0x5588ac,.23), border=mat(0x86b9d2,.23), green=mat(0x728565,.23);
+  for(let i=0;i<4;i++){
+    span(wall[i],wall[(i+1)%4],w=>{
+      B(0,-.006,10.438,w,.148,14.346,stone);
+      B(-.041,-.086,14.319,w+.039,.181,14.412,zinc);
+      if(i===1||i===2){
+        B(.39,-.041,11.228,w-.39,.047,13.442,lead);
+        for(let n=0;n<14;n++)B(.434,-.126,11.338+n*.144,w-.424,-.033,11.381+n*.144,metal);
+        B(w*.5-.037,-.143,11.286,w*.5+.044,-.097,13.411,metal);
+      }
+    });
+  }
+  quad(...wall.map(([x,y])=>v(x,y,14.347)),cream);
+  // Two-tone area on the southern wing. The edge follows the diagonal
+  // street grid. School confirms a playground (djds.ca/school-facility/).
+  // The fence height and game markings are estimates, not surveyed.
+  // Pale roof between the Bloor parapet and the equipment bank.
+  const deck=[[100.66,604.06],[103.85,604.06],[103.85,599.595],[112.153,600.936],[109.714,612.223],[100.66,612.28]];
+  for(const i of [5,0,1,2])tri(v(...deck[4],10.474),v(...deck[i],10.474),v(...deck[(i+1)%6],10.474),cream);
+  for(const [x,y] of [[100.914,606.22],[100.914,610.51],[104.417,611.32],[106.638,611.32]]){
+    B(x,y,10.44,x+.928,y+.636,10.733,metal);
+    B(x-.041,y-.042,10.71,x+.968,y+.673,10.819,zinc);
+  }
+  span(origin,farCorner,()=>{
+    const floor=(a,l,b,r,z,m)=>B(a,l,10.442,b,r,z,m);
+    floor(6.621,1.079,32.484,13.367,10.49,blue);
+    floor(32.481,9.094,41.689,12.24,10.493,blue);
+    for(const [a,b] of [[11.958,26.85],[27.713,31.918]]){
+      floor(a,1.709,b,9.329,10.513,border);
+      floor(a+.243,1.941,b-.237,9.068,10.529,green);
+    }
+    // Light grid onto the blue rubber strip, visible from the west.
+    for(let row=0;row<2;row++)for(let i=0;i<=5;i++){
+      const x=23.937+i*.573,y=10.395+.795*row;
+      B(x,y,10.49,x+.036,y+.598,10.502,border);
+      if(i===5)continue;
+      for(const d of [y,y+.56])B(x,d,10.49,x+.59,d+.038,10.501,border);
+    }
+    // Low curb under a two-rail screen, with a break for the service return.
+    for(const [u,y,d,h]of [[6.677,1.211,25.751,0],[6.677,13.237,25.751,0],[6.677,1.211,0,12.026],[32.428,1.211,0,7.939],[32.428,12.216,0,1.021]]){
+      const n=Math.ceil((d+h)/2.405);
+      // The rails turn onto one shared post at each corner. Leave the
+      // two free posts either side of the service opening.
+      const low=!d&&y<2, high=!d&&y+h>13;
+      B(u-.074,y+(low?.072:-.073),10.479,u+d+.072,y+h+(high?-.073:.072),d?10.734:10.732,metal);
+      for(let i=low?1:0;i<=(high?n-1:n);i++){
+        const x=u+d*i/n,b=y+h*i/n;
+        B(x-.034,b-.034,10.729,x+.034,b+.034,12.408,zinc);
+      }
+      for(let i=0;i<=11;i++){
+        const z=10.766+i*.146,t=i===11?.028:.009;
+        B(u-t,y+(low?.034:-t),z,u+d+t,y+h+(high?-.034:t),z+t*2,zinc);
+      }
+    }
+    // Two roof assemblies immediately north of the green zones.
+    for(const [x,y,w,d,h]of [[33.458,2.724,2.011,4.557,1.14],[37.976,3.889,3.453,2.527,1.379],[34.805,7.592,4.614,1.429,.862]]){
+      const t=10.54+h;
+      B(x-.143,y-.092,10.431,x+w+.123,y+d+.113,10.671,lead);
+      B(x,y,10.67,x+w,y+d,t,metal);
+      B(x-.058,y-.065,t-.018,x+w+.062,y+d+.066,t+.043,cream);
+      for(let j=0;j<6;j++)B(x+.121,y-.083,10.753+j*.09,x+w-.112,y+.062,10.791+j*.09,zinc);
+      const a=x+w*.5,b=y+d*.5;
+      rod(v(a,b,t+.032),v(a,b,t+.14),.621,lead,18);
+      for(let i=0;i<8;i++){
+        const p=i*Math.PI/8,u=.559*Math.cos(p),v0=.559*Math.sin(p);
+        rod(v(a-u,b-v0,t+.15),v(a+u,b+v0,t+.15),.016,metal,4);
+      }
+    }
+    for(const [a,b,y]of [[35.447,37.995,4.743],[37.517,39.218,6.917]]){
+      B(a,y,10.761,b,y+.719,11.187,metal);
+      for(let x=a+.078;x<b;x+=.697)B(x,y-.021,10.74,x+.035,y+.748,11.212,zinc);
+    }
+    B(37.57,6.314,10.719,38.259,7.861,11.186,metal);
+  });
+  // Returns on the older plant block at the west, not part of 138448.
+  for(const y of [590.019,594.804,598.106]){
+    B(99.103,y,11.195,99.162,y+2.833,13.328,lead);
+    for(let k=0;k<12;k++)B(99.143,y+.064,11.304+k*.16,99.246,y+2.769,11.363+k*.16,metal);
+  }
+  B(99.063,600.762,11.959,100.899,601.578,12.622,metal);
+  for(const x of [99.269,100.04,100.667])B(x,600.728,11.915,x+.046,601.617,12.663,zinc);
+}
 export function jcc() {
   group('Bloor Annex / 750 Spadina Avenue · Miles Nadal JCC');
+  roofCourt();
   B(68.14, 614.805, 0.04, 100.752, 619.631, 0.174, ash);
   B(100.759, 612.736, 0.04, 110.734, 619.634, 0.174, ash);
   for (let x = 69.849; x < 110.71; x += 1.914)
     B(x, x < 100.752 ? 614.828 : 612.747, 0.17, x + 0.012, 619.621, 0.178, lead);
   for (const y of [615.77, 617.658, 619.461]) B(68.145, y, 0.174, 110.728, y + 0.011, 0.178, lead);
-  span([120.573, 559.161], [109.728, 612.746], east);
+  span(origin, farCorner, east);
   const front = [
     [109.73, 612.75],
     [100.72, 612.782],

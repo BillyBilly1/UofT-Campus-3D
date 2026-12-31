@@ -167,12 +167,16 @@ export function vehicle(root, angle, colour, body) {
   }
 }
 
+// Parallel bays along the south wall, normal bays north of the lane.
+// Use the marked bay centres for the wheels and the collision boxes.
+export const wrightParking={x:405.78,y:105.36,pitch:5.95,depth:2.72,deck:.109};
 export function parking() {
   group('University service court / parked vehicles');
   let r = new Dice(8548321);
   let colours = [0x535656, 0x6a2924, 0x363333, 0xadafae, 0x2b3942, 0xdcd8ce, 0x6d7581, 0x44484b];
   let i = 0;
-  for (let y of [108.921, 123.273]) {
+  const row=wrightParking;
+  for (let y of [row.y+row.depth*.5, 123.273]) {
     for (let slot = 0; slot < 9; slot++) {
       if (y > 120 && slot < 3) {
         continue;
@@ -180,11 +184,14 @@ export function parking() {
       if (slot == 4 || (y < 120 && (slot == 1 || slot == 7 || slot == 6))) {
         continue;
       }
-      let x = 408.481 + slot * 2.884;
-      let a = r.sample(-0.044, 0.044) + (i % 3 ? PI * 0.5 : -PI * 0.5);
-      let p = new V(x + r.sample(-0.16, 0.16), y + r.sample(-0.11, 0.09), 0.141);
-      southParked(p.clone(), a, colours[i % 8]);
-      block(p.x - 1.023, p.y - 2.333, p.x + 1.023, p.y + 2.333);
+      const parallel=y<120;
+      const x=parallel?row.x+(i+.5)*row.pitch:408.481+slot*2.884;
+      const a=r.sample(-.044,.044)+(parallel?0:PI*.5)+(i%3?0:PI);
+      const p=new V(x+r.sample(-.16,.16),y+r.sample(-.11,.09),row.deck-.001);
+      southParked(p.clone(),a,colours[i%8]);
+      const c=Math.abs(Math.cos(a)),s=Math.abs(Math.sin(a));
+      const dx=2.333*c+1.023*s,dy=2.333*s+1.023*c;
+      block(p.x-dx,p.y-dy,p.x+dx,p.y+dy);
       i++;
     }
   }

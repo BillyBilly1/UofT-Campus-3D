@@ -120,7 +120,10 @@ export class Flight {
       this.kind === 'hair' ||
       this.kind === 'town';
     if (tileFace) {
-      B(this.l, y + 0.012, 0.03, this.r, y + run, z - 0.008, new M(0x625753));
+      // Meet the measured flight exactly at 476. A projecting lip
+      // would otherwise move each riser ahead of the live grade break.
+      const flush=this.kind==='magic';
+      B(this.l, flush?y:y+.012, .03, this.r, y+run, z-(flush?.004:.008), new M(0x625753));
       tiled(
         this.l,
         this.r,
@@ -130,7 +133,7 @@ export class Flight {
         this.kind === 'town' ? 0xa95646 : this.kind === 'magic' ? 0x774135 : 0x794339,
         this.kind === 'magic' ? 0.137 : 0.235,
       );
-      nosing(this.l, this.r, y - 0.006, z + 0.001, 0.021, 0.008, new M(0xb09c8b, 0.31));
+      nosing(this.l, this.r, flush?y:y-.006, z + 0.001, 0.021, 0.008, new M(0xb09c8b, 0.31));
       return;
     }
     B(this.l, y, 0.035, this.r, y + run, z - 0.008, duplicate(base));

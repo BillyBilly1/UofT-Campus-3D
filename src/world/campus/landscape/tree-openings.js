@@ -135,6 +135,9 @@ export function groundTrees(mesh) {
     }
     if (
       !mineral ||
+      // An asphalt hit needs a placement review. Never add an automatic
+      // iron grate in the travel lane as a side effect of ground seating.
+      q.tag===.0213 ||
       stable < 7 ||
       (!tree.base && tree.detailDistance !== 62) ||
       r > 0.295 ||

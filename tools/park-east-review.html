@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Queen’s Park 东侧 · 实机对照</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #192f2d;
+        --muted: #647471;
+        --rule: #dce3db;
+        --green: #145949;
+        --paper: #f8f8f3;
+        --tint: #e1efe7;
+        --gold: #e3b275;
+        --sidebar: 290px;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font:
+          15px/1.62 system-ui,
+          'PingFang SC',
+          sans-serif;
+      }
+      a {
+        color: var(--green);
+        text-underline-offset: 4px;
+        text-decoration-color: #9dbdb2;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      button {
+        border: 0;
+        background: transparent;
+      }
+      button:hover,
+      button:focus-visible {
+        background: var(--tint);
+      }
+      :focus-visible {
+        outline: 3px solid #c8944f;
+        outline-offset: 1px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 72px;
+        padding: 12px 30px;
+        border-bottom: 1px solid var(--rule);
+        background: #fffefa;
+      }
+      header strong {
+        font-weight: 620;
+        letter-spacing: -0.5px;
+        font-size: 23px;
+      }
+      header small {
+        font-weight: 650;
+        letter-spacing: 2px;
+        display: inline-block;
+        font-size: 11px;
+        padding-right: 19px;
+        margin-right: 18px;
+        border-right: 1px solid #bed1c7;
+        color: var(--green);
+      }
+      header span {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      main {
+        display: grid;
+        grid-template-columns: var(--sidebar) minmax(0, 1fr);
+        min-height: calc(100dvh - 73px);
+        max-width: 2000px;
+        margin: auto;
+      }
+      aside {
+        background: #f0f3ed;
+        border-right: 1px solid var(--rule);
+        position: sticky;
+        top: 0;
+        align-self: start;
+        height: calc(100dvh - 73px);
+        display: flex;
+        flex-direction: column;
+      }
+      .filters {
+        padding: 20px 16px 10px;
+      }
+      input[type='search'],
+      select {
+        width: 100%;
+        padding: 8px 10px;
+        background: #fffefa;
+        border: 1px solid #cdd9d1;
+        border-radius: 7px;
+        font-size: 14px;
+      }
+      select {
+        margin-top: 8px;
+      }
+      #list {
+        overflow: auto;
+        padding: 0 9px 16px;
+        scrollbar-width: thin;
+      }
+      #list h3 {
+        color: #5b716b;
+        font-size: 12px;
+        margin: 18px 10px 6px;
+        line-height: 1.5;
+      }
+      #list button {
+        display: flex;
+        gap: 10px;
+        text-align: left;
+        width: 100%;
+        line-height: 1.38;
+        padding: 9px 10px;
+        border-radius: 7px;
+        align-items: baseline;
+        font-size: 14px;
+      }
+      #list button[aria-current='true'] {
+        background: var(--green);
+        color: white;
+      }
+      #list button i {
+        font:
+          12px ui-monospace,
+          monospace;
+        opacity: 0.8;
+        min-width: 36px;
+      }
+      #list p {
+        margin: 6px 10px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      article {
+        width: min(100%, 1480px);
+        padding: 22px clamp(20px, 2.85vw, 54px) 34px;
+        margin: 0 auto;
+      }
+      .row,
+      .caption,
+      .controls,
+      .modes,
+      .links,
+      .step,
+      .mgroup {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .row,
+      .controls,
+      .caption {
+        justify-content: space-between;
+      }
+      h1 {
+        font-size: clamp(21px, 2vw, 32px);
+        line-height: 1.2;
+        margin: 0;
+        letter-spacing: -0.5px;
+        font-weight: 630;
+      }
+      #code {
+        font:
+          600 15px ui-monospace,
+          monospace;
+        color: var(--green);
+        padding: 5px 9px;
+        border-radius: 5px;
+        background: #dcebe1;
+      }
+      #alt {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 3px;
+      }
+      .mgroup {
+        gap: 13px;
+      }
+      .modes {
+        gap: 2px;
+        padding: 4px;
+        background: #e8ece5;
+        border-radius: 9px;
+      }
+      .step button,
+      .modes button,
+      .links a,
+      .play {
+        display: inline-block;
+        border-radius: 6px;
+        padding: 6px 14px;
+        line-height: 1.55;
+        font-size: 14px;
+        text-decoration: none;
+      }
+      .step button,
+      .links a {
+        border: 1px solid #cad8cf;
+      }
+      .links a:hover,
+      .step button:hover {
+        background: var(--tint);
+      }
+      .play {
+        background: var(--green);
+        color: white;
+        font-weight: 600;
+        padding: 8px 17px;
+      }
+      .play:hover {
+        background: #0c4739;
+      }
+      .controls {
+        margin: 17px 0 11px;
+      }
+      .modes button[aria-pressed='true'] {
+        background: #fffefa;
+        box-shadow: 0 1px 4px #42594527;
+        color: #114937;
+        font-weight: 620;
+      }
+      .step {
+        gap: 6px;
+      }
+      .step button:disabled {
+        opacity: 0.4;
+        cursor: initial;
+      }
+      #position {
+        font-size: 13px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+        padding: 0 5px;
+      }
+      figure {
+        position: relative;
+        margin: 0 auto;
+        aspect-ratio: 1694 / 935;
+        width: 100%;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #d9e2e4;
+        --pct: 44%;
+      }
+      figure img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        user-select: none;
+      }
+      #previous {
+        clip-path: inset(0 calc(100% - var(--pct)) 0 0);
+      }
+      #split {
+        position: absolute;
+        left: var(--pct);
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: white;
+        transform: translateX(-1px);
+        box-shadow: 0 0 6px #182d2c66;
+        pointer-events: none;
+      }
+      #split b {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fffefa;
+        color: #1b4b42;
+        border-radius: 50%;
+        width: 42px;
+        height: 42px;
+        box-shadow: 0 2px 15px #1a373557;
+      }
+      figure output {
+        position: absolute;
+        top: 13px;
+        left: 13px;
+        border-radius: 5px;
+        padding: 3px 10px;
+        background: #162729d9;
+        color: white;
+        font-size: 13px;
+        pointer-events: none;
+      }
+      figure #right {
+        left: auto;
+        right: 13px;
+        background: #114937ee;
+      }
+      figure input {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        cursor: ew-resize;
+        touch-action: pan-y;
+      }
+      figure:focus-within {
+        outline: 3px solid #d59e53;
+        outline-offset: 3px;
+      }
+      figure:not(.compare) .dual {
+        display: none;
+      }
+      .caption {
+        margin: 8px 0 17px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      #detail {
+        padding-top: 14px;
+        border-top: 1px solid #d6e1d8;
+      }
+      #detail strong {
+        font-size: 16px;
+        font-weight: 650;
+      }
+      #note {
+        margin: 6px 0 12px;
+      }
+      #refs a {
+        font-size: 13px;
+        padding: 5px 10px;
+      }
+      #refs a:first-child {
+        border-color: #8ba99c;
+        background: #edf4ed;
+      }
+      #refs span,
+      footer {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      footer {
+        margin-top: 15px;
+      }
+      footer a {
+        margin-right: 12px;
+      }
+      @media (min-width: 1500px) {
+        :root {
+          --sidebar: 320px;
+        }
+        figure {
+          max-width: calc(128dvh);
+        }
+      }
+      @media (max-width: 1000px) {
+        :root {
+          --sidebar: 240px;
+        }
+        article {
+          padding: 18px 16px;
+        }
+        header {
+          padding: 12px 18px;
+        }
+        header span {
+          display: none;
+        }
+        #list button {
+          font-size: 13px;
+          padding: 8px 4px;
+          gap: 2px;
+        }
+        .modes button,
+        .step button {
+          padding: 5px 9px;
+        }
+      }
+      @media (max-width: 760px) {
+        header {
+          min-height: 54px;
+          padding: 8px 13px;
+        }
+        header strong {
+          font-size: 18px;
+        }
+        header small {
+          font-size: 9px;
+          letter-spacing: 1px;
+          padding-right: 10px;
+          margin-right: 9px;
+        }
+        main {
+          display: block;
+        }
+        aside {
+          height: auto;
+          position: static;
+          border: 0;
+          border-bottom: 1px solid var(--rule);
+        }
+        .filters {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+          padding: 10px;
+        }
+        select {
+          margin-top: 0;
+        }
+        #list {
+          display: flex;
+          flex-direction: row;
+          gap: 3px;
+          padding-bottom: 9px;
+        }
+        #list h3 {
+          display: none;
+        }
+        #list button {
+          flex: none;
+          width: auto;
+          padding: 6px 8px;
+        }
+        article {
+          padding: 17px 12px;
+        }
+        .row {
+          align-items: start;
+        }
+        h1 {
+          font-size: 20px;
+        }
+        #alt {
+          font-size: 13px;
+        }
+        .mgroup {
+          gap: 7px;
+        }
+        #code {
+          font-size: 12px;
+        }
+        .play {
+          padding: 6px 10px;
+          font-size: 13px;
+        }
+        .controls {
+          margin: 12px 0;
+        }
+        .caption {
+          gap: 2px;
+          line-height: 1.55;
+        }
+        figure output {
+          top: 7px;
+          left: 6px;
+          font-size: 12px;
+        }
+        figure #right {
+          right: 6px;
+        }
+        .step {
+          justify-content: space-between;
+          width: 100%;
+        }
+        .modes {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .modes button {
+          flex: 1;
+          padding: 5px 3px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div><small>UOFT CAMPUS 3D</small><strong>Queen’s Park 东侧</strong></div>
+      <span id="counts"></span>
+    </header>
+    <main>
+      <aside>
+        <div class="filters">
+          <input id="query" type="search" placeholder="楼名、地址或 M 编号" aria-label="查找观察点" />
+          <select aria-label="筛选区域" id="area">
+            <option value="">全部区域</option>
+          </select>
+        </div>
+        <nav id="list" aria-label="观察点"></nav>
+      </aside>
+      <article>
+        <div class="row">
+          <div aria-live="polite">
+            <div class="mgroup">
+              <span id="code"></span>
+              <h1 id="title"></h1>
+            </div>
+            <div id="alt" lang="en"></div>
+          </div>
+          <a id="open" class="play" target="_blank" rel="noopener">进入游戏 ↗</a>
+        </div>
+        <div class="controls">
+          <div class="modes" aria-label="切换实机画面" role="group">
+            <button data-mode="compare">拖动对比</button><button data-mode="day">白天</button
+            ><button data-mode="sunset">黄昏</button><button data-mode="night">夜间</button
+            ><button data-mode="before">旧版</button>
+          </div>
+          <div class="step">
+            <button id="prev">← 上一处</button><span id="position"></span><button id="next">下一处 →</button>
+          </div>
+        </div>
+        <figure class="compare" id="frame">
+          <img id="current" alt="" /><img class="dual" id="previous" alt="" />
+          <output class="dual" id="left">旧版</output><output id="right">新版</output>
+          <div class="dual" id="split">
+            <b
+              ><svg width="28" height="22" viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10 5L4 11L10 17M18 5L24 11L18 17" /></svg
+            ></b>
+          </div>
+          <input id="slider" class="dual" type="range" aria-label="旧版画面比例" min="0" max="100" value="44" />
+        </figure>
+        <div class="caption"><span id="hint"></span><a id="full" target="_blank" rel="noopener">查看原图 ↗</a></div>
+        <section id="detail">
+          <strong id="site"></strong>
+          <p id="note"></p>
+          <div class="links" id="refs"></div>
+        </section>
+        <footer>
+          <a href="../../docs/park-east.md" target="_blank" rel="noopener">逐楼复核记录 ↗</a
+          ><a href="../../docs/template-review.html" target="_blank" rel="noopener">通用立面清单 ↗</a
+          >图中均为游戏画面。街景链接可能定位到相邻道路。
+        </footer>
+      </article>
+    </main>
+    <script>
+      const { views, groups, summary } = __DATA__;
+      const $ = (id) => document.getElementById(id);
+      const modes = [...document.querySelectorAll('[data-mode]')];
+      const normal = (s) =>
+        s
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[^a-z0-9\u3400-\u9fff]+/g, '');
+      const illustrated = new Map(views.map((v) => [v.stop, v]));
+      const titles = { before: '旧版', compare: '新版', day: '白天', sunset: '黄昏', night: '夜间' };
+      const initial = Number(location.hash.slice(2)) || Number(new URLSearchParams(location.search).get('stop'));
+      let selected = illustrated.get(initial) || illustrated.get(282) || views[0],
+        mode = 'compare',
+        shown = [];
+      $('counts').textContent =
+        summary.sourceGroups +
+        ' 组建筑与街景　/　' +
+        summary.viewpoints +
+        ' 个观察点　/　M' +
+        summary.first +
+        '–M' +
+        summary.last;
+      for (const section of new Set(groups.map((g) => g.section))) $('area').add(new Option(section, section));
+      function updateList() {
+        const text = normal($('query').value),
+          target = $('area').value;
+        const list = $('list');
+        list.replaceChildren();
+        shown = [];
+        let last = '';
+        for (const g of groups) {
+          if (target && target !== g.section) continue;
+          for (const stop of g.stops) {
+            const v = illustrated.get(stop);
+            if (!normal(['M' + stop, v.zh, v.en, g.title, g.section].join(' ')).includes(text)) continue;
+            if (last !== g.section) {
+              last = g.section;
+              const title = document.createElement('h3');
+              title.textContent = last;
+              list.append(title);
+            }
+            const b = document.createElement('button'),
+              i = document.createElement('i');
+            b.id = 'm' + stop;
+            b.onclick = () => show(v);
+            b.title = v.en;
+            i.textContent = 'M' + stop;
+            b.append(i, v.zh);
+            list.append(b);
+            shown.push(v);
+          }
+        }
+        if (!shown.length) {
+          const p = document.createElement('p');
+          p.textContent = '没有匹配的观察点';
+          const reset = document.createElement('button');
+          reset.textContent = '清除筛选';
+          reset.onclick = () => {
+            $('query').value = '';
+            $('area').value = '';
+            updateList();
+          };
+          list.append(p, reset);
+        }
+        show(shown.includes(selected) || !shown.length ? selected : shown[0]);
+      }
+      function display() {
+        const compare = mode === 'compare';
+        for (const b of modes) b.setAttribute('aria-pressed', b.dataset.mode === mode);
+        $('frame').classList.toggle('compare', compare);
+        const { name, zh, stop, fixed, oldZ, z } = selected;
+        $('open').href =
+          '../../UofT%20Campus%203D.html?zone=Campus&stop=' +
+          stop +
+          (mode === 'night' ? '&period=2' : mode === 'sunset' ? '&period=1' : '');
+        $('open').textContent = mode === 'before' ? '进入新版游戏 ↗' : '进入游戏 ↗';
+        const suffix = ['sunset', 'night'].includes(mode) ? '-' + mode : '';
+        const current = (mode === 'before' ? 'before/' : 'after/') + name + suffix + '.jpg';
+        $('current').src = current;
+        $('current').alt = zh + ' · ' + titles[mode];
+        $('previous').src = 'before/' + name + '.jpg';
+        $('previous').alt = zh + ' · 旧版';
+        $('full').href = current;
+        $('full').textContent = compare ? '查看新版原图 ↗' : '查看原图 ↗';
+        $('right').textContent = titles[mode];
+        const oldType = fixed ? '旧版固定机位' : '旧版角色落点';
+        $('hint').textContent = compare
+          ? '左右拖动分界线　·　' + oldType + ' ' + oldZ.toFixed(2) + ' m　/　新版角色落点 ' + z.toFixed(2) + ' m'
+          : mode === 'before'
+            ? oldType + ' · 相机高度 ' + oldZ.toFixed(2) + ' m'
+            : '新版实机 · 相机高度 ' + z.toFixed(2) + ' m';
+      }
+      function ref(label, link) {
+        const a = document.createElement('a');
+        a.textContent = label + ' ↗';
+        a.href = link;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        $('refs').append(a);
+      }
+      // Web Mercator bounds for a user-opened City of Toronto ortho export.
+      function cityPhoto({ lat, lon }) {
+        const angle = (lat * Math.PI) / 180;
+        const x = (6378137 * lon * Math.PI) / 180,
+          y = 6378137 * Math.asinh(Math.tan(angle));
+        const distance = 76 / Math.cos(angle);
+        const args = new URLSearchParams({
+          bbox: [x - distance, y - distance, x + distance, y + distance].map((n) => n.toFixed(3)).join(','),
+          bboxSR: '3857',
+          imageSR: '3857',
+          size: '1280,1280',
+          format: 'jpg',
+          f: 'image',
+        });
+        return 'https://gis.toronto.ca/arcgis/rest/services/basemap/cot_ortho_2024_color_8cm/MapServer/export?' + args;
+      }
+      function show(v) {
+        selected = v;
+        const { zh, en, stop, lat, lon, heading, pitch } = v,
+          g = groups[v.group];
+        $('title').textContent = zh;
+        $('code').textContent = 'M' + stop;
+        $('alt').textContent = en;
+        $('site').textContent = g.title;
+        $('note').textContent = g.note;
+        $('refs').replaceChildren();
+        ref(
+          '手动查看街景',
+          'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' +
+            lat +
+            '%2C' +
+            lon +
+            '&heading=' +
+            heading +
+            '&pitch=' +
+            pitch,
+        );
+        ref('市政航拍 · 2024', cityPhoto(v));
+        if (v.name === 'plant') ref('球场实机侧视', 'after/plant-court.jpg');
+        for (const [label, url] of g.links) ref(label, url);
+        for (const txt of g.extra) {
+          if (txt !== '多伦多市正射影像') {
+            const span = document.createElement('span');
+            span.textContent = txt;
+            $('refs').append(span);
+          }
+        }
+        const i = shown.indexOf(v);
+        $('position').textContent = i + 1 + ' / ' + shown.length;
+        $('prev').disabled = $('next').disabled = shown.length < 2;
+        const active = $('m' + stop);
+        for (const el of $('list').querySelectorAll('[aria-current]')) el.removeAttribute('aria-current');
+        if (active) {
+          active.setAttribute('aria-current', 'true');
+          const container = $('list'),
+            a = active.getBoundingClientRect(),
+            b = container.getBoundingClientRect();
+          if (a.left < b.left || a.right > b.right) container.scrollLeft += a.left - b.left - (b.width - a.width) / 2;
+          if (a.top < b.top || a.bottom > b.bottom) container.scrollTop += a.top - b.top - (b.height - a.height) / 2;
+        }
+        if (location.hash !== '#M' + stop) history.replaceState(null, '', '#M' + stop);
+        display();
+      }
+      function step(n) {
+        if (shown.length) show(shown[(shown.indexOf(selected) + n + shown.length) % shown.length]);
+      }
+      $('prev').onclick = () => step(-1);
+      $('next').onclick = () => step(1);
+      $('query').oninput = updateList;
+      $('area').onchange = updateList;
+      $('slider').oninput = () => {
+        $('frame').style.setProperty('--pct', $('slider').value + '%');
+      };
+      for (const b of modes)
+        b.onclick = () => {
+          mode = b.dataset.mode;
+          display();
+        };
+      window.addEventListener('keydown', (e) => {
+        if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || ['INPUT', 'SELECT'].includes(e.target.tagName)) return;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          step(e.key === 'ArrowLeft' ? -1 : 1);
+        }
+      });
+      window.addEventListener('resize', () => show(selected));
+      window.addEventListener('hashchange', () => {
+        const view = illustrated.get(Number(location.hash.slice(2)));
+        if (!view) return;
+        selected = view;
+        $('area').value = '';
+        $('query').value = '';
+        updateList();
+      });
+      updateList();
+    </script>
+  </body>
+</html>

@@ -16,6 +16,8 @@ import {
   vec2,
   vec4,
 } from 'three/tsl';
+import { selectInstances } from '../streaming/view-instances.js';
+import { buildingMesh } from './horizon-cells.js';
 import { shadowFrame, sunlightFilter } from './daylight.js';
 
 const inner = Fn(({ depthTexture, shadowCoord, shadow }) => {
@@ -45,7 +47,7 @@ export class SunCache {
       renderer.backend.device?.limits.maxTextureDimension2D ??
       renderer.backend.gl.getParameter(renderer.backend.gl.MAX_TEXTURE_SIZE);
     const maxSize = Math.min(limit, view.gpu ? 5120 : 4096);
-    this.moving = source(2048, 3, -0.000078, 0.013, sunlightFilter);
+    this.moving = source(2048, 6, -0.000078, 0.013, sunlightFilter);
     this.outer = source(2048, 4, -0.00019, 0.052, sunlightFilter);
     this.moving.name = 'Wind and traffic';
     this.outer.name = 'Distant buildings';
@@ -59,11 +61,17 @@ export class SunCache {
     const fade = smoothstep(0.36, 0.493, max(edge.x, edge.y));
     sun.shadow.shadowNode = mix(shadow(sun), shadow(this.outer), fade).min(shadow(this.moving));
   }
-  update(view, district, x, y, z) {
+  update(view, district, x, y, z, redrewSky = false) {
     const { sun, sunVector, quality, frame, city } = view,
       dir = sunVector.value;
     const high = quality === 2;
-    const fresh = !frame || this.zone !== district.zone || this.quality !== quality;
+    // Retiring and reloading a district can replace its mesh while the
+    // zone name, quality and frame counter all remain unchanged. On the
+    // first frame both proxy references can still be undefined.
+    const changed = city.outline
+      ? !this.proxy || this.proxy !== district.background.caster || this.proxy.parent !== view.scene
+      : !!this.proxy;
+    const fresh = changed || !frame || this.zone !== district.zone || this.quality !== quality;
     const shifted = (l, n) => (l.target.position.x - x) ** 2 + (l.target.position.y - y) ** 2 > n * n;
     if (fresh) {
       this.zone = district.zone;
@@ -72,16 +80,21 @@ export class SunCache {
       this.moving.shadow.mapSize.setScalar(high ? 3072 : 2048);
       sun.shadow.bias = high ? -0.000047 : -0.000061;
       sun.shadow.normalBias = high ? 0.006 : 0.008;
-      if (this.proxy?.geometry !== city.outline?.geometry) {
+      if (changed) {
         this.proxy?.removeFromParent();
         this.proxy = null;
         if (city.outline) {
           this.depthOnly ??= new T.MeshBasicNodeMaterial({ side: T.DoubleSide });
-          // Keep the draw object with its parked geometry. New wrappers on
-          // each round trip would stay bound to the shared depth material.
-          this.proxy = district.background.caster ??= new T.Mesh(city.outline.geometry, this.depthOnly);
+          // Share display buffers and indexed draw ranges. An entire district
+          // used to be submitted for even the smallest shadow frustum.
+          this.proxy = district.background.caster ??= new T.Group();
           this.proxy.layers.set(4);
-          this.proxy.castShadow = true;
+          if (!this.proxy.children.length) for (const geometry of district.background.blocks) {
+            const tile = buildingMesh(geometry, this.depthOnly);
+            tile.layers.set(4);
+            tile.castShadow = true;
+            this.proxy.add(tile);
+          }
           view.scene.add(this.proxy);
         }
       }
@@ -106,13 +119,35 @@ export class SunCache {
       l.updateMatrixWorld();
       l.shadow.needsUpdate = true;
     }
-    // Offset periodic traffic updates from the expensive static refresh.
-    if (fresh || shifted(this.moving, 6) || (frame - this.last >= 3 && (!fixed || frame - this.last >= 4))) {
+    // Keep the nominal three-frame cadence. If a survey refresh falls on
+    // the very same frame, borrow at most one frame and repay it on the
+    // next clear slot. Never defer a translation, cut or quality change.
+    const urgent = fresh || shifted(this.moving, 6);
+    const age = frame - this.last;
+    if (urgent || windDue(age, this.borrowed, fixed, high && redrewSky)) {
+      this.borrowed = !urgent && (age === 4 || (this.borrowed && age === 3));
       shadowFrame(this.moving, dir, x, y, z, quality);
       this.moving.target.updateMatrixWorld();
       this.moving.updateMatrixWorld();
+      if (district.batches?.size) {
+        const shadow = this.moving.shadow;
+        shadow.updateMatrices(this.moving);
+        const frustum = shadow.getFrustum();
+        for (const part of district.batches) selectInstances(part, frustum, null, Infinity, 6);
+      }
       this.last = frame;
     }
     return fixed;
   }
+}
+
+
+// A continuously changing skyline (e.g. FPV) must not starve the pass.
+// Do not defer twice in succession. The old four-frame ceiling still
+// applies even when a static refresh coincides with a survey render.
+export function windDue(age, borrowed, fixed, survey) {
+  if (age >= 4) return true;
+  if (age < 2 || fixed) return false;
+  if (borrowed) return age >= 3 || !survey;
+  return age >= 3 && !survey;
 }

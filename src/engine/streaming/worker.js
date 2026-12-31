@@ -1,5 +1,5 @@
 import survey from '../../../assets/skyline.json';
-import { blocksFor, makeSkyData, outlineData } from '../renderer/horizon-data.js';
+import { indexedOutline, makeSkyData } from '../renderer/horizon-data.js';
 import { siteIndex } from './sites.js';
 import { Reader, unpack, packViews } from './packet.js';
 
@@ -30,8 +30,7 @@ self.onmessage = async ({ data }) => {
       return;
     }
     if (data.horizon) {
-      const shape = outlineData(result);
-      const blocks = blocksFor(shape.xyz);
+      const { blocks, ...shape } = indexedOutline(result);
       const transfer = [...Object.values(shape), blocks.indices].map((a) => a.buffer);
       self.postMessage({ id, result: { ...shape, blocks } }, transfer);
       return;

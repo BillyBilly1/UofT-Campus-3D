@@ -1,0 +1,111 @@
+// Runs follow the CCW city ring as seen from the pavement. Boundaries are
+// fractions of the measured face. Address, channel letters, secondary line,
+// enamel, lettering, use, door position, awning cloth and lettering weight.
+// Direct observations are distinguished from inferred fits in the field notes.
+const ivory=0xfff4df, red=0xba2226, gold=0xffda7a, black=0x232629, forest=0x115b45, ink=0x172b43;
+export const fronts = {
+ '141335/1':[
+ [.44,'279','CURRENCY SHOPPE','EXCHANGE',ivory,ink,'counter',.66],
+ [1,'277','Royal Gift Shop','加拿大皇家禮品行',red,ivory,'gifts',.34]],
+ '141338/0':[
+ [.17,'273','A & F Canada Gifts','加拿大紀念品中心',red,ivory,'shirts',.74,red],
+ [.35,'271','Tong Tong Health Beauty','桐桐健康美容中心',0x006249,gold,'beauty',.39],
+ [.56,'269','Lisa’s Gems & Watches','福生珠寶鐘錶行',0xb42e28,gold,'gold',.74],
+ [.72,'267','Shoes on Spadina','鞋世界',0xf4c431,black,'shoes',.28,forest],
+ [.91,'265','WING SHING HERBS','永生行',0x8a272c,gold,'herbs',.66,forest],
+ [1,'263A','Tech Hair','藝發廊',ivory,black,'beauty',.5]],
+ '141338/2':[
+ [.4,'263','HOMEMADE RAMEN','中國蘭州牛肉拉麵',black,ivory,'noodles',.32],
+ [1,'261','Banbudian Bistro','先启半步颠小酒馆',0xb51a24,ivory,'eat',.31]],
+ '140672/9':[[1,'272','BAO','狗不理',0x3b2523,gold,'noodles',.67]],
+ '140672/11':[[1,'274','SUN WA','',0x714037,ivory,'gifts',.53]],
+ '140835/7':[[1,'266','Mom’s Pan Fried Bun','',red,ivory,'noodles',.77,red]],
+ '140833/5':[
+ [.43,'262','HAPPY GO GIFT','Souvenirs & Gifts',red,ivory,'gifts',.45,red],
+ [1,'264','KUNG FU TEA','手作功夫茶',ivory,black,'tea',.31]],
+ '140838/2':[
+ [.73,'260','TORONTO MANNING DRUG MART','萬寧藥房',red,ivory,'chemist',.46],
+ [1,'260','260','SPADINA',0x746d65,ivory,'lobby',.5]],
+ '141134/2':[[1,'253','KAI WEI SUPERMARKET','華隆超級市場',0xeee6d4,red,'produce',.416667,0x982733]],
+ '141134/3':[[1,'253','KAI WEI SUPERMARKET','華隆超級市場',ivory,red,'produce',.214286,0x9c232f]],
+ '140700/6':[
+ [.71,'254','LIUYISHOU HOTPOT','刘一手火锅',0x9c1319,ivory,'eat',.37],
+ [1,'254','PHO XE LUA','火車頭',0x167c76,gold,'noodles',.52]],
+ '141458/0':[
+ [.55,'251','A&A DEPARTMENT STORE','大眾百貨公司',ivory,red,'boxes',.72],
+ [1,'251','Housewares','ELECTRONICS',0xffe997,0x275e87,'boxes',.41]],
+ '140683/4':[
+ [.22,'246','246','Spadina',0x342c29,gold,'lobby',.51],
+ [.64,'248','HONG KONG ISLAND','香島中西點心',0xecbe77,0x6b391d,'bakery',.23],
+ [1,'252','Bun SAIGON','VIETNAMESE RESTAURANT',0xb52520,ivory,'noodles',.27]],
+ '141455/0':[
+ [.24,'247','MEEPLEMART','',black,ivory,'gifts',.5],
+ [1,'247','TD Canada Trust','道明加拿大信託',ivory,0x008142,'bank',.27]],
+ '141455/2':[
+ [.63,'241','R&D','',0x2a2426,ivory,'eat',.6],
+ [1,'241','Stüssy','',black,ivory,'shirts',.5]],
+ '140695/11':[[1,'222','CHINATOWN CENTRE','文華中心',0xc7b9a0,0x73271d,'mall',.5]],
+ '140695/3':[[.48,'222','Phuoc Ngoc','',forest,ivory,'herbs',.49],[.72,'222','Nice Cut','',0x202329,ivory,'beauty',.46],[1,'222','222','SPADINA',0xc7b8a4,black,'mall',.57]],
+ '140695/2':[[1,'222','CHINATOWN CENTRE','文華中心',0xead8be,0xa22127,'mall',.5]],
+ '141462/0':[
+ [.26,'235','ICHA TEA','一茶間',0x372d26,ivory,'tea',.246488],
+ [.5,'235C','CHINA ARTS CITY','',0x8c372e,gold,'gifts',.5],
+ [.74,'235','Dainties','MACARON',0xd2b9ac,black,'bakery',.53],
+ [1,'235','LEO FLOWER','',0xe5dfca,black,'flower',.62]],
+ '141461/0':[
+ [.24,'229','Royal Canadian Gifts','利豐行',ivory,ink,'shirts',.29],
+ [.47,'227','ACE NUTRITION','唯康保健品',ivory,0x007776,'chemist',.72,forest],
+ [.64,'225','New Century Gifts','新世紀',red,ivory,'gifts',.29],
+ [.84,'223','DAI DAI IMPORTS CO.','大大公司',0x7e2820,gold,'gifts',.75],
+ [1,'221','La Taqueria','',0xeabb5b,0x19292b,'eat',.38]],
+ '140696/18':[[.37,'222','FAMOUS CANADA','',red,ivory,'gifts',.32],[.62,'222','NHVN','Currency Exchange',0x331f21,gold,'counter',.62],[1,'222','CHINATOWN CENTRE','文華中心',0xe2d1af,0x872929,'mall',.52]],
+ '140689/4':[[.74,'222','CHINATOWN CENTRE','文華中心',ivory,0xa51d24,'mall',.45],[1,'222','SeeFu','',black,ivory,'beauty',.68]],
+ '140696/2':[[.45,'222','Beauté Box','',0xcac3b3,black,'beauty',.25],[.75,'222','LYN LAN','',0x362c29,ivory,'beauty',.68],[1,'222','222','',0xacaaac,black,'lobby',.49]],
+ '140869/3':[
+ [.39,'215','SONIC BOOM','RECORDS',0x37373a,0xffc950,'record',.23],
+ [.59,'215','215 SPADINA','',0x29292c,ivory,'lobby',.5],
+ [1,'215','DARK HORSE','ESPRESSO BAR',0x251d18,ivory,'coffee',.41]],
+ '140692/4':[[1,'206','LEATHER & SEWING','SUPPLY DEPOT',0xf3bb32,black,'boxes',.64]],
+ '140680/2':[[1,'204','Graination','',black,ivory,'counter',.38]],
+ '140698/6':[[1,'202','1Tonamara','',0xb2a394,black,'shirts',.29]],
+ '140698/4':[[1,'200','200','SPADINA AVE',0x403833,ivory,'lobby',.73]],
+ '140679/9':[[.43,'196','HONE FITNESS','',black,0xc1d745,'gym',.32],[1,'198','198','',0x584e41,ivory,'lobby',.53]],
+ '140697/6':[[1,'192','CENTRE FOR SOCIAL INNOVATION','192 SPADINA',0x433734,0xf6f0e2,'lobby',.49]],
+ '140882/5':[[.72,'205','205','',0x262c2e,ivory,'lobby',.7625],[1,'197','197 SPADINA','',0xa69581,black,'office',.6875]],
+ '140939/4':[[1,'195','HOTEL OCHO','',0x242220,ivory,'coffee',.74]],
+ '140854/8':[[.22,'186','ONE SIZE','',black,ivory,'shirts',.31],[.42,'186','ALEX FURS','',0x604137,gold,'shirts',.68],[.59,'188','188','',0x685952,ivory,'lobby',.5],[.79,'188A','Pet Food Platters','',0x44775c,ivory,'boxes',.39],[1,'188B','BASECAMP','',0x292e2f,0xe6b34a,'gym',.64]],
+ '141419/0':[[1,'185','185 SPADINA','',0x363837,ivory,'office',.5]],
+ '140391/5':[[.67,'174','174','SPADINA',0x303335,ivory,'lobby',.53],[1,'174','SELF STORAGE','SPADINA / QUEEN',0x414548,ivory,'storage',.29]],
+ '140793/4':[[.44,'160','McDonald’s','',0x323133,ivory,'burger',.53],[.813,'162','AMAZING NAILS','',0x843a47,ivory,'beauty',.41],[.9065,'166','NASIM BARBER','',black,ivory,'beauty',.53],[1,'166A','UNDER PRICE','CONVENIENCE',0x385da4,ivory,'boxes',.7]],
+ '140793/3':[[1,'160','McDonald’s','',0x252426,ivory,'burger',.33]],
+ '140791/1':[[.18,'396','396','',black,ivory,'lobby',.49],[.36,'394','STACKED','',0xb62d29,ivory,'eat',.59],[.58,'392','BANH MI BOYS','',0x222329,0xf5e4b1,'eat',.61],[.79,'390','Gong cha','貢茶',0x961c20,ivory,'tea',.33],[1,'388','GYUKI','',0x423b31,ivory,'noodles',.63]],
+ '140792/1':[[1,'400','POPEYES','',0xdd5b21,ivory,'eat',.42]],
+ // Facing Queen, west to east. The narrow 414 is on its own city ring.
+ '140799/1':[
+ [.139,'430','Rolltation','',0x243639,ivory,'eat',.723],
+ [.257,'428','H&R BLOCK','',0x15582b,ivory,'office',.278],
+ [.384,'426','Bagels On Fire','',0x8d1b20,ivory,'coffee',.738],
+ [.508,'424','RAMEN x REMIX','',black,0xf9bd61,'noodles',.287],
+ [.637,'422','NAILS QUEEN','',0xe3b9b4,black,'beauty',.66],
+ [.768,'420','POKITO','',0xe2e4cf,0x244945,'eat',.267],
+ [.889,'418','CAMOUFLAGE','',0x3b4739,ivory,'shirts',.728],
+ [1,'416','Shelby’s','',0xc92925,ivory,'eat',.335]],
+ '140798/3':[[1,'414','to-ne Sushi','',0x231f20,ivory,'noodles',.62]],
+ '140799/5':[[1,'412','412','QUEEN WEST',0x353235,ivory,'office',.48]],
+ '140247/3':[[.46,'404','Allwyn’s','',forest,gold,'eat',.63],[1,'402','KINTON RAMEN','',black,ivory,'noodles',.37]],
+ '140247/2':[[1,'406','MY ROTI','',0xf2bb52,black,'eat',.5]],
+ '140800/1':[[.42,'410','Domino’s','',0x1b598a,ivory,'eat',.4],[1,'408','CAMERON HOUSE','',0x96322b,gold,'eat',.67]],
+ '141423/1':[[.27,'372','A&W','',0x502d1a,0xe9a14b,'eat',.34],[.71,'370','HORSESHOE','TAVERN',0x272728,0xfdd393,'pub',.68],[1,'368','MAC','',black,ivory,'beauty',.48]],
+ '141433/1':[[1,'364','CIBC','',0x9f1a24,ivory,'bank',.61]],
+ '141424/1':[[.19,'360','POULET ROUGE','',red,ivory,'eat',.5],[.39,'356','FJALLRAVEN','',0x313635,ivory,'shirts',.34],[.51,'354','MOGOUYAN','',black,gold,'noodles',.47],[.6,'352','CoCo','',0xe98025,ivory,'tea',.5],[.73,'350','bluboho','',0xe4d9c8,black,'gold',.51],[.89,'346','GEOLOGIC','',0xb64428,ivory,'gifts',.64],[1,'342','Casper','',ink,ivory,'lobby',.43]],
+ '137000/0':[[.35,'441','Tim Hortons','',0x542c26,ivory,'coffee',.46],[.52,'163A','EXOTIX','',black,ivory,'counter',.27],[.76,'163','Aloette','',0x205348,ivory,'eat',.53,forest],[1,'163','ALO','',0x222323,ivory,'lobby',.67]],
+ '137000/7':[[.45,'439','Love Shop','',black,0xef6781,'counter',.33],[1,'441','Tim Hortons','',0x522e24,ivory,'coffee',.56]],
+ '137000/5':[[.27,'431','DUE WEST','',black,ivory,'shirts',.5],[.48,'433','NEW YORK CITY SLIDERS','',0x98662c,ivory,'eat',.38],[.76,'435','435','',0x65605c,ivory,'counter',.5],[1,'437','GETOUTSIDE','',0x212829,ivory,'shoes',.72]],
+ '136578/2':[[1,'459','SAFFRON SPICE KITCHEN','',red,ivory,'eat',.52]],
+ '136616/9':[[.2,'461','Chatime','日出茶太',0x6b277b,ivory,'tea',.44],[.4,'463','CHIBAP','',0x292329,ivory,'eat',.5],[.67,'465','PIZZA KARACHI','',0x15924d,ivory,'eat',.52],[1,'469','SUMAQ','',black,gold,'eat',.36]],
+ '136617/3':[[.52,'473','LEO’S TEXTILES','',0x293c54,ivory,'boxes',.44],[1,'475','475','',0x343739,ivory,'lobby',.48]],
+ '137101/3':[[1,'427','H&M','',ivory,red,'shirts',.52]],
+ '137020/1':[[.3,'423','FREEDOM MOBILE','',0xed7a23,ivory,'counter',.38],[.61,'423','EMPIRE BARBER','',black,ivory,'beauty',.55],[1,'425','BORDERLINE +','',black,ivory,'shirts',.54]],
+ '137080/1':[[1,'421','te koop','',black,ivory,'shirts',.67]],
+ '136444/3':[[.52,'152','152','',0x5f6061,ivory,'lobby',.56],[1,'152','LE GOURMAND','',0x382f2a,ivory,'bakery',.34]],
+};

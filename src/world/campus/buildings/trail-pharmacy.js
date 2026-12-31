@@ -3,6 +3,7 @@ import { place, Dice, label } from './design.js';
 import { V, duplicate } from '../../../engine/geometry/math.js';
 import { X, Y, Z } from '../../../simulation/campus/coordinates.js';
 import { B, pole, face, rod, PI, quad } from '../core/geometry.js';
+import { glazing, upperPane } from './interiors.js';
 import { quarryLead } from './trail-stone.js';
 
 // Leslie Dan. The cantilever is wider than the lobby, and cannot bear
@@ -17,7 +18,17 @@ export function pharmacy() {
     clear = new M(0x91acb1, -6.17),
     cool = new M(0x88979c, 0.44);
   place(new V(851.03, -360.842, 0), X.clone(), () => {
-    B(-21.02, -17.462, 20.974, 21.02, 17.566, 52.73, duplicate(cool));
+    // Floors six to twelve share a lab core. The offices and circulation
+    // band run around it, behind the four elevations of vision glass.
+    B(-16.98, -13.514, 20.974, 16.98, 13.514, 52.49, new M(0x746e64, .0214));
+    for (let j = 0; j < 7; j++) {
+      const z = 20.961 + j * 4.542;
+      B(-21.035, -17.571, z, 21.035, 17.571, z + .166, silver);
+      B(-21.031, -17.557, z + 4.204, 21.031, 17.557, z + 4.536, column);
+      for (const x of [-20.48, 20.48]) for (const y of [-16.863, 16.863])
+        pole(x, y, z + .133, z + 4.294, .212, column, 10);
+    }
+    B(-21.032, -17.578, 52.69, 21.032, 17.578, 52.806, cool);
     B(-20.95, -17.473, 20.69, 20.94, 17.582, 21.02, duplicate(silver));
     B(-13, -7, -0.25, 7, 16.73, 20.77, new M(0x54595b, 0.234));
     B(-18.45, -14.335, 0.113, 14.468, 17.743, 0.218, new M(0xb3a997, 0.0214));
@@ -61,15 +72,32 @@ export function pharmacy() {
           for (let i = 0; i < bins; i++) {
             let a = -w + (2 * w * i) / bins,
               b = -w + (2 * w * (i + 1)) / bins;
-            face(new V(a, 0.013, z), X.scale(b - a), Z.scale(4.544), new M(rng.tint(0x818f99, 0.038), 0.428));
-            face(new V(a, 0.009, z + 0.211), X.scale(b - a), Z.scale(1.067), new M(rng.tint(0x9ca6ab, 0.029), 0.313));
-            if (rng.sample() < 0.29) {
-              face(
-                new V(a + 0.052, 0.006, z + 3.379),
-                X.scale(b - a - 0.108),
-                Z.scale(0.884),
-                new M(rng.tint(0x9a9fa2, 0.056), 0.312),
-              );
+            // Spandrels conceal the slab edges only. Roller blinds sit
+            // inside the window and stop above the laboratory benches.
+            face(new V(a, .013, z + 1.304), X.scale(b-a), Z.scale(2.848), glazing(upperPane));
+            face(new V(a, .009, z), X.scale(b-a), Z.scale(1.304), new M(rng.tint(0x89999e,.029),.313));
+            face(new V(a, .009, z + 4.152), X.scale(b-a), Z.scale(.39), cool);
+            if (rng.sample() < .31) {
+              const drop = rng.sample(.466, 1.757);
+              B(a + .044, .183, z + 4.158 - drop, b - .027, .211, z + 4.164, new M(rng.tint(0xd6d0c0,.045),.31));
+              B(a + .043, .165, z + 4.126 - drop, b - .026, .218, z + 4.159 - drop, aluminum);
+            }
+            if (i < 2 || i >= bins - 2) continue;
+            if (i % 4 === 2) {
+              B(a, .194, z + .15, a + .081, 4.039, z + 4.213, column);
+              B(a + .091, 2.981, z + .169, a + .902, 3.638, z + 3.01, aluminum);
+              for (let r = 0; r < 4; r++)
+                B(a + .14, 2.968, z + .58 + r * .526, a + .843, 3.01, z + .622 + r * .526, mull);
+            }
+            if ((i + j) % 3 !== 1) {
+              B(a + .137, .619, z + 1.049, b - .047, 1.375, z + 1.132, silver);
+              B(a + .214, .706, z + .163, a + .606, 1.312, z + 1.057, cool);
+              B(a + .517, .84, z + 1.122, b - .434, .91, z + 1.627, mull);
+              B(a + .579, .807, z + 1.209, b - .496, .847, z + 1.591, aluminum);
+            }
+            if (!(i % 2)) {
+              const strip = (j+2*k+i)%5 === 1 ? new M(0xf4e2bc,1.36) : silver;
+              B(a + .144, 1.693, z + 4.078, b + .826, 1.879, z + 4.164, strip);
             }
           }
           for (let h of [0.046, 1.304, 2.761, 4.137]) {

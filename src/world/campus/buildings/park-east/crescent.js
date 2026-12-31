@@ -1,3 +1,4 @@
+import { grosvenor } from './grosvenor.js';
 import {
   M,
   group,
@@ -73,6 +74,14 @@ function ribbon(points) {
     strip(-6.44, 6.44, 0.135, asphalt);
     for (const s of pair) {
       const range = (l, r, z, m, u = 0, t = 1) => strip(s > 0 ? l : -r, s > 0 ? r : -l, z, m, u, t);
+      // Right-hand normals at the Grosvenor throat belong to the two
+      // measured returns, including the sidewalk, the lip and the gutter.
+      if(s>0 && (a.y===-222.09||a.y===-206.13)){
+        range(6.01,6.102,.141,stripe,0,.28);
+        range(6.01,6.102,.141,stripe,.45,.66);
+        range(6.01,6.102,.141,stripe,.81,1);
+        continue;
+      }
       range(6.44, 6.68, 0.207, curb);
       const lo = s * 6.44;
       quad(
@@ -147,6 +156,54 @@ function crossing(x, y, dx) {
     else B(x - 1.71, y + j * 0.87 - 0.24, 0.147, x + 1.71, y + j * 0.87 + 0.24, 0.157, stripe);
   }
 }
+// City of Toronto Parking Lots 12496 and 12497, clipped to the Frost
+// service wing, the diagonal verge and the Surrey and SRIC retaining faces.
+// The service drive does not extend through the outdoor play yard in the
+// 2025 Toronto orthophoto. Inner surfacing and sill heights are inferred.
+function rearCourt() {
+  const frostAsphalt=new M(0x605e58,.0222),surreyAsphalt=new M(0x5e5b5b,.0222);
+  const curb=new M(0xa19e90,.0214),terrace=new M(0x796b5c,.0216),concrete=new M(0x938e83,.0214);
+  plate([
+    [1057.37928,-307.44233],[1057.74,-307.12],[1061.39,-310.57],[1072.800691,-298.10479],
+    [1076.1,-301.287],[1081.01,-302.052],[1085.274,-294.566848],[1085.274,-301.423341],
+    [1084.51993,-302.51903],[1078.71309,-309.9622],[1073.95672,-315.45178],[1065.03391,-324.39132],
+    [1060.89545,-328.00839],[1051.01812,-317.24885],[1057.13522,-311.63321],[1055.370082,-309.478317],
+  ],.149,frostAsphalt);
+  plate([
+    [1072.232344,-297.556615],[1069.336094,-295.326091],[1069.620713,-295.037677],
+  ],.149,frostAsphalt);
+  plate([
+    [1068.52,-329.4372],[1062.91726,-329.4107],[1068.08597,-325.02236],[1068.52,-324.555331],
+  ],.151,surreyAsphalt);
+  plate([
+    [1085.274,-322.389],[1070.533265,-322.389],[1075.81711,-316.70343],[1079.72979,-312.22259],
+    [1084.87596,-305.62469],[1085.274,-305.061744],
+  ],.151,surreyAsphalt);
+  plate([
+    [1060.89545,-328.00839],[1065.03391,-324.39132],[1073.95672,-315.45178],[1078.71309,-309.9622],
+    [1084.51993,-302.51903],[1085.274,-301.423341],[1085.274,-305.061744],[1084.87596,-305.62469],
+    [1079.72979,-312.22259],[1075.81711,-316.70343],[1070.533265,-322.389],[1068.52,-322.389],
+    [1068.52,-324.555331],[1068.08597,-325.02236],[1062.91726,-329.4107],
+  ],.154,curb);
+  plate([
+    [1050.38154,-314.533372],[1052.06087,-316.291581],[1051.01812,-317.24885],[1057.852874,-324.694061],
+    [1053.183,-329.624],[1051.772,-331.792],[1046.274,-331.977],[1034.32,-332.094],
+    [1033.213654,-331.930164],
+  ],.149,terrace);
+  plate([
+    [1031.082237,-334.09],[1033.213654,-331.930164],
+    [1034.32,-332.094],[1040.0,-332.038407],[1040.0,-334.09],
+  ],.157,concrete);
+  plate([
+    [1057.13522,-311.63321],[1052.06087,-316.291581],[1050.38154,-314.533372],
+    [1055.370082,-309.478317],
+  ],.157,concrete);
+  plate([
+    [1060.89545,-328.00839],[1062.91726,-329.4107],[1068.52,-329.4372],[1068.52,-334.09],
+    [1040.0,-334.09],[1040.0,-332.038407],[1046.274,-331.977],[1051.772,-331.792],
+    [1053.183,-329.624],[1057.852874,-324.694061],[1051.01812,-317.24885],
+  ],.157,concrete);
+}
 export function crescent() {
   group('Queen’s Park Crescent East / Frost forecourt and Grosvenor');
   // Reconnect the city edge east of the legislative precinct. The public
@@ -201,11 +258,7 @@ export function crescent() {
     const [x, y] = p;
     lantern(x, y, 0.17);
   }
-  const beds = [
-    [1072, -303, 25, 4],
-    [1044, -309, 15, 5],
-  ];
-  for (const [x, y, w, d] of beds) B(x, y, 0.052, x + w, y + d, 0.082, grass);
+  rearCourt();
   plate(
     [
       [1141, -195.63],
@@ -235,12 +288,9 @@ export function crescent() {
   B(1072, -220.05, 0.098, 1289, opening.mouth, 0.115, grass);
   B(1072, opening.mouth, 0.098, opening.west, -181.07, 0.115, grass);
   B(opening.east,opening.mouth,.098,1289,-181.07,.115,grass);
-  B(1054, -220.71, 0.097, 1288.6, -210.07, 0.144, asphalt);
-  B(1152.27, -276.4, 0.071, 1161.56, opening.mouth, 0.127, asphalt);
-  B(1146.27, -259, 0.083, 1167.1, -220.02, 0.105, grass);
+  grosvenor(asphalt);
+  B(1146.27, -259, 0.083, 1153.2, -220.02, 0.105, grass);
   B(1140, -266, 0.04, 1151, -221, 0.094, grass);
-  for (const y of [-222.39, -208.34]) pavers(1061.54, y, 1288.24, y, 0.177);
-  for (const x of [1150.42, 1163.42]) pavers(x, -258.6, x, -209.68, 0.18);
   B(1065.25, -230.91, 0.092, 1143.91, -224.05, 0.141, grass);
   pavers(1109.7, -223.52, 1109.7, -230.31, 0.193);
   for (const [l, r] of [
@@ -248,19 +298,14 @@ export function crescent() {
     [1112, 1141],
   ])
     granite(l, -221.38, r - l, 0.73);
-  for (const x of [1065.6, 1117, 1148.98, 1165.81]) crossing(x, -215.36, false);
-  for (const y of [-224, -205]) crossing(1156.71, y, true);
-  crossing(1054.58, -202, true);
   crossing(1053.72, -131.8, true);
-  for (const x of [1088.6, 1124, 1150.13, 1181.61, 1228.15]) lightPost(x, -208.24, -1);
+  for (const x of [1088.6, 1124, 1146.26, 1181.61, 1228.15]) lightPost(x, -206.76, -1);
   for (const y of [-187, -145, -118, -74]) lightPost(1061 + (y < -150 ? 1 : 0), y, -1);
   streetSign(1148.67, -223.35, 'SURREY PL');
-  streetSign(1065.29, -207.4, 'GROSVENOR ST');
+  streetSign(1066.49, -205.73, 'GROSVENOR ST');
   waste(1146.96, -224.15, 0.134, 0);
   pavers(986.1, -200.17, 1036, -200.17, 0.151);
   pavers(1035.93, -200.17, 1048.14, -203.1, 0.161);
-  pavers(1065.91, -219.56, 1061.12, -209.08, 0.182);
-  pavers(1066.45, -207.78, 1062.1, -187.81, 0.182);
   B(1061.58, -192.13, 0.05, 1066.22, -65.04, 0.153, sand);
   for (const [x, y] of [
     [1069, -114],
@@ -282,7 +327,7 @@ export function gardens() {
   group('Queen’s Park East / government gardens and raised planters');
   B(1161.449, -48.25, 0.058, 1311.27, 1.52, 0.102, grass);
   B(1220.57, -4.54, 0.037, 1302.46, 16.02, 0.098, grass);
-  B(1219.2, 1.54, 0.069, 1305.6, 13.63, 0.14, asphalt);
+  // The continuous Wellesley survey now owns the east approach to Bay.
   pavers(1192.1, -2.34, 1301.43, -0.69, 0.186);
   pavers(1203.86, -25.7, 1203.56, -2, 0.173);
   pavers(1148.32, -49.82, 1147.81, -15.43, 0.179);
@@ -305,7 +350,7 @@ export function gardens() {
   B(1303.92, -149.26, 0.064, 1330.13, -78.46, 0.123, sand);
   // Complete each approach to the two-storey lobby. The landscape under
   // construction in the aerial does not establish the final joint spacing.
-  pavers(1227.9, -148.53, 1226.82, -209, 0.178);
+  pavers(1227.9, -148.53, 1226.9, -204.74, 0.178);
   // The 2025 south court has a single through gate. The old second
   // path cut straight through the temporary Grosvenor works buildings.
   pavers(1231.61,-158.81,1227.61,-159.27,.184);
@@ -320,7 +365,7 @@ export function gardens() {
   pavers(1202.41,-193.17,1186.72,-195.28,.172);
   // The northern garden meets the new continuous glazed connector.
   // Paving in mac-gardens.js now stops at its actual first storey.
-  pavers(1186, -209.23, 1186.57, -191.1, 0.174);
+  pavers(1186.14, -204.695, 1186.57, -191.1, 0.174);
   pavers(1162.91, -153.31, 1176.06, -153, 0.167);
   // The original square planters on Wellesley are now replaced by
   // surveyed beds, rails and the entrance of the Ferguson building.
@@ -349,7 +394,6 @@ export function precinct() {
   pavers(1065.57, -196.62, 1148.021, -196.09, 0.146);
   pavers(1071.46, -136.13, 1071.34, -196.54, 0.153);
   pavers(1159.014, -195.97, 1186.63, -195.98, 0.159);
-  pavers(1186.63, -194.88, 1186.72, -208.31, 0.164);
   // Whitney's turning circle, diagonal memorial path and southern
   // entrance meet the actual steps in quad/park/whitney-lawns.js.
   // Charles Street has paved approaches on both sides. Keep the seams

@@ -1,3 +1,6 @@
+import {stoneStep} from '../../streets/stone-step.js';
+import {terrace} from '../../spadina-west/subway-court.js';
+import {furnish} from '../../spadina-north/room-fittings.js';
 import {northSide29} from './north-side29.js';
 import {markhamCorner} from './markham-corner.js';
 import {howlandCourt} from './howland-court.js';
@@ -137,8 +140,7 @@ function stoop(l,r,z,base,trim,porch,depth,light){
     const run=(depth-deck)/n;
     for(let j=0;j<n;j++){
       const y=-depth+j*run,h=.148+rise*(j+1);
-      B(a-.024,y,.119,b+.024,y+run,h,ash);
-      B(a-.049,y-.019,h-.045,b+.049,y+run,h,pale);
+      stoneStep(a-.024,y,.119,b+.024,y+run,h,ash,pale,.045,.019,.025);
       for(const u of [a-.027,b+.027])B(u-.023,y,h,u+.023,y+.043,h+.819,iron);
     }
     for(const u of [a-.027,b+.027])rod(v(u,-depth,.97+rise),v(u,-deck,t+.861),.033,iron,6);
@@ -310,7 +312,8 @@ function apartment(w,h,id,front){
     for(let j=0;j<count;j++){
       const a=j*pitch,b=a+pitch;
       if(k!==j){
-        lights(a+.092,b-.092,.381,lobby-.435,2,iron);
+        lights(a+.092,b-.092,.381,lobby-.435,2,iron,0,id===358053?2.041:.95);
+        if(id===358053)furnish('BTCNL'[j],a+.092,b-.092,0,.381,lobby-.435,2.041);
         B(a,0,.113,b,.18,.382,band);
       }else{
         door(x,.176,.166,pitch-.231,lobby-.599,iron);
@@ -331,7 +334,9 @@ function apartment(w,h,id,front){
       const sill=a+(glass?.211:warehouse?.849:.621),t=b-(glass?.179:.371);
       panel(l,left,0,a,b,band);panel(right,r,0,a,b,band);
       panel(left,right,0,a,sill,glass?gray:band);panel(left,right,0,t,b,band);
-      lights(left,right,sill,t,glass||warehouse?3:2,glass?zinc:iron);
+      const returnRoom=id===358053&&j<3&&(front||count<3);
+      lights(left,right,sill,t,glass||warehouse?3:2,glass?zinc:iron,0,returnRoom?1.538:.95);
+      if(returnRoom)furnish(['BNLTV','VSNHR','RHLVS'][j][i],left,right,0,sill,t,1.538);
       if(warehouse){
         B(left-.07,-.109,sill-.131,right+.07,.092,sill,pale);
         B(left,.049,t-.575,right,.194,t-.526,iron);
@@ -409,6 +414,7 @@ export function crossFront(id,h,ring){
       B(.003,-.046,h-.117,w-.003,.158,h+.038,m);
       B(0,-.086,h+.038,w,.195,h+.084,tower?zinc:lead);
     }
+    if(terrace(id,i,w,h))return;
     if(id===137826&&tranzac(i,w,h))return;
     if(porch(id,i,w,h))return;
     if(id===-122198139&&heritageWing(i,w,h))return;

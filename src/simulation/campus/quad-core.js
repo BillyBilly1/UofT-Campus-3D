@@ -80,15 +80,18 @@ function gallery(x,y) {
     if(y>=509.73&&y<=511.562)return .179;
     if(x<=496.304||y>=509.28&&y<512.03)return -1;
   }
+  // The two projected threshold strips meet at the north-east corner.
+  // An open approach along one wall cannot override the other wall.
+  let level=null;
   for(const f of courtFaces) {
     const dx=x-f.a[0],dy=y-f.a[1],u=dx*f.c+dy*f.s,d=dy*f.c-dx*f.s;
     if(u<0||u>f.w||d<-.23||d>1.113)continue;
     const centre=f.doors?f.doors.some(t=>Math.abs(t-u)<.849):Math.abs(u-f.w/2)<.884;
     if(d<(centre?-.014:.211))return -1;
-    if(f.doors)return d>.691?.179:d>.368?.311:.471;
-    if(u>=.95&&u<f.w-.934&&d<=.888)return d>.598?.207:d>.308?.344:.481;
+    if(f.doors)level=Math.max(level??0,d>.691?.179:d>.368?.311:.471);
+    else if(u>=.95&&u<f.w-.934&&d<=.888)return d>.598?.207:d>.308?.344:.481;
   }
-  return null;
+  return level;
 }
 export function coreLevel(x,y) {
   if(innisGround(x,y)===0.17)return 0.17;

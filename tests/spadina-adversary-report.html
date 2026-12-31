@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spadina · 逐栋验收</title>
+<style>
+:root{font:15px/1.5 system-ui,sans-serif;color:#21332f;background:#f6f5ef}body{margin:0}header,main,footer{max-width:1520px;margin:auto;padding:18px}header{display:grid;grid-template-columns:1fr minmax(215px,28%);gap:22px;align-items:center}
+h1,h2,p{margin:.35em 0}h2{font-size:16px}small{font-size:12px;display:block;color:#5d645c}nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 2vw;background:#243e35;color:#f8f5ec;position:sticky;top:0;z-index:2}
+input,select,button{font:inherit;padding:6px;border:1px solid #b9c5bb;border-radius:5px;background:#fff;color:#163d32}
+button{cursor:pointer}button:disabled{opacity:.5}nav span{flex:1;min-width:120px}a{color:#15523d}img{display:block;aspect-ratio:16/9;width:100%;object-fit:contain;background:#d7dbd5}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));gap:16px;align-items:start}article{border:1px solid #d1d4c8;background:#fff;overflow:hidden;border-radius:6px}
+.pad{padding:12px}strong{color:#a7301a}details{margin:.6em 0}summary{cursor:pointer}code{color:#215847;user-select:all}dl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0;font-size:13px}
+dd,dt{margin:0}dt{color:#63766f}dd{font-weight:600}article:target{outline:3px solid #dd9551}footer{text-align:center}
+@media(max-width:650px){header{display:block}header img{max-width:260px}nav{position:static}input{width:100%}dl{grid-template-columns:repeat(3,1fr)}}
+</style>
+<header><div><h1>Spadina 逐栋验收</h1><p id="intro"></p>
+<p>判读以游戏实拍为主。点图查看原件，按编号检索可定位体块及其独立牌面。相同轮廓、设备屋顶、临街多铺和室内视角分别记录，不相加为建筑栋数。</p>
+<details><summary>测量口径和限制</summary><p>立面正交采样间隔 5.5 cm，记录每平方米深度变化 1.2–21 cm 的近邻边线，单位 m/m²。该值只提示凹凸密度。门窗位置、开合、形体、饰面真实性需另查。色值为可见不透明几何的顶点色种类。窗后为玻璃至可采到的首个不透明表面的中位间隔。墙脚为 15–32 cm 高带覆盖率。顶面按地籍轮廓抽样，邻楼、树木等可能遮挡。直达带为墙外 0.705–2.505 m 连续可站的最大宽度，无法代替寻路结果。门前数据仅用于有门坐标的铺位，旧版按设计比例估算。完整门口扫描见 doors.json，表面数据见 rays.json。</p></details>
+<a href="review.csv">导出表格</a> · <a href="rays.json">表面探测</a> · <a href="doors.json">门口探测</a> · <a href="summary.json">统计</a></div><div id="uc"></div></header>
+<nav><input id="q" type="search" placeholder="店名、门牌、ID 或坐标"><select id="area"></select><select id="role"></select><select id="decision"></select><label><input type="checkbox" id="mainline"> 重点街面</label><span id="range"></span><button id="back">上一页</button><button id="next">下一页</button></nav>
+<main id="results"></main><footer id="end">独立验收 · 仅在证据齐全时判为通过</footer>
+<script>
+const {summary,rows}=__REVIEW_DATA__;
+const $=id=>document.getElementById(id);
+function text(s){return String(s??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
+const pc=n=>n==null?'—':Math.round(n*1000)/10+'%';
+const m=n=>n==null?'—':n+' m';
+const photo=(path,label)=>path?'<a target="_blank" href="'+text(path)+'"><img loading="lazy" src="'+text(path)+'" alt="'+text(label)+'"></a>':'';
+const uc=rows.find(q=>q.key==='auc');
+$('intro').textContent=summary.hand+' 张已手判 · '+summary.records+' 条轮廓记录 · '+summary.slots+' 个独立铺位视角 · '+Object.entries(summary.decisions).map(([k,v])=>k+' '+v).join(' · ');
+if(uc)$('uc').innerHTML=photo(uc.image,uc.label)+'<small>University College 南门 · 雕石拱券、扭柱、木门五金、台阶与扶手。小凹凸 '+uc.trim+' m/m²，门心中位纵深 '+m(uc.entry)+'。</small>';
+if(summary.latest){
+ document.querySelector('h1').textContent='Spadina 第 7 包逐栋复核';
+ $('intro').insertAdjacentHTML('afterend','<p><a href="pair-review.html">邻房对照</a> · <a href="spot-review.html">专项机位</a> · <a href="../round2/index.html">第 5 包逐栋表</a> · <a href="../final/spot-review.html">第 6 包专项表</a></p><p>变化面积按 240 × 136 的同机位照片计算，标出 RGB 通道平均绝对差超过 15 的像素占比。车流、树影或光线也会改变照片。第 6 包未拍的视角只比较实包投影。未取得逐户实景、斜视和门洞证据的项目不标为通过。</p>');
+}
+for(const [id,key,name] of [['area','source','所有街段'],['decision','status','所有判定'],['role','role','全部视角']]){
+ $(id).add(new Option(name,''));
+ for(const item of new Set(rows.map(q=>q[key])))$(id).add(new Option(item,item));
+}
+const step=30;let start=0;
+function paint(){
+ const query=$('q').value.trim().toLowerCase();
+ const matches=rows.filter(r=>(!$('area').value||r.source===$('area').value)&&(!$('role').value||r.role===$('role').value)&&(!$('decision').value||r.status===$('decision').value)&&(!$('mainline').checked||r.focus)&&[r.key,r.label,r.road,r.reason,r.owner,r.target].join(' ').toLowerCase().includes(query));
+ $('range').textContent=(matches.length?start+1:0)+' – '+Math.min(matches.length,start+step)+' / '+matches.length;
+ $('back').disabled=start===0;$('next').disabled=start+step>=matches.length;
+ $('results').innerHTML=matches.slice(start,start+step).map(q=>{
+  const comparison=(old,stage)=>old?'<details><summary>'+stage+' '+text(old.status)+' · 小凹凸 '+text(old.trim)+' · 玻璃 '+pc(old.glass)+'</summary>'+photo(old.image,q.key)+'<small>'+text(old.reason)+'</small></details>':'';
+  const history=summary.latest?'<p>第 5 包 · '+text(q.priorDecision)+' · '+text(q.from5)+'<small>'+text(q.since5)+'</small></p><p>第 6 包 · '+text(q.from6)+'<small>'+text(q.since6)+'</small></p>':'';
+  const old=history+(q.side?'<details><summary>同轮斜视</summary>'+photo(q.side,q.label)+'</details>':'')+comparison(q.sixth,'第 6 包')+comparison(q.interim,summary.latest?'第 5 包':'上轮')+comparison(q.old,'旧版');
+  const measures=[['小凹凸',q.trim],['相对 UC',pc(q.ratio)],['色值种类',q.colours],['主要材质码',q.finish],['实玻璃',pc(q.glass)],['窗后',m(q.clear)],['有后景样本',pc(q.clearSupport)],['墙脚',pc(q.plinth)],['顶面覆盖',pc(q.roof)],['顶高中位',m(q.roofZ)],['直达带',m(q.approach)],['门心纵深',m(q.entry)]];
+  if(q.doors)measures.push(['入口轴数',q.doors],['入口受阻',q.blocked],['步道缺口',m(q.longestGap)]);
+  const drawing=measures.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+text(v)+'</dd></div>').join('');
+  return '<article id="'+q.key+'">'+photo(q.image,q.label)+'<div class="pad"><small><code>'+text(q.key)+'</code> · '+text(q.source)+' · '+text(q.road)+' · '+text(q.role)+'</small><h2>'+text(q.label)+'</h2><p><strong>'+text(q.status)+'</strong>　'+text(q.reason)+'</p><dl>'+drawing+'</dl><small>目标 '+text(q.target)+'　机位 '+text(q.camera)+'</small>'+old+'</div></article>'
+ }).join('');
+}
+for(const id of ['q','area','role','decision','mainline'])$(id).oninput=()=>{start=0;paint()};
+for(const [id,delta] of [['back',-1],['next',1]])$(id).onclick=()=>{start+=step*delta;paint();scrollTo(0,0)};
+paint();
+</script></html>

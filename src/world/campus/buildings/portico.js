@@ -6,6 +6,7 @@ import { glazing as _glazing, upperPane } from './interiors.js';
 import { Z, X, Y } from '../../../simulation/campus/coordinates.js';
 import { sidneyZinc } from './sidney.js';
 import { soffit } from './college.js';
+import { smithPlant } from './quad/west/college-roofs.js';
 
 // Five floors of glazing above the St George passage. The dark transoms
 // stand proud of the gasket. Thin fins run through the horizontal bands.
@@ -29,6 +30,12 @@ export function sidneyRibbon(f, left, right, bays, street) {
     let m = street ? 4 : 3;
     for (let j = 0; j < 5; j++) {
       let z = 4.904 + j * 3.885;
+      // Continuous floor and ceiling return to a recessed core. The former
+      // full-depth block sat immediately against every office pane.
+      f.part(a,b,.015,1.95,z+.554,z+.757,new M(0x82766b));
+      f.part(a,b,.019,1.95,z+3.064,z+3.154,new M(0xc7bbab));
+      f.part(a,a+.125,.017,1.945,z+.751,z+3.074,new M(0xa29a8c));
+      f.part(b-.126,b,.017,1.945,z+.751,z+3.074,new M(0x908778));
       f.part(a, b, -0.163, 0.008, z, z + 0.766, duplicate(bar));
       if (street || i > 14) {
         for (let k = 0; k < 12; k++) {
@@ -50,11 +57,17 @@ export function sidneyRibbon(f, left, right, bays, street) {
         f.panel(
           l,
           r,
-          -0.037,
+          1.718,
           z + 0.775,
           z + 3.021,
           new M(rng.pick([0x333536, 0x3f4445, 0x495052, 0x4f504f, 0x323232])),
         );
+        if (k === 1) {
+          f.part(l+.069,r-.071,.629,1.31,z+1.03,z+1.113,new M(0xa17950));
+          for(const d of [l+.124,r-.186]) f.part(d,d+.051,.686,1.28,z+.753,z+1.031,duplicate(bar));
+          f.part(l+.246,l+.661,.982,1.042,z+1.117,z+1.511,duplicate(edge));
+          f.part(l+.271,l+.634,.972,.987,z+1.159,z+1.482,new M(0x687b81,.308));
+        }
         let blind = rng.sample(-1.16, 1.284);
         if (blind > 0.05) {
           f.panel(l + 0.024, r - 0.024, -0.074, z + 3.007 - blind, z + 3.01, new M(rng.tint(0x908b7e, 0.173)));
@@ -113,8 +126,9 @@ export function mapleSeat(y) {
 
 export function sidneyNorth() {
   group('Sidney Smith / office windows');
-  B(337.193, 85.917, 4.079, 444.537, 104.993, 24.376, tile('grit', 2.316, 0x948678));
-  B(342.804, 87.724, 24.361, 440.783, 102.026, 26.426, new M(0x625c54));
+  B(339.03, 87.75, 4.079, 442.7, 103.147, 24.21, tile('grit', 2.316, 0x948678));
+  B(337.193, 85.917, 24.19, 444.537, 104.993, 24.376, new M(0x716b68,.0214));
+  smithPlant();
   B(367.94, 34.626, 3.043, 413.301, 86.491, 14.449, tile('grit', 2.552, 0x958474));
   B(345.14, 85.902, 0.002, 436.326, 104.935, 4.108, tile('wine', 2.326, 0x704e43));
   sidneyRibbon(new Wall(85.899, 1), 337.181, 444.533, 20, false);

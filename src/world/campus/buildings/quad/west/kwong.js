@@ -7,7 +7,7 @@ import { B, V, M, X, Y, Z, turn, place, line, panel, face, quad, stroke, arch, g
 import { ivory, zinc, iron, brass, sill, cut, entry, sign, flue, downlight, intake } from '../../robarts/huron-detail.js';
 import { houseWall as wall, segment, sash, cellar, pipe, meter, treads, jack, drip, wedge, hip, gableRoof,
   triangle, sheet, vent, grey, tar, wine, directions, pilaster } from './fabric.js';
-import { westPorches } from '../../../../../simulation/campus/quad-west.js';
+import { westPorches, verandaSide, verandaWires } from '../../../../../simulation/campus/quad-west.js';
 
 const maroon = new M(0x733435, 0.0218);
 const oxblood = new M(0x51282d, 0.0218);
@@ -259,8 +259,8 @@ function westEntry() {
 }
 
 function sideAndRoof() {
-  turn(10.165, 4.811, 1, () => {
-    const span = 8.027;
+  turn(verandaSide.along, verandaSide.depth, 1, () => {
+    const { span } = verandaSide;
     B(-0.041, -0.025, 1.193, span + 0.054, 1.721, 1.327, paint);
     verandah(span, 1.71, 1.327, [0.091, 2.657, 5.312, 7.93]);
     wall(0, span, 0.134, eave, brickSide, [
@@ -276,10 +276,7 @@ function sideAndRoof() {
       archStones(u, 1.646, u < 5 ? 3.493 : 3.427, r, 0.504, 0.153, 9);
     }
     // Insect screening encloses both south balconies. Keep the mesh open.
-    for (const [z, top] of [[2.376, 4.042], [5.923, 8.027]]) {
-      for (let x = 0.181; x < span - 0.134; x += 0.087) panel(x, x + 0.009, -0.008, z, top, graphite);
-      for (let h = z + 0.04; h < top; h += 0.103) panel(0.177, span - 0.125, -0.007, h, h + 0.007, graphite);
-    }
+    for (const [a, b, y, z, top] of verandaWires) panel(a, b, y, z, top, graphite);
     pipe(7.861, -0.076, 0.192, eave, graphite);
     downlight(1.44, 1.316, 4.534, 3.382, 1.706);
   });

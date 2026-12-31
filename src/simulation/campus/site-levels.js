@@ -1,4 +1,4 @@
-import { streetAxis, axisAt } from './bloor-road.js';
+import { streetAxis, axisAt, southNormals } from './bloor-road.js';
 import { V, clamp } from '../../engine/geometry/math.js';
 import { X, Z } from './coordinates.js';
 
@@ -106,4 +106,45 @@ export function north(x, y) {
 
 export function crown(d) {
   return 0.133 - 0.011 * Math.abs(d);
+}
+
+// Queen's Park and Avenue Road share the Bloor crown. Their approach
+// grades start at the outer edges of the two zebra crossings.
+export function avenueGrade(x,y) {
+  const d = y - siteAxis(x);
+  if (Math.abs(d) <= 7.13) return crown(d);
+  const end = d < 0 ? 616.37 : 638.68;
+  const edge = siteAxis(x) + Math.sign(d) * 7.13;
+  return crown(7.13) + (.171 - crown(7.13)) * Math.min(1, (y-edge)/(end-edge));
+}
+
+// Short approaches from the northern campus streets and St Thomas.
+export function bloorApproachGrade(x, y) {
+  const d = y - siteAxis(x);
+  if (Math.abs(x-937.64) < 8.8 && y > 610 && y < 650)
+    return avenueGrade(x,y);
+  if (d >= 0) {
+    const axis = Math.abs(x - 219.95)<3.76 ? 219.95 : Math.abs(x - 460.03)<6.32 ? 460.03 : null;
+    if (axis != null && y <= siteAxis(axis)+17) {
+      if (d <= 7.13) return crown(d);
+      const edge = siteAxis(x)+7.13;
+      const f = Math.min(1,(y-edge)/(siteAxis(axis)+11.41-edge));
+      return crown(7.13) + f*(.186-crown(7.13));
+    }
+  } else if (x>313&&x<1344) {
+    for(const j of southNormals) {
+      if(x<j.left-j.walk-1||x>j.right+j.walk+1||y<j.end)continue;
+      const edge=siteAxis(x)-7.13;
+      const f=Math.max(0,(edge-y)/(edge-j.end));
+      const out=Math.max(j.at(-j.r,f)-x,x-j.at(j.r,f));
+      if(out<=0)return d>=-7.13 ? crown(d) : crown(7.13)+(j.z-crown(7.13))*f;
+      if(out<=j.walk&&d<-7.13)return .178+f*((j.z===.109?.176:.166)-.178);
+    }
+  }
+  if (d<0&&Math.abs(x-1202)<4.57) {
+    if (y <= 621.36) return .109;
+    const edge = siteAxis(x)-7.13, f = (edge-y)/(edge-621.36);
+    return d >= -7.13 ? crown(d) : crown(7.13) + f*(.109-crown(7.13));
+  }
+  return null;
 }

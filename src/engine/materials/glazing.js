@@ -21,7 +21,7 @@ import {
   vec4,
 } from 'three/tsl';
 import { patina } from './surfaces.js';
-import { vision, spandrel, rubyFilm } from './solar-control.js';
+import { vision, spandrel, rubyFilm, marineFilm } from './solar-control.js';
 
 // Reproject the current point through the camera that produced the image.
 // A stored reflection remains world locked while the other pass is updated.
@@ -65,6 +65,7 @@ export function glazing(view) {
   const lowE = step(0.009, abs(tag.sub(vision))).oneMinus();
   const frit = step(0.009, abs(tag.sub(spandrel))).oneMinus();
   const coated = lowE.add(frit);
+  const marine = step(0.005, abs(tag.sub(marineFilm))).oneMinus();
   const ruby = step(0.009, abs(tag.sub(rubyFilm))).oneMinus();
   const ground = step(10.99, tag.negate()).mul(step(-11.51, tag));
   const up = smoothstep(-0.086, 0.69, direction.z);
@@ -141,6 +142,7 @@ export function glazing(view) {
   const opacity = mix(0.211, 0.102, clear)
     .sub(shop.mul(0.034))
     .add(smoked.mul(0.204))
+    .add(marine.mul(mix(0.496, 0.214, view.night)).mul(fresnel.oneMinus()))
     .add(ruby.mul(0.362).mul(fresnel.oneMinus()))
     .add(lowE.mul(0.146).add(frit.mul(0.297)).mul(fresnel.oneMinus()).mul(view.night.oneMinus()))
     .add(fresnel.mul(0.606))
@@ -149,6 +151,9 @@ export function glazing(view) {
   // Porous woven site screens use the same transparency pass as panes,
   // but transmit the view through the weave without a mirrored image.
   const textile = step(0.009, abs(tag.add(7.89))).oneMinus();
+  const laminate = face.mul(vec3(0.278, 0.654, 0.548))
+    .add(tint.mul(mix(0.327, 0.074, view.night)));
+  glass.colorNode = mix(glass.colorNode, laminate, marine);
   glass.colorNode = mix(glass.colorNode, tint.mul(mix(0.126, 0.876, view.night.oneMinus())), textile);
   glass.colorNode = mix(glass.colorNode, vec3(0.474, 0.689, 0.83).add(ripple.mul(0.28)), jet);
   glass.opacityNode = mix(mix(mix(opacity, 0.827, textile), wetOpacity, ground), float(0.34).add(ripple.mul(0.22)), jet);

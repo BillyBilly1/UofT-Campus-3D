@@ -7,6 +7,8 @@ import { V } from '../../../engine/geometry/math.js';
 import { X, Y, Z } from '../../../simulation/chinatown/coordinates.js';
 import { platforms, islandAt } from '../../../simulation/chinatown/spadina-stop.js';
 import { B, quad, pole, rod, face } from '../core/geometry.js';
+import { section } from '../buildings/china-blocks.js';
+import { inscription } from '../buildings/dundas-inscriptions.js';
 import { label } from '../buildings/letters.js';
 import { glazing, railPane } from '../buildings/interiors.js';
 import { lamp } from './furnishings/lighting.js';
@@ -63,8 +65,8 @@ function slab({ north, rows }) {
 }
 function rail(stop) {
   const { north, rows } = stop;
-  const a = north ? 10.91 : -68.32,
-    b = north ? 58.61 : -22.93;
+  const a = stop.name ? rows[0][0]+(rows[0][3]<.1?3.62:.26) : north ? 10.91 : -68.32,
+    b = stop.name ? rows.at(-1)[0]-(rows.at(-1)[3]<.1?4.17:.22) : north ? 58.61 : -22.93;
   const count = Math.ceil((b - a) / 2.36);
   let last;
   for (let i = 0; i <= count; i++) {
@@ -88,7 +90,7 @@ function rail(stop) {
     last = q;
   }
 }
-function panel(x, y, w, side, north) {
+function panel(x, y, w, side, north, stop) {
   const loc = (f, z, d = 0) => p(x + d * side, y + side * f, z);
   const rectangle = (u, v, b, t, d, mat) => face(loc(u, b, d), Y.scale((v - u) * side), Z.scale(t - b), mat);
   rectangle(-w / 2, w / 2, 0.417, 2.328, 0.0, dark);
@@ -100,6 +102,17 @@ function panel(x, y, w, side, north) {
   const names = north
     ? ['Dundas', 'College', 'Willcocks', 'Harbord', 'Sussex', 'Spadina Station']
     : ['Dundas', 'Queen', 'King', 'Queens Quay', 'Union Station'];
+  if(stop.name==='Sussex'){
+    if(north)names.splice(0,4);
+    else names.splice(0,2,'Sussex','Harbord','Willcocks','College','Nassau','Dundas','Queen');
+  } else if(stop.name==='Nassau'||stop.name==='College'){
+    if(north) names.splice(0,1,'Nassau');
+    else names.unshift(...(stop.name==='College'?['College','Nassau']:['Nassau']));
+  } else if (stop.name) {
+    if (north) names.unshift(...(stop.name==='Queen'?['Queen','Sullivan']:['Sullivan']));
+    else if (stop.name==='Queen') names.shift();
+    else names[0]='Sullivan';
+  }
   const L = -0.311 * w;
   rectangle(L - 0.008, L + 0.008, 0.784, 1.614, 0.025, red);
   for (let i = 0; i < names.length; i++) {
@@ -107,7 +120,10 @@ function panel(x, y, w, side, north) {
     const q = loc(L, z, 0.029);
     rod(q, q.add(X.scale(0.009 * side)), 0.024, red, 8);
     rod(q.add(X.scale(0.009 * side)), q.add(X.scale(0.011 * side)), 0.014, white, 7);
-    label(
+    if (names[i]==='Sullivan'||names[i]==='Nassau') {
+      const v=loc(.074,z,.035);
+      section(v,v.add(Y.scale(side)),()=>inscription(names[i].toUpperCase(),-.134,0,-.025,.268,.05,navy));
+    } else label(
       names[i],
       loc(0.074, z, 0.03),
       Y.scale(side),
@@ -159,8 +175,8 @@ function shelter(stop) {
     const m = at(0.5 * (t + u), 0.324, 0);
     if (i === 0 || i === count - 1) {
       B(m.x - 0.051, y - 0.509, 0.389, m.x + 0.051, y + 0.509, 2.343, zinc);
-      panel(m.x + 0.053 * s, y, 0.986, s, north);
-      panel(m.x - 0.053 * s, y, 0.986, -s, north);
+      panel(m.x + 0.053 * s, y, 0.986, s, north, stop);
+      panel(m.x - 0.053 * s, y, 0.986, -s, north, stop);
     } else {
       const q = at(0.5 * (t + u), 0.508, 0.61);
       B(q.x - 0.218, y - 0.963, 0.588, q.x + 0.218, y + 0.963, 0.653, zinc);
@@ -176,7 +192,7 @@ function shelter(stop) {
 function sign(stop) {
   const { north, rows } = stop;
   const s = north ? -1 : 1,
-    y = north ? 15.2 : -25.99;
+    y = stop.signY ?? (north ? 15.2 : -25.99);
   const [l, r] = islandAt(rows, y),
     x = (north ? r : l) + s * 0.218;
   pole(x, y, 0.145, 0.466, 0.209, dark, 10);
@@ -191,7 +207,12 @@ function sign(stop) {
     label('510', p(x, Yface, 3.208), X.scale(dir), 0.414, 0.187, 0.009, white);
   }
   B(x - 0.502, y - 0.121, 2.58, x + 0.502, y + 0.121, 2.891, navy);
-  for (const d of [-1, 1]) label('Dundas St W', p(x, y - d * 0.124, 2.735), X.scale(d), 0.927, 0.117, 0.005, white);
+  for (const d of [-1, 1]) {
+    const base = p(x, y - d * 0.124, 2.735);
+    if (stop.name) section(base,base.add(X.scale(d)),()=>
+      inscription(stop.name==='Queen'?'QUEEN ST W':stop.name==='Sussex'?'SUSSEX AVE':stop.name.toUpperCase()+' ST',-.454,-.008,-.052,.908,.104,white));
+    else label('Dundas St W', base, X.scale(d), 0.927, 0.117, 0.005, white);
+  }
   B(x - 0.129, y - 0.18, 1.21, x + 0.129, y + 0.18, 1.94, red);
   B(x - 0.139, y - 0.182, 1.284, x + 0.139, y + 0.182, 1.708, white);
   for (const d of [-1, 1]) {
@@ -290,5 +311,15 @@ export function streetcarStops() {
     shelter(stop);
     sign(stop);
     headlamp(stop);
+  }
+}
+
+export function southPlatforms(stops) {
+  for (const stop of stops) {
+    group('510 / '+stop.name+(stop.north?' northbound':' southbound')+' platform, rail, shelter and stop flag');
+    slab(stop);
+    rail(stop);
+    shelter(stop);
+    sign(stop);
   }
 }

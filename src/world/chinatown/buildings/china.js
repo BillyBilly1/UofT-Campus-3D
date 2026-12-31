@@ -8,6 +8,7 @@ import { ribbon } from '../core/runoff.js';
 import { royalArcade, northRetail } from './china-near.js';
 import { furtherShops } from './china-context.js';
 import { section, brick, shopSouth } from './china-blocks.js';
+import { huronShops } from './huron-shops.js';
 import { redReturn, distant, cornerReturn } from './china-return.js';
 import { westService } from './china-service.js';
 import { plaza as _plaza, southStreet, shelter as _shelter } from '../streets/china-street.js';
@@ -71,8 +72,7 @@ export function eastCorner() {
   section(new V(164.23, 5.51, 0), new V(176.79, 5.58, 0), redReturn);
   section(new V(164.23, 5.51, 0), new V(164.32, -18.52, 0), westService);
   gospelChurch();
-  B(164.09, 29.554, 0, 180.541, 48.97, 7.511, brick(0x805348));
-  distant(new V(164.08, 48.97, 0), new V(164.08, 29.56, 0), 7.511, 141303);
+  huronShops();
   group('141349 / New Hong Fatt and side entrance');
   section(new V(170.371, -16.913, 0), new V(164.23, -17, 0), (w) => {
     shopSouth(w, 0);

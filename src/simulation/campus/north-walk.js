@@ -1,6 +1,6 @@
 import { Segment } from './segment.js';
 import { start, paths, members } from './north-routes.js';
-import { clamp } from '../../engine/geometry/math.js';
+import { clamp, V } from '../../engine/geometry/math.js';
 
 export const legacy = 0;
 
@@ -90,6 +90,32 @@ export function serviceLevel(s, x, y, eye) {
   return 0.538 - 0.432 * (eye ? u : Math.min(3, 1 + Math.floor(3 * u)) / 3);
 }
 
+export function laneSection(s, step, across) {
+  const a = new V(s.x + s.ax * across, s.y + s.ay * across),
+    b = new V(s.u + s.bx * across, s.v + s.by * across);
+  return a.add(b.sub(a).scale(step));
+}
+
+// The legacy trail capsules continue around the bend into Classic Ave.
+// They are guide data. Only the real mitred road panel owns its grade.
+const lanes=new Map(paths.filter(s=>s.kind===road).map(s=>[s,[
+  laneSection(s,0,-s.radius),laneSection(s,1,-s.radius),
+  laneSection(s,1,s.radius),laneSection(s,0,s.radius),
+]]));
+function laneThroughTrail(x,y){
+  const cell=Math.trunc((x-120)/16)+28*Math.trunc((y+64)/16);
+  for(let i=start[cell];i<start[cell+1];i++){
+    const s=paths[members[i]],p=lanes.get(s);
+    if(!p)continue;
+    let j=0;
+    for(;j<4;j++){
+      const a=p[j],b=p[(j+1)%4];
+      if((b.x-a.x)*(y-a.y)-(b.y-a.y)*(x-a.x)<-1e-8)break;
+    }
+    if(j===4)return pavement(s,x,y);
+  }
+}
+
 export function pavement(s, x, y) {
   if (s.kind == quadstone) {
     return quadGrade(x);
@@ -98,7 +124,9 @@ export function pavement(s, x, y) {
     return bank(x);
   }
   if (s.kind == road) {
-    return x < 315 ? 0.079 : x < 404 ? 0.106 : 0.14;
+    if (s.x === 158.461) return .002+.077*clamp((x-158.461)/4.739,0,1);
+    // The forecourt grade changes across the whole approach span.
+    return x < 315 ? .079 : .106+.034*clamp((x-398.34)/7.03,0,1);
   }
   if (s.kind == stone) {
     return 0.155;
@@ -218,6 +246,8 @@ export function northLevel(x, y, eye) {
       if (p.kind != legacy) {
         return pavement(p, x, y);
       }
+      const z=laneThroughTrail(x,y);
+      if(z!==undefined)return z;
     }
   }
   return skip;

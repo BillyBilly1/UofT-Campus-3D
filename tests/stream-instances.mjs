@@ -69,7 +69,9 @@ for (const zone of ['Campus', 'Chinatown']) {
         layer = Math.floor(id / m.models);
       for (const i of list) {
         const slot = i / 9;
-        assert.equal(data[i + 7], id % m.models);
+        const offset = id - 2*m.models - m.far;
+        const source = offset >= 0 && offset < m.streetFar ? m.streetStart+offset : id % m.models;
+        assert.equal(data[i + 7], source);
         assert.equal(levels[slot] & (1 << layer), 0);
         levels[slot] |= 1 << layer;
         tallies.active++;
@@ -134,8 +136,10 @@ for (const zone of ['Campus', 'Chinatown']) {
           continue;
         }
         if (flat > (r + d.reach[model] * Math.abs(data[i + 4])) ** 2) continue;
-        const layer = model < m.far ? 2 : data[i + 6] <= 0 ? 0 : 1;
-        if (inside(d.prototypes.get(model + layer * m.models), data, i, x, y, r - 0.5)) {
+        const street = model >= m.streetStart && model < m.streetStart + m.streetFar;
+        const layer = model < m.far || street ? 2 : data[i + 6] <= 0 ? 0 : 1;
+        const slot = street ? m.far+model-m.streetStart : model;
+        if (inside(d.prototypes.get(slot + layer * m.models), data, i, x, y, r - 0.5)) {
           tallies.formerlyClipped++;
           assert(levels[i / 9] & (1 << layer));
         }

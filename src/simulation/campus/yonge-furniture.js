@@ -1,5 +1,5 @@
 import { trees, fittings } from './yonge-sites.js';
-import { intersections, profile, armY, branch } from './yonge-profile.js';
+import { intersections, profile, armY, branch, pairedJunction } from './yonge-profile.js';
 
 export const sites = [],
   masts = [];
@@ -16,6 +16,9 @@ for (const j of intersections) {
       opposite = j.arms.find((a) => a.s !== s);
     const d = s * (w + 1.13),
       a = x + d;
+    // Each half of a staggered junction owns the two heads on its
+    // side. A mirrored second set would stand in the opposing lane.
+    if (!arm && pairedJunction(j))continue;
     const b = arm ? armY(j, arm, d) : y;
     const r = arm?.r ?? opposite?.r ?? 1.7;
     const label = arm?.name || opposite?.name || 'Yonge St';

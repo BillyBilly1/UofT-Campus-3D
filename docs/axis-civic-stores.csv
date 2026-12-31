@@ -1,0 +1,41 @@
+address,tenant,modelled_span_m,evidence,qualification
+438 University Ave,BMO,18.92,OSM + Infrastructure Ontario,双面转角仅计一次
+438 University Ave,Mr.Sub,9.58,OSM + DineSafe + official,门宽估算
+438 University Ave,Tim Hortons,7.5,OSM + DineSafe,首层内外铺位线待核实
+443 University Ave,RBC Royal Bank,16.48,OSM + 164@758/766,双色腰牌双面仅计一次
+439 University Ave,Starbucks,8.316,OSM + DineSafe,门幅估算
+400 University Ave,Duke of Cornwall,12,OSM + DineSafe + Flexday,折角双面仅计一次
+375 University Ave,Staples,20.09,OSM + Colliers,双面仅计一次
+375 University Ave,Mos Mos,7.91,DineSafe,独立街面可见度和确切入口待核
+250 University Ave,Rexall,20.06,OSM + DineSafe,入口方向和宽度待核
+209 Dundas St W,University Food Court,5.14,OSM + 164@774,窗贴标题可见 营业状态待核
+207 Dundas St W,Rolltation,4.85,OSM + DineSafe + 164@782,黑色招牌及活动立牌
+205 Dundas St W,Maki Mart,3.99,DineSafe + 164@782,白招牌缩写
+203 Dundas St W,Vape Ocean,4.34,OSM + 164@782,黑底白字
+201 Dundas St W,Cha Miao,4.53,OSM + DineSafe + 164@782,简化英文标
+197 Dundas St W,Ali Babas,6.65,DineSafe + 164@798,斜金字
+58 Centre Ave,Wah Too Seafood,13.16,OSM,侧面位置估计
+195 Dundas St W,Hong Shing,12,OSM + DineSafe + 164@798,两侧招牌合计一次 二楼JUJU单列不计
+189 Dundas St W,Uslurp Noodle,4.16,OSM + DineSafe,地址确认门面估计
+187 Dundas St W,Big Belly,4.34,OSM + DineSafe + 164@830,绿招牌
+185 Dundas St W,Moms Pan Fried Bun,4.8,OSM + DineSafe + 164@830,未采纳年底更名
+183 Dundas St W,Hot Hot Rice Noodle,5.44,DineSafe + 164@830,中文灯箱用英文名称近似
+181 Dundas St W,Indian Biriyani House,6.26,OSM + DineSafe,店面宽度待核
+180 Queen St W,Planta Queen,25.81,OSM + DineSafe + 184@424/432,招牌估算
+180 Queen St W,Green Box,17.41,OSM + DineSafe,首层内外及门宽待核
+194 Queen St W,The Rex,13.8,OSM + DineSafe + 184@416,爵士门楣简化
+219 Queen St W,Starbucks,21.89,OSM + DineSafe + 184@440,门宽估算
+223 Queen St W,Real Fruit,8.05,OSM + DineSafe + 184@424,灯箱近似
+225 Queen St W,4Ever Sushi,4.8,OSM + DineSafe + 184@424,同址二层未建
+227 Queen St W,Clutch Vape,4.38,OSM + 184@424,红框蓝窗贴
+229 Queen St W,Toronto Cannabis Authority,5.16,OSM,名称缩写
+231 Queen St W,Tower Barber,6.52,OSM + 184@416,招牌缩写
+275 Dundas St W,Gallery Sushi,10.6,OSM + DineSafe,西望街墙 门幅推断
+275 Dundas St W,Subway,12.4,OSM + DineSafe,西望街墙 门幅推断
+275 Dundas St W,Baskin Robbins,7.5,OSM + DineSafe,St Patrick 一侧 入口朝向待核
+281 Dundas St W,The Library Specialty Coffee,4.82,OSM + DineSafe + 164@541,实拍见红色施工网 店招仅做简写
+283 Dundas St W,Patchmon's Thai Desserts,4.18,OSM + DineSafe + 164@541,实拍紫色招牌 门幅推断
+285 Dundas St W,The Katsu & Salmon,4.99,OSM + 164@541,实拍黑白招牌 门幅推断
+287 Dundas St W,Lili Kitchen,4.96,OSM + DineSafe,门幅与招牌推断
+289 Dundas St W,Pizzaiolo,4.83,OSM + DineSafe,门幅与招牌推断
+294 Dundas St W,Matcha Matcha,10.6,OSM + DineSafe + 164@541,实拍绿色店面与围栏 门幅推断

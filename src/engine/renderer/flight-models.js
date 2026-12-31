@@ -1,16 +1,21 @@
 // The hand-held models use millimetres. Their roots convert once to the
 // world's metre scale. All hardware is local to the first-person sequence.
 import * as T from 'three/webgpu';
+import { materialColor } from 'three/tsl';
 
 const black = 0x151a21, rubber = 0x282d36, carbon = 0x36414c, alloy = 0x82939f;
 const shell = 0xe4e6de, orange = 0xff5819, textile = 0x45505b, jacket = 0x234657;
 const mint = 0x56ffc8, red = 0xff2d16;
+// Declare the standard colour node explicitly. The r183 material observer
+// can otherwise skip unchanged parts of a paused rig, even when resizing
+// has replaced the horizon texture sampled by the scene's fog node.
 const paints = new Map();
 function paint(color) {
   if (color.isMaterial) return color;
   if (!paints.has(color)) {
     const lit = color === mint || color === red;
-    paints.set(color, new T.MeshStandardMaterial({
+    paints.set(color, new T.MeshStandardNodeMaterial({
+      colorNode: materialColor,
       color, roughness: color === alloy ? 0.29 : 0.72, metalness: color === alloy ? 0.48 : 0.06,
       emissive: color, emissiveIntensity: lit ? 2 : 0.11,
     }));
@@ -90,7 +95,8 @@ function sleeve(parent, wrist, elbow) {
 export function aircraft() {
   const body = new T.Group();
   const rotors = [];
-  const blur = new T.MeshBasicMaterial({
+  const blur = new T.MeshBasicNodeMaterial({
+    colorNode: materialColor,
     color: 0xff7134, transparent: true, opacity: 0.28, side: T.DoubleSide, depthWrite: false,
   });
   for (const x of [-96, 96]) for (const y of [-84, 84]) {

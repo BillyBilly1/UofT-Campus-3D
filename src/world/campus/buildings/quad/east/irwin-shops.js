@@ -17,11 +17,11 @@ function walk(steps,i){
   const {left:a,right:b}=steps;
   for(let j=0;j<count;j++){
     const z=base+(j+1)*rise,d=toe+j*going;
-    B(x-r,d,z-.071,x+r,d+going+.011,z,i<2?steel:rosewood);
+    B(x-r,d,z-.071,x+r,j===count-1?edge:d+going+.011,z,i<2?steel:rosewood);
     if(i===1||i===3)B(x-r,d+.041,.123,x+r,d+going+.017,z-.054,granite);
     B(x-r,d-.024,z-.035,x+r,d+.029,z+.011,granite);
   }
-  B(a,edge-.014,t-.154,b,1.232,t,granite);
+  B(a,edge,t-.154,b,1.232,t,granite);
   for(const s of [-1,1]){
     const u=x+s*r,w=s<0?a:b;
     const line=[v(u,toe,base+.987),v(u,edge,t+.987),v(w,edge,t+.987),v(w,-.064,t+.987)];
@@ -145,12 +145,22 @@ function ground(e){
       B(u-.123,-.124,3.085,u+.132,.445,3.147,brick);
     }
   }
+  // The granite threshold in the actual arched recess owns the top
+  // 84 mm. Keep full-height stone wherever it projects past that opening.
+  const lo=no===10?left:x-.994,hi=no===10?right:x+.994;
+  const base=(l,y,z,r,d,m)=>{
+    const a=Math.max(l,lo),b=Math.min(r,hi);
+    if(a>=b){B(l,y,z,r,d,top,m);return;}
+    if(l<a)B(l,y,z,a,d,top,m);
+    B(a,y,z,b,d,top-.084,m);
+    if(b<r)B(b,y,z,r,d,top,m);
+  };
   if(no===14||no===12){
     const c=no===14?4.175:7.643;
     const a=c-.482,b=c+.481;
-    B(left,.015,.064,a,.342,top,stone);
-    if(right-b>.005)B(b,.015,.064,right,.342,top,stone);
-    B(a,.026,1.279,b,.491,top,steel);
+    base(left,.015,.064,a,.342,stone);
+    if(right-b>.005)base(b,.015,.064,right,.342,stone);
+    base(a,.026,1.279,b,.491,steel);
     B(a,.031,.037,b,.51,.369,navy);
     B(a,.389,-.182,b,2.41,.187,granite);
     panel(a,b,.308,.241,1.312,glass);
@@ -160,7 +170,7 @@ function ground(e){
     for(const u of [a,b])B(u-.047,.039,.06,u+.041,.543,1.428,navy);
     B(c+.301,.198,.626,c+.343,.328,.918,brass);
     B(c-.223,1.213,1.178,c+.233,1.609,1.261,warm);
-  }else B(left,.015,.064,right,.341,top,stone);
+  }else base(left,.015,.064,right,.341,stone);
   if(no===14||no===12){
     B(p-.959,.014,.091,p+.956,.298,.362,granite);
     B(p-.946,.025,.362,p-.733,.294,1.431,stone);

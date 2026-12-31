@@ -55,6 +55,7 @@ import {
   bush,
   hip,
 } from './detail.js';
+import {courtPiers} from './plan.js';
 const limestone = new M(0xb5a592, 0.0212),
   green = new M(0x416953, 0.43),
   shale = new M(0x66534b, 0.0214);
@@ -336,8 +337,8 @@ export function courts() {
             B(x + 0.263 * l - 0.067, -0.113, z + 0.16, x + 0.263 * l + 0.067, 0.106, z + 0.858, k ? limestone : stone);
       }
     }
-    for (let j = 0; j <= 7; j++)
-      B((j - 3.5) * 3.5 - 0.34, -0.69, 0.185, (j - 3.5) * 3.5 + 0.34, 0.61, 26.82, limestone);
+    for (const u of courtPiers)
+      B(u - 0.34, -0.69, 0.185, u + 0.34, 0.61, 26.82, limestone);
     B(-13, -0.69, 0.12, 13, 3.21, 1.144, limestone);
     B(-13, -0.66, 26.65, 13, 4.21, 26.901, limestone);
     for (let a of [-13.1, 12.3]) B(a, 0, 0.124, a + 0.81, 4.12, 26.89, limestone);

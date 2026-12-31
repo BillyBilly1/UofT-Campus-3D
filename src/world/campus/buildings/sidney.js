@@ -17,6 +17,8 @@ export const mortar = 0x674f48;
 export const sidneyBuff = 0xada190;
 
 export const sidneyCourt = -0.662;
+const cafeWalk = { left: 388.086, right: 394.28, south: 16.213 };
+const westBedEdge = 363.981;
 
 export function sidneyRailing(a, b, high, edge = true) {
   let f = b.sub(a);
@@ -148,8 +150,7 @@ export function cafe() {
     }
   }
   let f = new Wall(19.666, 1);
-  let a = 388.086,
-    b = 394.28;
+  const { left: a, right: b } = cafeWalk;
   f.part(a, b, 4.209, 7.771, -0.682, 6.628, new M(0x637068));
   f.part(a, b, -0.077, 4.237, 6.53, 6.682, new M(0xc7c9c6, 0.454));
   f.glass(a, b, 0, 2.384, 6.571, 7, 0.069, 0xb9c4c0, true);
@@ -167,7 +168,7 @@ export function cafe() {
     rod(l.clone(), l.add(s), 0.043, new M(sidneyZinc, 0.49), 6);
   }
   rod(p.clone(), p.add(u.scale(7)), 0.061, new M(sidneyZinc, 0.48));
-  B(a, 16.213, -0.784, b, 25.144, sidneyCourt, tile('sidewalk', 2.874, 0xbab3a3));
+  B(a, cafeWalk.south, -0.784, b, 25.144, sidneyCourt, tile('sidewalk', 2.874, 0xbab3a3));
   for (let i = 0; i < 6; i++) {
     let z = sidneyCourt + i * 0.472;
     B(388.112, 21.281, z, 394.276, 23.25, z + 0.068, new M(0x8e8073));
@@ -261,10 +262,10 @@ export function lecture(w, n, banner) {
   f.part(w - 0.14, w + 0.129, -0.259, 0.619, 1.827, 10.752, tile('grit', 2.172, 0xafa596));
 }
 
-export function sidneyTerrace(a, b) {
+export function sidneyTerrace(a, b, lowerWest = a) {
   B(a, 21.004, 0.848, b, 32.292, 2.035, tile('grit', 1.966, 0xada394));
   B(a - 0.05, 20.956, 1.953, b + 0.06, 32.302, 2.061, new M(0xbdb6ad, 0.177));
-  B(a, 26.472, -0.736, b, 29.794, 0.177, new M(0x776b5f));
+  B(lowerWest, 26.472, -0.736, b, 29.794, 0.177, new M(0x776b5f));
   let f = new Wall(25.36, 1);
   f.glass(a, b, 0.033, -0.068, 0.839, Math.trunc((b - a) / 1.411), 0.062, 0x4b4a49, true);
   for (let x = a + 0.317; x < b; x += 5.872) {
@@ -303,7 +304,10 @@ export function sidneyWest() {
   place(new V(337.141, 72.981, 0), Y.scale(-1), () => {
     lecture(45.691, 8, false);
   });
-  sidneyTerrace(337.211, 363.913);
+  // The lower plinth meets the lawn at the concrete pier line. The
+  // projecting deck and the recessed north approach have separate edges.
+  const pierWest = 337.149, northApproach = 46.51;
+  sidneyTerrace(337.211, 363.913, pierWest);
   for (let i = 0; i < 3; i++) {
     let x = 342.92 + i * 5.618;
     B(x, 22.6, 2.094, x + 2.274, 23.42, 2.884, new M(0x524e4c));
@@ -311,7 +315,7 @@ export function sidneyWest() {
     pole(x + 1.19, 23.054, 2.876, 4.325, 0.039, new M(steel, 0.32), 8);
     rod(new V(x + 1.19, 23.054, 4.188), new V(x + 1.19, 23.054, 4.621), 1.339, new M(0x949ea2), 8, 0.132);
   }
-  B(325.73, 11.019, -0.784, 363.981, 28.818, sidneyCourt, tile('bed', 3.112, 0x99978e));
+  B(325.73, 11.019, -0.784, westBedEdge, 28.818, sidneyCourt, tile('bed', 3.112, 0x99978e));
   B(325.75, 10.345, -0.734, 363.97, 11.069, 0.144, tile('grit', 3.014, 0x948b78));
   sidneySteps(347.422, 350.76, 11.067, 12.561, 0.145, sidneyCourt, 5);
   block(337.112, 21.001, 337.248, 26.98);
@@ -326,9 +330,11 @@ export function sidneyWest() {
   returnRail(342.412, 347.508);
   returnRail(350.671, 363.98);
   sidneySteps(342.87, 346.108, 15.387, 21.016, sidneyCourt, 2.065, 16);
-  B(325.77, 25.512, -0.721, 336.891, 73.127, 0.111, new M(0x4a6533, -0.693));
+  const lawn = new M(0x4a6533, -0.693);
+  B(325.77, 25.512, -0.721, pierWest, northApproach, 0.111, lawn);
+  B(325.77, northApproach, -0.721, 336.891, 73.127, 0.111, lawn);
   for (let j = 0; j < 8; j++) {
-    B(337.149, 31.121 + j * 5.112, -0.739, 359.759, 32.223 + j * 5.112, 10.056, tile('grit', 3.844, 0xa59d92));
+    B(pierWest, 31.121 + j * 5.112, -0.739, 359.759, 32.223 + j * 5.112, 10.056, tile('grit', 3.844, 0xa59d92));
   }
   B(339.921, 30.91, -0.768, 359.648, 73.201, 10.162, new M(0x9f9d94));
 }
@@ -434,7 +440,12 @@ export function sidneyEast() {
 
 export function sidneyBuild() {
   B(325.83, 11.041, -0.814, 457.36, 126.02, -0.691, tile('grit', 3.4, 0x7b756d));
-  B(363.932, 11.06, -0.738, 425.018, 22.417, sidneyCourt, new M(0x948e83, -0.694));
+  // Share the exact boundary with the western bed and the lowered café entrance.
+  const { left, right, south } = cafeWalk;
+  const soil = new M(0x948e83, -0.694);
+  B(westBedEdge, 11.06, -0.738, 425.018, south, sidneyCourt, soil);
+  B(westBedEdge, south, -0.738, left, 22.417, sidneyCourt, soil);
+  B(right, south, -0.738, 425.018, 22.417, sidneyCourt, soil);
   for (let i = 0; i < 10; i++) {
     hedge(
       new V(365.117 + i * 4.026, 11.706, -0.609),

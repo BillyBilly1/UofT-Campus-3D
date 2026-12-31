@@ -28,10 +28,11 @@ High keeps the 226 m local scene, shadows, glass reflections and 4× MSAA. The 3
 Download **UofT-Campus-3D.zip** from [Releases](https://github.com/BillyBilly1/UofT-Campus-3D/releases/latest). Extract the entire archive, open the **UofT Campus 3D** folder and double-click `UofT Campus 3D.html`. Keep the `data` folder beside it. GitHub’s source archives require a build. No server or internet connection is required. The game prefers WebGPU. Append `?webgl` to the page URL to select WebGL 2 manually.
 
 - Click the globe in the upper right to switch between English and Simplified Chinese at any time. The game starts in your browser’s language and remembers your choice when local storage is available. Both Chinese and English place names work in search.
-- Start at Front Campus (M107). Walk with WASD and hold Shift to sprint at 30 km/h. Look around with the mouse or arrow keys and press Z to toggle zoom. Press F to browse 528 campus destinations and 38 Chinatown destinations. Press Tab to switch districts.
+- Start at Front Campus (M107). Walk with WASD and hold Shift to sprint at 30 km/h. Look around with the mouse or arrow keys and press Z to toggle zoom. This local build has one list of 615 destinations under F. Walk to Chinatown along Spadina, or use Tab for a shortcut.
 - Press X or click the quadcopter to launch an FPV drone. Enter skips the takeoff sequence. Use WASD for level flight, Space to climb and C to descend. Hold Shift to reach 88 km/h. Look around with the mouse or arrow keys. The display shows local time, flight duration, heading, speed, height relative to takeoff, horizontal distance and unlimited battery. Press X to return to the pilot. Opening the map or place list ends the flight.
-- Press M to open the map. Click a destination or search by name or M number to preview a route. Choose Walk or press Enter to follow it. Double-click the map to teleport. At grandstands and bridges, select a named M destination to choose the correct level. Switching districts teleports you between them.
+- Press M to open the map. Click a destination or search by name or M number to preview a route. Choose Walk or press Enter to follow it. Double-click the map to teleport. At grandstands and bridges, select a named M destination to choose the correct level.
 - Use J to cycle between five lighting presets and Y to toggle rain. The help panel shows the drawing resolution and frame rate setting.
+- In this local build, press **O** or select the camera icon for [Cinematic Photo Mode](docs/photo-mode.md). Choose a viewpoint, compose, render and save a lossless PNG. Esc returns to the game. Ctrl / ⌘ S still takes a quick snapshot during play.
 - Press T to switch between day and night, L for low-angle sunlight, Q for graphics quality, H for reflections, I to hide the interface, and ? for all controls. Pedestrians, riders, drivers, and passengers are disabled. Traffic and guided walks remain active. Routes are for virtual exploration only.
 - See both museum entrances at M172 and M173, the Royal Conservatory at M174, the Bata Shoe Museum at M175 and Varsity Arena at M176.
 - Follow [Philosopher’s Walk](src/world/campus/landscape/philosophers.js) from M126 to Bloor at M129. Visit the amphitheatre at M207, the footbridge at M208 and the tree-lined path by the museum at M209.
@@ -41,7 +42,7 @@ Download **UofT-Campus-3D.zip** from [Releases](https://github.com/BillyBilly1/U
 - Follow [Avenue Road, Queen’s Park and University Avenue](src/simulation/campus/axis.js) from Davenport (M437) to Queen Street West (M472). Search by street, hospital or shop name. M446 looks into the Prince Arthur arcade. Visit 488 University Avenue at M458 and the opera house at M470.
 - Explore [Yonge Street](src/simulation/campus/yonge.js) from Summerhill Station (M473) to Queen (M523). Try the clock tower at M476 or the moving screens at Sankofa Square (M516). See the [Yonge Street address index](docs/yonge-coverage.csv) for individual properties.
 - At Queen’s Park, use M169 for the Ontario Legislative Building, M170 for its south entrance and M171 for the north wing.
-- On campus, walk from M109 to the University College entrance hall at M165, visit the visitor centre at M168, explore the elevated grandstand from M167 to M166, or follow the walkway under the bridge from M161 to M160. In Chinatown, see the track junction at M38, the church and shop signs at M31, and the back alleys at M35 and M37.
+- On campus, walk from M109 to the University College entrance hall at M165, visit the visitor centre at M168, explore the elevated grandstand from M167 to M166, or follow the walkway under the bridge from M161 to M160. In Chinatown, see the track junction at M585, the church and shop signs at M578, and the back alleys at M582 and M584.
 
 ## Build and contribute
 
@@ -56,6 +57,7 @@ npm test
 Open `UofT Campus 3D.html` after the build. Run `npm run release` to create the offline ZIP. The build also generates `docs/atlas.html`, a searchable map of the models.
 
 - After building, run `node tests/harbord.mjs`, `node tests/quad-entries.mjs` and `node tests/high.mjs` to check the new buildings, walking routes and rendering changes.
+- For the [local Spadina expansion](docs/spadina.md), use F to visit M529–M547 in the north, M548–M606 in Chinatown or M607–M615 in Kensington. Run `node tests/spadina.mjs` to check the routes through the railway underpass and down to Queen West.
 - Find a building with `node tools/index.js "Convocation Hall"`. Edit [campus](src/world/campus) or [Chinatown](src/world/chinatown) geometry. Try `node tools/preview.js examples/chapel.js --watch` for a standalone example.
 - For controls and movement, see [UI](src/ui) and [simulation](src/simulation). For rendering and streaming, see [engine](src/engine).
 - Fork the repository and open a pull request with the location, what changed, and how you checked it. Keep [asset credits](docs/assets.md) intact. Leave out generated files, personal footage and machine-specific logs.
@@ -90,10 +92,11 @@ Open `UofT Campus 3D.html` after the build. Run `npm run release` to create the 
 从 [Releases](https://github.com/BillyBilly1/UofT-Campus-3D/releases/latest) 下载 **UofT-Campus-3D.zip**，完整解压，进入 **UofT Campus 3D** 文件夹，双击 `UofT Campus 3D.html`。保留旁边的 `data` 文件夹。GitHub 自动生成的 Source code 压缩包需要先构建。无需服务器或联网。WebGPU 优先，手动选择 WebGL 2 可用同一页面的 `?webgl` 参数。
 
 - 点击右上角的地球图标，随时切换简体中文和英语。首次打开时跟随浏览器语言，浏览器允许本地存储时会记住选择。两种界面都支持用中英文地名搜索。
-- 从前校园（M107）出发。WASD 步行，按住 Shift 以 30 千米/小时疾跑。鼠标或方向键环视，Z 切换放大。F 查阅 528 个校园地点或 38 个唐人街地点，Tab 切换街区。
+- 从前校园（M107）出发。WASD 步行，按住 Shift 以 30 千米/小时疾跑。鼠标或方向键环视，Z 切换放大。本地开发版按 F 可查全部 615 个地点。沿士巴丹拿大道可以走到唐人街，也可以按 Tab 快速定位。
 - 按 X 或点击右上角的四旋翼图标放飞穿梭机，回车可跳过起飞动画。用 WASD 平飞，空格上升，C 下降，按住 Shift 加速，最高 88 千米/小时。鼠标或方向键控制镜头。屏幕显示本地时间、飞行时长、航向、速度、相对起飞点的高度和水平距离，电量无限。再按 X 回到原地，打开地图或地点列表也会结束飞行。
-- M 打开当前街区地图。单击选点或搜索中英文名称、M 编号预览路线，点“步行”或按回车出发。双击地图传送。看台和桥的上下层优先用具名编号选定。街区之间通过传送切换。
+- M 打开全城地图。单击选点或搜索中英文名称、M 编号预览路线，点“步行”或按回车出发。双击地图传送。看台和桥的上下层优先用具名编号选定。
 - J 轮换五种光照，Y 切换晴雨。帮助面板可查看实际绘制分辨率和调整帧率。
+- 本地开发版按 **O** 或点相机图标进入[电影级摄影模式](docs/photo-mode.md)。选机位、调整构图、一键渲染并保存无损 PNG。Esc 返回游戏。漫游时仍可用 Ctrl / ⌘ S 快速截图。
 - T 日夜切换，L 斜阳，Q 画质，H 反射，I 隐藏界面，问号查看完整操作。行人、骑手、司机和乘客均关闭，保留交通和导览。导览仅供虚拟漫游。
 - M172、M173 分别看皇家安大略博物馆水晶馆和老馆，M174 皇家音乐学院，M175 巴塔鞋博物馆，M176 冰球馆。
 - 从 M126 沿[哲学家小径](src/world/campus/landscape/philosophers.js)北上至 M129 布洛尔街。M207 到露天剧场，M208 上步行桥，M209 回望博物馆旁的林荫道。
@@ -103,7 +106,7 @@ Open `UofT Campus 3D.html` after the build. Run `npm run release` to create the 
 - 沿[大道路、女王公园和大学大道](src/simulation/campus/axis.js)从达文波特路（M437）走到皇后西街（M472）。可按街名、医院或商店名称查找。M446 正对亚瑟王子拱廊，M458 看大学大道 488 号，M470 看四季表演艺术中心。
 - 沿[央街](src/simulation/campus/yonge.js)从夏山站（M473）走到皇后街（M523）。在 M476 看旧车站钟楼，在 M516 看桑科法广场的动态广告。可查阅[央街门牌索引](docs/yonge-coverage.csv)。
 - 在女王公园，M169 可看安大略省议会大楼全貌，M170 到南门三连拱，M171 到北翼。
-- 试走校园 M109 到 M165 的大学学院门厅、M168 的访客中心、M167 到 M166 的架空看台、M161 到 M160 的桥下人行道。唐人街可从 M38 看轨道交会，M31 看教堂和店招，M35、M37 走后巷。
+- 试走校园 M109 到 M165 的大学学院门厅、M168 的访客中心、M167 到 M166 的架空看台、M161 到 M160 的桥下人行道。唐人街可从 M585 看轨道交会，M578 看教堂和店招，M582、M584 走后巷。
 
 ## 构建与贡献
 
@@ -118,6 +121,7 @@ npm test
 构建后双击 `UofT Campus 3D.html` 即可游玩。`npm run release` 会生成离线游戏包。构建时还会生成可搜索的建模地图 `docs/atlas.html`。
 
 - 构建后运行 `node tests/harbord.mjs`、`node tests/quad-entries.mjs` 和 `node tests/high.mjs`，检查新增建筑、双向通行与渲染改动。
+- 查看 [Spadina 本地扩展](docs/spadina.md)时，按 F 前往北段 M529–M547、唐人街 M548–M606 或肯辛顿 M607–M615。运行 `node tests/spadina.mjs` 检查铁路桥下和通往皇后西街的步行路线。
 - 用 `node tools/index.js "Convocation Hall"` 查找建筑，进入[校园](src/world/campus)或[唐人街](src/world/chinatown)修改模型。运行 `node tools/preview.js examples/chapel.js --watch` 可以单独预览示例。
 - 可运行 `node tests/bloor.mjs`、`node tests/axis.mjs` 和 `node tests/yonge.mjs` 检查三条街道的落点和通行。
 - 操作与移动见[界面](src/ui)和[模拟](src/simulation)，渲染和场景加载见[引擎](src/engine)。

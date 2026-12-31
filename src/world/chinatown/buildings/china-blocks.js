@@ -213,7 +213,7 @@ export function vitrine(l, r, d, z, n, frame, grille = false) {
 
 // Flush threshold at the sidewalk. An opaque interior jamb separates the entry
 // from the adjacent window without laying a second pane over the whole door.
-export function entry(l, r, d, frame) {
+export function entry(l, r, d, frame, showOpen = true) {
   let metal = new M(frame, 0.32),
     brass = new M(0x958165, 0.56);
   for (let x of [l, r - 0.079]) {
@@ -236,6 +236,7 @@ export function entry(l, r, d, frame) {
   for (let z of [0.935, 1.421]) {
     rod(new V(x, d - 0.104, z), new V(x, d + 0.01, z), 0.02, duplicate(brass));
   }
+  if (!showOpen) return;
   B(l + 0.218, d - 0.038, 2.114, r - 0.21, d - 0.012, 2.159, new M(0x433633));
   B(l + 0.214, d - 0.039, 1.821, r - 0.208, d - 0.027, 2.116, new M(0x38302d));
   let p = new Panel(new V((l + r) * 0.5, d - 0.04, 1.958), X.scale(r - l - 0.53), Z.scale(0.178));

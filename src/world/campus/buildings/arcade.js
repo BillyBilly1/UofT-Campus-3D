@@ -1,6 +1,8 @@
 import { group, M, block } from '../../../engine/geometry/context.js';
 import { B, pole, quad, rod } from '../core/geometry.js';
 import { duplicate, V, clamp } from '../../../engine/geometry/math.js';
+import { walk13 } from '../../../simulation/campus/koffler-apron.js';
+import { mask, outside } from '../streets/axis/joins.js';
 import { wall, sign } from './west/details.js';
 import { label, Dice } from './design.js';
 import { Y } from '../../../simulation/campus/coordinates.js';
@@ -85,12 +87,14 @@ export function passage() {
       block(x - 0.083, y - 0.083, x + 0.083, y + 0.083);
     }
   }
+  const {slope,end,south,north}=walk13;
+  const ramp=mask([new V(slope,south),new V(end,south),new V(end,north),new V(slope,north)]);
   let dye = new Dice(871912);
   let L = 111.648,
     H = 3.204,
     unit = 0.10516;
   let vertex = (a, b) => {
-    return new V(203.1 + a, -99.637 + b + 0.00505 * a, 0.0234);
+    return new V(slope + a, -99.637 + b + .00505 * a, walk13.toe);
   };
   for (let i = -23; i < 786; i++) {
     for (let j = i - 49; j < i + 49; j++) {
@@ -116,6 +120,14 @@ export function passage() {
         continue;
       }
       let col = dye.tint(dye.pick([0x9a8372, 0x957d6c, 0x927e71, 0x9f8c79, 0x977e6b]), 0.069);
+      // Clip after tint selection so every subsequent brick keeps its
+      // original finish. The road bed continues under the ramp.
+      if(a.x<end&&d.y>south&&b.y<north){
+        const mat=new M(col,.0214);
+        if(b.sub(a).cross(c.sub(a)).z>=.000003)outside([a,b,c,c],mat,[ramp]);
+        if(c.sub(a).cross(d.sub(a)).z>=.000003)outside([a,c,d,d],mat,[ramp]);
+        continue;
+      }
       if (b.sub(a).cross(c.sub(a)).z < 0.000003) {
         quad(a.clone(), c.clone(), d.clone(), d.clone(), new M(col, 0.0214));
       } else {

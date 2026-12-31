@@ -1,3 +1,5 @@
+import { northGroundMasks, northPaving } from './exclusions.js';
+import { outside } from '../../streets/axis/joins.js';
 import {
   M,
   B,
@@ -41,13 +43,12 @@ const roofing = new M(0x464846, 0.0213),
   clapboard = new M(0x647465, 0.0214);
 const rough = new M(0x62683b, 0.023),
   grass = new M(0x748748, 0.023),
-  drive = new M(0x545558, 0.0213),
   pool = new M(0x548780, -8);
 const pt = (x, y, z = 0.219) => v(x, y, rise(y) + z + woodRise(x, y));
 function turf(x, y, r, t, m = grass, z = 0.219) {
   for (let k = y; k < t; k += 2.5) {
     const q = Math.min(t, k + 2.5);
-    quad(pt(x, k, z), pt(r, k, z), pt(r, q, z), pt(x, q, z), m);
+    outside([pt(x, k, z), pt(r, k, z), pt(r, q, z), pt(x, q, z)], m, northGroundMasks);
   }
 }
 function valley() {
@@ -85,23 +86,7 @@ function valley() {
     B(x + 0.19, 1395.62, f + 0.21, x + 0.25, 1395.71, f + 1.03, zinc);
     B(x + 0.19, 1394.8, f + 1.03, x + 0.25, 1395.71, f + 1.09, zinc);
   }
-  // Continue the three side roads beyond the navigable ends.
-  for (const [x, y, r, s, h] of [
-    [1649, 1405.76, 1771, 0.012, 3.82],
-    [1656, 1985.68, 1766, -0.008, 3.64],
-    [1639, 2114.02, 1742, -0.037, 3.39],
-    [1375, 1925.91, 1460, -0.01, 3.24],
-    [1635, 1824.88, 1724, 0.011, 3.71],
-  ]) {
-    for (const [lo, hi, m, z] of [
-      [-h, h, drive, 0.235],
-      [-h - 2.11, -h, concrete, 0.262],
-      [h, h + 2.11, concrete, 0.262],
-    ]) {
-      const u = y + (r - x) * s;
-      quad(pt(x, y + lo, z), pt(r, u + lo, z), pt(r, u + hi, z), pt(x, y + hi, z), m);
-    }
-  }
+  northPaving('valley');
   group('夏山车站花园 · Shaftesbury Avenue');
   for (const a of [
     [1598.1, 1999, 1606.9, 2023],

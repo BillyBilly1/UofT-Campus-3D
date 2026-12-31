@@ -1,3 +1,4 @@
+import { oldCityHall } from '../../downtown/east/old-hall.js';
 import { atm, barrier, bureau } from './windows.js';
 import {
   B,
@@ -128,68 +129,15 @@ function queenWest() {
   B(1551.07, -1428, 0.12, 1570.45, -1403, 29.76, stone);
   coping(1551, -1430, 1573, -1403, 29.86);
   // 250–220 Yonge and 20 Queen West are separate buildings.
-  group('20 Queen West • diagonal tower and bridge entrance');
-  B(1470, -1427, 0.12, 1551.09, -1402.65, 25.26, zinc);
-  span([1470, -1430.22], [1551, -1430.22], (w) => {
-    grid(0, w, 0, 0.18, 25.26, 34, 5, ice, 0.115, 0.91, { pane: azure, trim: steel, bay: 5 });
-    curtain(43, 72, -1.1, 0.08, 14.85, 14, 3, [2, 3, 4, 5, 7, 8, 9], 4.21);
-    text('CF TORONTO EATON CENTRE', 57, -1.32, 4.13, 15, 0.72, white);
-    canopy(44, 70, -1.15, 3.53, 2.56);
+  group('Queen West • east entrance return beside 2 Queen');
+  B(1533.08, -1427, 0.12, 1551.09, -1402.65, 25.26, zinc);
+  span([1533.08, -1430.22], [1551, -1430.22], (w) => {
+    grid(0, w, 0, 0.18, 25.26, 8, 5, ice, 0.115, 0.91, { pane: azure, trim: steel, bay: 5 });
+    curtain(0, 8.92, -1.1, 0.08, 14.85, 4, 3, [0, 1, 2], 4.21);
+    canopy(0, 6.92, -1.15, 3.53, 2.56);
   });
-  // City 142513, diagonal edges with short clipped corners.
-  const p20 = [
-    [1481.7, -1398.2],
-    [1482.2, -1399.8],
-    [1501.7, -1418.7],
-    [1503.2, -1419.1],
-    [1504.6, -1418.7],
-    [1512.2, -1411],
-    [1512.6, -1409.5],
-    [1512.2, -1408],
-    [1492.7, -1389],
-    [1491, -1388.6],
-    [1489.7, -1389],
-    [1482.1, -1396.7],
-  ];
-  ribbon(p20, 25.01, 143.1, 32, 1.65, steel, azure, 0.41, steel);
 }
 const pearl = new M(0xbdc5c8, 0.47);
-function skywalk() {
-  group('Queen Street • twisted glazed pedestrian bridge');
-  // Each hoop rotates a little farther from its neighbour. A separate
-  // horizontal deck, handrail and lights sit inside the twisting shell.
-  function p(i, j) {
-    let a = (i / 17) * Math.PI * 0.49;
-    let [x, z] = [
-      [-3, -2],
-      [3, -2],
-      [3, 2],
-      [-3, 2],
-    ][j % 4];
-    return v(
-      1526.35 + Math.cos(a) * x + Math.sin(a) * z,
-      -1454.1 + i * 1.39,
-      9.63 + (1.64 * i) / 17 + Math.cos(a) * z - Math.sin(a) * x,
-    );
-  }
-  for (let i = 0; i <= 17; i++) {
-    for (let j = 0; j < 4; j++) {
-      const a = p(i, j),
-        b = p(i, j + 1);
-      rod(a, b, 0.111, i % 2 ? bronze : iron, 4);
-      if (i < 17) quad(a, p(i + 1, j), p(i + 1, j + 1), b, glazing(-8));
-    }
-    if (i === 17) continue;
-    let z = 8.12 + (1.64 * i) / 17,
-      y = -1454.1 + i * 1.39;
-    B(1524.65, y, z, 1528.05, y + 1.39, z + 0.17, steel);
-    for (let x of [1524.79, 1527.91]) {
-      rodZ(x, y, z, z + 1.29, 0.043, ice, 6);
-      tube(v(x, y, z + 1.29), v(x, y + 1.39, z + 1.39), 0.041, ice);
-      B(x - 0.036, y, z + 0.21, x + 0.036, y + 1.38, z + 0.26, lumen);
-    }
-  }
-}
 // Queen-facing returns after the October 2025 removals, Craig Patterson's
 // IMG_6628 and IMG_6614. The inactive doors are behind the public boundary.
 // The grid of black ceiling panels continues around both door reveals.
@@ -391,22 +339,24 @@ function bay() {
         B(a, -0.14, 5.387, a + 0.41, 0.87, 11.29, trim);
       }
       B(a, -0.28, 5.39, b, 0.36, 5.92, bronze);
-      panel(a + 0.46, b - 0.41, 0.036, 5.92, 8.24, glazing());
-      arch(x, -0.079, 5.91, (b - a) * 0.425, 0.25, 0.16, lightStone);
-      B(a, 0.23, 5.84, b, 0.51, 11.22, trim);
-      // The corner and shuttered Yonge windows have no working display.
-      // Keep the bronze roll mould and the separate lower granite plinth.
-      for (let k = -2; k < 3; k++) {
-        const dx = k * (b - a) * 0.139;
-        B(x + dx - 0.033, -0.053, 5.919, x + dx + 0.037, 0.165, 5.923 + Math.sqrt(((b - a) * 0.425) ** 2 - dx * dx), bronze);
-      }
-      for (const t of portal ? [5.891, 8.79, 10.763] : [0.321, 0.511, 5.338, 5.891, 8.79, 10.763])
-        B(a - 0.066, -0.211, t, a + 0.484, 0.185, t + 0.141, lightStone);
-      B(a + 0.463, 0.116, 8.694, b - 0.082, 0.306, 10.83, shadow);
-      for (let j = 0; j < 5; j++) {
-        const u = a + 0.715 + j * (b - a - 1.03) * 0.2;
-        B(u, 0.059, 8.813, u + 0.766, 0.217, 10.739, trim);
-        B(u + 0.122, 0.016, 9.153, u + 0.654, 0.109, 10.435, shadow);
+      if (!(queenSide && i === 9)) {
+        panel(a + 0.46, b - 0.41, 0.036, 5.92, 8.24, glazing());
+        arch(x, -0.079, 5.91, (b - a) * 0.425, 0.25, 0.16, lightStone);
+        B(a, 0.23, 5.84, b, 0.51, 11.22, trim);
+        // The corner and shuttered Yonge windows have no working display.
+        // Keep the bronze roll mould and the separate lower granite plinth.
+        for (let k = -2; k < 3; k++) {
+          const dx = k * (b - a) * 0.139;
+          B(x + dx - 0.033, -0.053, 5.919, x + dx + 0.037, 0.165, 5.923 + Math.sqrt(((b - a) * 0.425) ** 2 - dx * dx), bronze);
+        }
+        for (const t of portal ? [5.891, 8.79, 10.763] : [0.321, 0.511, 5.338, 5.891, 8.79, 10.763])
+          B(a - 0.066, -0.211, t, a + 0.484, 0.185, t + 0.141, lightStone);
+        B(a + 0.463, 0.116, 8.694, b - 0.082, 0.306, 10.83, shadow);
+        for (let j = 0; j < 5; j++) {
+          const u = a + 0.715 + j * (b - a - 1.03) * 0.2;
+          B(u, 0.059, 8.813, u + 0.766, 0.217, 10.739, trim);
+          B(u + 0.122, 0.016, 9.153, u + 0.654, 0.109, 10.435, shadow);
+        }
       }
       for (let j = 0; j < 3; j++) {
         const q = a + 0.48 + (j * (b - a - 0.97)) / 3;
@@ -433,7 +383,17 @@ function bay() {
     text('SIMPSONS', 64.904, -0.049, 9.737, 4.769, 0.491, worn, 0.129);
   });
   span([1576.81, -1519.98], [1576.81, -1453.56], (w) => arcade(w, 11));
-  B(1478, -1520, 0.091, 1573, -1457.23, 31.41, trim);
+  // Only the level-two hall reopens across the shuttered store.
+  B(1478, -1520, 0.091, 1573, -1491.3, 31.41, trim);
+  B(1481.427, -1491.3, 0.091, 1573, -1466.2, 31.41, trim);
+  B(1478, -1491.3, 0.091, 1481.427, -1466.2, 5.475, trim);
+  B(1478, -1491.3, 9.57, 1481.427, -1466.2, 31.41, trim);
+  B(1478, -1461.39, 0.091, 1514.8, -1457.23, 31.41, trim);
+  B(1478, -1466.2, 0.091, 1514.8, -1461.39, 5.475, trim);
+  B(1478, -1466.2, 9.57, 1514.8, -1461.39, 31.41, trim);
+  B(1520.3, -1466.2, 0.091, 1573, -1457.23, 31.41, trim);
+  B(1514.8, -1466.2, 0.091, 1520.3, -1457.23, 5.475, trim);
+  B(1514.8, -1466.2, 9.57, 1520.3, -1457.23, 31.41, trim);
   coping(1478, -1520, 1576.74, -1453.71, 31.62);
   for (let j = 0; j < 4; j++) vent(1491 + j * 17, -1497, 31.65, 9, 4, 4.63);
   group('Queen • rear office tower at the former department store');
@@ -553,71 +513,8 @@ function queenEast() {
       sashRow(0, 21.9, 0, 0.24 + j * 6.91, 7.15 + j * 6.91, 5, rust, cream, j === 4, 0.48, 2, 2, bronze),
     );
 }
-function oldCityHall() {
-  group('Old City Hall • clock tower, eastern return and Queen cornice');
-  // The 2025 city mass has a single 26.86 m value for the whole envelope.
-  // Use the courtyard and the photographic drum/tower silhouettes instead.
-  const m = new M(0xa37053, 0.0216),
-    trim = new M(0xbb8e68, 0.0212);
-  B(1356, -1403.9, 0.07, 1439.81, -1378, 26.84, m);
-  B(1356, -1378, 0.14, 1383, -1320, 26.84, m);
-  B(1415, -1378, 0.14, 1439.81, -1320, 26.84, m);
-  B(1383, -1339, 0.09, 1415, -1320, 26.84, m);
-  hip(1355.7, 1442.29, -1406.31, -1377.94, 26.79, 37.36, 11.23, 12.81);
-  hip(1414.77, 1442.37, -1378.16, -1319.66, 26.79, 37.36, 12.61, 8.43);
-  hip(1355.66, 1383.22, -1378.17, -1319.66, 26.79, 37.36, 12.61, 8.43);
-  hip(1382.89, 1415.13, -1339.25, -1319.66, 26.79, 34.02, 5.11, 8.43);
-  for (let dir of [0, 1])
-    elevation(dir ? 1442.23 : 1356, dir ? -1406 : -1406.27, dir, () => {
-      for (let [x, w, n] of [
-        [0, 19, 4],
-        [19, 48, 10],
-        [67, 19, 4],
-      ]) {
-        for (let j = 0; j < 4; j++) {
-          const z = [0.2, 6.1, 13.96, 20.63, 26.91];
-          sashRow(x, x + w, 0, z[j], z[j + 1], n, m, trim, j === 1 || j === 3, 0.48, 2, 2, bronze);
-        }
-        for (let k of [5.99, 13.88, 20.61, 26.9]) lintel(x, x + w, k, trim, 0.36);
-      }
-      for (let q of [9.5, 43, 76.5]) {
-        pediment(q, -0.41, 26.71, 9.45, 7.61, rust, trim);
-        for (let i = -1; i <= 1; i++) arch(q + i * 1.97, -0.63, 29.26, 0.62, 0.23, 0.1, stone);
-      }
-    });
-  const x = 1386.4,
-    y = -1402.05;
-  B(x - 5.5, y - 5.5, 0.09, x + 5.5, y + 5.5, 81.24, m);
-  for (let j = 0; j < 4; j++) {
-    const pts = rect(x - 5.61, y - 5.61, x + 5.61, y + 5.61);
-    span(pts[j], pts[(j + 1) % 4], (w) => {
-      for (let t = 20; t < 61; t += 2.86) {
-        panel(0, w, -0.04, t, t + 0.075, trim);
-      }
-      for (let q of [0.19, 3.81, 7.44, w - 0.19]) B(q - 0.16, -0.39, 18, q + 0.16, 0.16, 71, trim);
-      sashRow(0, w, -0.28, 60.3, 71, 3, m, trim, true, 0.59, 1, 3, bronze);
-      sashRow(0, w, -0.29, 70.6, 73.51, 6, trim, stone, true, 0.61, 1, 1);
-      lintel(-0.31, w + 0.31, 73.69, m, 0.67);
-      rod(v(w / 2, -0.16, 77.52), v(w / 2, -0.42, 77.52), 3.65, coal, 36);
-      rod(v(w / 2, -0.42, 77.52), v(w / 2, -0.48, 77.52), 3.22, lamp, 36);
-      const pt = (k, r) => v(w / 2 + Math.sin(k) * r, -0.52, 77.52 + Math.cos(k) * r);
-      for (let i = 0; i < 12; i++) tube(pt((i * Math.PI) / 6, 2.69), pt((i * Math.PI) / 6, 3.19), 0.066, iron);
-      for (let k of [0.91, 4.27]) tube(pt(0, 0), pt(k, 2.49), 0.087, iron);
-      lintel(-0.33, w + 0.33, 81.41, m, 0.73);
-    });
-  }
-  hip(x - 6.38, x + 6.38, y - 6.38, y + 6.38, 81.44, 102.57, 6.31, 6.31);
-  rodZ(x, y, 102.57, 103.73, 0.104, brass);
-  for (let x of [1359.1, 1412.41, 1438.43]) {
-    rodZ(x, -1405.23, 0.16, 32.31, 3.44, m, 20);
-    for (let z of [5.44, 12.38, 19.11, 26.42, 32.21]) rodZ(x, -1405.23, z, z + 0.33, 3.75, trim, 20);
-    rodZ(x, -1405.23, 32.51, 40.27, 3.87, lead, 20, 0.07);
-  }
-  B(1321, -1436.14, 0.03, 1462.43, -1310, 0.182, stone);
-}
 export function queen() {
   queenWest();
-  skywalk();
   bay();
   queenEast();
   oldCityHall();

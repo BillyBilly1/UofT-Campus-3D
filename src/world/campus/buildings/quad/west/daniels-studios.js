@@ -170,7 +170,7 @@ function skylight(){
 }
 export function danielsStudios(){
   chapel();northReturn();studio(step,step,back,6695);serviceBay();skylight();
-  drive(0.052,back,step+0.102,31.47,0.161,0);
+  drive(0.052,back,step,31.47,0.161,0);
   drive(step,notch,rear,31.502,0.161,0);
   drive(rear,21.656,19.614,31.524,0.161,0);
 }

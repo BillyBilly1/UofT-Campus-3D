@@ -330,12 +330,24 @@ function labs(plan, h, delta, start, kind) {
       f.panel(0, w, 0.114, h, 0, steel);
       return;
     }
+    // The return is only 0.93–1.01 m thick. Its inner edge runs against
+    // 141802. The full-depth room used to project through its other side.
+    const returnStrip = plan === plans.lot141803 && (i === 5 || i === 7);
+    if (returnStrip && i === 7) {
+      f.panel(0,w,start,h,0,steel);
+      flat(f,h,steel);
+      return;
+    }
     const n = Math.max(1, Math.round(w / 1.464)),
       low = start < 0.22;
     let z = start;
     if (low) {
       const entrance = (kind === 'foyer' && north) || (kind === 'tower' && west);
-      shop(
+      if (returnStrip) {
+        f.panel(0,w,.113,.39,0,metal);
+        reveal(f,0,w,.39,5.343,{frame:metal,glass:curtain,depth:.658,plane:-.062,
+          divisions:Math.round(w/1.671),transom:.71,blind:false,sill:false,tint:0x536874});
+      } else shop(
         shift(f, entrance ? -1.038 : -0.041),
         0.113,
         5.343,
@@ -344,8 +356,8 @@ function labs(plan, h, delta, start, kind) {
         1.671,
         0x536874,
       );
-      f.ledge(0, w, 0.091, 0.216, -1.297, 0.123, ash);
-      f.ledge(0, w, 5.213, 5.463, -1.613, 0.084, steel);
+      f.ledge(0, w, 0.091, 0.216, returnStrip?-.73:-1.297, 0.123, ash);
+      f.ledge(0, w, 5.213, 5.463, returnStrip?-.73:-1.613, 0.084, steel);
       if (entrance) {
         const x = w * (west ? 0.755 : 0.411);
         f.ledge(x - 5.119, x + 5.118, 4.677, 4.958, -1.102, 3.617, metal);
@@ -377,7 +389,7 @@ function labs(plan, h, delta, start, kind) {
           b = a + dh;
         reveal(f, 0, w, a, b, {
           glass: kind === 'east' ? opal : curtain,
-          depth: 2.355,
+          depth: returnStrip ? .658 : 2.355,
           plane: -0.062,
           divisions: n,
           blind: false,

@@ -8,6 +8,22 @@ import {elevation} from './heritage.js';
 import {modern,podium,skyline} from './highrise.js';
 import {rear} from './returns.js';
 
+// The millwork at a lease boundary belongs to the frontage ending
+// there. Only surveyed continuations have an identical jamb / gable.
+// Keep a full return at a change of grade, cornice or direction.
+const joins = new Set(['730/730','656/654','644/642','561/563',
+  '559/561','559/559','555/555','501/503']);
+export function sharedStart(f){
+  const [[x,y],[u,v]]=f.ring;
+  return fronts.some(g=>{
+    if(f===g||!joins.has(f.id+'/'+g.id)||f.s!==g.s||f.style!==g.style||
+       g.h!==f.h || f.wall!==g.wall || head(f)!==head(g))return false;
+    const [[l,m],[a,b]]=g.ring;
+    return x===a && y===b && (x-l)*(u-x)+(y-m)*(v-y)>0 &&
+      Math.abs((x-l)*(v-y)-(y-m)*(u-x))<1e-6;
+  });
+}
+
 export function yongeMid(){
   for (const f of fronts) {
     // On the west side Wellesley through Grenville share party walls, raised
@@ -30,8 +46,9 @@ export function yongeMid(){
         place(v(w-2.13,0,0),X,()=>unit({...f,id:661,name:'Levelup Reality',
           above:'',paint:'coal',display:'stair',entry:'10',mode:'lip'},2.13));
       }else unit(f,w);
-      if(modern(f))podium(f,w,head(f));
-      else elevation(f,w,head(f));
+      const shared=sharedStart(f);
+      if(modern(f))podium(f,w,head(f),false,shared);
+      else elevation(f,w,head(f),shared);
     });
     rear(f);
   }

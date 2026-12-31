@@ -8,10 +8,13 @@ import {
   cameraPosition,
   dot,
   float,
-  fract,
   mix,
+  max,
   normalWorld,
   positionGeometry,
+  uniformArray,
+  varying,
+  vec4,
   positionWorld,
   smoothstep,
   step,
@@ -20,7 +23,7 @@ import {
 } from 'three/tsl';
 import { patina } from '../materials/surfaces.js';
 
-import { outlineData } from './horizon-data.js';
+import { outlineData, linear } from './horizon-data.js';
 export function silhouette(buffer) {
   const { xyz, colour, normals } = buffer.xyz ? buffer : outlineData(buffer);
   const geo = new T.BufferGeometry();
@@ -31,36 +34,53 @@ export function silhouette(buffer) {
   else geo.computeBoundingSphere();
   return geo;
 }
+// The stream is cylindrical, but the near camera also has a finite
+// projection depth. At a steep pitch an upper storey can cross its far
+// plane while still inside the street radius. Blend before either limit.
+export function handoffDistance(range) {
+  const ray = positionWorld.sub(cameraPosition);
+  return max(ray.xy.length(), ray.length().mul(range).div(range.add(21)));
+}
 function depth(view, range) {
-  const d = positionWorld.xy.sub(cameraPosition.xy).length();
+  const d = handoffDistance(range);
   const margin = d.div(range);
   const near = smoothstep(0.737, 0.867, margin);
   const haze = view.horizon.mul(mix(0.875, 0.315, view.night));
   const send = near.mul(mix(0.941, 1, view.noon).div(d.mul(mix(0.00198, 0.00053, view.noon)).add(1)));
   return { d, margin, near, haze, send };
 }
-export function silhouetteMaterial(view, range) {
+// Decode the fourth UNORM16 lane *before* interpolation. The shadow
+// caster and CPU airspace continue to use precisely the same XYZ data.
+// TSL's positionGeometry caches its vec3 view by name. A distinct node
+// cache key permits the vec4 view of the very same vertex input.
+function vertexTint() {
+  const rgba = attribute('position', 'vec4');
+  rgba.getHash = () => 'cityPositionWithTint';
+  const word = rgba.w.mul(65535).add(.5).floor();
+  const palette = uniformArray(Array.from(linear, v => v / 255), 'float');
+  const channel = divisor => palette.element(word.div(divisor).floor().mod(32).toUint());
+  return varying(vec4(channel(1024), channel(32), channel(1), step(32768,word)));
+}
+export function silhouetteMaterial(view, range, packed = false) {
   const m = new T.MeshBasicNodeMaterial({ side: T.DoubleSide, fog: false });
   const { margin, haze, send } = depth(view, range);
   m.maskNode = margin.greaterThan(0.737);
   const p = positionWorld,
     n = normalWorld;
-  const tone = attribute('tone', 'vec4');
+  const tone = packed ? vertexTint() : attribute('tone', 'vec4');
   const daylight = dot(n, view.sunVector).max(0);
   const sun = view.sunColor.mul(daylight.mul(0.351)).add(view.horizon.mul(0.174)).add(0.461);
   const body = tone.rgb.mul(sun).mul(mix(1, 0.089, view.night));
   const side = step(0.707, abs(n.x));
   const uv = vec2(mix(p.x, p.y, side), p.z).div(vec2(3.25, 3.814));
-  const cell = fract(uv);
-  const room = smoothstep(0.091, 0.211, cell.y)
-    .mul(smoothstep(0.642, 0.744, cell.y).oneMinus())
-    .mul(smoothstep(0.276, 0.337, abs(cell.x.sub(0.5))).oneMinus());
+  // The packed glass bit belongs to a real opening. A synthetic grid
+  // here also painted windows on stone piers and mechanical screens.
   const wall = smoothstep(0.158, 0.344, abs(n.z)).oneMinus();
   const field = wall.mul(smoothstep(0.4, 1.2, p.z));
-  const panes = mix(room.mul(field).mul(0.726), 1, tone.w);
+  const panes = tone.w;
   const office = patina(uv.floor().add(n.xy.mul(1.7).floor()));
   const glass = view.horizon.mul(vec3(0.147, 0.168, 0.193)).mul(office.mul(0.47).add(0.91));
-  const lit = smoothstep(0.211, 0.39, office).mul(view.night).mul(field).mul(room);
+  const lit = smoothstep(0.211, 0.39, office).mul(view.night).mul(field).mul(panes);
   const local = mix(body, glass, panes).add(vec3(0.426, 0.308, 0.138).mul(lit));
   m.colorNode = mix(haze, local, send);
   return m;

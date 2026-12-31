@@ -1,3 +1,4 @@
+import { B, v, plate, faces } from '../park-east/common.js';
 import {
   group,
   M,
@@ -100,6 +101,49 @@ export function marsCounters() {
   }
 }
 
+// Mount Sinai, 25 Orde and 60 Murray. Each riser starts at the main
+// roof, not on the sidewalk. The gap between the two roofs remains open.
+function sinaiPlant() {
+  const units = [
+    [141759,27.8,[[783.8,-552.03],[783.85,-569.71],[786.28,-569.71],[786.29,-576.55],[779.44,-576.56],[779.4,-563.99],[773.79,-558.6],[767.82,-558.62],[767.81,-552.08]]],
+    [141761,29.6,[[800.34,-558.44],[800.39,-587.26],[792.08,-587.27],[792.29,-564.57],[792.27,-558.44]]],
+    [141757,27.2,[[798.1,-602.5],[806.3,-602.4],[806.3,-601.6],[807.5,-601.6],[807.5,-606.5],[798.1,-606.5]]],
+    [141758,27.6,[[814.8,-580.6],[806.1,-580.7],[806,-571.4],[814.7,-571.3]]],
+    [141760,28.1,[[806.1,-585.3],[814.8,-585.3],[814.8,-594.6],[806.1,-594.6]]],
+  ];
+  for (const [id,h,p] of units) {
+    plate(p,h,id===141759?ice:cloud);
+    faces(p,(f,i)=>{
+      const w=f.width;
+      if ((id===141761 && i===2) || (id===141759 && (i===4 || i===8)) ||
+         (id!==141761 && id!==141759 && Math.abs(f.n.x)>.94 && w>7)){
+        f.panel(0,w,24.4,25.041,0,stone);
+        vents(f,25.041,h-.358,metal);
+        f.panel(0,w,h-.358,h,0,zinc);
+      } else {
+        f.panel(0,w,24.4,h,0,id===141759?concrete:ice);
+        for(let x=.325;x<w-.14;x+=1.03) f.ledge(x,x+.038,24.42,h,-.02,.055,zinc);
+      }
+      coping(f,h,zinc,.074);
+    });
+  }
+  plant(795.51,-556.45,24.4,1.12,3);
+  plant(764.12,-591.38,24.4,1.641,3);
+  // Folded sheet-metal ducts on the Orde roof. Paired trunks ascend
+  // beside the intake, then turn towards the three western chillers.
+  for(const [x,y,span] of [[757.49,-562.13,9.13],[759.88,-567.13,7.79],[762.04,-573.88,4.73]]){
+    B(x,y,24.61,x+span,y+1.408,25.83,zinc);
+    B(x,y-7.53,24.61,x+1.41,y,25.83,zinc);
+    for(let j=0;j<6;j++){
+      const t=y-1.34*j;
+      B(x-.067,t,24.54,x+1.47,t+.081,25.914,metal);
+    }
+    for(const t of [y-6.42,y-1.36]) B(x-.162,t,24.399,x+1.579,t+.208,24.623,concrete);
+  }
+  for(const x of [761.8,772.2])
+    rod(v(x,-589.053,24.4),v(x,-589.053,27.498),.329,metal,12);
+}
+
 export function murray() {
   group('默里街医院附楼与榆树街 · Murray Street / west wings and Elm Street');
   for (const [name, levels, m] of [
@@ -143,7 +187,7 @@ export function murray() {
     });
   }
   shell('sanatorium', (f, i, z, h) => f.panel(0, f.width, z, h, 0, concrete));
-  plant(795.51, -557, 24.4, 1.271, 3);
+  sinaiPlant();
   plant(788.62, -675.09, 18.9, 1.257, 3);
   plant(796, -771, 16.49, 1.346);
 }

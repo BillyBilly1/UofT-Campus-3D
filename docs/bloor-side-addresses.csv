@@ -1,0 +1,240 @@
+﻿轮廓编号,轮廓来源,轮廓文件,地址点结果,面内点数,门牌数,地块级点数,市政街道,市政门牌,面内点ID,地块级点ID,地址类型,预留点ID,同点跨轮廓ID,临界点ID,包围盒内排除点数,方向索引比对,原方向索引_仅供查错
+101866,市政 3D Massing,backs.js,多地块级点,2,2,2,Palmerston Blvd,539 Palmerston Blvd | 541 Palmerston Blvd,10864976 | 10864977,10864976 | 10864977,L,,,,0,不符,Markham St
+102075,市政 3D Massing,backs.js,单点,1,1,1,Palmerston Blvd,545 Palmerston Blvd,10864979,10864979,L,,,,0,不符,Markham St
+102105,市政 3D Massing,backs.js,单点,1,1,1,Markham St,603 Markham St,8353581,8353581,L,,,,0,相符,Markham St
+102266,市政 3D Massing,backs.js,单点,1,1,1,Markham St,610 Markham St,8353585,8353585,L,,,,0,相符,Markham St
+102356,市政 3D Massing,backs.js,多地块级点,2,2,2,Markham St,608 Markham St | 612 Markham St,8353584 | 30107915,8353584 | 30107915,L,30107915,,,0,相符,Markham St
+106424,市政 3D Massing,backs.js,单点,1,1,1,Palmerston Blvd,543 Palmerston Blvd,10864978,10864978,L,,,,0,不符,Markham St
+106425,市政 3D Massing,backs.js,多地块级点,5,5,3,Bloor St W,599 Bloor St W | 599A Bloor St W | 605 Bloor St W | 607 Bloor St W | 609 Bloor St W,8353534 | 14211020 | 8353538 | 14206202 | 8353541,8353534 | 8353538 | 8353541,L | SE,,,,2,相符,Bloor St
+107948,市政 3D Massing,backs.js,多地块级点,2,1,2,Bloor St W,585 Bloor St W,8353523 | 30107916,8353523 | 30107913,L | S,30107916,,,0,相符,Bloor St
+107949,市政 3D Massing,backs.js,单点,1,1,1,Markham St,616 Markham St,30107960,30107913,S,30107960,,,0,相符,Markham St
+107950,市政 3D Massing,backs.js,未命中,0,0,0,,,,,,,,,0,无点不判,Bloor St
+107951,市政 3D Massing,backs.js,未命中,0,0,0,,,,,,,,,0,无点不判,Bloor St
+107952,市政 3D Massing,backs.js,未命中,0,0,0,,,,,,,,,1,无点不判,Markham St
+107953,市政 3D Massing,backs.js,未命中,0,0,0,,,,,,,,,0,无点不判,Markham St
+107954,市政 3D Massing,backs.js,多地块级点,4,4,3,Bloor St W,589 Bloor St W | 591 Bloor St W | 593 Bloor St W | 595 Bloor St W,30107913 | 30107917 | 8353528 | 8353530,30107913 | 8353528 | 8353530,L | S,30107913 | 30107917,,,0,相符,Bloor St
+107955,市政 3D Massing,backs.js,未命中,0,0,0,,,,,,,,,0,无点不判,Markham St
+107956,市政 3D Massing,backs.js,未命中,0,0,0,,,,,,,,,0,无点不判,Markham St
+107957,市政 3D Massing,backs.js,多地块级点,2,2,2,Bloor St W,593 Bloor St W | 597 Bloor St W,30107918 | 8353532,30107913 | 8353532,S | L,30107918,,,0,相符,Bloor St
+107958,市政 3D Massing,backs.js,未命中,0,0,0,,,,,,,,,0,无点不判,Markham St
+107959,市政 3D Massing,backs.js,未命中,0,0,0,,,,,,,,,0,无点不判,Markham St
+110219,市政 3D Massing,backs.js,单点,1,1,1,Palmerston Ave,555 Palmerston Ave,8417148,8417148,L,,,,0,不符,Markham St
+114187,市政 3D Massing,backs.js,未命中,0,0,0,,,,,,,,,0,无点不判,Markham St
+114188,市政 3D Massing,backs.js,未命中,0,0,0,,,,,,,,,0,无点不判,Markham St
+114189,市政 3D Massing,backs.js,单点,1,1,1,Bloor St W,588 Bloor St W,8353525,8353525,L,,,,0,不符,Markham St
+114190,市政 3D Massing,backs.js,多地块级点,4,4,3,Bloor St W | Palmerston Ave,606 Bloor St W | 608 Bloor St W | 610 Bloor St W | 549 Palmerston Ave,8353539 | 8353540 | 8353542 | 10864956,8353539 | 8353540 | 8353542,L | SE,,,,4,部分相符,Bloor St
+114191,市政 3D Massing,backs.js,未命中,0,0,0,,,,,,,,,0,无点不判,Markham St
+114193,市政 3D Massing,backs.js,单点,1,1,1,Bloor St W,584 Bloor St W,13991066,13991066,L,,,,0,相符,Bloor St
+114194,市政 3D Massing,backs.js,多地块级点,12,12,9,Bloor St W,586 Bloor St W | 590 Bloor St W | 592 Bloor St W | 592A Bloor St W | 594 Bloor St W | 596 Bloor St W | 596A Bloor St W | 598 Bloor St W | 600B Bloor St W | 602 Bloor St W | 602A Bloor St W | 604 Bloor St W,8353524 | 8353526 | 8353527 | 13991067 | 8353529 | 8353531 | 14211021 | 8353533 | 14115519 | 8353536 | 14115574 | 8353537,8353524 | 8353526 | 8353527 | 8353529 | 8353531 | 8353533 | 8353535 | 8353536 | 8353537,L | SE | S,,,,0,相符,Bloor St
+114195,市政 3D Massing,backs.js,单点,1,1,1,Bloor St W,600 Bloor St W,8353535,8353535,L,,,,3,不符,Markham St
+114196,市政 3D Massing,backs.js,未命中,0,0,0,,,,,,,,,3,无点不判,Markham St
+137826,市政 3D Massing,backs.js,单点,1,1,1,Brunswick Ave,292 Brunswick Ave,8417960,8417960,L,,,,0,相符,Brunswick Ave
+138195,市政 3D Massing,backs.js,单点,1,1,1,Brunswick Ave,289 Brunswick Ave,8417959,8417959,L,,,,0,相符,Brunswick Ave
+138370,市政 3D Massing,backs.js,未命中,0,0,0,,,,,,,,,0,无点不判,Brunswick Ave
+138373,市政 3D Massing,backs.js,未命中,0,0,0,,,,,,,,,0,无点不判,Brunswick Ave
+138375,市政 3D Massing,backs.js,同地块多门牌,2,2,1,Brunswick Ave,296 Brunswick Ave | 296R Brunswick Ave,8417961 | 14239498,8417961,L | SE,,,,0,相符,Brunswick Ave
+138377,市政 3D Massing,backs.js,单点,1,1,1,Brunswick Ave,287 Brunswick Ave,8417958,8417958,L,,,,0,相符,Brunswick Ave
+138379,市政 3D Massing,backs.js,单点,1,1,1,Borden St,269 Borden St,8417449,8417449,L,,,,1,相符,Borden St
+170034,市政 3D Massing,backs.js,多地块级点,2,2,2,Bloor St E,53 Bloor St E | 55 Bloor St E,14121321 | 8535679,14121321 | 8535679,L,,,,0,不符,Yonge St
+170035,市政 3D Massing,backs.js,单点,1,1,1,Bloor St E,69 Bloor St E,8535681,8535681,L,,8535681,,1,不符,Yonge St
+170036,市政 3D Massing,backs.js,未命中,0,0,0,,,,,,,,,0,无点不判,Yonge St
+170042,市政 3D Massing,backs.js,多地块级点,6,6,3,Bloor St E | Hayden St,69 Bloor St E | 71 Bloor St E | 81 Bloor St E | 81A Bloor St E | 40 Hayden St | 42 Hayden St,8535681 | 14211074 | 8535682 | 14211073 | 7754109 | 7754110,8535681 | 8535682 | 7754109,L | SE | S,,8535681 | 14211074,,0,不符,Yonge St
+170044,市政 3D Massing,backs.js,单点,1,1,1,Bloor St E,71 Bloor St E,14211074,8535681,SE,,14211074,,0,不符,Yonge St
+170051,市政 3D Massing,backs.js,单点,1,1,1,Hayden St,46 Hayden St,7754112,7754112,L,,,,0,不符,Yonge St
+177370,市政 3D Massing,backs.js,同地块多门牌,2,2,1,Bloor St E,44 Bloor St E | 90 Bloor St E,8535676 | 14016987,8535820,SE | S,,,,3,不符,Yonge St
+177374,市政 3D Massing,backs.js,未命中,0,0,0,,,,,,,,,0,无点不判,Yonge St
+177376,市政 3D Massing,backs.js,未命中,0,0,0,,,,,,,,,0,无点不判,Yonge St
+177384,市政 3D Massing,backs.js,未命中,0,0,0,,,,,,,,,0,无点不判,Yonge St
+177399,市政 3D Massing,backs.js,单点,1,1,1,Asquith Ave,15 Asquith Ave,14211324,14200526,S,,,,0,不符,Yonge St
+357499,市政 3D Massing,backs.js,多地块级点,4,4,2,Howland Ave,5 Howland Ave | 7 Howland Ave | 9 Howland Ave | 11 Howland Ave,11034707 | 14208679 | 14208678 | 14208677,11034707 | 14208678,L | SE,,,,0,相符,Howland Ave
+357604,市政 3D Massing,backs.js,单点,1,1,1,Albany Ave,9 Albany Ave,8417516,8417516,L,,,,0,相符,Albany Ave
+357733,市政 3D Massing,backs.js,单点,1,1,1,Brunswick Ave,310 Brunswick Ave,8417317,772801,S,,,,0,相符,Brunswick Ave
+357824,市政 3D Massing,backs.js,单点,1,1,1,Dalton Rd,8 Dalton Rd,8418050,8418050,L,,,,0,相符,Dalton Rd
+357860,市政 3D Massing,backs.js,单点,1,1,1,Brunswick Ave,313 Brunswick Ave,8417282,8417282,L,,,,0,相符,Brunswick Ave
+357881,市政 3D Massing,backs.js,单点,1,1,1,Brunswick Ave,315 Brunswick Ave,8417284,8417284,L,,,,0,相符,Brunswick Ave
+357910,市政 3D Massing,backs.js,单点,1,1,1,Dalton Rd,5 Dalton Rd,8418047,8418047,L,,,,0,相符,Dalton Rd
+357915,市政 3D Massing,backs.js,单点,1,1,1,Brunswick Ave,312 Brunswick Ave,8417316,8417316,L,,,,0,相符,Brunswick Ave
+357916,市政 3D Massing,backs.js,单点,1,1,1,Albany Ave,8 Albany Ave,8417836,3633166,SE,,,,0,相符,Albany Ave
+357917,市政 3D Massing,backs.js,单点,1,1,1,Dalton Rd,6 Dalton Rd,8418048,8418048,L,,,,0,相符,Dalton Rd
+357939,市政 3D Massing,backs.js,单点,1,1,1,Dalton Rd,7 Dalton Rd,8418049,8418049,L,,,,0,相符,Dalton Rd
+358012,市政 3D Massing,backs.js,单点,1,1,1,Brunswick Ave,314 Brunswick Ave,8417283,8417283,L,,,,0,相符,Brunswick Ave
+360077,市政 3D Massing,backs.js,多地块级点,2,2,2,Howland Ave,12 Howland Ave | 14 Howland Ave,11034673 | 11034674,11034673 | 11034674,L,,,,0,相符,Howland Ave
+360119,市政 3D Massing,backs.js,同地块多门牌,6,6,1,Albany Ave,10A Albany Ave | 10B Albany Ave | 10C Albany Ave | 12A Albany Ave | 12B Albany Ave | 12C Albany Ave,8417530 | 14012112 | 14012113 | 14012114 | 14012115 | 14012116,8417530,L | SE,,,,0,相符,Albany Ave
+-61013267,OSM 轮廓与估高,backs.js,单点,1,1,1,Spadina Rd,11 Spadina Rd,10736642,10736642,L,,,,0,相符,Spadina Rd
+-127009167,OSM 轮廓与估高,backs.js,单点,1,1,1,Spadina Rd,9 Spadina Rd,10736641,10736641,L,,,,0,相符,Spadina Rd
+-307222160,OSM 轮廓与估高,backs.js,多地块级点,4,4,2,Madison Ave,12 Madison Ave | 14 Madison Ave | 16 Madison Ave | 18 Madison Ave,8408615 | 8408616 | 8408618 | 8408620,8408615 | 8408616,L | S,,,,0,相符,Madison Ave
+-122198137,OSM 轮廓与估高,backs.js,单点,1,1,1,Madison Ave,15 Madison Ave,8408617,8408617,L,,,,0,相符,Madison Ave
+-122198139,OSM 轮廓与估高,backs.js,单点,1,1,1,Madison Ave,11 Madison Ave,8408647,8408647,L,,,,0,相符,Madison Ave
+-122198147,OSM 轮廓与估高,backs.js,多地块级点,2,1,2,Huron St,478 Huron St,8408607 | 30131004,8408607 | 30134506,L | LE,30131004,,,0,相符,Huron St
+-122198149,OSM 轮廓与估高,backs.js,单点,1,1,1,Huron St,482 Huron St,8408605,8408605,L,,,,0,相符,Huron St
+-1350503254,OSM 轮廓与估高,backs.js,单点,1,1,1,Madison Ave,17 Madison Ave,8408619,8408619,L,,,,0,相符,Madison Ave
+-1354449406,OSM 轮廓与估高,backs.js,单点,1,1,1,Madison Ave,13 Madison Ave,8408646,8408646,L,,,,0,相符,Madison Ave
+-1429987937,OSM 轮廓与估高,backs.js,单点,1,1,1,Huron St,480 Huron St,8408606,8408606,L,,,,0,相符,Huron St
+-58869955,OSM 轮廓与估高,backs.js,多地块级点,2,1,2,Walmer Rd,9 Walmer Rd,10759046 | 30082474,10759046 | 30082474,L,30082474,,,0,相符,Walmer Rd
+-472816081,OSM 轮廓与估高,backs.js,未命中,0,0,0,,,,,,,,,0,无点不判,Dalton Rd
+-797151985,OSM 轮廓与估高,backs.js,多地块级点,5,5,5,Major St,273 Major St | 275 Major St | 277 Major St | 279 Major St | 281 Major St,836824 | 836826 | 836828 | 836830 | 836832,836824 | 836826 | 836828 | 836830 | 836832,L,,,,0,相符,Major St
+-797152010,OSM 轮廓与估高,backs.js,多地块级点,2,2,2,Major St,283 Major St | 285 Major St,836834 | 836836,836834 | 836836,L,,,,0,相符,Major St
+-797152031,OSM 轮廓与估高,backs.js,多地块级点,2,2,2,Major St,284 Major St | 286 Major St,836835 | 836837,836835 | 836837,L,,,,1,相符,Major St
+-802228208,OSM 轮廓与估高,backs.js,多地块级点,2,2,2,Robert St,314 Robert St | 316 Robert St,860128 | 860129,860128 | 860129,L,,,,0,相符,Robert St
+-802228210,OSM 轮廓与估高,backs.js,多地块级点,2,2,2,Robert St,318 Robert St | 320 Robert St,860130 | 860131,860130 | 860131,L,,,,0,相符,Robert St
+101721,市政 3D Massing,backs.js,多地块级点,4,3,2,Bathurst St,748 Bathurst St | 752 Bathurst St | 754 Bathurst St,30108755 | 30108780 | 768002 | 30108779,30108746 | 768002,S | L,30108755 | 30108780 | 30108779,,,0,相符,Bathurst St
+101723,市政 3D Massing,backs.js,单点,1,1,1,Bathurst St,720 Bathurst St,6924859,6924859,L,,,,0,相符,Bathurst St
+102401,市政 3D Massing,backs.js,单点,1,1,1,Bathurst St,714 Bathurst St,6924856,6924856,L,,,,0,相符,Bathurst St
+106132,市政 3D Massing,backs.js,多地块级点,3,3,2,Bathurst St,716 Bathurst St | 716A Bathurst St | 718 Bathurst St,6924857 | 13990679 | 6924858,6924857 | 6924858,L | SE,,,,0,相符,Bathurst St
+106432,市政 3D Massing,backs.js,单点,1,1,1,Bathurst St,760 Bathurst St,768005,768005,L,,,,0,相符,Bathurst St
+106433,市政 3D Massing,backs.js,多地块级点,2,2,2,Bathurst St,756 Bathurst St | 758 Bathurst St,768003 | 768004,768003 | 768004,L,,,,0,相符,Bathurst St
+106434,市政 3D Massing,backs.js,未命中,0,0,0,,,,,,,,,1,无点不判,Bathurst St
+106435,市政 3D Massing,backs.js,多地块级点,6,5,5,Bathurst St,738 Bathurst St | 740 Bathurst St | 742 Bathurst St | 744 Bathurst St | 746 Bathurst St,767998 | 30108776 | 767999 | 768000 | 768001 | 30108775,767998 | 30108746 | 767999 | 768000 | 768001,L | S,30108776 | 30108775,,,0,相符,Bathurst St
+106438,市政 3D Massing,backs.js,同地块多门牌,3,3,1,Bathurst St | Lennox St,730 Bathurst St | 736 Bathurst St | 25 Lennox St,14226479 | 6924860 | 8353615,6924860,SE | L,,,,0,部分相符,Bathurst St
+137927,市政 3D Massing,backs.js,单点,1,1,1,Bathurst St,769 Bathurst St,768006,768006,L,,,,0,不符,Loretto Lane
+138392,市政 3D Massing,backs.js,未命中,0,0,0,,,,,,,,,1,无点不判,Loretto Lane
+357465,市政 3D Massing,backs.js,多地块级点,12,12,12,Annex Lane | Spadina Rd,5 Annex Lane | 7 Annex Lane | 9 Annex Lane | 11 Annex Lane | 13 Annex Lane | 15 Annex Lane | 17 Annex Lane | 19 Annex Lane | 21 Annex Lane | 23 Annex Lane | 8A Spadina Rd | 8B Spadina Rd,14240737 | 14308952 | 14308953 | 14308954 | 14308955 | 14308956 | 14308957 | 14308958 | 14308959 | 14308960 | 20360598 | 14237369,14240737 | 14308952 | 14308953 | 14308954 | 14308955 | 14308956 | 14308957 | 14308958 | 14308959 | 14308960 | 20360598 | 14237369,L,,,,0,部分相符,Spadina Rd
+357468,市政 3D Massing,backs.js,多地块级点,12,12,12,Annex Lane | Spadina Rd,6 Annex Lane | 8 Annex Lane | 10 Annex Lane | 12 Annex Lane | 14 Annex Lane | 16 Annex Lane | 18 Annex Lane | 20 Annex Lane | 22 Annex Lane | 24 Annex Lane | 8C Spadina Rd | 8D Spadina Rd,14240734 | 14308981 | 14308982 | 14308983 | 14308984 | 14308985 | 14308986 | 14308987 | 14308988 | 14308989 | 14237368 | 14237367,14240734 | 14308981 | 14308982 | 14308983 | 14308984 | 14308985 | 14308986 | 14308987 | 14308988 | 14308989 | 14237368 | 14237367,L,,,,0,部分相符,Spadina Rd
+357481,市政 3D Massing,backs.js,单点,1,1,1,Walmer Rd,15 Walmer Rd,10759048,10759048,L,,,,0,相符,Walmer Rd
+357491,市政 3D Massing,backs.js,单点,1,1,1,Spadina Rd,10 Spadina Rd,10736651,10736651,L,,,,0,相符,Spadina Rd
+357854,市政 3D Massing,backs.js,单点,1,1,1,Walmer Rd,6 Walmer Rd,14205128,10759059,S,,,,0,相符,Walmer Rd
+357978,市政 3D Massing,backs.js,单点,1,1,1,Walmer Rd,8 Walmer Rd,14205127,10759059,S,,,,0,相符,Walmer Rd
+357994,市政 3D Massing,backs.js,单点,1,1,1,Walmer Rd,18 Walmer Rd,10759050,10759050,L,,,,0,相符,Walmer Rd
+358053,市政 3D Massing,backs.js,单点,1,1,1,Spadina Rd,14 Spadina Rd,10736652,10736652,L,,,,0,相符,Spadina Rd
+359925,市政 3D Massing,backs.js,单点,1,1,1,Walmer Rd,11 Walmer Rd,10759047,10759047,L,,,,0,相符,Walmer Rd
+359936,市政 3D Massing,backs.js,未命中,0,0,0,,,,,,,,,0,无点不判,Walmer Rd
+359944,市政 3D Massing,backs.js,单点,1,1,1,Walmer Rd,10 Walmer Rd,10759059,10759059,L,,,,0,相符,Walmer Rd
+110087,市政 3D Massing,deeper.js,多地块级点,2,2,2,Markham St,646 Markham St | 648 Markham St,5900017 | 5900018,5900017 | 5900018,L,,,,0,相符,Markham St
+110120,市政 3D Massing,deeper.js,多地块级点,3,3,3,Markham St,656 Markham St | 658 Markham St | 660 Markham St,5900022 | 5900023 | 5900025,5900022 | 5900023 | 5900025,L,,,,0,相符,Markham St
+114184,市政 3D Massing,deeper.js,多地块级点,3,3,3,Markham St,650 Markham St | 652 Markham St | 654 Markham St,5900019 | 5900020 | 5900021,5900019 | 5900020 | 5900021,L,,,,0,相符,Markham St
+357585,市政 3D Massing,deeper.js,多地块级点,2,2,2,Albany Ave,22 Albany Ave | 24 Albany Ave,8417471 | 8417473,8417471 | 8417473,L,,,,0,相符,Albany Ave
+357606,市政 3D Massing,deeper.js,单点,1,1,1,Albany Ave,15 Albany Ave,8417465,8417465,L,,,,0,相符,Albany Ave
+357607,市政 3D Massing,deeper.js,多地块级点,2,2,2,Albany Ave,26 Albany Ave | 28 Albany Ave,8417475 | 8417477,8417475 | 8417477,L,,,,0,相符,Albany Ave
+357628,市政 3D Massing,deeper.js,多地块级点,2,2,2,Albany Ave,18 Albany Ave | 20 Albany Ave,8417467 | 8417469,8417467 | 8417469,L,,,,0,相符,Albany Ave
+357663,市政 3D Massing,deeper.js,同地块多门牌,2,2,1,Albany Ave,11 Albany Ave | 13 Albany Ave,14205129 | 14194798,11034675,S | SE,,,,0,相符,Albany Ave
+360066,市政 3D Massing,deeper.js,单点,1,1,1,Albany Ave,19 Albany Ave,8417468,8417468,L,,,,0,相符,Albany Ave
+360070,市政 3D Massing,deeper.js,多地块级点,2,2,2,Albany Ave,23 Albany Ave | 25 Albany Ave,8417472 | 8417474,8417472 | 8417474,L,,,,0,相符,Albany Ave
+357528,市政 3D Massing,deeper.js,多地块级点,2,2,2,Howland Ave,20 Howland Ave | 22 Howland Ave,11034676 | 11034677,11034676 | 11034677,L,,,,0,相符,Howland Ave
+357617,市政 3D Massing,deeper.js,多地块级点,2,2,2,Howland Ave,25 Howland Ave | 27 Howland Ave,11034712 | 11034713,11034712 | 11034713,L,,,,0,相符,Howland Ave
+357622,市政 3D Massing,deeper.js,多地块级点,2,2,2,Howland Ave,28 Howland Ave | 30 Howland Ave,11034680 | 11034681,11034680 | 11034681,L,,,,0,相符,Howland Ave
+357664,市政 3D Massing,deeper.js,多地块级点,2,2,2,Howland Ave,29 Howland Ave | 31 Howland Ave,11034714 | 11034715,11034714 | 11034715,L,,,,0,相符,Howland Ave
+357681,市政 3D Massing,deeper.js,同地块多门牌,6,6,1,Howland Ave,16 Howland Ave | 16A Howland Ave | 16B Howland Ave | 18 Howland Ave | 18A Howland Ave | 18B Howland Ave,11034675 | 30023713 | 30023714 | 14208676 | 30023716 | 30023717,11034675,L | SE,,,,0,相符,Howland Ave
+357887,市政 3D Massing,deeper.js,单点,1,1,1,Howland Ave,15 Howland Ave,30000128,8417286,S,,,,0,相符,Howland Ave
+360071,市政 3D Massing,deeper.js,多地块级点,2,2,2,Howland Ave,24 Howland Ave | 26 Howland Ave,11034678 | 11034679,11034678 | 11034679,L,,,,0,相符,Howland Ave
+360083,市政 3D Massing,deeper.js,多地块级点,2,2,2,Howland Ave,21 Howland Ave | 23 Howland Ave,11034710 | 11034711,11034710 | 11034711,L,,,,0,相符,Howland Ave
+357581,市政 3D Massing,deeper.js,同地块多门牌,2,2,1,Brunswick Ave,328 Brunswick Ave | 330 Brunswick Ave,8417294 | 14210628,8417294,L | SE,,,,0,相符,Brunswick Ave
+357584,市政 3D Massing,deeper.js,多地块级点,2,2,2,Brunswick Ave,324 Brunswick Ave | 326 Brunswick Ave,8417290 | 8417292,8417290 | 8417292,L,,,,0,相符,Brunswick Ave
+357589,市政 3D Massing,deeper.js,同地块多门牌,2,2,1,Brunswick Ave,316 Brunswick Ave | 318 Brunswick Ave,8417285 | 8417286,8417286,SE | L,,,,0,相符,Brunswick Ave
+357594,市政 3D Massing,deeper.js,多地块级点,2,2,2,Brunswick Ave,332 Brunswick Ave | 334 Brunswick Ave,8417297 | 8417299,8417297 | 8417299,L,,,,0,相符,Brunswick Ave
+357642,市政 3D Massing,deeper.js,多地块级点,2,2,2,Brunswick Ave,337 Brunswick Ave | 339 Brunswick Ave,8417302 | 8417304,8417302 | 8417304,L,,,,0,相符,Brunswick Ave
+357658,市政 3D Massing,deeper.js,多地块级点,2,2,2,Brunswick Ave,320 Brunswick Ave | 322 Brunswick Ave,8417287 | 8417288,8417287 | 8417288,L,,,,0,相符,Brunswick Ave
+357668,市政 3D Massing,deeper.js,单点,1,1,1,Brunswick Ave,333 Brunswick Ave,8417298,8417298,L,,,,0,相符,Brunswick Ave
+357669,市政 3D Massing,deeper.js,多地块级点,2,2,2,Brunswick Ave,329 Brunswick Ave | 331 Brunswick Ave,8417295 | 8417296,8417295 | 8417296,L,,,,0,相符,Brunswick Ave
+359931,市政 3D Massing,deeper.js,单点,1,1,1,Brunswick Ave,323 Brunswick Ave,8417289,8417289,L,,,,0,相符,Brunswick Ave
+359932,市政 3D Massing,deeper.js,多地块级点,2,2,2,Brunswick Ave,325 Brunswick Ave | 327 Brunswick Ave,8417291 | 8417293,8417291 | 8417293,L,,,,0,相符,Brunswick Ave
+359933,市政 3D Massing,deeper.js,多地块级点,2,2,2,Brunswick Ave,336 Brunswick Ave | 338 Brunswick Ave,8417301 | 8417303,8417301 | 8417303,L,,,,0,相符,Brunswick Ave
+357890,市政 3D Massing,deeper.js,单点,1,1,1,Dalton Rd,21 Dalton Rd,8418057,8418057,L,,,,0,相符,Dalton Rd
+357891,市政 3D Massing,deeper.js,单点,1,1,1,Dalton Rd,20 Dalton Rd,8418056,8418056,L,,,,0,相符,Dalton Rd
+357912,市政 3D Massing,deeper.js,单点,1,1,1,Dalton Rd,16 Dalton Rd,8418054,8418054,L,,,,0,相符,Dalton Rd
+357919,市政 3D Massing,deeper.js,单点,1,1,1,Dalton Rd,15 Dalton Rd,8418053,8418053,L,,,,0,相符,Dalton Rd
+357938,市政 3D Massing,deeper.js,单点,1,1,1,Dalton Rd,13 Dalton Rd,8418052,8418052,L,,,,0,相符,Dalton Rd
+357963,市政 3D Massing,deeper.js,单点,1,1,1,Dalton Rd,25 Dalton Rd,8418060,8418060,L,,,,0,相符,Dalton Rd
+359939,市政 3D Massing,deeper.js,单点,1,1,1,Dalton Rd,18 Dalton Rd,8418055,8418055,L,,,,0,相符,Dalton Rd
+137844,市政 3D Massing,deeper.js,单点,1,1,1,Lippincott St,382 Lippincott St,8418036,8418036,L,,,,0,不符,Loretto Lane
+138063,市政 3D Massing,deeper.js,单点,1,1,1,Lippincott St,366 Lippincott St,8418030,8418030,L,,,,0,相符,Lippincott St
+138115,市政 3D Massing,deeper.js,单点,1,1,1,Lippincott St,380 Lippincott St,8418035,8418035,L,,,,0,相符,Lippincott St
+138120,市政 3D Massing,deeper.js,单点,1,1,1,Lippincott St,364 Lippincott St,8418029,8418029,L,,,,0,相符,Lippincott St
+138227,市政 3D Massing,deeper.js,多地块级点,2,2,2,Lippincott St,345 Lippincott St | 347 Lippincott St,8418022 | 8418023,8418022 | 8418023,L,,,,0,相符,Lippincott St
+138236,市政 3D Massing,deeper.js,单点,1,1,1,Lippincott St,378 Lippincott St,8418034,8418034,L,,,,0,相符,Lippincott St
+138266,市政 3D Massing,deeper.js,未命中,0,0,0,,,,,,,,,0,无点不判,Lippincott St
+138286,市政 3D Massing,deeper.js,单点,1,1,1,Lippincott St,335 Lippincott St,8418017,8418017,L,,,,0,相符,Lippincott St
+138293,市政 3D Massing,deeper.js,单点,1,1,1,Lippincott St,331 Lippincott St,8418015,8418015,L,,,,0,相符,Lippincott St
+138315,市政 3D Massing,deeper.js,未命中,0,0,0,,,,,,,,,1,无点不判,Lippincott St
+138342,市政 3D Massing,deeper.js,未命中,0,0,0,,,,,,,,,0,无点不判,Lippincott St
+138345,市政 3D Massing,deeper.js,多地块级点,2,2,2,Lippincott St,374 Lippincott St | 376 Lippincott St,14669438 | 14669439,14669438 | 14669439,L,,,,0,相符,Lippincott St
+138346,市政 3D Massing,deeper.js,单点,1,1,1,Lippincott St,360 Lippincott St,8418027,8418027,L,,,,0,相符,Lippincott St
+138347,市政 3D Massing,deeper.js,未命中,0,0,0,,,,,,,,,3,无点不判,Lippincott St
+137820,市政 3D Massing,deeper.js,多地块级点,2,2,2,Borden St,282 Borden St | 290 Borden St,8417439 | 8417443,8417439 | 8417443,L,,,,6,相符,Borden St
+138159,市政 3D Massing,deeper.js,单点,1,1,1,Borden St,253 Borden St,8417430,8417430,L,,,,0,相符,Borden St
+138161,市政 3D Massing,deeper.js,单点,1,1,1,Borden St,251 Borden St,8417429,8417429,L,,,,0,相符,Borden St
+138246,市政 3D Massing,deeper.js,单点,1,1,1,Borden St,261 Borden St,8417434,8417434,L,,,,0,相符,Borden St
+138261,市政 3D Massing,deeper.js,未命中,0,0,0,,,,,,,,,0,无点不判,Borden St
+138287,市政 3D Massing,deeper.js,单点,1,1,1,Borden St,259 Borden St,8417433,8417433,L,,,,0,相符,Borden St
+138290,市政 3D Massing,deeper.js,未命中,0,0,0,,,,,,,,,0,无点不判,Borden St
+138303,市政 3D Massing,deeper.js,单点,1,1,1,Borden St,263 Borden St,8417435,8417435,L,,,,0,相符,Borden St
+138312,市政 3D Massing,deeper.js,单点,1,1,1,Borden St,257 Borden St,8417432,8417432,L,,,,0,相符,Borden St
+138043,市政 3D Massing,deeper.js,多地块级点,2,2,2,Brunswick Ave,272 Brunswick Ave | 274 Brunswick Ave,8417945 | 8417947,8417945 | 8417947,L,,,,0,相符,Brunswick Ave
+138046,市政 3D Massing,deeper.js,多地块级点,2,2,2,Brunswick Ave,276 Brunswick Ave | 278 Brunswick Ave,8417949 | 8417951,8417949 | 8417951,L,,,,0,相符,Brunswick Ave
+138092,市政 3D Massing,deeper.js,单点,1,1,1,Brunswick Ave,280 Brunswick Ave,8417953,8417953,L,,,,1,相符,Brunswick Ave
+138136,市政 3D Massing,deeper.js,单点,1,1,1,Brunswick Ave,283 Brunswick Ave,8417956,8417956,L,,,,1,相符,Brunswick Ave
+138234,市政 3D Massing,deeper.js,单点,1,1,1,Brunswick Ave,271 Brunswick Ave,8417944,8417944,L,,,,0,相符,Brunswick Ave
+138262,市政 3D Massing,deeper.js,单点,1,1,1,Brunswick Ave,273 Brunswick Ave,8417946,8417946,L,,,,0,相符,Brunswick Ave
+138317,市政 3D Massing,deeper.js,单点,1,1,1,Brunswick Ave,269 Brunswick Ave,8417942,8417942,L,,,,0,相符,Brunswick Ave
+138378,市政 3D Massing,deeper.js,多地块级点,2,2,2,Brunswick Ave,279 Brunswick Ave | 281 Brunswick Ave,8417952 | 8417954,8417952 | 8417954,L,,,,0,相符,Brunswick Ave
+138383,市政 3D Massing,deeper.js,多地块级点,2,2,2,Brunswick Ave,275 Brunswick Ave | 277 Brunswick Ave,8417948 | 8417950,8417948 | 8417950,L,,,,0,相符,Brunswick Ave
+137819,市政 3D Massing,deeper.js,多地块级点,4,4,4,Major St,260 Major St | 262 Major St | 264 Major St | 266 Major St,836811 | 836813 | 836815 | 836817,836811 | 836813 | 836815 | 836817,L,,,,3,相符,Major St
+137861,市政 3D Massing,deeper.js,多地块级点,5,5,5,Major St,257A Major St | 259 Major St | 261 Major St | 263 Major St | 265 Major St,3951019 | 836810 | 836812 | 836814 | 836816,3951019 | 836810 | 836812 | 836814 | 836816,L,,,,0,相符,Major St
+137965,市政 3D Massing,deeper.js,单点,1,1,1,Major St,280 Major St,836831,836831,L,,,,1,相符,Major St
+138068,市政 3D Massing,deeper.js,多地块级点,2,2,2,Major St,274 Major St | 276 Major St,836825 | 836827,836825 | 836827,L,,,,0,相符,Major St
+138150,市政 3D Massing,deeper.js,多地块级点,2,2,2,Major St,267 Major St | 269 Major St,836818 | 836820,836818 | 836820,L,,,,0,相符,Major St
+138229,市政 3D Massing,deeper.js,单点,1,1,1,Major St,278 Major St,836829,836829,L,,,,0,相符,Major St
+138307,市政 3D Massing,deeper.js,单点,1,1,1,Major St,271 Major St,836822,836822,L,,,,0,相符,Major St
+137935,市政 3D Massing,deeper.js,多地块级点,2,2,2,Robert St,294 Robert St | 296 Robert St,860118 | 860119,860118 | 860119,L,,,,0,相符,Robert St
+138128,市政 3D Massing,deeper.js,多地块级点,2,2,2,Robert St,310 Robert St | 312 Robert St,860126 | 860127,860126 | 860127,L,,,,0,相符,Robert St
+138429,市政 3D Massing,deeper.js,多地块级点,6,6,6,Robert St,298 Robert St | 300 Robert St | 302 Robert St | 304 Robert St | 306 Robert St | 308 Robert St,860120 | 860121 | 860122 | 860123 | 860124 | 860125,860120 | 860121 | 860122 | 860123 | 860124 | 860125,L,,,,0,相符,Robert St
+357228,市政 3D Massing,deeper.js,单点,1,1,1,Huron St,488 Huron St,8408603,8408603,L,,,,0,相符,Huron St
+357272,市政 3D Massing,deeper.js,多地块级点,2,1,2,Huron St,490 Huron St,8408604 | 30147586,8408604 | 30147586,L,30147586,,,0,相符,Huron St
+357314,市政 3D Massing,deeper.js,单点,1,1,1,Huron St,492 Huron St,7974490,7974490,L,,,,0,相符,Huron St
+356999,市政 3D Massing,deeper.js,单点,1,1,1,Madison Ave,20 Madison Ave,8408622,8408622,L,,,,0,相符,Madison Ave
+357005,市政 3D Massing,deeper.js,多地块级点,2,2,2,Madison Ave,21 Madison Ave | 23 Madison Ave,8408623 | 8408625,8408623 | 8408625,L,,,,0,相符,Madison Ave
+357068,市政 3D Massing,deeper.js,单点,1,1,1,St George St,174 St George St,4030667,4030667,L,,,,0,相符,St George St
+357985,市政 3D Massing,deeper.js,单点,1,1,1,Walmer Rd,20A Walmer Rd,10759058,10759058,L,,,,0,相符,Walmer Rd
+358011,市政 3D Massing,deeper.js,单点,1,1,1,Walmer Rd,20 Walmer Rd,10759051,10759051,L,,,,0,相符,Walmer Rd
+-33821940,OSM 轮廓与估高,deeper.js,单点,1,1,1,Markham St,655 Markham St,5913859,5913859,L,,,,0,相符,Markham St
+-204710773,OSM 轮廓与估高,deeper.js,单点,1,1,1,Lippincott St,386 Lippincott St,8418037,8418037,L,,,,0,相符,Lippincott St
+-223193743,OSM 轮廓与估高,deeper.js,未命中,0,0,0,,,,,,,,,0,无点不判,Markham St
+-365370113,OSM 轮廓与估高,deeper.js,多地块级点,8,8,5,Bloor St W,615 Bloor St W | 615A Bloor St W | 617 Bloor St W | 619 Bloor St W | 619A Bloor St W | 621 Bloor St W | 621A Bloor St W | 623 Bloor St W,772901 | 14211019 | 772903 | 772905 | 14211016 | 772907 | 14211015 | 772909,772901 | 772903 | 772905 | 772907 | 772909,L | SE,,,,1,相符,Bloor St
+-365370114,OSM 轮廓与估高,deeper.js,多地块级点,12,12,6,Bloor St W,631 Bloor St W | 631A Bloor St W | 631B Bloor St W | 633 Bloor St W | 633A Bloor St W | 633B Bloor St W | 633C Bloor St W | 635 Bloor St W | 635A Bloor St W | 635B Bloor St W | 637 Bloor St W | 637A Bloor St W,772914 | 14211010 | 14211009 | 772916 | 3380346 | 14211008 | 14211007 | 772917 | 1373209 | 14211006 | 772919 | 14211005,772914 | 772916 | 3380346 | 772917 | 1373209 | 772919,L | SE,,,,0,相符,Bloor St
+-365370115,OSM 轮廓与估高,deeper.js,单点,1,1,1,Bloor St W,627 Bloor St W,772911,772911,L,,,,0,相符,Bloor St
+-365370570,OSM 轮廓与估高,deeper.js,多地块级点,7,7,4,Bloor St W,624 Bloor St W | 624A Bloor St W | 626 Bloor St W | 628 Bloor St W | 630 Bloor St W | 630A Bloor St W | 632 Bloor St W,772910 | 14211012 | 14206201 | 772912 | 772913 | 14211011 | 772915,772910 | 772912 | 772913 | 772915,L | SE,,,,0,不符,Markham St
+-365370571,OSM 轮廓与估高,deeper.js,单点,1,1,1,Bloor St W,612 Bloor St W,772899,772899,L,,,,0,相符,Bloor St
+-365370572,OSM 轮廓与估高,deeper.js,单点,1,1,1,Bloor St W,616 Bloor St W,772902,772902,L,,,,0,相符,Bloor St
+-365370573,OSM 轮廓与估高,deeper.js,多地块级点,4,4,3,Bloor St W,618 Bloor St W | 618A Bloor St W | 620 Bloor St W | 620A Bloor St W,772904 | 14211017 | 772906 | 3386709,772904 | 772906 | 3386709,L | SE,,,,0,不符,Markham St
+-365370574,OSM 轮廓与估高,deeper.js,单点,1,1,1,Bloor St W,636 Bloor St W,772918,772918,L,,,,0,相符,Bloor St
+-678509580,OSM 轮廓与估高,deeper.js,同地块多门牌,3,3,1,Bloor St W,622 1/2 Bloor St W | 622 Bloor St W | 622A Bloor St W,14200320 | 772908 | 14211014,14200320,L | SE,,,,0,不符,Markham St
+-797152909,OSM 轮廓与估高,deeper.js,单点,1,1,1,Palmerston Blvd,548 Palmerston Blvd,10864967,10864967,L,,,,0,不符,Markham St
+-797152972,OSM 轮廓与估高,deeper.js,多地块级点,2,2,2,Euclid Ave,691 Euclid Ave | 693 Euclid Ave,803303 | 803305,803303 | 803305,L,,,,0,不符,Markham St
+-797152988,OSM 轮廓与估高,deeper.js,单点,1,1,1,Palmerston Blvd,546 Palmerston Blvd,10864966,10864966,L,,,,0,不符,Markham St
+-122198144,OSM 轮廓与估高,deeper.js,单点,1,1,1,Madison Ave,19 Madison Ave,8408621,8408621,L,,,,0,相符,Madison Ave
+101948,市政 3D Massing,deeper.js,多地块级点,2,2,2,Euclid Ave,687 Euclid Ave | 689 Euclid Ave,803300 | 803301,803300 | 803301,L,,,,0,不符,Markham St
+102155,市政 3D Massing,deeper.js,单点,1,1,1,Palmerston Blvd,544 Palmerston Blvd,10864965,10864965,L,,,,0,不符,Markham St
+110369,市政 3D Massing,deeper.js,多地块级点,2,2,2,Palmerston Ave,554 Palmerston Ave | 556 Palmerston Ave,8417147 | 8417149,8417147 | 8417149,L,,,,0,不符,Markham St
+169767,市政 3D Massing,deeper.js,同地块多门牌,3,3,1,Bloor St E,85 Bloor St E | 87 Bloor St E | 89 Bloor St E,772674 | 13498049 | 14211072,772674,L | SE,,,,0,不符,Yonge St
+170055,市政 3D Massing,deeper.js,单点,1,1,1,Bloor St E,121 Bloor St E,772677,772677,L,,772677,,0,不符,Yonge St
+170056,市政 3D Massing,deeper.js,未命中,0,0,0,,,,,,,,,0,无点不判,Yonge St
+170057,市政 3D Massing,deeper.js,未命中,0,0,0,,,,,,,,,0,无点不判,Yonge St
+170058,市政 3D Massing,deeper.js,未命中,0,0,0,,,,,,,,,1,无点不判,Yonge St
+170060,市政 3D Massing,deeper.js,单点,1,1,1,Bloor St E,121 Bloor St E,772677,772677,L,,772677,,0,不符,Yonge St
+175528,市政 3D Massing,deeper.js,单点,1,1,1,Bloor St E,120 Bloor St E,772676,772676,L,,,,0,不符,Yonge St
+177388,市政 3D Massing,deeper.js,未命中,0,0,0,,,,,,,,,0,无点不判,Yonge St
+-122198246,OSM 轮廓与估高,deeper.js,单点,1,1,1,St George St,178 St George St,4030669,4030669,L,,,,0,相符,St George St
+-122198266,OSM 轮廓与估高,deeper.js,单点,1,1,1,St George St,176 St George St,4030668,4030668,L,,,,0,相符,St George St
+-58558542,OSM 轮廓与估高,deeper.js,单点,1,1,1,Prince Arthur Ave,95 Prince Arthur Ave,854964,854964,L,,,,1,不符,Huron St
+-62003223,OSM 轮廓与估高,deeper.js,单点,1,1,1,St George St,141 St George St,4030666,4030666,L,,,,0,相符,St George St
+138085,市政 3D Massing,deeper.js,同地块多门牌,2,2,1,Lennox St,16 Lennox St | 18 Lennox St,832759 | 30018934,832759,L | SE,,,,0,不符,Lippincott St
+138296,市政 3D Massing,deeper.js,单点,1,1,1,Lennox St,6 Lennox St,832758,832758,L,,,,0,不符,Croft St
+138298,市政 3D Massing,deeper.js,单点,1,1,1,Lennox St,2 Lennox St,832756,832756,L,,,,0,不符,Croft St
+138343,市政 3D Massing,deeper.js,单点,1,1,1,Lennox St,20 Lennox St,832760,832760,L,,,,0,不符,Loretto Lane
+138349,市政 3D Massing,deeper.js,单点,1,1,1,Lennox St,4 Lennox St,832757,832757,L,,,,0,不符,Croft St
+138350,市政 3D Massing,deeper.js,未命中,0,0,0,,,,,,,,,0,无点不判,Croft St
+138351,市政 3D Massing,deeper.js,未命中,0,0,0,,,,,,,,,0,无点不判,Croft St
+110049,市政 3D Massing,deeper.js,单点,1,1,1,Markham St,659 Markham St,5900024,14200358,S,,,,0,相符,Markham St
+110407,市政 3D Massing,deeper.js,多地块级点,2,2,2,London St,21 London St | 23 London St,10877676 | 10877677,10877676 | 10877677,L,,,,0,不符,Markham St
+110408,市政 3D Massing,deeper.js,多地块级点,2,2,2,London St,25 London St | 27 London St,10877678 | 10877679,10877678 | 10877679,L,,,,0,不符,Markham St
+110416,市政 3D Massing,deeper.js,多地块级点,2,2,2,London St,17 London St | 19 London St,10877674 | 10877675,10877674 | 10877675,L,,,,0,不符,Markham St
+110432,市政 3D Massing,deeper.js,多地块级点,2,2,2,Markham St,671 Markham St | 673 Markham St,5900026 | 5900027,5900026 | 5900027,L,,,,0,相符,Markham St
+114197,市政 3D Massing,deeper.js,未命中,0,0,0,,,,,,,,,1,无点不判,Markham St
+114198,市政 3D Massing,deeper.js,未命中,0,0,0,,,,,,,,,0,无点不判,Markham St
+114199,市政 3D Massing,deeper.js,未命中,0,0,0,,,,,,,,,0,无点不判,Markham St
+110030,市政 3D Massing,deeper.js,多地块级点,7,7,4,Bathurst St | London St,844 Bathurst St | 848 Bathurst St | 848A Bathurst St | 850 Bathurst St | 850A Bathurst St | 852 Bathurst St | 1 London St,9523577 | 9523578 | 14226575 | 9523579 | 14226587 | 9523580 | 10877662,9523577 | 9523578 | 9523579 | 9523580,L | SE,,,,4,部分相符,Bathurst St
+110512,市政 3D Massing,deeper.js,多地块级点,2,2,2,London St,3 London St | 5 London St,10877664 | 10877666,10877664 | 10877666,L,,,,0,不符,Bathurst St
+110520,市政 3D Massing,deeper.js,多地块级点,2,2,2,London St,7 London St | 9 London St,10877668 | 10877670,10877668 | 10877670,L,,,,0,不符,Bathurst St
+-71187354,OSM 轮廓与估高,deeper.js,同地块多门牌,8,8,1,Bellair St | Cumberland St,13 Bellair St | 17 Bellair St | 85 Cumberland St | 87 Cumberland St | 91 Cumberland St | 93 Cumberland St | 95 Cumberland St | 97 Cumberland St,7978523 | 13497654 | 7978521 | 14645359 | 14211159 | 20141643 | 14211158 | 7978522,13497752,S,,,,0,部分相符,Bay St / Cumberland St
+-1000384152,OSM 轮廓与估高,deeper.js,同地块多门牌,2,2,1,Bay St,1234 Bay St | 1240 Bay St,8408493 | 13497752,13497752,S | L,,,,0,相符,Bay St / Cumberland St
+-59036008,OSM 轮廓与估高,deeper.js,多地块级点,2,2,2,Bay St | Cumberland St,1250 Bay St | 80 Cumberland St,14121554 | 14121555,14121554 | 14121555,L,,,,0,相符,Bay St / Cumberland St
+-59036007,OSM 轮廓与估高,deeper.js,同地块多门牌,3,3,1,Bay St | Yorkville Ave,1260 Bay St | 57 Yorkville Ave | 61 Yorkville Ave,14624449 | 7975173 | 14078150,14078150,S | L,,,,0,部分相符,Bay St / Cumberland St

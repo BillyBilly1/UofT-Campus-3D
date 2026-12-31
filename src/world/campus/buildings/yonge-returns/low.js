@@ -1,3 +1,4 @@
+import { bayPitch, samPorches } from './sam-tile.js';
 import {
   B,
   v,
@@ -84,11 +85,13 @@ function gable(a, b, z, w, m, trim) {
 }
 // On narrow terraces a returned canopy covers just the entrance. The
 // broad semi-detached plots have a shared verandah and a second stair.
-function verandah(l, r, h, cap, trim, deep) {
+function verandah(l, r, h, cap, trim, deep, graded = false) {
   const d = deep ? 1.62 : 0.96;
-  B(l, -d, 0.18, r, 0, 0.387, stone);
-  B(l - 0.028, -d - 0.047, 0.365, r + 0.028, 0.02, 0.444, cap);
-  for (let x = l + 0.07; x < r; x += 0.145) B(x, -d, 0.444, x + 0.127, -0.034, 0.466, oak);
+  B(l, -d, graded ? 0.074 : 0.18, r, 0, 0.387, stone);
+  // On a walkable deck the shallow board joints meet the nosing.
+  const bed = graded ? 0.462 : 0.444;
+  B(l - 0.028, -d - 0.047, 0.365, r + 0.028, 0.02, bed, cap);
+  for (let x = l + 0.07; x < r; x += 0.145) B(x, -d, bed, x + 0.127, -0.034, 0.466, oak);
   for (const x of [l + 0.13, r - 0.13]) {
     B(x - 0.123, -d, 0.41, x + 0.123, -d + 0.267, 0.935, cap);
     B(x - 0.077, -d + 0.049, 0.94, x + 0.077, -d + 0.219, h, trim);
@@ -130,12 +133,9 @@ export function low(w, q, sill, front, j) {
     joinery = [iron, oak, fern, bronze, wine][oid % 5];
   const n =
     levels || Math.max(1, Math.round((h - (fire ? 0.97 : 0.35)) / (twin ? 2.96 : industrial ? 4.4 : 3.36)));
-  const pitch =
-    w /
-    Math.max(
-      1,
-      Math.round(w / (fire ? 4.56 : kerr ? 3.64 : industrial ? 4.8 : shop ? 3.43 : 2.15 + (oid % 5) * 0.147)),
-    );
+  const pitch = fire || kerr || industrial || shop
+    ? w / Math.max(1, Math.round(w / (fire ? 4.56 : kerr ? 3.64 : industrial ? 4.8 : 3.43)))
+    : bayPitch(w, oid);
   const bays = Math.round(w / pitch),
     entrance = twin ? (oid % 2 ? 0 : bays - 1) : Math.floor((bays - 1) / 2);
   const base = n === 1 ? h - 0.31 : Math.min(h * 0.56, (h - 0.3) / n + (fire ? 0.93 : shop ? 0.64 : 0.22)),
@@ -241,6 +241,7 @@ export function low(w, q, sill, front, j) {
             cap,
             joinery,
             wide,
+            samPorches.has(oid),
           );
         }
       }

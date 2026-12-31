@@ -141,7 +141,7 @@ export function city() {
   blade(81.98, 4.91, 3.67, 1.22, 0.641, 'bright', steel);
   blade(85.79, 4.5, 2.531, 1.487, 0.82, 'nam', 0x6e372c);
   {
-    let x = 89.44,
+    let x = 89.19,
       y = 3.55,
       z = 2.719;
     rod(new V(x - 0.081, y, z), new V(x + 0.081, y, z), 0.426, new M(black), 36);
@@ -258,7 +258,7 @@ export function city() {
     B(l, y - 0.14, z, r, y, z + h, new M(trim));
     front((l + r) * 0.5, y + 0.007, z + 0.021, r - l - 0.063, h - 0.042, tile(key), -1);
   };
-  fascia(49.08, 75.92, -17.092, 3.421, 1.28, 'matCibc', 0x971532);
+  // Full H030–032 fascia and side signs owned by downtown/bank-signs.js.
   fascia(96.31, 102.92, -15.288, 6.846, 0.805, 'matHair', black);
   fascia(96.34, 97.423, -15.17, 5.07, 0.704, 'matIdol', black);
   fascia(122.77, 126.52, -14.97, 5.196, 0.65, 'matMassage', cream);
@@ -367,7 +367,7 @@ export function city() {
   B(88.925, -17.48, 9.49, 96.047, -16.46, 9.613, new M(iron));
   xf(88.975, -19.42, 2.534, 4.891, 1.07, 'matDinner', -1);
   blade(122.46, -15.22, 2.51, 0.918, 0.64, 'nbBlade', black, -1);
-  blade(74.97, -17.54, 3.53, 1.04, 3.78, 'cv', red, -1, 0.575);
+  // 475–485, the taller vertical sign is part of H030.
   blade(94.72, -16.84, 3.81, 0.876, 3.54, 'kv', red, -1);
   blade(127.31, -15.24, 4.23, 0.71, 2.925, 'pv', yellow, -1);
   for (let s of [1, -1]) {

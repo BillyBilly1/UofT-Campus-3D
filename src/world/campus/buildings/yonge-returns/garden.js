@@ -300,6 +300,11 @@ export const loops = [
   [1767.8, -866.7, 12],
 ];
 export const lamps = [
+  // Pedestrian Light Poles 132643, 132644 and 132646. City of Toronto,
+  // Open Government Licence – Toronto. Keep the OSM fixtures below.
+  [1726.1937, -865.4419],
+  [1743.9719, -864.8888],
+  [1761.7344, -864.9761],
   [1690, -866.5],
   [1720.13, -866.7],
   [1686.18, -887.8],

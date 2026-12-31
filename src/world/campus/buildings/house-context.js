@@ -1,3 +1,7 @@
+import {parlour,bayCut} from '../spadina-west/parlours.js';
+import {westHouses,doorCentre} from '../../../simulation/campus/crescent-houses.js';
+import {crescentHouse,streetDetails} from '../spadina-west/crescent-woodwork.js';
+import {casing,doorLeaf,finishFor} from '../spadina-west/joinery.js';
 import { M, group } from '../../../engine/geometry/context.js';
 import { voussoirs, housesWall, address, housesTone, Random, Finish, entry } from './house-joinery.js';
 import { V, duplicate } from '../../../engine/geometry/math.js';
@@ -34,11 +38,17 @@ export function neighbour(number, low, high, x, last, height, annex) {
     rise = annex ? 2.83 : 2.23;
   let right = Math.trunc(number / 2) % 2;
   let trim = number % 6 ? 0xcfbfa6 : 0x4e514c;
+  const palette=finishFor(number);
+  const parcel=crescentHouse(number);
+  if(palette){
+    trim=palette[0];
+    rise=parcel[0];
+  }
   let w = new housesWall(new V(x, low, 0), Y.clone());
-  let brick = tile(number % 4 ? 'terracotta' : 'wine', 3.1, number % 8 ? 0xe5d9d0 : 0xc8bbb0);
+  let brick = tile(parcel?parcel[3]:number % 4 ? 'terracotta' : 'wine', 3.1, number % 8 ? 0xe5d9d0 : 0xc8bbb0);
   let roofDepth = Math.min(depth, annex ? 11.571 : 9.94);
   let roof = number % 4 ? 0x474444 : 0x44484a;
-  w.slab(0, width, -roofDepth, 0, 0.109, e, duplicate(brick));
+  w.slab(0, width, -roofDepth, bayCut(number)?-.822:palette?-.619:0, 0.109, e, duplicate(brick));
   w.slab(0.234, width - 0.215, -depth, -roofDepth + 0.08, 0.119, e - 0.558, duplicate(brick));
   w.slab(0.17, width - 0.131, -depth - 0.125, -roofDepth, e - 0.637, e - 0.487, new M(0x5b5652));
   w.slab(0, width, -0.113, 0.104, 0.097, 0.701, tile('grit', 2, 0x998775));
@@ -65,10 +75,35 @@ export function neighbour(number, low, high, x, last, height, annex) {
   let left = right ? width - span - 0.18 : 0.18,
     r = left + span,
     mid = (left + r) * 0.5;
-  let portal = right ? left * 0.5 : (r + width) * 0.5;
-  let d = annex ? 0.796 : 0.775;
-  w.slab(left, r, -0.054, d, 0.11, e, duplicate(brick));
-  let s = annex ? span * 0.58 : span * 0.556;
+  let portal = parcel ? doorCentre(number,width) : right ? left * 0.5 : (r + width) * 0.5;
+  let d = parcel?parcel[1]:annex ? 0.796 : 0.775;
+  if(!palette)w.slab(left, r, -0.054, d, 0.11, e, duplicate(brick));
+  else {
+    const half=Math.min(.505,span*.1735);
+    const back=bayCut(number)?-.822:-.619;
+    for (const [l,b] of [[0,portal-.464],[portal+.464,width]]) {
+      if(!bayCut(number)||b<=left||l>=r)w.slab(l,b,back,0,.11,e,duplicate(brick));
+      else {
+        w.slab(l,left,back,0,.11,e,duplicate(brick));
+        w.slab(r,b,back,0,.11,e,duplicate(brick));
+      }
+    }
+    const h=e*.5+.835,cap=Math.min(e-.504,h+2.216);
+    for(const [z,t] of [[.11,.69],[3.123,h],[cap,e]])
+      w.slab(portal-.464,portal+.464,back,0,z,t,duplicate(brick));
+    if(!parlour(w,number,left,r,d,e,brick,trim)){
+    w.slab(left,r,-.08,d,.11,1.349,duplicate(brick));
+    for(let i=0;i<2;i++){
+      const c=left+(i+.5)*span*.5;
+      const a=c-span*.25,b=c+span*.25;
+      w.slab(a,c-half,0,d,1.349,e,duplicate(brick));
+      w.slab(c+half,b,0,d,1.349,e,duplicate(brick));
+      for(const [z,t] of [[Math.min(3.565,e*.5-.204),h],[cap,e]])
+        w.slab(c-half,c+half,0,d,z,t,duplicate(brick));
+    }
+    }
+  }
+  let s = (number===602||number===604||number===608) ? span*.694 : annex ? span * 0.58 : span * 0.556;
   let c = w.at(mid, d + 0.042, e + rise * 0.91);
   let begin = w.at(mid - s, d + 0.043, e),
     end = w.at(mid + s, d + 0.043, e);
@@ -95,13 +130,21 @@ export function neighbour(number, low, high, x, last, height, annex) {
     let head = Math.min(k ? e - 0.504 : floor - 0.414, sill + (annex ? 2.216 : 1.868));
     for (let i = 0; i < 2; i++) {
       let x = left + (i + 0.5) * span * 0.5;
-      secondaryWindow(w, x, d, sill, head, Math.min(1.01, span * 0.347), trim, annex);
+      if(bayCut(number))continue;
+      if(palette){
+        const b=Math.min(.505,span*.1735);
+        casing(w,x-b,x+b,sill,head,d,trim,palette[2],k);
+        if(annex)voussoirs(w.move(0,d+.037),x,head+.028,b+.057,.125,.117,0xc5ad88,9);
+      } else secondaryWindow(w, x, d, sill, head, Math.min(1.01, span * 0.347), trim, annex);
     }
     if (k) {
-      secondaryWindow(w, portal, 0, sill, head, 0.919, trim, annex);
+      if(palette)casing(w,portal-.464,portal+.464,sill,head,0,trim,palette[2],true);
+      else secondaryWindow(w, portal, 0, sill, head, 0.919, trim, annex);
     }
   }
   let level = annex ? 0.793 : 0.634;
+  if(palette)doorLeaf(w,portal,level,palette[1],number);
+  else {
   w.slab(portal - 0.625, portal + 0.625, -0.104, 0.06, level, level + 2.536, new M(trim));
   w.slab(
     portal - 0.522,
@@ -113,7 +156,8 @@ export function neighbour(number, low, high, x, last, height, annex) {
     new M(number % 4 ? 0x453a2f : 0x354d42),
   );
   w.flat(portal - 0.45, portal + 0.45, 0.102, level + 1.057, level + 2.191, new M(0x708487, -6));
-  address(w, portal, 0.094, level + 2.377, number);
+  }
+  address(w, portal, palette?.129:.094, level + 2.377, number);
   let steps = annex ? 4 : 3;
   for (let j = 0; j < steps; j++) {
     w.slab(
@@ -127,7 +171,8 @@ export function neighbour(number, low, high, x, last, height, annex) {
     );
   }
   let distance = (x < 0 ? -7.78 : number == 568 ? 128.18 : spadina - 16) - x;
-  if (annex) {
+  if(parcel)streetDetails(w,number,portal,left,r,s,e,floor,trim);
+  if (annex && (!parcel||parcel[2]==='arch')) {
     for (let side of [-1, 1]) {
       let t = portal + side * 0.709;
       w.slab(t - 0.137, t + 0.137, -0.088, 0.649, 0.113, 2.716, duplicate(brick));
@@ -191,16 +236,16 @@ export function neighbours() {
     neighbour(130 + i * 2, a, a + 5.19, i < 2 ? -12.49 : i < 5 ? -12.68 : -14.29, -29.92, 7.86, false);
   }
   group('Spadina / surrounding houses');
-  neighbour(582, -54.54, -48.39, 124.01, 100.77, 9.34, true);
-  neighbour(584, -48.39, -42.2, 124.01, 100.77, 9.34, true);
-  neighbour(586, -42.2, -35.29, 123.79, 101.62, 8.67, true);
-  neighbour(588, -35.28, -28.98, 123.72, 105.24, 9.48, true);
-  neighbour(590, -28.97, -22.06, 123.56, 102.25, 10.33, true);
-  neighbour(596, 20.64, 25.09, 125.52, 102.59, 9.79, true);
-  neighbour(598, 25.09, 29.52, 124.96, 106.03, 9.79, true);
-  neighbour(600, 29.52, 33.96, 125.52, 106.68, 9.79, true);
-  neighbour(602, 35.48, 42.43, 124.39, 105.46, 10.54, true);
-  neighbour(604, 43.03, 49.8, 123.78, 102.2, 10.01, true);
+  neighbour(582, ...westHouses[582], true);
+  neighbour(584, ...westHouses[584], true);
+  neighbour(586, ...westHouses[586], true);
+  neighbour(588, ...westHouses[588], true);
+  neighbour(590, ...westHouses[590], true);
+  neighbour(596, ...westHouses[596], true);
+  neighbour(598, ...westHouses[598], true);
+  neighbour(600, ...westHouses[600], true);
+  neighbour(602, ...westHouses[602], true);
+  neighbour(604, ...westHouses[604], true);
 }
 
 export function garage(w, width, length, bays, trim, slats, gable) {

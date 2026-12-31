@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spadina · 第 __LATEST__ 包门面复查</title>
+<style>
+:root{color-scheme:light;--forest:#153d35;--ink:#162c2a;--paper:#efefe9;--line:#c7cfc7;--brick:#aa3816}
+*{box-sizing:border-box}body{margin:auto;max-width:1620px;padding:1.1rem 2vw 4rem;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+h1,h2,p{margin:.4rem 0}h1{font-size:clamp(1.6rem,3vw,2.7rem);line-height:1.18}h2{font-size:1.2rem}
+header{display:grid;grid-template-columns:1fr min(30%,395px);gap:20px;align-items:start}
+header .reference{border:1px solid var(--line);padding:10px;background:white}
+header .reference img{display:block;width:100%;margin:0 0 6px}
+strong{color:var(--brick)}p.note{max-width:110ch}
+a{color:#164e41}small,code,figcaption{font-size:.86rem;color:#44645c}code{overflow-wrap:anywhere}
+nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--forest);color:white;padding:12px;margin:15px 0;position:sticky;top:0;z-index:2}
+nav input,nav select,nav button{font:inherit;padding:6px 10px;background:white;color:var(--ink);border:0;border-radius:3px;min-height:34px;max-width:100%}
+nav input{flex:2;min-width:130px}nav button{cursor:pointer}nav button:disabled{opacity:.45}#count{padding:0 .45rem;font-variant-numeric:tabular-nums}
+article{padding:16px;margin:0 0 16px;border:1px solid var(--line);background:#fff}
+article .photos{display:grid;gap:10px;margin:.8rem 0;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))}
+figure{margin:0}figure img{width:100%;aspect-ratio:16/9;display:block;background:var(--paper);object-fit:contain}
+figcaption{margin-top:.3rem}details{margin:.5rem 0}summary{cursor:pointer;color:#134939}
+table{border-collapse:collapse;margin:10px 0;width:min(96%,560px);font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:4px;text-align:right}th:first-child,td:first-child{text-align:left}
+@media(max-width:720px){nav{position:static}header{display:block}header .reference{margin-top:12px;max-width:360px}article{padding:10px}}
+</style>
+<header><div><small>UofT Campus 3D　/　Spadina　/　第 __LATEST__ 包</small>
+<h1>街面独立复查</h1><p id="description"></p><p id="decisions"></p><p id="transitions"></p>
+<p class="note">__SCOPE__一个门牌可能有多个轮廓、多个铺位。重合的旧机位仍保留，另拍斜视。点击图片可看原图。</p>
+<p class="note">“待实景复核”表示已有可辨的构件或陈列。逐户街景与侧面证据不完整时不认定达到 UC 门楼标准。点开测量口径可了解各项限制。</p>
+<p class="note">每项附地图、街景和 2025 年市政正射图定位链接，需联网打开。定位由游戏坐标反算，实际街景机位、覆盖和拍摄日期取决于图源。这些链接供继续核实，未将其计入本轮已审照片。</p>
+<p class="note">相邻门面按上一轮中同街、面宽相近且距离 3–65 m 的候选配对。仅显示玻璃与墙面进深分格最接近的一对，允许左右反向，首层权重加倍。同一时期的联排住宅或相邻商业窗可能具有相同开间，数值不直接判定复制。<a href="pair-check.json">全部配对记录</a></p>
+<details><summary>测量口径及限制</summary><p class="note">同机位画面缩至 240 × 136，按 RGB 三个通道平均绝对差大于 15 的像素占比计算变化面积。车流、树影也会改变该数值。可视线从镜头指向首层 12 个点，仅测不透明面，略去末端近墙约 1.2 米。局部凸窗、雨篷、真实台阶和在建体块都会影响读数。投影的小凹凸为深度变化 1.2–21 cm 的边线长度除以有效面积。窗后是首个可见不透明表面，可能是窗帘、展柜或墙体。两项均不能证明美术达标。直达带为墙外 0.705 至 2.505 米范围内连续可站立的最大宽度。台阶另按实际进路检查。照片均来自离线游戏。</p></details>
+<p>__EXTRA__<a href="../recheck/index.html">第 7 包全表</a> · <a href="../facades8/index.html">第 8 包门面复查</a> · <a href="review.csv">导出复核表</a> · <a href="summary.json">地区统计</a> · <a href="as-built-sightlines.json">视线</a> · <a href="doors.json">门口</a> · <a href="landings.json">台阶</a></p></div>
+<figure class="reference"><a href="__REF__auc.jpg"><img src="__REF__auc.jpg" alt="University College 正门对照"></a><figcaption>University College 正门　<a href="__REF__reference-uc-rake.jpg">查看斜视</a></figcaption><p>对照雕饰、门框、木门五金、柱脚、石阶和栏杆的层次。店铺重点检查门扇、招牌、橱窗、窗后空间与营业内容的对应关系。</p></figure></header>
+<nav><input id="q" type="search" placeholder="门牌、店名、编号或坐标"><select id="originalGroup"></select><select id="area"></select><select id="status"></select><select id="previous"></select><select id="role"></select><span id="count"></span><button id="back">上一页</button><button id="next">下一页</button></nav>
+<main id="board"></main><div id="more"></div>
+<script>
+const {summary,rows}=__DATA__;
+const $=id=>document.getElementById(id),safe=s=>String(s??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+$('description').textContent=summary.records+' 项，涉及 '+summary.holdings+' 个地籍或模型主体，含 '+summary.shops+' 个单列铺位。'+(summary.distinctViews ? summary.distinctViews+' 个不同机位与光照组合，'+summary.images+' 个图号，重复取景共用原片。' : '实机图 '+summary.images+' 张。');
+$('decisions').textContent=Object.entries(summary.decisions).map(([k,n])=>k+' '+n).join('　')+'　　'+summary.steps+' 条入户步道，'+summary.entrances+' 处门前站位，站位检查受阻 '+summary.blocked+'。';
+if(summary.closeProbe)$('decisions').append('　门面外 1.5 cm 的补充探针提前停止 '+summary.closeProbe+' 处，详见各项说明。');
+if(summary.changes){
+ $('decisions').append(' 较可见门扇提前停止超过 15 cm 的有 '+summary.clearance+' 项，圆盘与凸出件重合超过 15 cm 的有 '+summary.nearDoor+' 项。');
+ $('transitions').innerHTML='<a href="massing.json">市政平面测量</a> · <a href="contact-__N__.json">门扇接触距离</a> · <a href="approach-__N__.json">JCC 进路、南端边界和专项门位</a> · <a href="front-grade.json">两处路面测量</a> · <a href="README.md">复查说明</a><br>';
+ $('transitions').append(Object.entries(summary.changes).map(([k,v])=>'上轮'+k+' → 本轮'+Object.entries(v).map(([s,n])=>s+' '+n).join('，')).join('　')); 
+}else $('previous').hidden=true;
+for(const [id,key,first] of [['originalGroup','originalGroup','原始分组'],['area','source','全部街段'],['status','status','全部判定'],['role','role','全部类型'],['previous','priorStatus','上轮全部判定']]){
+ $(id).hidden=!rows.some(r=>r[key]);$(id).add(new Option(first,''));for(const v of new Set(rows.map(r=>r[key]).filter(Boolean)))$(id).add(new Option(v,v));
+}
+const photo=(path,caption)=>'<figure><a target="_blank" href="'+safe(path)+'"><img loading="lazy" src="'+safe(path)+'" alt="'+safe(caption)+'"></a><figcaption>'+safe(caption)+'</figcaption></figure>';
+const caption=(s,j)=>(j<2?['本轮首图','本轮斜视'][j]:'补充视角 '+s.id)+' · '+s.note+(s.visible!=null?' · '+s.visible+'/12 视线可达':'')+(s.free===false?' · 机位不可站立':'');
+if(summary.more)$('more').innerHTML='<article><h2>University College 对照和相邻体块补拍</h2><div class="photos">'+summary.more.map(t=>photo(t.path,t.id+' · '+t.note)).join('')+'</div></article>';
+function detail(r){
+ const external=(link,name)=>'<a target="_blank" rel="noreferrer" href="'+safe(link)+'">'+name+'</a>';
+ const percentage=n=>n==null?'未配对':(100*n).toFixed(1)+'%';
+ const near=r.neighbour;
+ const pair=near?' · 对比 '+external('index.html#'+near.key,near.key)+' 的分格重合度 '+percentage(near.prior)+' → '+percentage(near.latest):'';
+ const extra=r.key==='a360449'&&summary.changes?' · '+external('https://www.50spadinaroad.com/gallery','业主照片'):'';
+ const registration=r.originalGroup?'<p><small>原始分组　'+safe(r.originalGroup)+' · '+external('../west10/ortho/'+r.key+'.jpg','市政正射图')+' · '+external('../west10/index.html#'+r.key,'逐轮登记')+'　'+safe(r.streetView)+'</small></p><details><summary>该体块内部门牌点（'+r.addressPoints.length+'）</summary><p>'+safe(r.addressPoints.join(' · ')||'该轮廓未含门牌点')+'</p><p>门牌点仅按平面包含关系显示，不能据此确定铺位与现租户。</p></details>':'';
+ const locator=registration+'<p>'+('__LATEST__'==='20'?external('registration/index.html#'+r.key,'地界与门牌核查')+' · ':'')+external(r.map,'Google Maps')+' · '+external(r.panorama,'街景定位')+' · '+external(r.city,'多伦多市正射图')+pair+extra+'</p>';
+ const refs=r.evidence;
+ const provenance=refs?.tile?'<p>'+external(refs.tile,'本地市政正射图')+'　图内像素 '+safe(refs.xy.join(', '))+'</p>':refs?.support?'<p>建模组资料范围　'+safe(refs.support)+' '+refs.sources.map((v,j)=>external(v,'资料 '+(j+1))).join(' · ')+'</p>':'';
+ const number=r.priorVersion||'__PREVIOUS__';const photos=photo(r.priorViews[0],'第 '+number+' 包原图')+r.views.map((s,j)=>photo(s.path,caption(s,j))).join('');
+ const frame=r.delta==null?'':' · 画面变化 '+(100*r.delta).toFixed(2)+'%';
+ const table='<table><tr><th>投影记录</th><th>第 '+number+' 包</th><th>第 __LATEST__ 包</th></tr>'+r.metrics.map(a=>'<tr>'+a.map(x=>'<td>'+safe(x)+'</td>').join('')+'</tr>').join('')+'</table>';
+ const last=summary.changes?'<div class="photos">'+r.priorViews.slice(1).map((pic,j)=>photo(pic,j===0?'第 '+number+' 包斜照':'第 '+number+' 包补充视角')).join('')+'</div><p>第 7 包　'+safe(r.original)+'</p>':r.priorViews[1]?'<div style="max-width:480px">'+photo(r.priorViews[1],'第 __PREVIOUS__ 包斜照')+'</div>':'';
+ return '<article id="'+safe(r.key)+'"><small>#'+r.index+'　<code>'+safe(r.key)+'</code>　'+safe(r.source)+' · '+safe(r.road)+' · '+safe(r.role)+' · '+safe(r.target)+'</small><h2>'+safe(r.label)+'</h2><p><strong>'+safe(r.status)+'</strong>　'+safe(r.decision)+'。'+safe(r.note)+'</p><div class="photos">'+photos+'</div>'+locator+'<small>'+safe(r.footnotes.join('，'))+' · 最宽直达带 '+safe(r.approach)+' m'+frame+' · '+(r.changed?'投影读数有变':'投影读数一致')+'</small><details><summary>上轮判读、机位与实包测量</summary><p>'+safe(r.previous)+'</p>'+provenance+last+table+r.views.map(q=>'<code>'+safe(q.id)+'　'+safe(q.pose.join(' '))+'</code><br>').join('')+'</details></article>';
+}
+let start=0;const page=8;
+function paint(){
+ const q=$('q').value.trim().toLowerCase();
+ const match=rows.filter(r=>(!$('originalGroup').value||$('originalGroup').value===r.originalGroup)&&(!$('area').value||$('area').value===r.source)&&(!$('status').value||$('status').value===r.status)&&(!$('previous').value||$('previous').value===r.priorStatus)&&(!$('role').value||$('role').value===r.role)&&[r.key,r.owner,r.label,r.target,r.note,r.decision,r.road].join(' ').toLowerCase().includes(q));
+ $('board').innerHTML=match.slice(start,start+page).map(detail).join('');
+ $('count').textContent=(match.length?start+1:0)+' – '+Math.min(start+page,match.length)+' / '+match.length;
+ $('back').disabled=!start;$('next').disabled=start+page>=match.length;
+}
+for(const id of ['q','originalGroup','area','status','previous','role'])$(id).oninput=()=>{start=0;paint()};
+$('back').onclick=()=>{start-=page;paint();scrollTo(0,0)};$('next').onclick=()=>{start+=page;paint();scrollTo(0,0)};
+$('q').value=decodeURIComponent(location.hash.slice(1));paint();
+</script></html>

@@ -216,7 +216,7 @@ try {
   if (env.SWITCH && !env.GL) write('pacing', await run('(' + measurePacing.toString() + ')()'));
   const all = {};
   for (const name of env.ONLY?.split(',') || (film ? Object.keys(frames) : [...routes, 'roam'])) {
-    if (!(film ? Object.keys(frames) : [...routes, 'roam', 'annex']).includes(name)) throw Error('Unknown route');
+    if (!(film ? Object.keys(frames) : [...routes, 'roam', 'annex', 'bloor_spadina', 'dundas', 'dupont', 'sullivan', 'queen']).includes(name)) throw Error('Unknown route');
     const start = Date.now(),
       config = await run(`rt.place("${name}",${film},${!!env.SOLAR})`);
     config.loadMs = Date.now() - start;

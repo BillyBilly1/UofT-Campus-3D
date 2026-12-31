@@ -1,3 +1,4 @@
+import {baySurvey} from '../../../../../simulation/campus/bay-survey.js';
 // Paving elevations continue the College deck in yorkville/avenue,
 // Grenville in park-east/grenville and the Bay curb in bay-east/grosvenor.
 import {
@@ -27,36 +28,33 @@ function hitch(x,y) {
   for(const z of [.427,.956]) rod(v(x-.062,y,z),v(x+.063,y,z),.042,zinc,7);
 }
 function bayCorner() {
-  plate([[1283,-325.45],[1283,-319.93],[1329.43,-319.93],[1331.8,-321.43],
-    [1332.58,-325.82],[1332.41,-384.94],[1330.26,-387.46],[1326.56,-388.24],
-    [1286.13,-388.24],[1286.22,-382.99],[1288.5,-382.98],[1291,-326]],.169,concrete);
-  // Avoid the centre of the loading access and carry the paving seam
-  // under the actual threshold at the bend of College.
-  for(let i=0;i<25;i++) {
+  // The loading lane and both crosswalks share the surveyed Bay
+  // deck. The remaining bank apron is part of the same triangulation.
+  const stations=new Map(baySurvey.bank);
+  const kerb=y=>stations.get(+y.toFixed(2));
+  for(let i=1;i<24;i++){
     const y=-324.48-i*2.45;
-    const x=1324.7+(y+325)*.034;
-    line([x,y],[1332.45,y],.174,.019,sawcut);
+    line([1324.7+(y+325)*.034,y],[kerb(y)-.2,y],.172,.019,sawcut);
   }
-  for(const x of [1326.15,1329.55,1331.73])
-    line([x,-382.89],[x,-321.59],.174,.02,sawcut);
+  for(const x of [1325.22,1326.15])line([x,-382.46],[x,-325.16],.172,.02,sawcut);
   for(let i=0;i<16;i++) {
     const x=1289.28+i*2.46;
     const y=-383.7-(x-1288.56)*.105;
-    if(y>-384.78) line([x,-384.78],[x,y],.174,.018,sawcut);
-    line([x,-325.25],[x,-320.02],.175,.022,sawcut);
+    if(y>-384.78)line([x,-384.78],[x,y],.174,.018,sawcut);
+    if(x<1299.64)line([x,-325.25],[x,-320.02],.175,.022,sawcut);
   }
-  line([1288.29,-322.14],[1331.41,-322.14],.175,.024,sawcut);
-  rim([[1289.13,-319.94],[1329.06,-319.94],[1331.27,-321.02],[1332.24,-323.45],[1332.55,-326.17]],.206,.212,light);
+  line([1288.29,-322.14],[1299.64,-322.14],.175,.024,sawcut);
+  rim([[1289.13,-319.94],[1299.64,-319.94]],.206,.212,light);
 
   // White turn arrows along the west kerb of Bay.
   for(const y of [-372.48,-340.85]) {
     line([1334.69,y],[1334.69,y+3.02],.143,.132,stripe);
     for(const d of [-1,1]) line([1334.69,y],[1334.69+d*.56,y+1.2],.144,.119,stripe);
   }
-  for(const y of [-376.2,-351.6,-341.44,-338.61,-332.56]) hitch(1331.39,y);
-  for(const y of [-381.12,-357.73,-332.17]) grate(1332.98,y,.134);
+  for(const y of [-376.2,-351.6,-341.44,-338.61,-332.56]) hitch(kerb(y)-.84,y);
+  for(const y of [-381.12,-357.73,-332.17]) grate(kerb(y)+.43,y,.134);
   for(const y of [-375.36,-334.48]) {
-    const x=1331.17;
+    const x=kerb(y)-.88;
     rod(v(x,y,.168),v(x,y,6.16),.073,metal,9,.046);
     rod(v(x,y,.17),v(x,y,.73),.14,charcoal,10,.091);
     rod(v(x,y,5.76),v(x+1.69,y,6.17),.046,metal,7);
@@ -97,11 +95,11 @@ function stowe() {
   B(1150.14,-381,.016,1171.26,-321.27,.143,road);
   B(1161.38,-330.72,.133,1180.66,-322.91,.161,concrete);
   B(1171.17,-348.52,.138,1174.16,-330.71,.158,concrete);
-  B(1194.72,-385.15,.114,1196.84,-341.94,.19,concrete);
+  B(1194.72,-385.15,.114,1196.82,-341.94,.19,concrete);
   plate([...west,[1161.6,-319.94],[1209.78,-319.94],[1209.78,-385.52] ],.184,road);
   plate(island,.212,concrete);
   rim([...island,island[0]],.242,.2,stone);
-  rim(west,.214,.174,stone);
+  rim(west.map(([x,y],i)=>[i<2?x-.087:x,y]),.214,.174,stone);
   for(let i=0;i<6;i++) {
     const x=1182.94+i*2.35;
     line([x,-320.21],[x+1.5,-318.47],.193,.39,stripe);
@@ -115,12 +113,7 @@ function stowe() {
     line([x-.34,-369.61],[x,-370.49],.194,.104,stripe);
     line([x+.34,-369.61],[x,-370.49],.194,.104,stripe);
   }
-  B(1196.85,-382.61,.177,1203.08,-382.16,.193,stripe);
-  B(1203.37,-384.94,.18,1209.69,-384.63,.194,stripe);
-  B(1171.86,-388.42,.184,1194.01,-387.29,.191,green);
-  B(1214.48,-388.19,.183,1260.68,-387.12,.189,green);
-  // Westbound cycle crossing and outlines along the north branch. The
-  // old rectangular curb for Elizabeth continues beneath this one.
+  // Elizabeth crossing and westbound bike markings by college-paving.
   B(1196.833,-381.876,.183,1209.775,-379.817,.192,new M(0x509b62,.0222));
   const hub=(x,y)=>ring(v(x,y,.203),v(1,0),v(0,1),.299,.036,stripe,14);
   for(const x of [1198.587,1199.669])hub(x,-380.514);

@@ -1,0 +1,34 @@
+location,frontage,tenant,source,status,modelled_span_m
+661 University Ave,interior,Starbucks,OSM 4564428464 + DineSafe,interior only,6.11
+661 University Ave,interior,RBC,OSM 4564428465,interior only,3.22
+661 University Ave,interior,FLOCK rotisserie + greens,OSM 5058834987 + DineSafe 104,interior only,3.771
+661 University Ave,interior,Aroma Espresso Bar,OSM 4564428466 + DineSafe,interior only,3.91
+525 University Ave,University and Elm,Firehouse Subs,OSM 13918018282 + DineSafe R2-2,approximate,11.19
+525 University Ave,Elm,Mister Pharmacist,OSM 5726978350,approximate,10.88
+525 University Ave,Elm,Freshslice Pizza,OSM 13918042151 + DineSafe,approximate,13.644
+525 University Ave,Elm,Istilo Salon,OSM 13918003040,approximate,6.696
+525 University Ave,University,Chipotle Mexican Grill,OSM 11051710228 + DineSafe,approximate,6.18
+522 University Ave,University,Scotiabank,OSM 2806287602 + PMCF site photo,approximate,12.223
+505 University Ave,University,Cultures,DineSafe Cultures & Thai Express,shared tenancy inferred,8.859
+505 University Ave,University,Thaï Express,OSM 410801676 + DineSafe,shared tenancy inferred,4.159
+505 University Ave,University,Sushiman,OSM 13918042150 + Sushiman site,approximate,5.281
+505 University Ave,University and Edward,The Printing House,OSM 12727135467,approximate,9.48
+490 University Ave,University,Avenue Cafe + Bistro,OSM 12769370569 at 488 + DineSafe at 490,approximate,11.44
+460 University Ave,Dundas and University,CIBC,OSM 118423294 + 164 at 645–678 s,visible on film,5.80
+250 Dundas St W,Dundas,Aaha,OSM 575209690,approximate,10.03
+250 Dundas St W,Dundas,SF International,OSM 12769370570 + 164 at 602 s,visible on film,4.34
+250 Dundas St W,Dundas,Everest Nail Salon,OSM 1114129253,approximate,6.002
+250 Dundas St W,Dundas,Dental office,OSM 1114129261,unidentified excluded,6.83
+250 Dundas St W,Dundas,Vape Lab,OSM 12769353084 + 164 at 614 s,approximate,3.62
+250 Dundas St W,Dundas,Ming Wireless,OSM 1114129259,approximate,3.354
+250 Dundas St W,Dundas,WW Salon,OSM 13182167474,approximate,3.766
+250 Dundas St W,Dundas,A1 Photo Studio,OSM 1114130828 + 164 at 626 s,visible on film,3.23
+250 Dundas St W,Dundas,Café Plenty,OSM 575209695 + 164 at 635 s,visible on film,6.609
+250 Dundas St W,Dundas and Simcoe,INS Market,OSM 575209694 + corner photo,approximate,4.301
+250 Dundas St W,Simcoe,Yo Döner,OSM 2808812201,approximate,7.786
+2 Murray St,Murray,Bread & Bowl,OSM 2808803301,approximate,9.4
+300 Simcoe St,Elm and Simcoe,Hasty Market,OSM 410801675 + Localcoin location photo,approximate,6.69
+123 Edward St,Edward,Druxy's Famous Deli,OSM 616949397,approximate,13.089
+123 Edward St,Edward,Victor Pharmacy,OSM 616949398,approximate,11.42
+180 Dundas St W,Dundas,Bloom Cafe,OSM 1385135235 + DineSafe 102 + 164 at 846 s,visible on film,8.479
+180 Dundas St W,Dundas,TD,OSM 118422310,approximate,12.352

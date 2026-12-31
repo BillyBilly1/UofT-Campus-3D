@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front Campus 现场对照 · UofT Campus 3D</title>
+<style>
+:root { color-scheme:dark; --ink:#f7f2e7; --muted:#afc0bc; --accent:#e5be84; --line:#3b4c4c; }
+*{box-sizing:border-box}
+body{margin:0;background:#112322;color:var(--ink);font:15px/1.6 system-ui,'PingFang SC',sans-serif}
+a,button,select{font:inherit;color:inherit;text-decoration:none}
+a:hover,a:focus,button:hover,button:focus{color:var(--accent)}
+button,select{cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:.35rem .8rem;background:#192e2c}
+button.active{background:#e2bc83;color:#122622;border-color:var(--accent)}
+header,footer,.controls,.title,.sources,nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding:.88rem max(3vw,1rem);letter-spacing:.025em}
+header strong{letter-spacing:.105em;font:600 1.05rem Georgia,serif}
+header a,.sources a{color:#eac88f}
+main{width:min(96vw,1640px);margin:1.4rem auto 0;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:1.35rem}
+h1{margin:0;font-size:clamp(1.23rem,2vw,2.1rem);font-weight:560;line-height:1.25}
+small,footer{color:var(--muted);font-size:.84rem}
+figure{width:100%;margin:1rem 0 0;position:relative;background:#1a3837;overflow:hidden;aspect-ratio:16/9;border-radius:6px;isolation:isolate}
+figure img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#old{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#split{position:absolute;inset:0 auto 0 var(--pos);border-left:2px solid white;filter:drop-shadow(0 1px 4px #1125)}
+#split b{position:absolute;top:50%;transform:translate(-50%,-50%);background:white;color:#17312e;padding:.32rem .65rem;border-radius:2rem;white-space:nowrap}
+figure input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize}
+figure:focus-within{outline:2px solid var(--accent)}
+.badge{position:absolute;top:14px;padding:4px 12px;background:#071412ca;font-size:.85rem;letter-spacing:.06em;border-radius:4px}
+#l{left:16px}#r{right:16px}
+.controls{margin:.7rem 0;gap:.5rem}.controls nav{gap:.39rem}.controls button{font-size:.9rem}
+aside{background:#142a29;max-height:calc(100vh - 6.1rem);min-height:26rem;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+aside strong{padding:.85rem .9rem;font-size:1rem;letter-spacing:.06em;border-bottom:1px solid var(--line)}
+#sites{overflow:auto;padding:.32rem .45rem .8rem}
+#sites button{display:grid;grid-template-columns:3.4rem 1fr;text-align:left;border:0;width:100%;background:none;padding:.38rem .58rem;line-height:1.55;font-size:.91rem;align-items:baseline}
+#sites span{font-size:.77rem;font-variant-numeric:tabular-nums;color:var(--muted)}
+#sites .selected{background:#30534d;color:#fff}#sites .selected span{color:var(--accent)}
+h3{margin:1rem .49rem .37rem;font-size:.81rem;font-weight:530;color:var(--accent);letter-spacing:.1em}
+#caption{margin:.78rem 0 .54rem;font-size:1rem;max-width:92ch}
+.sources{justify-content:flex-start;gap:.4rem 1.1rem;font-size:.91rem}
+footer{width:min(96vw,1640px);border-top:1px solid var(--line);padding:.78rem 0;margin:1.2rem auto}
+#open{background:var(--ink);color:#162d2a;padding:.45rem .95rem;border-radius:7px;font-size:.94rem}
+#open:hover{background:var(--accent)}
+@media(min-width:921px){
+  header{padding-block:.64rem}
+  main{width:min(96vw,1640px,max(898px,calc((100dvh - 308px)*1.81176 + 260px + 1.35rem)));margin-top:.82rem}
+  figure{margin-top:.61rem}
+  h1{font-size:clamp(1.28rem,1.63vw,1.94rem)}
+  aside{max-height:calc(100dvh - 8.36rem)}
+  .controls{margin:.58rem 0}
+  #caption{margin:.64rem 0 .43rem}
+  footer{margin:.87rem auto .28rem;padding:.48rem 0}
+}
+@media(max-width:920px){main{grid-template-columns:1fr}aside{min-height:0;max-height:22rem}footer{font-size:.78rem}}
+@media(max-width:630px){header{font-size:.8rem;gap:.3rem}#open{padding:.35rem .65rem}main{margin:.72rem auto}figure{margin:.65rem 0}#caption{font-size:.938rem}small{font-size:.73rem}.controls button{padding:.29rem .5rem}h1{max-width:14em}}
+</style>
+<header>
+<strong>UOFT CAMPUS 3D</strong><small>FRONT CAMPUS　 /　建筑复核</small>
+<nav><a href="../../docs/front-campus.md">实景资料和验证记录 ↗</a><a href="../../docs/atlas.html">建模地图 ↗</a></nav>
+</header>
+<main>
+<section>
+<div class="title"><div><small id="area"></small><h1 id="title"></h1></div><a id="open">在游戏里查看 ↗</a></div>
+<figure id="photo" style="--pos:30%">
+<img id="current" alt="更新后的游戏实景"><img id="old" alt="更新前的游戏实景">
+<div id="split"><b>‹　›</b></div><span class="badge" id="l">原版</span><span class="badge" id="r">重建后</span>
+<input id="ratio" aria-label="原版画面所占百分比" min="0" max="100" type="range" value="30">
+</figure>
+<div class="controls">
+<nav><button id="before">原版</button><button id="both">拖动对比</button><button id="after">重建后</button></nav>
+<small id="info"></small>
+<nav><button id="prev" aria-label="上一处">←</button><small id="index"></small><button id="next" aria-label="下一处">→</button></nav>
+</div>
+<p id="caption"></p>
+<div class="sources" id="sources"></div>
+</section>
+<aside><strong>按建筑查看</strong><div id="sites"></div></aside>
+</main>
+<footer><span>画面来自同一台电脑上的离线游戏。建筑资料链接需联网，照片没有嵌进游戏。</span><span>←　→　切换地点　 /　拖动分界线比较</span></footer>
+<script type="application/json" id="catalogue">[]</script>
+<script>
+const data=JSON.parse(document.getElementById('catalogue').textContent);
+const el=id=>document.getElementById(id);
+let i=0, amount=30, active;
+const buttons=[];
+for(const [n,item] of data.entries()){
+  if(item.area!==active){
+    const h=document.createElement('h3');
+    h.textContent=active=item.area;
+    el('sites').append(h);
+  }
+  const b=document.createElement('button'),code=document.createElement('span');
+  code.textContent='M'+item.stop;
+  b.append(code,item.title);
+  b.onclick=()=>show(n);
+  el('sites').append(b);
+  buttons.push(b);
+}
+function compare(v){
+  if(data[i].before)amount=+v;
+  const x=data[i].before?amount:0;
+  el('ratio').value=x;
+  el('photo').style.setProperty('--pos',x+'%');
+  el('split').hidden=x===0||x===100;
+  el('l').hidden=x<12;el('r').hidden=x>88;
+  el('after').classList.toggle('active',x===0);
+  el('before').classList.toggle('active',x===100);
+  el('both').classList.toggle('active',x>0&&x<100);
+}
+function show(n){
+  i=(n+data.length)%data.length;
+  const a=data[i];
+  el('area').textContent=a.area+'　/　M'+a.stop;
+  el('title').textContent=a.title;
+  el('caption').textContent=a.note;
+  el('index').textContent=(i+1)+' / '+data.length;
+  el('open').href='../../UofT%20Campus%203D.html?'+a.query;
+  el('open').textContent=a.moved?'从附近站点出发 ↗':'在游戏里查看 ↗';
+  el('open').target='_blank';
+  el('open').rel='noopener noreferrer';
+  el('info').textContent=(a.before?'同机位对比':'新增视角')+'　·　'+a.light+(Math.abs(a.height)>.005?'　·　眼高变化 '+Math.round(a.height*100)+' 厘米':'');
+  el('photo').style.aspectRatio=a.aspect;
+  el('current').src=a.after;
+  el('old').hidden=!a.before;
+  if(a.before)el('old').src=a.before;
+  el('current').alt=a.title+'，重建后';
+  el('old').alt=a.title+'，改动前';
+  for(const key of ['before','both','ratio'])el(key).hidden=!a.before;
+  const intro=document.createElement('small');
+  intro.textContent='实景资料';
+  el('sources').replaceChildren(intro);
+  for(const [title,url] of a.links){
+    const link=document.createElement('a');
+    link.textContent=title+' ↗';
+    link.href=url;
+    link.rel='noreferrer noopener';
+    link.target='_blank';
+    el('sources').append(link);
+  }
+  buttons.forEach((b,n)=>b.classList.toggle('selected',n===i));
+  const row=buttons[i],view=el('sites');
+  if(row.offsetTop-view.offsetTop<view.scrollTop||row.offsetTop-view.offsetTop+row.offsetHeight>view.scrollTop+view.clientHeight)
+    view.scrollTop=row.offsetTop-view.offsetTop-view.clientHeight*.39;
+  compare(amount);
+  history.replaceState(null,'','#'+a.id);
+}
+el('ratio').oninput=e=>compare(e.target.value);
+el('before').onclick=()=>compare(100);
+el('after').onclick=()=>compare(0);
+el('both').onclick=()=>compare(50);
+el('prev').onclick=()=>show(i-1);
+el('next').onclick=()=>show(i+1);
+window.onkeydown=e=>{
+  if(e.target===el('ratio'))return;
+  if(e.key==='ArrowRight')show(i+1);
+  if(e.key==='ArrowLeft')show(i-1);
+};
+show(Math.max(0,data.findIndex(a=>'#'+a.id===location.hash)));
+</script>
+</html>

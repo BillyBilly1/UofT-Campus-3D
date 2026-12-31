@@ -1,3 +1,9 @@
+import {returns as approaches} from './college-returns.js';
+import {bayCuts,loadingPaving} from './loading-bays.js';
+import {inlays} from './inlays.js';
+import { offLane } from './survey-cuts.js';
+import {ursula,verge,north,south} from '../../../simulation/campus/ursula.js';
+import {trim,bounds} from '../../spadina/road-ribbons.js';
 import { inscription } from '../buildings/bloor/detail.js';
 import { stationBase } from '../buildings/site-ground.js';
 import { B, quad, face, pole, rod, PI, steel, iron2, cream } from '../core/geometry.js';
@@ -21,7 +27,19 @@ export function southStrip(a, b, width, ink) {
   quad(a.sub(n), b.sub(n), b.add(n), a.add(n), ink);
 }
 
+export function collegeInlays() {
+  const cuts=inlays();
+  for(const [x,y,X,Y,r,type] of links){
+    const kind=Math.trunc(type);
+    if(kind===5)continue;
+    const a=new V(x,y),d=new V(X-x,Y-y),u=d.unit();
+    asphalt(a,u,Z.cross(u),d.len(),r,kind,cuts);
+  }
+  return cuts;
+}
+
 export function southPavement() {
+  const inlay=collegeInlays();
   roadReturns();
   tactile();
   group('College / surveyed radii, walk, coping, expansion joints');
@@ -33,6 +51,42 @@ export function southPavement() {
     u = 0,
     w = 0,
     k = 0;
+  // Retire only the transverse end curbs. The radius, tactile
+  // returns and stop bars of the College intersection stay in place.
+  loadingPaving();
+  const oldCaps=[[146.2,-439,13.75],[301,-431,4.2],
+    [398.35,-441,4.2],[494,-450,5.88],[592.8,-450,4.14]];
+  const capped=(x,y)=>(x>=644.76&&x<649.66&&Math.abs(y+400.74)<10.18)||oldCaps.some(([cx,cy,w])=>y<=cy+.14 && y>cy-4.7 && Math.abs(x-cx)<w+.45);
+  // Clip old sidewalk noses, vertical joints and lines against the
+  // same swept verge, and remove the transverse west College end.
+  const masks=[bounds([[91.8,-391.4],[96.03,-391.4],[96.07,-371.26],[91.8,-371.26]]),
+    bounds([[210,south],[226.3,south],[226.3,north],[210,north]])];
+  for(const [l,h] of [[-202,south],[north,-182]])for(let i=0;i<9;i++){
+    const a=l+(h-l)*i/9,b=l+(h-l)*(i+1)/9;
+    masks.push(bounds([[210,a],[verge(a,2.15),a],[verge(b,2.15),b],[210,b]]));
+  }
+  const galbraith=[
+    bounds([[525.34,-230.395],[529.82,-230.395],[529.82,-228.3973],[525.34,-228.3917]]),
+    bounds([[531.9976,-226.944],[535.55,-226.882],[535.55,-221.7669],[532.004,-221.7669]]),
+    bounds([[532.004,-221.7669],[535.55,-221.7669],[535.55,-221.6228],[531.9814,-221.6228]]),
+    bounds([[531.9814,-221.6228],[535.55,-221.6228],[535.55,-221.6034],[531.86,-221.6034]]),
+    bounds([[531.86,-221.6034],[535.55,-221.6034],[535.55,-221.0097],[531.86,-221.17]])
+  ];
+  const ties=approaches.map(({x,y})=>bounds([[x-11,y-12],[x+11,y-12],[x+11,y],[x-11,y]]));
+  const emit=(a,b,c,d,m,asphalt=false)=>{
+    const l=Math.min(a.x,b.x,c.x,d.x),r=Math.max(a.x,b.x,c.x,d.x);
+    if(Math.min(a.y,b.y,c.y,d.y)<-440 && r>386 && l<604){
+      const active=ties.filter(q=>r>q.l && l<q.r && Math.min(a.y,b.y,c.y,d.y)<q.t);
+      if(active.length)return trim([a,b,c,d],active,q=>quad(...q,m));
+    }
+    if(!asphalt && r>169.7 && l<208.66 && Math.min(a.y,b.y,c.y,d.y)<-341.72 && Math.max(a.y,b.y,c.y,d.y)>-360.09)
+      return trim([a,b,c,d],bayCuts,q=>quad(...q,m));
+    if(!asphalt && r>525.33 && l<535.56 && Math.min(a.y,b.y,c.y,d.y)<-221 && Math.max(a.y,b.y,c.y,d.y)>-230.4)
+      return trim([a,b,c,d],galbraith,q=>quad(...q,m));
+    if(r>540 && l<548 && Math.min(a.y,b.y,c.y,d.y)<-440) return offLane([a,b,c,d],m);
+    if((r>91&&l<97)||(r>210&&l<227))trim([a,b,c,d],masks,q=>quad(...q,m));
+    else quad(a,b,c,d,m);
+  };
   let count = 0;
   for (inValue, count = inValue.next(), true; count-- > 0; ) {
     (((((((inValue, (x = inValue.next()), true), (y = inValue.next()), true), (r = inValue.next()), true),
@@ -47,25 +101,22 @@ export function southPavement() {
     let pt = (x, y) => {
       return new V(x, y, k == 0 ? 0.021 : k == 3 ? 0.0223 : k == 4 ? 0.0241 : kerb(x, y, k == 1 ? 0.161 : 0.156));
     };
+    if(k!==0 && capped((x+r+u)/3,(y+t+w)/3))continue;
     let a = pt(x, y),
       b = pt(r, t),
       c = pt(u, w);
     if (b.sub(a).cross(c.sub(a)).z < 0) {
       [b, c] = [c, b];
     }
-    quad(
-      a.clone(),
-      b.clone(),
-      c.clone(),
-      c.clone(),
-      k >= 3
+    const mat=k >= 3
         ? new M(0xc9c5b7, 0.0214)
         : k == 0
           ? new M(0x69686b, 0.0213)
           : k == 1
             ? new M(0xaea9a0, 0.0214)
-            : new M(0xb0a99f, 0.0214),
-    );
+            : new M(0xb0a99f, 0.0214);
+    if(k===0)inlay.tile([a,b,c],mat,(p,q,r,ink)=>emit(p,q,r,r.clone(),ink,true));
+    else emit(a,b,c,c.clone(),mat);
   }
   for (inValue, count = inValue.next(), true; count-- > 0; ) {
     (((((inValue, (x = inValue.next()), true), (y = inValue.next()), true), (r = inValue.next()), true),
@@ -73,7 +124,8 @@ export function southPavement() {
     true),
       (k = inValue.next()),
       true);
-    quad(
+    if(capped((x+r)/2,(y+t)/2))continue;
+    emit(
       new V(x, y, -0.143),
       new V(r, t, -0.143),
       new V(r, t, k ? 0.156 : kerb(r, t, 0.161)),
@@ -85,12 +137,22 @@ export function southPavement() {
     ((((inValue, (x = inValue.next()), true), (y = inValue.next()), true), (r = inValue.next()), true),
       (t = inValue.next()),
       true);
-    southStrip(new V(x, y, 0.157), new V(r, t, 0.157), 0.016, new M(0x837e78));
+    if(capped((x+r)/2,(y+t)/2))continue;
+    const a=new V(x,y,.157),b=new V(r,t,.157),n=Z.cross(b.sub(a).unit()).scale(.008);
+    emit(a.sub(n),b.sub(n),b.add(n),a.add(n),new M(0x837e78));
   }
   if (!inValue) {
     throw new Error('Bad ground.dat');
   }
-  B(216.71, -196.18, 0.018, 241.76, -187.86, 0.137, new M(0x69686b, 0.0213));
+  for(let i=1;i<ursula.length;i++){
+    const [l,a]=ursula[i-1],[r,b]=ursula[i];
+    for(let j=0;j<18;j++){
+      const y=south+(north-south)*j/18,t=south+(north-south)*(j+1)/18;
+      quad(new V(l||verge(y),y,a),new V(r,y,b),new V(r,t,b),new V(l||verge(t),t,a),new M(0x69686b,.0213));
+    }
+    for(const y of [south,north])
+      quad(new V(l||verge(y),y,-.025),new V(r,y,-.025),new V(r,y,b),new V(l||verge(y),y,a),new M(0x88847c,.0214));
+  }
   for (let j = 0; j < 7; j++) {
     B(220.01, -195.87 + j * 1.191, 0.137, 222.932, -195.34 + j * 1.191, 0.141, new M(0xd5cdbd));
   }
@@ -173,10 +235,12 @@ export function southMast(p, dir, name, controlled = true, bloor = false, grade 
   });
 }
 
-export function southCrossing(x, y, a, b, name, other, lights = true) {
+export function southCrossing(x, y, a, b, name, other, lights = true, returns = {}) {
   for (let s of [-1, 1]) {
     southMast(new V(x + s * (a + 1.31), y + s * (b + 1.11), 0), X.scale(s), other, lights);
-    southMast(new V(x - s * (a + 1.27), y + s * (b + 1.11), 0), Y.scale(s), name, lights);
+    const corner = s < 0 ? returns.southeast : returns.northwest;
+    const foot = corner ? new V(...corner) : new V(x - s * (a + 1.27), y + s * (b + 1.11), 0);
+    southMast(foot, Y.scale(s), name, lights);
   }
 }
 
@@ -378,9 +442,16 @@ export function streetwork() {
       }
     }
   }
-  southCrossing(146.52, -386.94, 13.75, 10.1, 'Spadina Ave', 'College St');
+  // The centreline jog at Spadina and the curved St George approach cut
+  // across the nominal rectangular corners. Use clear sites on the actual
+  // ramp shoulders, estimated from the link widths and tactile landings.
+  southCrossing(146.52, -386.94, 13.75, 10.1, 'Spadina Ave', 'College St', true, {
+    southeast: [165.02, -403.97], northwest: [127.9, -370.81],
+  });
   southCrossing(300.84, -395.05, 4.2, 10.1, 'Huron St', 'College St');
-  southCrossing(492.79, -399.73, 6, 10.1, 'St George St', 'College St');
+  southCrossing(492.79, -399.73, 6, 10.1, 'St George St', 'College St', true, {
+    northwest: [485.52, -380],
+  });
   southMast(new V(485.22, -411, 0), Y.clone(), 'Beverley St');
   southMast(new V(392.59, -408.9, 0), Y.clone(), 'Ross St', false);
   southMast(new V(598.1, -412.45, 0), Y.clone(), 'Henry St', false);

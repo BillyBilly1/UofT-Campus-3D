@@ -1,3 +1,4 @@
+import {cecilExtension} from '../../spadina/corridor-lots.js';
 import { centres } from '../../../simulation/chinatown/spadina-stop.js';
 import { group, M, block } from '../../../engine/geometry/context.js';
 import { light } from './light.js';
@@ -35,10 +36,21 @@ export function furniture() {
     for (let x of [-22, 13, 144.8, 161.5]) {
       signal(x, y, s, x < 50 ? 'spadina' : 'huron');
     }
-    let supports = [-54, -22, 13, 26.7, 44.6, 68.8, 86.4, 118.6, 140.5, 144.8, 161.5, 170, 198];
+    let supports = [-248.03,-218.76,-188.39,-156.72,-121.24,-88.49,-54, -22, 13, 26.7, 44.6, 68.8, 86.4, 118.6, 140.5, 144.8, 161.5, 170, 198];
+    // The south guy wire lands east of the Kensington mouth opposite
+    // Atkinson. Its 2025 orthophoto base is near Campus (7.03, -976.03).
+    // Use one anchor for the pole, collision proxy, ties and wire sag.
+    supports[3] = s > 0 ? -161.432 : -145.14;
+    const poleY = x => s > 0 && x <= -161.432 ? -1.596 :
+      s < 0 && x === supports[3] ? -15.06 : y;
     for (let x of supports) {
-      if (x == -54) {
+      const y = poleY(x);
+      if (x <= -54) {
         pole(x, y, 0.145, 8.1, 0.095, new M(steel));
+        if(x< -54){
+          pole(x,y,.139,.613,.134,new M(iron));
+          block(x-.134,y-.134,x+.134,y+.134);
+        }
       }
       if (x == -22 || x == 13 || x == 144.8 || x == 161.5) {
         pole(x, y, 6.76, 8.06, 0.068, new M(steel));
@@ -53,8 +65,15 @@ export function furniture() {
       rod(p.clone(), p.sub(Z.scale(0.37)), 0.015, new M(black));
       rod(p.sub(Z.scale(0.36)).sub(X.scale(0.115)), p.sub(Z.scale(0.36)).add(X.scale(0.115)), 0.024, new M(black));
     }
-    for (let t of [5.74, 6.14]) {
-      rod(new V(-153, -5.5 + s * 1.54, t), new V(348, -5.5 + s * 1.54, t), 0.017, new M(0x302b29), 6);
+    // The east package takes both rails and both contact lines at the
+    // same section (Campus x=370.17). The final pole stays in the west
+    // package. Keep the full run in the standalone survey.
+    const wireY=-5.5+s*1.54;
+    for (const [z,tip,r,n] of [[5.74,5.76,.014,5],[6.14,5.967,.0083,4]]) {
+      const mat=new M(0x302b29);
+      const last=new V(cecilExtension?supports.at(-1):348,wireY,z);
+      rod(new V(-253.5,wireY,z),last,.017,mat,6);
+      if (cecilExtension) rod(last,new V(218,wireY,tip),.017,mat,n,r);
     }
     const line = centres[s < 0 ? 0 : 1];
     rod(new V(line, -105, 5.74), new V(line, 125, 5.74), 0.017, new M(0x342c2a), 6);
@@ -63,7 +82,7 @@ export function furniture() {
         let from = supports[i - 1],
           span = supports[i] - from;
         let wire = (t) => {
-          return new V(from + t * span, y + s * (0.13 + j * 0.21), 7.79 - j * 0.24 - 0.031 * span * t * (1 - t));
+          return new V(from + t * span, poleY(from) + t * (poleY(supports[i]) - poleY(from)) + s * (0.13 + j * 0.21), 7.79 - j * 0.24 - 0.031 * span * t * (1 - t));
         };
         for (let k = 0; k < 8; k++) {
           rod(wire(k / 8), wire((k + 1) / 8), 0.013, new M(black), 5);

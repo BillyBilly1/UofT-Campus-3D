@@ -6,6 +6,7 @@ import { face } from '../core/geometry.js';
 // point in a nine-unit grid, read from the bottom left. Use the existing
 // font library on the neighbouring boards where a complete run is available.
 const strokes = {
+  "\u0027":"5946",
   安:'4948 06188896 0595 58422210 2390 75633010',
   略:'0802393808 0535 1912 5947 58887554 587493 4383804043',
   中:'1787831317 4940',

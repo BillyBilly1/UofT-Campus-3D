@@ -1,5 +1,6 @@
 // Lease boundaries and sign treatments are kept with the street address.
 // Each shop has its own proportions, door position, lighting & display type.
+import { simcoePiers } from './plan.js';
 import {
   M,
   B,
@@ -253,18 +254,20 @@ export function queen() {
     grid(25.81, 46.46, 0, 0.189, 4.766, 10, 1, lead, 0.081, 0.121, { depth: 4.31, pane: glazing() });
     canopy(27.1, 45.26, 0, 4.76, 2.26);
     shop(46.46, 63.87, 'GREEN BOX', 'food', 0x305e46, white, 0.81, 4.766, 0.41);
-    grid(63.87, 75.5, 0, 0.189, 4.766, 5, 1, lead, 0.092, 0.14, { depth: 4.63, pane: glazing() });
-    for (let p of [26.1, 46.4, 63.7, 75.07]) rodZ(p, -0.34, 0.17, 7.91, 0.457, zinc, 12);
+    // The shop corner returns along the lane. Only the high canopy and
+    // cantilever extend over the trafficable width of Simcoe Street.
+    B(63.87, 0, 0.152, 64.44, 0.32, 4.766, zinc);
+    for (let p of [26.1, 46.4, 63.7]) rodZ(p, -0.34, 0.17, 7.91, 0.457, zinc, 12);
     B(25.41, -2.231, 7.64, 75.61, 0.761, 8.07, ice);
-    grid(0, 75.5, 0, 4.766, 8.11, 32, 1, stone, 0.134, 0.313, { trim: lead });
+    grid(0, 64.44, 0, 4.766, 8.11, 27, 1, stone, 0.134, 0.313, { trim: lead });
   });
   sides(
     821,
     -1438.3,
-    896.5,
+    885.44,
     -1409.5,
     (w, d) => {
-      grid(0, w, 0, 0.152, 8.11, d % 2 ? 12 : 28, 2, zinc, 0.118, 0.328, { trim: lead, depth: 3.6, bay: 4 });
+      grid(0, w, 0, 0.152, 8.11, d % 2 ? 12 : 24, 2, zinc, 0.118, 0.328, { trim: lead, depth: 3.6, bay: 4 });
     },
     [0],
   );
@@ -286,7 +289,8 @@ export function queen() {
     [3],
   );
   coping(821, -1438.3, 896.5, -1409.5, 63.35);
-  B(885.5, -1438.3, 8.08, 896.5, -1409.5, 8.37, ice);
+  B(885.44, -1438.3, 8.08, 896.5, -1409.5, 8.37, ice);
+  for (const [x, y, r] of simcoePiers) rodZ(x, y, 0.08, y < -1438 ? 7.91 : 8.11, r, zinc, 12);
   B(885.5, -1431.27, 63.41, 897, -1409.5, 64.06, ice);
   vent(833, -1428, 63.37, 21, 7, 3.1);
   group('The Rex • Queen Street marquee');

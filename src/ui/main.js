@@ -1,3 +1,4 @@
+import {marketBase,marketCount} from '../simulation/spadina-origin.js';
 import { Pacing } from './pacing.js';
 import { District } from '../engine/streaming/district.js';
 import { View } from '../engine/renderer/render.js';
@@ -19,9 +20,9 @@ const pacing = new Pacing();
 const presets = ['day', 'gold', 'night'];
 const clock = ['day', 'sunset', 'night'];
 const params = new URLSearchParams(location.search);
-const initialZone = params.get('zone') === 'Chinatown' ? 'Chinatown' : 'Campus';
+const initialZone = 'Campus';
 let loadingTitle = () => t(initialZone);
-let district, state, currentStop, selectedZone, previousDistrict, expiry;
+let district, state, currentStop, selectedZone;
 let busy = true,
   paused = false,
   hidden = false;
@@ -98,7 +99,6 @@ function renderLoading() {
   $('status').textContent = t(failed ? 'unavailable' : 'loading');
 }
 function fatal(error) {
-  changing = false;
   console.error(error);
   endFlight();
   release();
@@ -144,17 +144,6 @@ function describe() {
   canvas.dataset.location = Array.from(pose.slice(0, 5), (v) => v.toFixed(3)).join(',');
 }
 
-let changing = false,
-  submitted;
-function park(old) {
-  old.suspend(view.gpu && navigator.deviceMemory >= 8 ? 192 : 16);
-  previousDistrict = old;
-  expiry = setTimeout(() => {
-    previousDistrict.dispose();
-    previousDistrict = null;
-  }, 45000);
-}
-
 async function travel(zone, stop, action, mapTitle) {
   endFlight();
   release();
@@ -162,33 +151,18 @@ async function travel(zone, stop, action, mapTitle) {
   canvas.dataset.ready = 'false';
   if (panel.open) panel.close();
   const returning = action === 'pilot';
-  const switchArea = district && district.zone !== zone;
-  const small = navigator.deviceMemory && navigator.deviceMemory <= 4;
-  // Continue simulating and drawing the origin until the incoming scene
-  // can take over. Input stays locked while the landing point is pending.
-  changing = !!switchArea && !small;
   loadingTitle = returning
     ? () => t(zone)
     : action
       ? () => t([null, 'tour', 'backCampus', 'tram'][action])
       : () => placeName(mapTitle ?? locations[zone][stop].title);
-  if (!changing) {
-    $('hud').hidden = true;
-    $('loading').hidden = false;
-    $('progress').value = 0.01;
-    renderLoading();
-    await new Promise(requestAnimationFrame);
-  } else {
-    toast(t('loading') + ' · ' + loadingTitle());
-  }
-  let next = district;
-  if (!district || switchArea) {
-    clearTimeout(expiry);
-    if (switchArea && small) district.dispose();
-    next = previousDistrict ?? new District(zone, view.materials);
-    previousDistrict = null;
-    if (!next.w) await next.open((p) => ($('progress').value = 0.06 + p * 0.48));
-  }
+  $('hud').hidden = true;
+  $('loading').hidden = false;
+  $('progress').value = 0.01;
+  renderLoading();
+  await new Promise(requestAnimationFrame);
+  const next = district ?? new District(zone, view.materials);
+  if (!next.w) await next.open((p) => ($('progress').value = 0.06 + p * 0.48));
   let occupied = false,
     landedStop = currentStop;
   if (!action) {
@@ -201,42 +175,20 @@ async function travel(zone, stop, action, mapTitle) {
   }
   const target = next.tick(0, 0, false, view.time);
   next.updateInstances(target[0], target[1], view.range, target[2]);
-  next.entering = changing;
-  await Promise.all([
-    changing && next.stage(view),
-    next.refresh(target[0], target[1], view.range, (p) => {
-      $('progress').value = 0.55 + 0.39 * p;
-      if (changing) next.prewarm(view.renderer, true);
-    }),
-  ]);
-  next.entering = false;
-  if (changing) {
-    const until = performance.now() + 120;
-    while (next.uploads.size && performance.now() < until) {
-      await new Promise(requestAnimationFrame);
-      next.prewarm(view.renderer, true);
-    }
-    park(district);
-    $('toast').hidden = true;
-  }
+  await next.refresh(target[0], target[1], view.range, (p) => {
+    $('progress').value = 0.55 + p * 0.39;
+  });
   if (next !== district) view.scene.add(next.group);
   district = next;
   state = target;
   currentStop = landedStop;
   if (!returning) paused = view.zoom = false;
   view.frame = 0;
-  if (!changing) {
-    view.draw(state, district);
-    $('progress').value = 0.96;
-    await view.prepare(district);
-    $('progress').value = 1;
-    await new Promise(requestAnimationFrame);
-  } else {
-    // Publish the new stop only after its first actual game draw, including
-    // when pacing has skipped a callback on a faster screen.
-    await new Promise((resolve) => (submitted = resolve));
-  }
-  changing = false;
+  view.draw(state, district);
+  $('progress').value = 0.96;
+  await view.prepare(district);
+  $('progress').value = 1;
+  await new Promise(requestAnimationFrame);
   $('loading').hidden = true;
   $('hud').hidden = hidden;
   if (occupied) toast(t('occupied'));
@@ -250,9 +202,9 @@ async function travel(zone, stop, action, mapTitle) {
 function go(zone, index, action = 0, mapTitle) {
   if (!busy) travel(zone, index, action, mapTitle).catch(fatal);
 }
-function switchZone() {
-  if (district.campus) go('Chinatown', 20);
-  else go('Campus', 44);
+function landmarkShortcut() {
+  // A bookmark within the loaded city. Walking never triggers a scene change.
+  go('Campus', state[0] < 490 && state[1] < -440 ? 44 : marketBase + 20);
 }
 function show(which) {
   release();
@@ -268,7 +220,6 @@ function show(which) {
 }
 function listStops(zone) {
   selectedZone = zone;
-  for (const b of panel.querySelectorAll('[data-zone]')) b.classList.toggle('active', b.dataset.zone === zone);
   const root = $('stops');
   root.replaceChildren();
   for (const { title, code, index } of matches(locations[zone], $('filter').value)) {
@@ -354,6 +305,50 @@ function save() {
   panel.close();
   snapshot = true;
 }
+function openStudio() {
+  if (busy) return;
+  release();
+  busy = true;
+  panel.close();
+  $('hud').hidden = $('toast').hidden = true;
+  const frame = document.createElement('iframe');
+  frame.id = 'studio';
+  frame.title = t('studio');
+  // Mount only on request. Removing this document also retires the private
+  // worker pool and any pending packet reads without touching game state.
+  const finish = (failed = false) => {
+    if (!frame.isConnected) return;
+    frame.remove();
+    busy = false;
+    $('hud').hidden = hidden;
+    canvas.focus({ preventScroll: true });
+    last = performance.now();
+    if (failed) toast(t('studioFailed'));
+  };
+  frame.onload = () => {
+    const app = frame.contentWindow;
+    if (!app?.startStudio) return finish(true);
+    const { x, y, z } = view.cam.position;
+    const dir = view.direction;
+    const deg = 180 / Math.PI;
+    app.focus();
+    app.startStudio({
+      zone: district.zone, zh: document.documentElement.lang.startsWith('zh'),
+      forceWebGL: !view.gpu, state: state.slice(), matrices: district.w.matrices().slice(),
+      elapsed: view.elapsed.value, breeze: view.breeze.value,
+      lens: {
+        x, y, z, yaw: Math.atan2(dir.y, dir.x) * deg, pitch: Math.asin(dir.z) * deg,
+        roll: (drone?.roll || 0) * deg, fov: view.cam.getEffectiveFOV(),
+        hour: { east: 8.9, day: 15.5, late: 17, gold: 17.65, night: 21 }[view.preset],
+        weather: view.rain.value ? 'rain' : 'clear',
+      },
+    }, finish);
+  };
+  frame.srcdoc = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+    '<link rel="stylesheet" href="data/photo.css?v=1"><body style="background:#101416">' +
+    '<script src="data/catalogue.js?v=911"></script><script src="data/photo.js?v=1"></script>';
+  document.body.append(frame);
+}
 function saveFrame() {
   snapshot = false;
   canvas.toBlob((blob) => {
@@ -388,13 +383,6 @@ function fullscreen() {
 }
 $('places').onclick = places;
 $('filter').oninput = () => listStops(selectedZone);
-for (const b of panel.querySelectorAll('[data-zone]')) {
-  b.onclick = () => {
-    $('filter').value = '';
-    listStops(b.dataset.zone);
-    $('filter').focus();
-  };
-}
 $('map').onclick = atlas;
 $('drone').onclick = toggleFlight;
 $('skip').onclick = () => {
@@ -424,11 +412,12 @@ $('rain').onclick = () => {
   settings();
   if (!panel.open) toast($('rain').textContent);
 };
-$('switch').onclick = switchZone;
+$('switch').onclick = landmarkShortcut;
 $('light').onclick = () => light((view.time + 1) % 3);
 $('tour').onclick = () => go(district.zone, 0, 1);
 $('tram').onclick = () => go(district.zone, 0, 3);
 $('photo').onclick = save;
+$('photoMode').onclick = $('openStudio').onclick = openStudio;
 panel.querySelector('.close').onclick = dismiss;
 panel.addEventListener('cancel', (event) => {
   event.preventDefault();
@@ -501,10 +490,10 @@ function key(event) {
       mask |= 256;
       break;
     case 'Tab':
-      switchZone();
+      landmarkShortcut();
       break;
     case 'BracketLeft':
-      go('Chinatown', 20);
+      go('Campus', marketBase + 20);
       break;
     case 'BracketRight':
       go('Campus', 0);
@@ -559,6 +548,9 @@ function key(event) {
     case 'KeyP':
       paused = !paused;
       if (!drone) district.w.mode(0);
+      break;
+    case 'KeyO':
+      openStudio();
       break;
     case 'KeyI':
       hidden = !hidden;
@@ -622,7 +614,7 @@ function frame(time) {
     requestAnimationFrame(frame);
     return;
   }
-  if ((!busy || changing) && !panel.open && !document.hidden) {
+  if (!busy && !panel.open && !document.hidden) {
     const dt = Math.max(0, (time - last) / 1000);
     state = district.tick(dt, drone ? 0 : mask, paused, view.time);
     if (!paused) view.breeze.value += Math.min(0.04, dt) * 0.916;
@@ -632,10 +624,6 @@ function frame(time) {
     district.updateInstances(x, y, view.range, pose[2]);
     district.refresh(x, y, view.range)?.catch(fatal);
     view.draw(pose, district, drone);
-    if (submitted) {
-      submitted();
-      submitted = null;
-    }
     if (snapshot) saveFrame();
     if (time - statusTime > 240) {
       describe();
@@ -647,10 +635,12 @@ function frame(time) {
 }
 async function start() {
   if (!window.Toronto) throw new Error('Missing game data');
-  for (const [zone, meta] of Object.entries(window.Toronto)) locations[zone] = placesFor(zone, meta.stops);
+  locations.Campus = placesFor('Campus', window.Toronto.Campus.stops);
   await view.init();
-  const stop = Number(params.get('stop')) - 1;
-  await travel(initialZone, locations[initialZone][stop] ? stop : initialZone === 'Campus' ? 106 : 20);
+  const legacy = params.get('zone') === 'Chinatown';
+  const requested = Number(params.get('stop')) - 1;
+  const stop = legacy ? marketBase + (Number.isInteger(requested) && requested >= 0 && requested < marketCount ? requested : 20) : requested;
+  await travel(initialZone, locations.Campus[stop] ? stop : 106);
   // A review link can reproduce a camera at a named stop, without
   // bypassing the landing tests or changing collision geometry.
   const period = params.get('period');

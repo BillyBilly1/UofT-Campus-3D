@@ -1,3 +1,4 @@
+import {marketBase} from '../../src/simulation/spadina-origin.js';
 // This module is only injected into a temporary copy of the UI.
 import { District } from '../../src/engine/streaming/district.js';
 import { route, framePose, frames } from './routes.mjs';
@@ -161,7 +162,14 @@ export function meter(view, get, travel, stride) {
       return new Promise((resolve) => (this.photo = resolve));
     },
     async place(name, film = false, solar = false) {
-      if (!get().campus) await travel('Campus', 106);
+      if (!get().campus) throw Error('Expected the single city scene');
+      // The camera is driven separately from the player in this benchmark.
+      // Match the split game's pilot position so streamed traffic stays
+      // active for Dundas, Sullivan and Queen on a continuous map.
+      const marketView = !film && ['dundas','sullivan','queen'].includes(name);
+      if (marketView !== (get().w.player.p.y < -875)) {
+        await travel('Campus',marketView ? marketBase+20 : 106);
+      }
       this.hold = true;
       key = name;
       shot = film;
@@ -198,6 +206,7 @@ export function meter(view, get, travel, stride) {
       await r.backend.device?.queue.onSubmittedWorkDone();
       return {
         streamMs,
+        player: [get().w.player.p.x,get().w.player.p.y],
         camera: p,
         light: view.sunVector.value.toArray(),
         sun: view.sun.intensity,
@@ -303,7 +312,7 @@ export function meter(view, get, travel, stride) {
         pending.switchAt += 20;
         const stamp = now(),
           transfers = pending.transfers;
-        travel(d.campus ? 'Chinatown' : 'Campus', d.campus ? 20 : 106).then(() => transfers.push(now() - stamp));
+        travel('Campus', Math.floor((pending.switchAt-35)/20)%2 ? 106 : marketBase+20).then(() => transfers.push(now() - stamp));
       }
     },
   };

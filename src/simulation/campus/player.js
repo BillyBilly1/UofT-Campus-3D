@@ -1,4 +1,4 @@
-import { sprint, sprintSpeed } from '../sprint.js';
+import { walk } from '../walking.js';
 import { Route } from './trail-guide.js';
 import { duplicate, clamp } from '../../engine/geometry/math.js';
 import { starts, routeBegin, routeY as _routeY, blocked, routeEnd, streetView } from './scene.js';
@@ -27,7 +27,7 @@ export class Player {
     pathStep = 0,
   ) {
     this.itinerary = itinerary;
-    this.eye = eye;
+    this.eye = this.standingEye = eye;
     this.inspecting = inspecting;
     this.descent = descent;
     this.headTilt = headTilt;
@@ -51,15 +51,14 @@ export class Player {
     this.keys.clear();
     this.bob = 0;
   }
-  stand() {
+  stand(height = 1.655) {
     this.inspecting = false;
     this.descent = this.headTilt = 0;
-    this.eye = 1.655;
+    this.eye = this.standingEye = height;
   }
   jump(to, height = 1.655) {
-    this.stand();
+    this.stand(height);
     this.p = to;
-    this.eye = height;
     this.bob = this.phase = 0;
     this.p.floor = surface(this.p.x, this.p.y, to.floor);
     this.z = this.p.floor + this.eye;
@@ -101,8 +100,7 @@ export class Player {
   }
   advance(dt, boxes, time = 0) {
     dt = Math.min(0.05, dt);
-    let before = duplicate(this.p);
-    this.p.floor = surface(this.p.x, this.p.y, this.p.floor);
+    const before = duplicate(this.p);
     if (this.itinerary.active()) {
       this.itinerary.advance(this.p, dt, this.fast, boxes);
     }
@@ -139,52 +137,6 @@ export class Player {
         }
       }
     }
-    let k = (i) => {
-      return this.keys.has(i);
-    };
-    this.turn(95 * dt * (k(123) - k(124)), 80 * dt * (k(126) - k(125)));
-    let a = this.p.yaw * 0.0174532925,
-      l = k(13) - k(1),
-      r = k(2) - k(0),
-      step = (dt * (this.fast ? sprintSpeed : 1.68)) / Math.max(1, Math.hypot(l, r));
-    if (this.inspecting) {
-      step *= 0.28;
-    }
-    let x = this.p.x + (l * Math.cos(a) + r * Math.sin(a)) * step,
-      y = this.p.y + (l * Math.sin(a) - r * Math.cos(a)) * step;
-    if (this.fast && (l || r)) {
-      sprint(this.p, x - this.p.x, y - this.p.y, boxes, blocked, surface);
-    } else if (l || r) {
-      const support = this.p.floor;
-      if (!blocked(x, this.p.y, boxes, support) && Math.abs(surface(x, this.p.y, support) - support) <= 0.34) {
-        this.p.x = x;
-      }
-      if (!blocked(this.p.x, y, boxes, support) && Math.abs(surface(this.p.x, y, support) - support) <= 0.34) {
-        this.p.y = y;
-      }
-    }
-    let distance = Math.hypot(this.p.x - before.x, this.p.y - before.y);
-    this.phase += distance * (this.fast ? 4.3 : 8.74);
-    this.bob += ((distance > 0 ? 0.013 : 0) - this.bob) * Math.min(1, dt * 11);
-    if (this.bob < 0.00003) {
-      this.bob = 0;
-    }
-    if (distance > 0 || this.guided) {
-      this.eye = 1.655;
-    }
-    if (this.descent > 0 || this.inspecting) {
-      let ease = (t) => {
-        return t * t * (3 - 2 * t);
-      };
-      let f = ease(this.descent);
-      this.descent = clamp(this.descent + (this.inspecting ? 1.8 : -1.8) * dt, 0, 1);
-      let g = ease(this.descent);
-      this.turn(0, this.headTilt * (f - g));
-      this.eye = 1.655 - 1.232 * g;
-      this.bob *= 1 - 0.75 * g;
-    }
-    this.p.floor = surface(this.p.x, this.p.y, this.p.floor);
-    let target = this.eye + this.p.floor + this.bob * Math.sin(this.phase);
-    this.z = Math.abs(target - this.z) < 0.00004 ? target : this.z + (target - this.z) * Math.min(1, dt * 22);
+    walk(this, dt, before, boxes, blocked, surface);
   }
 }

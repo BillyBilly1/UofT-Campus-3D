@@ -1,3 +1,4 @@
+import { receivingDeck } from '../streets/junctions.js';
 import { Wall, Dice, rosette, slabs, place } from './design.js';
 import { M, group, block } from '../../../engine/geometry/context.js';
 import { blendColour } from '../../../modeling/cast/campus/portrait.js';
@@ -116,7 +117,7 @@ export function earthReceiving() {
   group('33 Willcocks / receiving, threshold and clearance bar');
   let f = dock;
   _receiving(f);
-  quad(
+  receivingDeck(
     new V(224, -10.322, 0.144),
     new V(235.3, -10.322, 0.144),
     new V(235.3, _axis(235.3) - 9.62, 0.138),

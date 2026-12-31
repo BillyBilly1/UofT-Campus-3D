@@ -21,6 +21,8 @@ export function entrances() {
         b = normals[Math.min(i, normals.length - 1)];
       return a.add(b).scale(1 / (1 + a.x * b.x + a.y * b.y));
     });
+    // Meet the herringbone passage instead of bridging it.
+    if(id===138845)pts.at(-1).z=.02;
     for (let i = 1; i < pts.length; i++) {
       const a = pts[i - 1],
         b = pts[i],

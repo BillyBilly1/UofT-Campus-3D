@@ -1,3 +1,4 @@
+import { healingGarden, courtyardZ } from './healing-garden.js';
 // 610 & 620 University, the two former Hydro offices retained in front
 // of the curved cancer centre tower. The bays were counted separately.
 import {
@@ -285,6 +286,16 @@ export function oncology() {
   ]) {
     shell('w' + n, (f, i, lo, h) => {
       const w = f.width;
+      // The sliver between the two city rings is enclosed by the
+      // same stair core. Clip all internal walls below the courtyard.
+      if (n===3836 && (i===4 || i===5)) lo=courtyardZ;
+      if (n===3837 && (i===8 || i===9 || i===10)) lo=courtyardZ;
+      if (lo===courtyardZ) {
+        if (h-lo>3 && w>3) ribbon(f,lo,h,2,mortar,cloud,1.47,alum,.51);
+        else f.panel(0,w,lo,h,0,stone);
+        coping(f,h);
+        return;
+      }
       if (n === 3849 && i === 1) southHouse(f);
       else if ([3825, 3826, 3829, 3831].includes(n) && f.n.x > 0.92) {
       } else if (n === 3831 && (i === 2 || i === 4)) f.panel(0, w, 0.087, h, 0, stone);
@@ -320,6 +331,7 @@ export function oncology() {
   const side = segment([920.05, -538.42], [922.85, -538.43]);
   bays(side, 0.07, 26.91, 6, 1, limestone, { bar: 1, ratio: 0.51, height: 0.563, sill: stone });
   northHouse();
+  healingGarden();
   plant(902.97, -550.16, 70.83, 1.25, 2);
   plant(842.33, -564.71, 92.22, 1.121, 2);
   spanLink([899.99, -604.89], [900.114, -612.43], 3.45, 59.26, 63.58, 5, cloud);

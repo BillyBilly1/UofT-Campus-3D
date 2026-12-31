@@ -1,3 +1,6 @@
+import {stoop,stoops} from './crescent-houses.js';
+import {indexBarriers,sweep} from '../barriers.js';
+import {annexZone} from '../spadina.js';
 import { cottageFront,cottages } from '../../world/campus/buildings/quad/east/cottage-site.js';
 import { northIrwin } from '../../world/campus/buildings/quad/east/irwin-site.js';
 import { westOffset, collisionCols, collisionRows } from './grid.js';
@@ -157,7 +160,8 @@ export class Guide {
     return clamp(Math.trunc((y + 460) * 0.125), 0, collisionRows - 1);
   }
   safe(p, floor = p.upper ? 4.5 : undefined) {
-    return !blocked(p.x, p.y, this.cells[Guide.cx(p.x) + collisionCols * Guide.cy(p.y)], floor);
+    const outside = p.y < -450 || p.y > 740;
+    return !blocked(p.x, p.y, outside && this.outside ? this.outside : this.cells[Guide.cx(p.x) + collisionCols * Guide.cy(p.y)], floor);
   }
   width(i) {
     return i < N ? this.clearance[i] : this.deckWidth[i - N];
@@ -252,8 +256,11 @@ export class Guide {
     let input = new Data(dir + '/guide.gz', 'NAV2');
     this.clearance = input.bytes(N);
     this.edges = input.bytes(N);
+    this.outside=boxes.slice(0,fixed).filter(b=>b.bottom < -449 || b.top > 739);
+    indexBarriers(this.outside, this.outside.length);
     for (let j = 0; j < Math.min(fixed, boxes.length); ++j) {
       let b = boxes[j];
+      if (b.top < -451 || b.bottom > 741) continue;
       for (let y = Guide.cy(b.bottom - 0.37); y <= Guide.cy(b.top + 0.37); ++y) {
         for (let x = Guide.cx(b.left - 0.37); x <= Guide.cx(b.right + 0.37); ++x) {
           this.cells[x + collisionCols * y].push(b);
@@ -263,6 +270,12 @@ export class Guide {
     this.bridge();
   }
   visible(a, b, margin = 0) {
+    // The Annex is outside the baked clearance field. A diagonal can
+    // clip a porch between 58 mm samples once a tree splits the route.
+    // Test the whole disc sweep against indexed static obstacles. Retain
+    // the terrain, step and walkable-area checks below.
+    if (this.outside && annexZone(a.x,a.y) && annexZone(b.x,b.y) &&
+        sweep(a,b,this.outside)) return false;
     let dist = b.sub(a).len(),
       z = surface(a.x, a.y, a.upper ? 4.5 : undefined);
     let m = Math.max(1, Math.trunc(Math.ceil(dist / 0.058)));
@@ -336,6 +349,17 @@ export class Guide {
   }
   path(from, goal, route, maxSnap = 31) {
     from.z = goal.z = 0;
+    // The sidewalk and the landing are separated by a sub-grid stair.
+    // Prefer a short swept walk on the real JCC surface to snapping both
+    // ends to the old, coarser half-metre navigation mask.
+    if(from.x>109&&from.x<126&&goal.x>109&&goal.x<126&&
+       from.y>576&&from.y<603&&goal.y>576&&goal.y<603&&
+       this.safe(from)&&this.safe(goal)&&this.visible(from,goal)){
+      route.reset();
+      route.points.push(from,goal);
+      route.length=goal.sub(from).len();
+      return route.active();
+    }
     const extension = extensionRoute(this,from,goal,route,maxSnap);
     if (extension !== null) return extension;
     route.reset();
@@ -453,6 +477,20 @@ export class Guide {
       }
       if (!ok) {
         continue;
+      }
+      // A 50 cm route grid may stop on the lawn. Enter narrow steps
+      // along the axis of the treads, validating both legs separately.
+      if(stoop(goal.x,goal.y)>=0){
+        const a=route.points.at(-1);
+        if(this.visible(a,goal))route.points.push(goal.clone());
+        else {
+          const foot=stoops.find(s=>Math.abs(s.y-goal.y)<.412&&goal.x>=s.x&&goal.x<=s.x+1.53);
+          if(foot){
+            const landing=new V(foot.x+1.73,foot.y);
+            if(this.visible(a,landing)&&this.visible(landing,goal))
+              route.points.push(landing,goal.clone());
+          }
+        }
       }
       for (let i = 1; i < route.points.length; ++i) {
         route.length += route.points[i].sub(route.points[i - 1].clone()).len();

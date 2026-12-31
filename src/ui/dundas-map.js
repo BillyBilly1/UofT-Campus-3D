@@ -1,3 +1,4 @@
+import { drawQueen } from './spadina-map.js';
 // Trace publicly reachable space from the very grid used for walking.
 // A shop with a sealed perimeter must not be painted as an open courtyard.
 // Membership is independent of current traffic or the player's last stop.
@@ -37,8 +38,9 @@ export function dundasMap(map) {
     const south = y >= -12 && y <= 1.02;
     const road = south || (x >= -21 && x <= 11.8) || (x >= 148.3 && x <= 157.93 && (y < 0 || y > 27.5));
     let fill;
-    if (!mask[k]) fill = cells[k] === 255 ? 0xbdaea0 : 0xdbcebc;
-    else if (road) fill = 0xd9d7d0;
+    if ((x< -155 || x>218) && y>-75) fill=0xede9df;
+    else if (!mask[k]) fill = cells[k] === 255 ? 0xbdaea0 : 0xdbcebc;
+    else if (road && y>=-75) fill = 0xd9d7d0;
     else if (x > 145 && x < 161 && y > 0 && y < 27.5) fill = 0xefdfc6;
     else if ((y > 47 && y < 55) || (y < -37 && y > -57)) fill = 0xf2ede3;
     else fill = 0xfbf8f0;
@@ -49,6 +51,8 @@ export function dundasMap(map) {
     surface.data[offset + 3] = 255;
   }
   ctx.putImageData(surface, 0, 0);
+  ctx.setTransform(scale,0,0,-scale,-left*scale+.5,height-.5+bottom*scale);
+  drawQueen(ctx);
   return { sheet, left, bottom, width, height, scale };
 }
 

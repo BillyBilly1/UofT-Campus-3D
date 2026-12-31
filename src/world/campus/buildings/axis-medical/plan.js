@@ -1,9 +1,14 @@
+import { lower } from '../../downtown/blocks/hydro-cut.js';
+import { medicalReturns } from '../../../../simulation/campus/medical-returns.js';
+import { sickKidsRings } from '../../../../simulation/campus/sickkids-plan.js';
 // Accessible public space stops at the doors. Canopies and raised walkways
 // never participate in the footprint union. Existing MaRS and Hydro Place
 // need the southern ends of their footprints beyond Campus' old survey cut.
 import {survey} from './survey.js';
+import { baySouthRings } from '../../../../simulation/campus/bay-south-return.js';
 const rect=(x,y,u,w)=>[[x,y],[x,w],[u,w],[u,y]];
-export const rings = Object.values(survey).filter(p=>p[3]).map(p=>p[1]).concat([
+export const rings = Object.values(survey).filter(p=>p[3]).map(p=>p===survey.intact?lower:p[1]).concat([
+  ...baySouthRings, ...medicalReturns, ...sickKidsRings,
   rect(903.21,-578.21,913.63,-584.38),
   rect(980.18,-617.94,981.58,-621.37),
   rect(985.08,-572.6,986.12,-579.78),

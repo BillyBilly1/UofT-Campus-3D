@@ -148,7 +148,7 @@ export const boards = [
   new Board(73.7, 4.05, 'matPot'),
   new Board(81.352, 4.033, 'matSpicy'),
   new Board(84.72, 4.05, 'massage'),
-  new Board(88.72, 4.05, 'matClinic'),
+  new Board(85.992, 3.948, 'matClinic'),
   new Board(93.68, 3.79, 'barber'),
   new Board(102.79, 3.89, 'matChalk'),
 ];

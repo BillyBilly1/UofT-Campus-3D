@@ -1,3 +1,6 @@
+import { samPorches } from './sam-tile.js';
+import { laneWalls } from '../yonge-north/lane-walls.js';
+import { casaThree } from './casa-three.js';
 import { price, priceName } from './price.js';
 import { walker, walkerWall, walkerRoof } from './walker.js';
 import { club } from './club.js';
@@ -39,7 +42,7 @@ import {
   brick,
   glazing,
 } from '../axis-north/fabric.js';
-import { lots } from './lots.js';
+import { lots, surveyKey } from './lots.js';
 import { hasEastBuilding } from '../quad/east/claims.js';
 import { backStreets } from './road.js';
 import { high } from './high.js';
@@ -166,16 +169,19 @@ export function yongeReturns(selection = '') {
   if (!selection || selection === priceName) price();
   ponds(selection);
   kerr(selection);
-  for (const [key, [oid, p, h, levels, kind, main, exposure, roof, street, name, mat]] of lots.entries()) {
-    if (hasEastBuilding(oid)) continue;
+  for (const [row, [oid, p, h, levels, kind, main, exposure, roof, street, name, mat]] of lots.entries()) {
+    if ([141795,141970,142186,142187,142188,142189,142190,142192,142193,142194,142195,142198,142199,142200,142201,142202,142203,142204,142205,142206,142429,142436,142441,142447,142448,142449,142452,142455,142456,142457,142458,142460,142464,142471,142472,142474,142478,142480,142481,142482,142483,142484,142486,142491,142496,142502,142503,142504,142508,142510,142512,142513,142514,142515,142516].includes(oid) || hasEastBuilding(oid)) continue; // Bell Trinity, Holy Trinity and CF
+    const key = surveyKey(row);
     const tag = 'Yonge / ' + street + ' / ' + (name || kind) + ' • ' + oid + '-' + (key + 1);
     if (selection && tag !== selection) continue;
     group(tag);
     const evidence = finish(key, oid, mat);
     const wall = evidence.paint || wallFor(oid, kind, mat, name),
       q = { oid, h, levels, kind, roof, name, mat, wall, ...evidence };
+    const porch = samPorches.get(oid);
     const tall = ['flats', 'tower', 'office', 'wrap'].includes(kind);
-    place(v(0, 0, rise(roof[1])), X, () => {
+    place(v(0, 0, porch?.base ?? rise(roof[1])), X, () => {
+      if (oid === 170118) return casaThree(p);
       perimeter(p, (w, i) => {
         const exposed = exposure[i];
         if (walker(oid)) walkerWall(oid, w, i, h, exposed);
@@ -192,6 +198,7 @@ export function yongeReturns(selection = '') {
       roofscape(q, p);
       if (oid === 171479) club();
     });
+    laneWalls(oid, p);
   }
 }
 export function previewSelection(name) {

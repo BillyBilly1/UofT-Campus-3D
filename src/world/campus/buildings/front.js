@@ -556,6 +556,15 @@ export function streetFront(f, id, l, h, seed) {
     }
     let o = f.at(center, 0.118, 0.68);
     let walk = Math.min(edge(o.x, o.y) - 3.4, 21);
+    // The College survey stops at x=96. Clip both sides of the
+    // doorway approach to the north walk on the western extension.
+    if(o.x<96 && o.x> -187 && o.y> -372 && o.y< -345){
+      for(const t of [a-.22,b+.22]){
+        const end=f.at(t,0,0),d=f.at(t,0,1).sub(end);
+        const pitch=3.05/283.3,slope=d.y+pitch*d.x;
+        if(slope<-.01)walk=Math.min(walk,(-371.08-pitch*(end.x-96)-end.y)/slope-.741);
+      }
+    }
     if (walk > 0.205) {
       f.ledge(a - 0.22, b + 0.22, -0.066, 0.131, 0.011, walk + 0.741, new M(0xa7a399, 0.0214));
       for (let q = 0.98; q < walk + 0.7; q += 1.67) {

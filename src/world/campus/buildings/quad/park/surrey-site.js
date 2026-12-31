@@ -1,3 +1,4 @@
+import { bendWest as west, bendEast as east, frostLink } from '../../../../../simulation/campus/grosvenor.js';
 // Surrey Place turning circle, entrance sign, fenced play yard and the
 // parking aisles behind the west ward. May 17 survey at 1054–1072 s.
 import {
@@ -100,12 +101,10 @@ function manhole(x,y,z) {
   }
 }
 function bend() {
-  const west=[[1152.333,-274.87],[1152.333,-304.22],[1152.583,-307.361],
-    [1153.257,-309.285],[1154.432,-311.933],[1156.076,-314.324],[1158.973,-316.874],
-    [1162.077,-318.778],[1165.973,-320.021],[1174.216,-320.495]];
-  const east=[[1161.545,-274.882],[1161.545,-303.125],[1162.067,-306.389],
-    [1163.393,-308.672],[1166.367,-310.189],[1170.861,-310.489],[1174.244,-310.507]];
-  B(1125.232,-335.594,.034,1152.269,-273.448,.136,grass);
+  // One continuous walk around the existing Frost kerbs.
+  const materials=[grass,concrete,cement];
+  frostLink.forEach(([z,p],i)=>plate(p,z,materials[i]));
+  B(1125.232,-335.594,.034,1152.269,-273.456,.136,grass);
   B(1131.943,-295.229,.101,1151.234,-273.456,.152,cement);
   B(1150.064,-313.534,.106,1152.364,-273.966,.175,concrete);
   B(1161.52,-307.976,.119,1164.345,-274.973,.181,concrete);

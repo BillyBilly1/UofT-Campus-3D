@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>圣乔治校区 · 建筑对照 | UofT Campus 3D</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#0c161e;--sink:#071016;--panel:#101e28;--text:#f0f0e7;--muted:#a8b9bf;--hair:#273842;--accent:#99dbc7;--line:1px solid var(--hair);--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+body{margin:0;color:var(--text);background:var(--navy);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+body,button,a,summary{-webkit-tap-highlight-color:transparent}
+body{height:100dvh;display:grid;grid-template-columns:clamp(260px,20vw,336px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);overflow:hidden}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,a,select{cursor:pointer;touch-action:manipulation;text-decoration:none;user-select:none;-webkit-user-select:none;color:var(--text)}
+button,select{outline-offset:3px;border:0;margin:0;appearance:none;background:none;border-radius:5px;padding:7px 12px}
+button:hover,select:hover,a:hover{color:var(--accent);background:#ffffff0e}
+button:disabled{opacity:.39;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{display:block;flex:none}
+a{border-radius:5px}
+aside{background:var(--panel);border-right:var(--line);display:flex;flex-direction:column;min-width:0;z-index:5}
+header{padding:23px 22px 19px;border-bottom:var(--line)}
+header div{display:flex;align-items:center;gap:12px}
+header svg{color:var(--accent)}
+header strong{font-size:19px;letter-spacing:.05em;font-weight:570}
+header small{display:block;color:var(--muted);font:10px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
+#brand{min-width:0}
+#search{width:100%;background:#0a161e;border:var(--line);border-radius:5px;padding:8px 12px;margin-top:20px}
+input::placeholder{color:var(--muted)}
+#buildings{flex:1;min-height:0;overflow-y:auto;scrollbar-color:#48595e transparent;scrollbar-width:thin;padding:8px}
+#buildings button{padding:12px 16px 12px 11px;position:relative;width:100%;display:grid;grid-template-columns:26px 1fr;align-items:center;text-align:left;gap:0 6px}
+#buildings .index{font:12px var(--mono);grid-row:1/3;color:#859da6}
+#buildings b,#buildings small{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;display:block}
+#buildings b{font-size:14px;font-weight:480}
+#buildings small{color:var(--muted);font-size:12px}
+#buildings [aria-current=true]{background:#1d3d42}
+#buildings [aria-current=true] :is(.index,b){color:var(--accent)}
+#buildings [aria-current=true]:before{content:"";position:absolute;left:1px;top:19%;height:62%;width:3px;background:var(--accent);border-radius:2px}
+footer{padding:13px 16px;border-top:var(--line);display:flex;justify-content:space-between;gap:6px}
+footer a{font-size:12px;color:var(--muted);padding:4px 1px;white-space:nowrap}
+main{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;min-width:0;overflow:hidden}
+#intro,#control,#meta,#filters,#tools,#row,.switch,.block{display:flex;align-items:center;gap:8px}
+#intro{justify-content:space-between;padding:18px 26px}
+#intro>div{min-width:0}
+#intro h1{font:400 clamp(23px,2.17vw,37px)/1.16 Georgia,"Times New Roman",serif;margin:0;letter-spacing:-.02em}
+#intro p{margin:7px 0 0;color:var(--muted);font-size:13px;max-width:82em}
+#game{font:13px var(--mono);padding:9px 14px;border:var(--line);color:var(--accent);flex-shrink:0}
+#scene{display:flex;align-items:center;justify-content:center;position:relative;background:var(--sink);overflow:hidden;min-height:0;border-block:var(--line);isolation:isolate;touch-action:none;user-select:none;-webkit-user-select:none}
+#scene[data-zoom]{cursor:grab}
+#scene.grab{cursor:grabbing}
+#frame{position:relative;pointer-events:none;transform-origin:center;will-change:transform;flex:none}
+#frame img{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#old{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#divider{position:absolute;top:0;left:var(--split);height:100%;width:2px;background:var(--text);box-shadow:0 0 7px #0006;display:flex;align-items:center;justify-content:center}
+#divider span{border-radius:50%;background:#f3eee5;color:#112430;font:600 19px var(--mono);line-height:35px;letter-spacing:2px;padding-left:2px;width:35px;min-width:35px;text-align:center;box-shadow:0 1px 9px #0005}
+#bar{position:absolute;inset:0;width:100%;height:100%;opacity:.001;cursor:ew-resize;pointer-events:auto;margin:0;z-index:2;touch-action:none}
+#scene[data-zoom] #bar{clip-path:inset(0 max(0px,calc(100% - var(--split) - 12px)) 0 max(0px,calc(var(--split) - 12px)))}
+#scene[data-zoom] #divider span{transform:scale(.55)}
+#frame.idle #divider,#frame.idle #bar{display:none}
+#frame:has(input:focus-visible) #divider span{background:var(--accent);outline:2px solid var(--sink)}
+#tags{position:absolute;inset:12px 18px auto;display:flex;justify-content:space-between;pointer-events:none;color:white;z-index:1}
+#tags span,#loading{font-size:12px;letter-spacing:.06em;background:#0b1821c9;border-radius:4px;backdrop-filter:blur(5px);padding:5px 11px}
+#loading{display:none;position:absolute;z-index:2;pointer-events:none}
+.loading #loading{display:block}
+.loading #frame{opacity:.12}
+#control{justify-content:space-between;min-height:58px;border-bottom:var(--line);padding:8px 18px;flex-wrap:wrap;font-size:13px}
+#row{gap:6px}
+#counter{font:12px var(--mono);min-width:62px;text-align:center;color:var(--muted)}
+.step{font-size:23px;line-height:1;padding:5px 11px 7px}
+.switch{gap:0;padding:3px;border:var(--line);border-radius:7px;background:#09141c}
+.switch button{padding:5px 15px;color:#c8d1d2}
+.switch [aria-pressed=true]{background:var(--accent);color:var(--sink);font-weight:530}
+#tools{gap:4px}
+#tools a,#tools button{padding:6px 9px}
+#tools [aria-pressed=true]{background:#1d3d42;color:var(--accent)}
+#meta{justify-content:space-between;flex-wrap:wrap;padding:11px 24px 6px;gap:6px 17px;font-size:12px}
+#filters{gap:8px}
+select{padding:5px 24px 5px 10px;border:var(--line);background:linear-gradient(45deg,transparent 50%,var(--muted) 50%) calc(100% - 12px) 50%/4px 4px no-repeat,linear-gradient(135deg,var(--muted) 50%,transparent 50%) calc(100% - 8px) 50%/4px 4px no-repeat}
+option{color:var(--text);background:var(--panel)}
+#location{letter-spacing:.018em;color:var(--muted);font:12px/1.5 var(--mono)}
+#location b{font-weight:400;color:var(--accent)}
+#strip{display:flex;gap:9px;overflow-x:auto;min-width:0;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#465962 transparent;padding:6px 23px 14px;min-height:104px}
+#strip button{position:relative;flex:0 0 138px;overflow:hidden;height:78px;padding:0;background:#050d12;border:2px solid transparent;scroll-snap-align:center}
+#strip button[aria-current=true]{border-color:var(--accent)}
+#strip img{width:100%;height:100%;object-fit:cover;opacity:.69;display:block}
+#strip :is(:hover,[aria-current=true]) img{opacity:1}
+#strip span{background:#08101cb8;position:absolute;left:3px;bottom:3px;font:11px/1.3 var(--mono);padding:2px 5px;border-radius:3px;color:white}
+#strip .tall img{object-fit:contain}
+#hint{font-size:11px;color:var(--muted);text-align:center;padding:0 10px 9px;letter-spacing:.02em}
+#menu,#close,#mobileExit{display:none}
+[hidden]{display:none!important}
+body.wide{grid-template-columns:1fr}
+.wide :is(aside,#intro,#strip,#meta,#hint){display:none}
+.wide main{grid-template-rows:minmax(0,1fr) auto}
+@media(max-height:730px){
+  #intro{padding-block:12px}#intro p,#hint{display:none}
+  #strip{min-height:82px;padding-bottom:8px}#strip button{flex-basis:106px;height:62px}
+  #control{min-height:46px;padding-block:4px}#meta{padding-block:5px}
+}
+@media(max-width:1150px){.switch button{padding-inline:10px}#hint{display:none}#control{gap:3px;padding-inline:9px}#tools :is(a,button){padding-inline:6px}#game{padding-inline:10px}#intro{padding:14px 16px}#intro p{font-size:12px}}
+@media(max-width:950px){
+  body{grid-template-columns:1fr}
+  aside{display:none;position:fixed;inset:0 auto 0 0;width:min(365px,94vw);box-shadow:0 0 0 100vw #040c16b3}
+  .navopen aside{display:flex}#menu,#close{display:block}#menu{font-size:24px;line-height:1;padding:3px 5px}
+  #close{margin-left:auto;font-size:18px}
+  #intro>div{flex:1}#intro h1{font-size:22px}
+}
+@media(max-width:680px){
+  #intro{padding:10px 9px}#intro p{display:none}#intro h1{font-size:20px}
+  #control{gap:4px 5px;padding:6px;justify-content:space-around}
+  #tools{width:100%;justify-content:center;gap:16px}
+  #tools :is(a,button){font-size:12px;padding-block:4px}
+  #meta{padding:6px 10px;justify-content:center;gap:6px}#location{font-size:10px;text-align:center}
+  #strip{padding:4px 8px 8px;min-height:73px;gap:5px}#strip button{flex-basis:105px;height:60px}
+  .switch button{font-size:12px}#game{padding:6px 8px;font-size:12px}#tags{inset:9px 10px auto}
+}
+@media(max-height:470px){
+ #meta,#strip,#intro p{display:none}#intro{padding-block:6px}#intro h1{font-size:20px}
+ main{grid-template-rows:auto minmax(0,1fr) auto}#control{min-height:39px;padding:2px 5px}#tools{width:auto;gap:0}
+ #tools :is(a,button){font-size:12px;padding-inline:4px}#control .switch button{font-size:12px;padding:4px 8px}
+}
+</style>
+</head>
+<body>
+<aside aria-label="建筑目录">
+<header>
+<div>
+<svg width="40" height="44" viewBox="0 0 48 52" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+<path d="M2 47h44M5 45V22l3-10 3 10v23m26 0V22l3-10 3 10v23M11 26 24 13l13 13M11 30l13-13 13 13M19 17V9l5-5 5 5v8M19 10h10M24 4V1M15 45V33h4v12m10 0V33h4v12M20 45v-6q4-6 8 0v6M19 30v-4q2-4 4 0v4zm6 0v-4q2-4 4 0v4zM5 22h6m26 0h6M2 50h44"/>
+</svg>
+<div id="brand"><strong>圣乔治校区<small>UofT Campus 3D</small></strong></div>
+<button id="close" aria-label="收起目录">×</button>
+</div>
+<input type="search" id="search" placeholder="搜索建筑或 M 编号" aria-label="搜索建筑或 M 编号">
+</header>
+<nav id="buildings"></nav>
+<footer><a href="../../docs/campus-detail.md" target="_blank" rel="noopener">实景资料 ↗</a><a href="envelopes.csv" download>建筑清单 ↓</a><a href="flues.csv" download>烟道 ↓</a></footer>
+</aside>
+<main>
+<div id="intro"><button id="menu" aria-label="展开目录">☰</button><div><h1 id="name"></h1><p id="caption"></p></div>
+<a id="game" target="_blank" rel="noopener"></a></div>
+<section id="scene" aria-label="同机位实机截图">
+<div id="frame"><img id="new" alt="重建后"><img id="old" alt="修改前"><div id="divider"><span>‹›</span></div><input id="bar" type="range" value="40" min="0" max="100" aria-label="拖动比较修改前后"></div>
+<div id="tags"><span>修改前</span><span>重建后</span></div><div id="loading" role="status">正在载入画面…</div>
+</section>
+<div id="control">
+<div id="row"><button class="step" id="prev" aria-label="上一视角">‹</button><span id="counter" aria-live="polite"></span><button class="step" id="next" aria-label="下一视角">›</button></div>
+<div class="switch" role="group" aria-label="画面对照"><button data-mode="before">修改前</button><button data-mode="both">滑动对照</button><button data-mode="after">重建后</button></div>
+<div id="tools"><button id="zoom" title="双击画面放大，拖动平移">放大</button><button id="expand" title="F 键">大图</button><a id="original" target="_blank" rel="noopener">原图 ↗</a></div>
+</div>
+<div id="meta">
+<div id="filters"><select id="period" aria-label="时段"><option value="">所有时段</option><option value="0">白天</option><option value="1">黄昏</option><option value="2">夜间</option></select><select id="type" aria-label="视角"><option value="">全部视角</option><option value="tripod">近景</option><option value="drone">飞行</option></select></div>
+<div id="location"></div>
+</div>
+<nav id="strip" aria-label="视角缩略图"></nav>
+<div id="hint"></div>
+</main>
+<script type="application/json" id="manifest">/* GALLERY_DATA */</script>
+<script>
+const data = JSON.parse(document.getElementById('manifest').textContent);
+const el=id=>document.getElementById(id);
+const nodes={};
+for(const x of document.querySelectorAll('[id]'))nodes[x.id]=x;
+const {scene,frame,buildings,strip,search,bar,period,type}=nodes;
+const times=['白天','黄昏','夜间'];
+const tall=s=>s.k.startsWith('hoskinPortrait-');
+const two=n=>String(n).padStart(2,'0');
+const url=(s,before=false)=>(before?'beforeHD':data.rebuilt)+'/'+s.k+'.jpg';
+const kind=s=>s.lens==='drone'?'飞行':(s.p[2]<4?'地面近景':'立面近景');
+const describe=s=>times[s.period]+' · '+kind(s)+' · '+s.k;
+const button=(title,parent)=>{
+  const b=document.createElement('button');
+  b.title=title;b.setAttribute('aria-label',title);parent.append(b);
+  return b;
+};
+const pressed=(b,value)=>b.setAttribute('aria-pressed',String(value));
+let current,group,list=[],mode='after',x=0,y=0,zoom=1,drag,loading=0,holding=false;
+const groups=new Map(data.gallery.map(g=>[g.id,g]));
+const entry=new Map();
+const photos=new Map(data.shots.map(s=>[s.k,s]));
+const matches=()=>data.shots.filter(s=>s.id===group.id&&(!type.value||type.value===s.lens)&&(!period.value||Number(period.value)===s.period));
+function menu(show){document.body.classList.toggle('navopen',show)}
+nodes.menu.onclick=()=>menu(true);
+nodes.close.onclick=()=>menu(false);
+for(const [i,g] of data.gallery.entries()){
+  const b=button(g.en+' · '+g.zh,buildings);
+  b.innerHTML='<span class="index">'+two(i+1)+'</span><b>'+g.zh+'</b><small>'+g.en+'</small>';
+  const stops=new Set(data.shots.filter(s=>s.id===g.id&&s.stop).map(s=>'m'+s.stop));
+  b.dataset.search=[g.en,g.zh,...stops].join(' ').toLowerCase();
+  b.onclick=()=>{
+    const key=search.value.trim().toLowerCase();
+    const cover=photos.get(g.cover);
+    const target=stops.has(key)&&key!=='m'+cover.stop
+      ?data.shots.find(s=>s.id===g.id&&'m'+s.stop===key&&s.lens==='tripod') || data.shots.find(s=>s.id===g.id&&'m'+s.stop===key)
+      :cover;
+    search.value='';filterList();
+    choose(target);
+    menu(false);
+  };
+  entry.set(g.id,b);
+}
+function filterList(){
+  const key=search.value.trim().toLowerCase();
+  for(const b of buildings.children)b.hidden=!b.dataset.search.includes(key);
+}
+search.oninput=filterList;
+search.onkeydown=e=>{
+  if(e.key==='Enter')Array.from(buildings.children).find(b=>!b.hidden)?.click();
+};
+function updateBadge(){
+  const prev=mode==='before'||holding;
+  const split=holding?100:mode==='after'?0:prev?100:Number(bar.value);
+  frame.style.setProperty('--split',split+'%');
+  frame.classList.toggle('idle',mode!=='both'||holding);
+  nodes.tags.children[0].style.visibility=split>3?'visible':'hidden';
+  nodes.tags.children[1].style.visibility=split<97?'visible':'hidden';
+  nodes.original.href=url(current,prev);
+  nodes.original.title=prev?'打开修改前原图':'打开重建后原图';
+  for(const b of document.querySelectorAll('[data-mode]'))pressed(b,mode===b.dataset.mode);
+  bar.setAttribute('aria-valuetext','修改前占 '+split+'%');
+}
+function setMode(m){
+  mode=m;
+  if(mode==='both'&&(bar.value==='100'||bar.value==='0'))bar.value=40;
+  updateBadge();
+}
+bar.oninput=updateBadge;
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>setMode(b.dataset.mode);
+function resize(){
+  const w=scene.clientWidth,h=scene.clientHeight;
+  const r=tall(current)?3/4:1694/935;
+  const W=Math.min(w,h*r),H=W/r;
+  const clamp=(n,max)=>Math.min(max,Math.max(-max,n));
+  x=clamp(x,Math.max(0,(W*zoom-w)*.5));
+  y=clamp(y,Math.max(0,(H*zoom-h)*.5));
+  frame.style.width=W+'px';frame.style.height=H+'px';
+  frame.style.transform='translate('+x+'px,'+y+'px) scale('+zoom+')';
+  scene.toggleAttribute('data-zoom',zoom>1);
+  pressed(nodes.zoom,zoom>1);
+  nodes.zoom.textContent=zoom>1?'复位':'放大';
+}
+function magnify(event) {
+  if(zoom>1){zoom=1;x=y=0}
+  else {
+    zoom=2.3;
+    if(event){
+      const rect=scene.getBoundingClientRect();
+      x=(rect.left+rect.width/2-event.clientX)*(zoom-1);
+      y=(rect.top+rect.height/2-event.clientY)*(zoom-1);
+    }
+  }
+  resize();
+}
+new ResizeObserver(()=>resize()).observe(scene);
+nodes.zoom.onclick=()=>magnify();
+scene.ondblclick=e=>{if(e.target!==bar)magnify(e)};
+scene.onpointerdown=e=>{
+  if(e.target===bar||zoom<=1)return;
+  drag=[e.clientX-x,e.clientY-y];
+  scene.setPointerCapture(e.pointerId);
+  scene.classList.add('grab');
+};
+scene.onpointermove=e=>{
+  if(!drag)return;
+  x=e.clientX-drag[0];y=e.clientY-drag[1];resize();
+};
+scene.onlostpointercapture=()=>{drag=null;scene.classList.remove('grab')};
+function wide(on){
+  document.body.classList.toggle('wide',on);
+  pressed(nodes.expand,on);
+  nodes.expand.textContent=on?'退出大图':'大图';
+  resize();
+}
+nodes.expand.onclick=()=>wide(!document.body.classList.contains('wide'));
+function thumbnails(){
+  strip.replaceChildren();
+  for(const s of list){
+    const b=button(describe(s),strip);
+    const image=new Image();
+    image.alt='';image.loading='lazy';image.decoding='async';image.src=url(s);
+    b.classList.toggle('tall',tall(s));
+    const label=document.createElement('span');
+    label.textContent=s.k.slice(-2)+' '+times[s.period];
+    b.append(image,label);
+    b.onclick=()=>show(s);
+  }
+}
+async function show(s){
+  const token=++loading;
+  const i=list.indexOf(s);
+  current=s;
+  const address=s.k===group.cover?group.id:s.k;
+  if(location.hash!=='#'+address)history.replaceState(null,'','#'+address);
+  document.title=group.en+' · '+s.k+' | UofT Campus 3D';
+  const [a,b,z]=s.p;
+  nodes.location.innerHTML='<b>'+times[s.period]+' · '+kind(s)+'</b>　'+s.k+'　XYZ '+[a,b,z].map(q=>q.toFixed(1)).join(' / ')+' m';
+  const stop=s.stop;
+  nodes.game.hidden=!stop;
+  nodes.game.textContent='M'+stop+' ↗';
+  nodes.game.title='在离线游戏中前往附近导览点';
+  nodes.game.href='../../UofT%20Campus%203D.html?zone=Campus&stop='+stop+'&period='+s.period;
+  nodes.counter.textContent=two(i+1)+' / '+two(list.length);
+  nodes.prev.disabled=nodes.next.disabled=list.length<2;
+  for(const [j,child] of Array.from(strip.children).entries())child.setAttribute('aria-current',String(i===j));
+  const selected=strip.children[i];
+  if(selected)strip.scrollLeft=selected.offsetLeft-strip.offsetLeft-(strip.clientWidth-selected.offsetWidth)*.5;
+  scene.classList.add('loading');
+  nodes.loading.textContent='正在载入画面…';
+  x=y=0;zoom=1;resize();updateBadge();
+  nodes.old.src=url(s,true);nodes.new.src=url(s);
+  nodes.old.alt=group.zh+' · 修改前 · '+describe(s);nodes.new.alt=group.zh+' · 重建后 · '+describe(s);
+  try{
+    await Promise.all([nodes.old.decode(),nodes.new.decode()]);
+    if(loading===token)scene.classList.remove('loading');
+  }catch(error){
+    if(loading===token)nodes.loading.textContent='未能读取 '+s.k+' 的对照图，请检查本地文件。';
+  }
+}
+function filter(changed){
+  list=matches();
+  if(!list.length){
+    (changed===period?type:period).value='';
+    list=matches();
+  }
+  for(const [key,n] of [[period,'period'],[type,'lens']]){
+    for(const o of key.options)o.disabled=Boolean(o.value)&&!data.shots.some(s=>s.id===group.id&&String(s[n])===o.value);
+  }
+  const cover=photos.get(group.cover);
+  const anchor=list.includes(current)?current:list.includes(cover)?cover:list[0];
+  thumbnails();show(anchor);
+}
+function choose(s){
+  group=groups.get(s.id);current=s;
+  nodes.name.textContent=group.en;
+  nodes.caption.textContent=group.caption;
+  for(const [id,b] of entry)b.setAttribute('aria-current',String(id===group.id));
+  const b=entry.get(group.id);
+  b.scrollIntoView({block:'nearest'});
+  type.value='';period.value='';
+  filter();
+}
+const move=n=>show(list[(list.indexOf(current)+n+list.length)%list.length]);
+nodes.next.onclick=()=>move(1);nodes.prev.onclick=()=>move(-1);
+period.onchange=()=>filter(period);type.onchange=()=>filter(type);
+function openHash(){
+  const k=location.hash.slice(1);
+  const pick=photos.get(k)||photos.get(groups.get(k)?.cover)||photos.get(data.gallery[0].cover);
+  choose(pick);
+}
+addEventListener('hashchange',openHash);
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(document.body.classList.contains('navopen'))menu(false);
+    else if(zoom>1)magnify();
+    else wide(false);
+    return;
+  }
+  if(e.target.matches('input, select')||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.key==='ArrowRight')move(1);
+  else if(e.key==='ArrowLeft')move(-1);
+  else if(e.code==='KeyF'&&!e.repeat)nodes.expand.click();
+  else if(e.code==='KeyB'&&!e.repeat)setMode(mode==='both'?'after':'both');
+  else if(e.code==='Space'&&!e.target.matches('button, a')){
+    holding=true;updateBadge();
+  }else return;
+  e.preventDefault();
+});
+const release=()=>{holding=false;updateBadge()};
+addEventListener('keyup',e=>{if(e.code==='Space')release()});
+addEventListener('blur',release);
+document.addEventListener('click',e=>{if(!e.target.closest('aside,#menu'))menu(false)});
+nodes.hint.textContent=data.shots.length+' 组本地实机对照　·　← → 切换视角　 B 对照　 F 大图　 双击画面放大　 M 编号进入附近导览点';
+openHash();
+</script>
+</body>
+</html>

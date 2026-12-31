@@ -1,3 +1,6 @@
+import { bodyRadius } from '../barriers.js';
+import { centreX, crescentCentreY, crescentRadius, crescentSample, noseToStart, startY } from './arc.js';
+import {firstWalker as streetEnd} from '../chinatown/traffic.js';
 import { signalStops, scramblePhase } from './bloor-road.js';
 import { pivot as trinityPivot, halfLeaf as trinityLeaf, quadPivot, quadLeaf } from './trinity.js';
 import { pivotLine, vestibuleAxis, leaf } from './gerstein.js';
@@ -166,7 +169,8 @@ export const firstVisitors = firstCollege + 2;
 export const firstGerstein = firstVisitors + 2;
 export const firstTrinity = firstGerstein + 2;
 export const firstQuad = firstTrinity + 2;
-export const firstWalker = firstQuad + 2;
+export const firstMarket = firstQuad + 2;
+export const firstWalker = firstMarket + streetEnd - 1;
 
 // A rigid transform stated as a local Y-axis rotation and world translation.
 export class Motion {
@@ -181,6 +185,105 @@ export class Motion {
   apply(a) {
     return this.rotate(a.clone()).add(this.t.clone());
   }
+}
+
+// Walking uses a disc against the same segmented boxes as the visible
+// coach and car poses. In a bend the nose, tail and door sections sweep
+// different paths. A single centreline rectangle misses the outside rear.
+function body(boxes, point, p, w, h) {
+  if (boxes) {
+    boxes.push(new Collider(p.x - w, p.y - h, p.x + w, p.y + h));
+    return false;
+  }
+  const dx = Math.max(0, Math.abs(point.x - p.x) - w);
+  const dy = Math.max(0, Math.abs(point.y - p.y) - h);
+  return dx * dx + dy * dy < bodyRadius * bodyRadius;
+}
+function coaches(train, boxes, point) {
+  for (let j = 0; j < 5; j++) {
+    const a = j ? hinges[j - 1] : 0, b = j === 4 ? length : hinges[j];
+    const d = (b - a) / 10, f = train.body[j];
+    const w = Math.abs(f.x.x) * halfWidth + Math.abs(f.y.x) * d;
+    const h = Math.abs(f.x.y) * halfWidth + Math.abs(f.y.y) * d;
+    for (let k = 0; k < 5; k++) {
+      if (body(boxes, point, f.along(a + (2 * k + 1) * d), w, h)) return true;
+    }
+  }
+  return false;
+}
+function sedan(f, boxes, point) {
+  const w = Math.abs(f.t.y) * 1.06 + Math.abs(f.t.x) * .79;
+  const h = Math.abs(f.t.x) * 1.06 + Math.abs(f.t.y) * .79;
+  for (let k = -1; k <= 1; k++) {
+    if (body(boxes, point, f.p.add(f.t.scale(k * 1.574)), w, h)) return true;
+  }
+  return false;
+}
+
+// Skip curve sampling outside the Crescent and its approaches. The
+// buffer includes a full train plus the straight braking approach.
+function nearBend(p) {
+  const reach = length + 6;
+  return Math.abs(p.x - centreX) < crescentRadius + reach &&
+    Math.abs(p.y - crescentCentreY) < startY - crescentCentreY + 30 + reach;
+}
+
+// On Spadina Crescent the station is an arc length. Project the player
+// onto that same curve to get a signed braking distance in travel order.
+// The final footprint check below also covers side sweep and loop joins.
+function bendGap(point, station, car, traffic) {
+  let clear = projectGap(point, station, car);
+  if (traffic.started) {
+    for (const p of traffic.roots) clear = Math.min(clear, projectGap(p, station, car));
+  }
+  return clear;
+}
+function projectGap(point, station, car) {
+  if (!nearBend(point)) return Infinity;
+  const rail = car < 0, dir = rail ? 1 : carDir(car);
+  let s = station;
+  for (let i = 0; i < 5; i++) {
+    const f = rail ? crescentSample(-1, s - noseToStart) : roadPose(car, s);
+    const x = point.x - f.p.x, y = point.y - f.p.y;
+    if (x * x + y * y > 36 * 36) return Infinity;
+    const along = x * f.t.x + y * f.t.y;
+    if (Math.abs(along) < .01 || i === 4) {
+      if (Math.abs(x * f.t.y - y * f.t.x) > (rail ? halfWidth + .51 : 1.55)) return Infinity;
+      const ahead = dir * (s - station) + along - (rail ? 0 : 2.38);
+      return ahead < -.2 ? Infinity : ahead - (rail ? 1.81 : 1.33);
+    }
+    s += dir * along;
+  }
+  return Infinity;
+}
+
+function trainNear(point, station, west) {
+  if (west) return Math.abs(point.x - station - length / 2) < length / 2 + 3 &&
+    Math.abs(point.y - westRail(point.x).y) < 4;
+  if (station < noseToStart) return Math.abs(point.x - tramTrack) < 3 &&
+    Math.abs(point.y - (platformNose - station + length / 2)) < length / 2 + 3;
+  if (!nearBend(point)) return false;
+  const q = crescentSample(-1, station - noseToStart).p;
+  return Math.abs(point.x - q.x) < length + 4 && Math.abs(point.y - q.y) < length + 4;
+}
+function trainConflict(point, from, to, west) {
+  if (from === to || !trainNear(point, to, west)) return false;
+  const next = west ? westbound(to) : new Consist(to);
+  if (!coaches(next, null, point)) return false;
+  // A restored pose may already be inside the hull. Do not pin the
+  // vehicle there forever. Its existing overlap must be able to clear.
+  return !trainNear(point, from, west) || !coaches(west ? westbound(from) : new Consist(from), null, point);
+}
+function carConflict(point, car, from, to) {
+  if (from === to) return false;
+  if (car >= 5) {
+    if (Math.abs(point.x - to) > 5) return false;
+  } else if (car >= 3 || to >= startY) {
+    if (Math.abs(point.y - to) > 4) return false;
+  } else if (!nearBend(point)) return false;
+  const f = roadPose(car, to);
+  if (Math.abs(point.x - f.p.x) > 4 || Math.abs(point.y - f.p.y) > 4) return false;
+  return sedan(f, null, point) && !sedan(roadPose(car, from), null, point);
 }
 
 export class Traffic {
@@ -308,6 +411,7 @@ export class Traffic {
         return;
       }
     }
+    const previous = this.carltonX;
     this.carltonX -= Traffic.advance(
       this.carltonSpeed,
       (value) => (this.carltonSpeed = value),
@@ -319,6 +423,10 @@ export class Traffic {
     );
     if (this.carltonX < -123) {
       this.carltonX = 861;
+    }
+    if (trainConflict(viewer, previous, this.carltonX, true)) {
+      this.carltonX = previous;
+      this.carltonSpeed = 0;
     }
   }
   vehicleY(i) {
@@ -351,8 +459,8 @@ export class Traffic {
       }
       return gap;
     };
-    let nose = this.noseY(),
-      gap = gapFor(tramTrack, nose, -1, halfWidth);
+    const rail = this.rail, station = this.railDistance(), nose = this.noseY();
+    let gap = station < noseToStart - 30 ? gapFor(tramTrack, nose, -1, halfWidth) : bendGap(viewer, station, -1, this);
     gap = Math.min(gap, streetcarRun - this.rail);
     if (this.stopAt(0, nose - 13.28, this.tramSpeed, 1)) {
       gap = Math.min(gap, nose - 13.28);
@@ -370,6 +478,11 @@ export class Traffic {
       this.doorCycle = 0;
     }
     this.transforms[1].t.y = wrapStreet(-this.rail, -300, streetcarRun);
+    if (trainConflict(viewer, station, this.railDistance(), false)) {
+      this.rail = rail;
+      this.transforms[1].t.y = -station;
+      this.tramSpeed = 0;
+    }
     let stage = clamp(Math.min(this.doorCycle - 0.33, this.dwell - 0.36) / 1.182, 0, 1);
     let lift = easeBand(stage, 0, 0.302);
     this.doorOpen = easeBand(stage, 0.31, 1);
@@ -378,8 +491,8 @@ export class Traffic {
       this.transforms[firstDoor + j].t = this.transforms[1].t.add(new V(-0.197 * lift, shifts[j] * this.doorOpen, 0));
     }
     for (let i = 0; i < trafficCars; i++) {
-      let dir = carDir(i),
-        nose = this.vehicleY(i) + dir * 2.38;
+      const position = this.vehicleY(i), distance = this.travel[i];
+      const dir = carDir(i), nose = position + dir * 2.38;
       if (i >= 5) {
         let north = i >= northFleet;
         let period = north ? 2366 : 881;
@@ -439,7 +552,8 @@ export class Traffic {
         this.transforms[2 + i].t.x =
           dir * (wrapStreet(carY(i) + dir * this.travel[i], north ? -639 : -58, period) - carY(i));
       } else {
-        let clear = gapFor(carX(i), nose, dir, 1.11);
+        let clear = i < 3 && position < startY + 30 ? bendGap(viewer, position, i, this) :
+          gapFor(carX(i), nose, dir, 1.11);
         let line = i < 3 ? (dir < 0 ? 13.07 : -9.84) : dir < 0 ? 5.08 : -0.94;
         let left = (line - nose) * dir;
         if (this.stopAt(i >= 3 ? 1 : 0, left, this.speed[i], 1.06)) {
@@ -457,6 +571,11 @@ export class Traffic {
         let a = i < 3 ? (dir < 0 ? -198 : -277) : dir < 0 ? -225 : -117;
         this.transforms[2 + i].t.x =
           wrapStreet(this.travel[i] + carY(i) * dir, a, i < 3 ? carRun : 342) - carY(i) * dir;
+      }
+      if (carConflict(viewer, i, position, this.vehicleY(i))) {
+        this.travel[i] = distance;
+        this.transforms[2 + i].t.x = dir * (position - carY(i));
+        this.speed[i] = 0;
       }
       let angle = this.travel[i] / 0.332;
       for (let side = 0; side < 2; side++) {
@@ -832,46 +951,8 @@ export class Traffic {
         boxes.push(new Collider(a.x - 0.062, a.y - 0.062, a.x + 0.062, a.y + 0.062));
       }
     }
-    let train = new Consist(this.railDistance());
-    let add = (p, dx, dy) => {
-      boxes.push(new Collider(p.x - dx, p.y - dy, p.x + dx, p.y + dy));
-    };
-    for (let j = 0; j < 5; j++) {
-      let a = j ? hinges[j - 1] : 0,
-        b = j == 4 ? length : hinges[j];
-      for (let k = 0; k < 5; k++) {
-        let d = (b - a) / 10;
-        let f = train.body[j];
-        add(
-          f.along(a + (2 * k + 1) * d),
-          Math.abs(f.x.x) * halfWidth + Math.abs(f.y.x) * d,
-          Math.abs(f.x.y) * halfWidth + Math.abs(f.y.y) * d,
-        );
-      }
-    }
-    let west = westbound(this.carltonX);
-    for (let j = 0; j < 5; j++) {
-      let a = j ? hinges[j - 1] : 0,
-        b = j == 4 ? length : hinges[j];
-      for (let k = 0; k < 5; k++) {
-        let d = (b - a) / 10;
-        let f = west.body[j];
-        add(
-          f.along(a + (2 * k + 1) * d),
-          Math.abs(f.x.x) * halfWidth + Math.abs(f.y.x) * d,
-          Math.abs(f.x.y) * halfWidth + Math.abs(f.y.y) * d,
-        );
-      }
-    }
-    for (let i = 0; i < trafficCars; i++) {
-      let f = roadPose(i, this.vehicleY(i));
-      for (let k = -1; k <= 1; k++) {
-        add(
-          f.p.add(f.t.scale(k * 1.574)),
-          Math.abs(f.t.y) * 1.06 + Math.abs(f.t.x) * 0.79,
-          Math.abs(f.t.x) * 1.06 + Math.abs(f.t.y) * 0.79,
-        );
-      }
-    }
+    coaches(new Consist(this.railDistance()), boxes);
+    coaches(westbound(this.carltonX), boxes);
+    for (let i = 0; i < trafficCars; i++) sedan(roadPose(i, this.vehicleY(i)), boxes);
   }
 }

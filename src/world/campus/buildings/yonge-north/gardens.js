@@ -67,7 +67,9 @@ export const scrivener = [
 // OSM woods 1213406158, 1012331256, 69706590, 1174692999 and rail
 // approaches. These are estimated crown positions inside the mapped areas.
 export const groves = [
-  [1342, 1336, 1447, 1340, 8.7],
+  // Keep the entire south row between the rink wall and the measured
+  // Basil Johnston Crescent sidewalk (EOR 3587), including the skew.
+  [1342, 1336.06, 1447, 1337.55, 8.7],
   [1342, 1348.8, 1447, 1354, 8.7],
   [1454, 1409.23, 1506, 1412.73, 7.97],
   [1413, 1425.77, 1503, 1429.19, 8.79],
@@ -129,6 +131,29 @@ for (const [x, y, r, t] of [
   [1436, 1918.8, 1506.47, 1918.11],
 ]) {
   for (let i = 0; i < (r - x) / 8.4; i++) rearTrees.push([x + i * 8.4, y + ((t - y) * i * 8.4) / (r - x)]);
+}
+// Shade trees bordering the Shaftesbury Place service loop and
+// the north parking aisle. The plan and mesh consume this *same* array.
+for (const site of rearTrees) {
+  const [x,y]=site;
+  // A narrow north-south service lane crosses the mapped woodland.
+  // Leave both 1.8 m walks and the diagonal east return clear. These
+  // positions also drive the obstacle rings in plan.js.
+  if(x>1616.92&&x<1628.08&&y>1830.7&&y<1869){
+    if(x<1622.5)site[0]=Math.min(x,1618.47+.08*Math.sin(y));
+    else {
+      site[0]=1627.67-.007*(y-1842);
+      if(y>1862)site[1]=1869.57;
+    }
+  }
+  if(Math.abs(x-1382.22052)<.001 && Math.abs(y-1447.68199)<.001)site[1]=1444.12;
+  if(x>1246&&x<1287&&y>1488&&y<1488.7)site[1]-=1.12;
+  if(Math.hypot(x-1665.596,y-1210.569)<.04)site[0]=1668.91;
+  if(Math.hypot(x-1664.6,y-1994.2)<.04)site[0]=1661.48;
+  if(x>=1668&&x<=1709){
+    if(y>=2040.3&&y<2045.2)site[1]=2038.31+.14*Math.cos(x);
+    if(y>2054.8&&y<2060.2)site[1]=2062.15+.17*Math.sin(x);
+  }
 }
 export function woodRise(x, y) {
   if (y >= 1256 && y <= 1396 && x >= 1627.2 && x < 1645.1)

@@ -1,0 +1,197 @@
+﻿侧,街道,门牌,市政地址点ID,X,Y,最近体量OID,均高m,OSM附近商户或建筑(约4m),BIA目录20260618,DineSafe最早至最晚记录(非开闭业),模型分区,选用商户或地标,楼层(推),处理状态
+北,Bloor St W,334,8418233,96.81,644.45,359920,10.12,Tim Hortons #304899718,7-Eleven · Tim Hortons,7-ELEVEN 2024-02-28~2025-12-19 · TIM HORTONS 2024-04-03~2026-06-18,334,TIM HORTONS / 7-ELEVEN,3,同门牌归段，附号及分租待核
+北,Bloor St W,336,14211053,82.64,655.66,357472,21.15,Freedom Mobile #5353571921,,,344,ZAAD / DUKE BARBER SHOP / 346 空铺 / 344 / FREEDOM MOBILE,6,按X投影归段，附号及分租待核
+北,Bloor St W,338,14211052,79.04,655.86,357472,21.15,Freedom Mobile #5353571921,,,344,ZAAD / DUKE BARBER SHOP / 346 空铺 / 344 / FREEDOM MOBILE,6,按X投影归段，附号及分租待核
+北,Bloor St W,340,14211051,75.29,656.04,357472,21.15,,,,344,ZAAD / DUKE BARBER SHOP / 346 空铺 / 344 / FREEDOM MOBILE,6,按X投影归段，附号及分租待核
+北,Bloor St W,342,8418235,71.41,656.46,357472,21.15,La La Bakeshop #2286832898,,,344,ZAAD / DUKE BARBER SHOP / 346 空铺 / 344 / FREEDOM MOBILE,6,按X投影归段，附号及分租待核
+北,Bloor St W,344,8418234,69.19,651.51,357472,21.15,La La Bakeshop #2286832898,Freedom Mobile,,344,ZAAD / DUKE BARBER SHOP / 346 空铺 / 344 / FREEDOM MOBILE,6,同门牌归段，附号及分租待核
+北,Bloor St W,346,14211050,67.88,655.73,357472,21.15,La La Bakeshop #2286832898 · Zaad #2286832904,Cuppa Tea,,344,ZAAD / DUKE BARBER SHOP / 346 空铺 / 344 / FREEDOM MOBILE,6,按X投影归段，附号及分租待核
+北,Bloor St W,348,8418230,66.41,651.52,357472,21.15,La La Bakeshop #2286832898 · Zaad #2286832904,Zaad,ZAAD 2024-03-07~2026-11-25,344,ZAAD / DUKE BARBER SHOP / 346 空铺 / 344 / FREEDOM MOBILE,6,按X投影归段，附号及分租待核
+北,Bloor St W,350,772784,57.53,655.99,357472,21.15,,,,,,,待复核，未匹配正面
+北,Bloor St W,356,14211048,42.18,655.13,357459,9.68,,,,360,SHOPPERS DRUG MART,2,按X投影归段，附号及分租待核
+北,Bloor St W,358,14211047,33.85,656.42,357459,9.68,,,,360,SHOPPERS DRUG MART,2,按X投影归段，附号及分租待核
+北,Bloor St W,360,30082473,27.8,662.08,359928,51.7,,Shopper’s Drug Mart,,360,SHOPPERS DRUG MART,2,同门牌归段，附号及分租待核
+北,Bloor St W,360,772785,26.71,669.25,359928,51.7,,Shopper’s Drug Mart,,360,SHOPPERS DRUG MART,2,同门牌归段，附号及分租待核
+北,Bloor St W,360A,14211046,17.62,656.6,357459,9.68,Shoppers Drug Mart #238726675,,,360,SHOPPERS DRUG MART,2,同门牌归段，附号及分租待核
+北,Walmer Rd,3,10759060,5.82,650.48,357459,9.68,,,,360,SHOPPERS DRUG MART,2,按X投影归段，附号及分租待核
+北,Walmer Rd,5,14211049,1.94,656.25,357459,9.68,,,,,,,待复核，未匹配正面
+北,Walmer Rd,7,14129900,-1.97,664.34,357459,9.68,,,,,,,待复核，未匹配正面
+北,Walmer Rd,4,10759043,-31.63,664.35,357463,7.84,Burrito Bandidos #729443832 · Annex Photo #6354886597 · Ghazale #12515333320,,,362,MAIDO / ANNEX PHOTO / WILD WING,2,按X投影归段，附号及分租待核
+北,Bloor St W,362,10736597,-32.94,655.84,357463,7.84,Burrito Bandidos #729443832 · Annex Photo #6354886597,"Annex Photo & Digital Imaging · Dr. Choong Tae Yoon, D.D.S. · H&R Block Canada Ltd. · Maido Japanese Restaurant · Natural Beauty Nails · Wild Wing",BURRITO BANDIDOS 2024-03-07~2025-09-05 · GHAZALE MIDDLE EASTERN 2024-03-07~2025-04-08 · SUSHI MAIDO 2023-12-04~2026-11-10 · WILD WING 2023-11-29~2025-12-01,362,MAIDO / ANNEX PHOTO / WILD WING / H&R BLOCK,2,同门牌归段，附号及分租待核
+北,Bloor St W,366A,14012331,-45.28,652.68,357463,7.84,So Famous #2286832915,,,366,TSO FAMOUS,3,同门牌归段，附号及分租待核
+北,Bloor St W,366,10736591,-47.46,650.74,357463,7.84,So Famous #2286832915,SO FAMOUS 真有名,SO FAMOUS 2024-03-11~2026-11-26,366,TSO FAMOUS,3,同门牌归段，附号及分租待核
+北,Bloor St W,368A,14012332,-50.71,652.68,357463,7.84,COBS Bread #2286832910 · So Famous #2286832915,,,370,COBS BREAD,3,按X投影归段，附号及分租待核
+北,Bloor St W,370,10736592,-54.12,650.53,357463,7.84,COBS Bread #2286832910 · Kenzo Ramen #6335841665,COBS Bread,COBS BREAD 2024-03-07~2026-09-16,370,COBS BREAD,3,同门牌归段，附号及分租待核
+北,Bloor St W,372A,14012333,-58.89,652.67,357463,7.84,Kenzo Ramen #6335841665 · Palgong Tea #9176691555,,,372,PALGONG / KENZO,3,同门牌归段，附号及分租待核
+北,Bloor St W,372,10736593,-59.74,651.1,357463,7.84,Kenzo Ramen #6335841665 · Palgong Tea #9176691555,Kenzo Japanese Noodle House · Palgong Tea,KENZO RAMEN/ PALGONG TEA 2023-11-16~2025-08-22,372,PALGONG / KENZO,3,同门牌归段，附号及分租待核
+北,Bloor St W,374A,14012334,-65.05,652.67,357463,7.84,Runners Shop #6335841664,,,374,THE RUNNERS SHOP,3,同门牌归段，附号及分租待核
+北,Bloor St W,374,10736596,-65.98,650.61,357463,7.84,Runners Shop #6335841664,The Runners Shop,,374,THE RUNNERS SHOP,3,同门牌归段，附号及分租待核
+北,Bloor St W,376A,14075244,-69.49,652.67,357463,7.84,St. Louis Bar & Grill #2286832909 · Runners Shop #6335841664,,,376,ST. LOUIS,3,同门牌归段，附号及分租待核
+北,Bloor St W,376,10736595,-70.13,656.56,357463,7.84,St. Louis Bar & Grill #2286832909,St. Louis Wings & Ribs,ST LOUIS BAR & GRILL 2024-01-23~2025-08-22 · ST LOUIS BAR & GRILL 2024-01-23~2026-11-30,376,ST. LOUIS,3,同门牌归段，附号及分租待核
+北,Bloor St W,378A,14075245,-75.16,652.66,357463,7.84,Vietnam Lovely Noodle #2286832921,,,378,LOVELY NOODLE,3,同门牌归段，附号及分租待核
+北,Bloor St W,378,10736590,-76.06,656.48,357463,7.84,Vietnam Lovely Noodle #2286832921,Vietnam Lovely Noodle,VIETNAM LOVELY NOODLE 2024-01-23~2026-11-30,378,LOVELY NOODLE,3,同门牌归段，附号及分租待核
+北,Bloor St W,382,14012336,-84.79,654.79,357779,8.91,Belly Buster #6354886596,Freshii,FRESHII 2024-03-11~2026-09-16,380,FRESHII / HEAL,2,按X投影归段，附号及分租待核
+北,Bloor St W,380,8417621,-89.55,650.64,357779,8.91,Freshii #803182823 · Belly Buster #6354886596,Heal,BELLY BUSTER SUBMARINES 2023-11-22~2024-12-12 · HEAL WELLNESS 2026-04-28~2026-11-26,380,FRESHII / HEAL,2,同门牌归段，附号及分租待核
+北,Bloor St W,380A,14211045,-91.46,655.16,357779,8.91,Freshii #803182823,,,380,FRESHII / HEAL,2,同门牌归段，附号及分租待核
+北,Bloor St W,384,8417594,-100.94,653.04,357492,6.43,Blanco Cantina #803149998,Blanco Cantina,BLANCO CANTINA 2025-02-24~2026-11-19,384,BLANCO CANTINA,2,同门牌归段，附号及分租待核
+北,Bloor St W,386,772796,-128.72,654.74,357507,7.72,Alex Cuts #5126396386 · Thunderstruck Books #6354886595,Fresh Kitchen + Juice Bar on Bloor · Thunderstruck Books,FRESH 2024-05-02~2026-06-19,386,THUNDERSTRUCK BOOKS / FRESH / Alex Cuts 二层,2,同门牌归段，附号及分租待核
+北,Bloor St W,388,772797,-135.13,656.5,360099,6.62,,,SOUPER HOT POT & TEA 2026-08-13~2026-11-17,388,,3,体量和陈列，商户未确认
+北,Bloor St W,390A,14115193,-140.68,652.57,360099,6.62,Triton #6354886593 · Esu Massage Therapy #6354886594,,,390,JIVA,3,同门牌归段，附号及分租待核
+北,Bloor St W,390,772798,-141.66,652.2,360099,6.62,Triton #6354886593 · Esu Massage Therapy #6354886594,"Esu Massage Therapy · Jiva Salon, Spa and Nutrition",,390,JIVA,3,同门牌归段，附号及分租待核
+北,Bloor St W,394,772799,-154.54,652.19,360096,10.27,Casa Lugo #5126398629 · The Chulo #6336090365,Celeb Thai Kitchen & Bar · The Chulo,Celeb Thair Kitchen & Bar 2026-04-17~2026-11-17 · THE CHULO 2024-01-31~2026-11-17,394,THE CHULO / CELEB THAI,3,同门牌归段，附号及分租待核
+北,Bloor St W,398,772800,-166.14,649.58,357906,7.26,,Edward & Associates · Mike Chronopoulos – Desjardins Insurance Agent,,398,398,2,体量和陈列，商户未确认
+北,Bloor St W,400,772801,-195.35,644.36,360103,8.61,,Brasserie Côte,,400,BRASSERIE COTE,3,同门牌归段，附号及分租待核
+北,Bloor St W,402,14211044,-198.94,644.59,360103,8.61,Scotty Bons #5126398700,Scotty Bons Caribbean Grill,SCOTTY BONS CARIBBEAN GRILL 2024-06-03~2026-06-02,402,SCOTTY BONS,3,同门牌归段，附号及分租待核
+北,Bloor St W,404,772802,-204.36,646.02,360103,8.61,Scotty Bons #5126398700 · Ollie Quinn #5424662423,Ollie & Quinn,,404,OLLIE QUINN,3,同门牌归段，附号及分租待核
+北,Bloor St W,406A,14211043,-207.83,644.11,360103,8.61,Ollie Quinn #5424662423 · Burger's Priest #6336090364,,,406,THE BURGER'S PRIEST,3,同门牌归段，附号及分租待核
+北,Bloor St W,406,772803,-209.54,644.84,360103,8.61,Ollie Quinn #5424662423 · Burger's Priest #6336090364,The Burger’s Priest,THE BURGER'S PRIEST 2024-03-14~2026-06-16,406,THE BURGER'S PRIEST,3,同门牌归段，附号及分租待核
+北,Bloor St W,408,772804,-211.91,641.99,360103,8.61,Fuwa Fuwa Japanese Pancakes #5268236421 · Burger's Priest #6336090364 · New Leaf Spa #6354886590,Fuwa Fuwa Japanese Pancakes,FUWA FUWA 2024-01-22~2026-11-20,408,FUWA FUWA,3,同门牌归段，附号及分租待核
+北,Bloor St W,408A,30066979,-213.29,642.78,360103,8.61,Fuwa Fuwa Japanese Pancakes #5268236421 · New Leaf Spa #6354886590,,,408,FUWA FUWA,3,同门牌归段，附号及分租待核
+北,Bloor St W,408B,30066980,-214.58,643.62,360103,8.61,Fuwa Fuwa Japanese Pancakes #5268236421 · New Leaf Spa #6354886590,,,408,FUWA FUWA,3,同门牌归段，附号及分租待核
+北,Bloor St W,410,772805,-219.88,650.61,360103,8.61,El Furniture Warehouse #4697780127,El Furniture Warehouse,EL FURNITURE WAREHOUSE 2024-01-24~2026-12-07,410,EL FURNITURE WAREHOUSE,3,同门牌归段，附号及分租待核
+北,Bloor St W,412,772806,-227.76,650.54,360101,9.16,Curbside Cycle #252334755,Atelier Pilates by Tmotion · Curbside Cycle · Sphinx Studio ELDOA & Pilates,,412,CURBSIDE CYCLE,3,同门牌归段，附号及分租待核
+北,Bloor St W,414,14211042,-228.04,647.72,360101,9.16,Curbside Cycle #252334755,,,412,CURBSIDE CYCLE,3,按X投影归段，附号及分租待核
+北,Bloor St W,416,772808,-233.67,650.63,360101,9.16,Pizzaiolo #6337090043,Pizzaiolo,PIZZAIOLO 2024-02-26~2026-10-01,416,PIZZAIOLO,3,同门牌归段，附号及分租待核
+北,Bloor St W,418,14211041,-233.85,647.71,360101,9.16,Pizzaiolo #6337090043,,,416,PIZZAIOLO,3,按X投影归段，附号及分租待核
+北,Bloor St W,420,14211040,-238.46,647.76,360101,9.16,Piya's Boutique #6337090042 · Pizzaiolo #6337090043,,,422,PIYA'S BOUTIQUE,3,按X投影归段，附号及分租待核
+北,Bloor St W,422,772810,-238.83,650.55,360101,9.16,Piya's Boutique #6337090042 · Pizzaiolo #6337090043,Piya’s Boutique,,422,PIYA'S BOUTIQUE,3,同门牌归段，附号及分租待核
+北,Bloor St W,424,14200360,-244.21,650.55,360101,9.16,Cong Caphe #2812081959 · Piya's Boutique #6337090042,Cộng Cà Phê,CONG CAPHE 2024-05-23~2026-08-05,424,CONG CAPHE,3,同门牌归段，附号及分租待核
+北,Bloor St W,426,14211039,-244.52,647.61,360101,9.16,Cong Caphe #2812081959 · Piya's Boutique #6337090042,,,424,CONG CAPHE,3,按X投影归段，附号及分租待核
+北,Bloor St W,428,14211038,-249.08,647.55,360101,9.16,Cong Caphe #2812081959 · Juxtapose Cards & Gifts #4697780126,,,430,JUXTAPOSE,3,按X投影归段，附号及分租待核
+北,Bloor St W,430,772814,-249.2,650.58,360101,9.16,Cong Caphe #2812081959 · Juxtapose Cards & Gifts #4697780126,Juxtapose Cards & Gifts,,430,JUXTAPOSE,3,同门牌归段，附号及分租待核
+北,Bloor St W,432,772815,-254.49,650.48,360101,9.16,Juxtapose Cards & Gifts #4697780126,Wiener’s Home Hardware,,432,HOME HARDWARE,3,同门牌归段，附号及分租待核
+北,Bloor St W,434,14211037,-254.81,647.58,360101,9.16,Juxtapose Cards & Gifts #4697780126,,,432,HOME HARDWARE,3,按X投影归段，附号及分租待核
+北,Bloor St W,436,14211036,-260.06,647.66,360101,9.16,Wiener's Home Hardware #4697780125,,,432,HOME HARDWARE,3,按X投影归段，附号及分租待核
+北,Bloor St W,438,772816,-260.26,650.59,360101,9.16,Wiener's Home Hardware #4697780125,,,432,HOME HARDWARE,3,按X投影归段，附号及分租待核
+北,Bloor St W,440,772817,-267.05,650.75,360101,9.16,Victory Cafe #4697780124 · mosaic #6354886589,Victory Café,VICTORY CAFE 2024-04-02~2026-09-15,440,VICTORY CAFE / MOSAIC,3,同门牌归段，附号及分租待核
+北,Bloor St W,442,10736610,-295.13,647.12,360116,7.27,Slanted Door #4697780123,"Slanted Door Art Gallery, Lounge, and Cafe",Jardin Sucre Patisserie 2026-12-02~2026-12-02 · SLANTED DOOR 2024-05-23~2026-04-14,442,444 / SLANTED DOOR,3,同门牌归段，附号及分租待核
+北,Bloor St W,444,14012344,-300.93,646.82,360116,7.27,,,,442,444 / SLANTED DOOR,3,按X投影归段，附号及分租待核
+北,Bloor St W,448,14211035,-305.65,646.72,360116,7.27,Nang Saigon #6354886588,,,450,NANG SAIGON,3,按X投影归段，附号及分租待核
+北,Bloor St W,450,10736611,-307.36,651.19,360116,7.27,Nang Saigon #6354886588,Nang Saigon,NANG SAIGON RESTAURANT 2024-07-05~2026-04-16,450,NANG SAIGON,3,同门牌归段，附号及分租待核
+北,Bloor St W,454,10736612,-312.2,651.18,360116,7.27,Eva's Original Chimneys #4919963798 · Glo On Annex #6354886587,Eva’s Original Chimneys / Guerrilla Burger (formerly Big Poppa’s),EVA'S ORIGINAL CHIMNEYS 2024-02-26~2026-10-09,454,EVA'S / Glo On Annex 二楼,3,同门牌归段，附号及分租待核
+北,Bloor St W,456,10736613,-317.62,646.2,360116,7.27,Sushi Coulture #1290812906 · Glo On Annex #6354886587,Ho K. Sung-Architect · Hongdae Banjeom Restaurant,Hong Dae Banjeom 2026-03-11~2026-09-29,456,HONGDAE BANJEOM,3,同门牌归段，附号及分租待核
+北,Bloor St W,460,10736614,-323.29,646.3,360116,7.27,,,KENSINGTON NATURAL BAKERY 2023-11-21~2025-12-16,460,BLOOR DENTAL / 460 原面包房,3,同门牌归段，附号及分租待核
+北,Bloor St W,462,10736600,-327.57,647.54,360116,7.27,Bloor Dental #5335713621,,,460,BLOOR DENTAL / 460 原面包房,3,按X投影归段，附号及分租待核
+北,Bloor St W,464,12107195,-331.96,647.55,360116,7.27,XBow Barbers Lounge #4697780122 · Bloor Dental #5335713621,Bloor Dental Clinic,,460,BLOOR DENTAL / 460 原面包房,3,按X投影归段，附号及分租待核
+北,Bloor St W,468,12107160,-333.82,646.21,360116,7.27,XBow Barbers Lounge #4697780122,,,468,XBOW BARBERS LOUNGE,3,体量和陈列，商户未确认
+北,Bloor St W,470,30022159,-335.35,647.56,360116,7.27,XBow Barbers Lounge #4697780122,,,468,XBOW BARBERS LOUNGE,3,体量和陈列，商户未确认
+北,Bloor St W,472,14211033,-337.8,647.54,360116,7.27,Alternative Arts #4697780121 · XBow Barbers Lounge #4697780122,,,474,ALTERNATIVE ARTS,3,按X投影归段，附号及分租待核
+北,Bloor St W,474,12107161,-339.72,646.23,360116,7.27,Alternative Arts #4697780121,Alternative Arts,,474,ALTERNATIVE ARTS,3,同门牌归段，附号及分租待核
+北,Bloor St W,476,12107162,-343.92,646.75,360116,7.27,Inti Crafts #4697780120,Inti Crafts,,476,INTI CRAFTS,3,同门牌归段，附号及分租待核
+北,Bloor St W,478,14012345,-347.16,652.94,360116,7.27,Repair and Run #4697780119 · Inti Crafts #4697780120,,,476,INTI CRAFTS,3,按X投影归段，附号及分租待核
+北,Bloor St W,480,12107163,-348.6,650.85,360116,7.27,Repair and Run #4697780119,"Repair and Run Professional Bike, E-Bike & E-Scooter Repair & Sales",,480,REPAIR AND RUN,3,同门牌归段，附号及分租待核
+北,Bloor St W,482,12107164,-353.5,650.84,360116,7.27,Japan Sushi #4697780118,Japan Sushi,JAPAN SUSHI 2024-06-24~2025-12-07 · Japan Sushi 2026-05-04~2026-11-05,482,JAPAN SUSHI,3,同门牌归段，附号及分租待核
+北,Bloor St W,484,14211032,-357.56,655.15,360116,7.27,Tenon Vegan Sushi #4697780117 · Japan Sushi #4697780118,,,486,TENON VEGAN SUSHI,3,按X投影归段，附号及分租待核
+北,Bloor St W,486,12107165,-360.08,650.75,360116,7.27,Tenon Vegan Sushi #4697780117,Tenon Vegan Sushi,TENON VEGAN SUSHI 2025-06-09~2026-11-27,486,TENON VEGAN SUSHI,3,同门牌归段，附号及分租待核
+北,Bloor St W,488,12107166,-363.78,650.7,360116,7.27,Waxbar Fuzz #6336090362,Fuzz Waxbar,,488,FUZZ WAX BAR,3,同门牌归段，附号及分租待核
+北,Bloor St W,488 1/2,14211031,-364.48,655.73,360116,7.27,Waxbar Fuzz #6336090362,,,488,FUZZ WAX BAR,3,同门牌归段，附号及分租待核
+北,Bloor St W,490,12107167,-368.52,650.71,360116,7.27,Top Gun Burger #4697780116 · Waxbar Fuzz #6336090362,Top Gun Burgers,TOP GUN BURGERS 2023-11-29~2025-06-11 · TOP GUN BURGERS 2023-11-29~2026-07-14,490,TOP GUN BURGERS,3,同门牌归段，附号及分租待核
+北,Bloor St W,492,12107168,-373.39,650.66,360116,7.27,Top Gun Burger #4697780116,,,492,,3,体量和陈列，商户未确认
+北,Bloor St W,494,12107169,-380.87,656.12,360116,7.27,Nadege #303251890,Nadège Patisserie,NADEGE PATISSERIE 2024-02-12~2026-05-07,494,NADEGE,3,同门牌归段，附号及分租待核
+北,Bloor St W,496,3633166,-406.5,647.09,360129,9.38,Value Buds #313440504,,,500,A&W / VALUE BUDS,3,按X投影归段，附号及分租待核
+北,Bloor St W,500,14115433,-411.87,648.02,360129,9.38,A&W #6336529573,A&W · Value Buds,A&W 2024-02-08~2026-03-09,500,A&W / VALUE BUDS,3,同门牌归段，附号及分租待核
+北,Bloor St W,500A,14211030,-415.96,647.96,360129,9.38,A&W #6336529573,,,500,A&W / VALUE BUDS,3,同门牌归段，附号及分租待核
+北,Bloor St W,504,3633167,-426.77,672.59,360121,13.11,Hot Docs Ted Rogers Cinema #6354886586,,,506,Hot Docs Ted Rogers Cinema,4,按X投影归段，附号及分租待核
+北,Bloor St W,508,14204826,-430.92,661.29,360121,13.11,,,,506,Hot Docs Ted Rogers Cinema,4,按X投影归段，附号及分租待核
+北,Bloor St W,506,13497812,-432.19,652.7,360121,13.11,,Hot Docs Ted Rogers Cinema,,506,Hot Docs Ted Rogers Cinema,4,同门牌归段，附号及分租待核
+北,Bloor St W,512,3633168,-444.63,658.36,360123,5.01,Dollarama #336141537,Dollarama,DOLLARAMA 2025-02-11~2025-02-11,512,DOLLARAMA,1,同门牌归段，附号及分租待核
+北,Bloor St W,520,3633169,-453.65,650.7,360131,9.99,Tonkatsu #6336529572,Mr. Tonkatsu Japanese Restaurant,MR TONKATSU 2024-02-08~2026-10-08,520,MR. TONKATSU,3,同门牌归段，附号及分租待核
+北,Bloor St W,522,3633170,-458.97,654.7,360128,6.05,The Jerk King #6336529571 · Tonkatsu #6336529572,Jerk King,JERK KING 2024-02-29~2026-09-17,522,JERK KING,3,同门牌归段，附号及分租待核
+北,Bloor St W,524,3633171,-462.87,651.71,360131,9.99,The Fry #6336529570 · The Jerk King #6336529571,The Fry,THE FRY 2023-12-20~2026-09-17,524,THE FRY,3,同门牌归段，附号及分租待核
+北,Bloor St W,524A,14211025,-464.11,658.42,360124,6.27,The Fry #6336529570,,,524,THE FRY,3,同门牌归段，附号及分租待核
+北,Bloor St W,526,3633172,-468.99,649.9,360131,9.99,Tim Hortons #6336529569 · The Fry #6336529570,Szechuan Noodle Bowl,TIM HORTONS 2025-11-25~2026-09-17,526,TIM HORTONS,3,同门牌归段，附号及分租待核
+北,Bloor St W,532,3633173,-480.21,657.01,360118,7.4,CIBC #62574880,CIBC,,532,CIBC,2,同门牌归段，附号及分租待核
+北,Bathurst St,807A,9523581,-484.27,674.82,360117,7.38,CIBC #62574880,,,807 Bathurst,VIVE FITNESS,2,按X投影归段，附号及分租待核
+北,Bathurst St,794,9523571,-510.49,660.41,114181,7.72,Pizza Pizza #62574874 · Jjin Toast #409183194 · CODA #5155596525,,,558,PIZZA PIZZA,2,按X投影归段，附号及分租待核
+北,Bathurst St,790,9517491,-510.92,649.24,114181,7.72,Pizza Pizza #62574874 · Jjin Toast #409183194 · CODA #5155596525,,,558,PIZZA PIZZA,2,按X投影归段，附号及分租待核
+北,Bathurst St,792,14211203,-511.05,655.24,114181,7.72,Pizza Pizza #62574874 · Jjin Toast #409183194 · CODA #5155596525,,,558,PIZZA PIZZA,2,按X投影归段，附号及分租待核
+北,Bloor St W,558,10872393,-511.69,644.45,114181,7.72,Pizza Pizza #62574874 · CODA #5155596525,,PIZZA PIZZA 2024-03-13~2026-08-10,558,PIZZA PIZZA,2,同门牌归段，附号及分租待核
+北,Bloor St W,560,14211202,-515.86,644.1,114181,7.72,Secrets From Your Sister #4466316496 · CODA #5155596525,,,560,SECRETS FROM YOUR SISTER,2,同门牌归段，附号及分租待核
+北,Bloor St W,562,13497807,-521.0,643.71,114181,7.72,Pizzeria Forno #388328439 · Secrets From Your Sister #4466316496,,PIZZERIA FORNACE 2025-04-22~2026-09-02,562,PIZZERIA FORNACE,2,同门牌归段，附号及分租待核
+北,Bloor St W,564,14211201,-525.38,643.73,114181,7.72,Price War #388328438 · Pizzeria Forno #388328439,,PRICE WAR 2025-10-15~2025-10-15,564,PRICE WAR,2,同门牌归段，附号及分租待核
+北,Bloor St W,566,13504609,-529.68,644.04,114181,7.72,Price War #388328438,,,564,PRICE WAR,2,按X投影归段，附号及分租待核
+北,Bloor St W,568,13497803,-545.16,660.82,114181,7.72,,,,568,570 ANTISOCIAL / 原 WINE RACK / 568,2,左券窗和右宽窗，层间格与门牌分隔推测，五月分租和室内待核
+北,Bloor St W,570,14122299,-545.42,652.96,114181,7.72,,,,568,570 ANTISOCIAL / 原 WINE RACK / 568,2,左券窗和右宽窗，层间格与门牌分隔推测，五月分租和室内待核
+北,Bloor St W,572A,14211024,-556.07,669.67,114181,7.72,Annex Naturopathic Clinic #6352795879 · Qi Natural #6352795880,,,572,HERBS AND NUTRITION,2,同门牌归段，附号及分租待核
+北,Bloor St W,572,10872398,-558.18,659.65,114181,7.72,Annex Naturopathic Clinic #6352795879 · Qi Natural #6352795880,,HERBS AND NUTRITION 2025-12-16~2025-12-16,572,HERBS AND NUTRITION,2,同门牌归段，附号及分租待核
+北,Bloor St W,574,10872399,-568.33,657.93,114181,7.72,TD #62574888,,,574,TD,2,同门牌归段，附号及分租待核
+北,Bloor St W,576,10872400,-574.61,652.62,114181,7.72,,,,580,VILLAGE MARKET,2,按X投影归段，附号及分租待核
+北,Bloor St W,578,14211023,-579.05,652.96,114181,7.72,Village Market #387456107 · Canadian Centre For Language And Cultural Studies #387456577,,,580,VILLAGE MARKET,2,按X投影归段，附号及分租待核
+北,Markham St,635,20037327,-582.54,666.38,114181,7.72,Village Market #387456107 · Canadian Centre For Language And Cultural Studies #387456577,,,580,VILLAGE MARKET,2,按X投影归段，附号及分租待核
+北,Markham St,633,5913857,-582.71,660.46,114181,7.72,Village Market #387456107 · Canadian Centre For Language And Cultural Studies #387456577,,,580,VILLAGE MARKET,2,按X投影归段，附号及分租待核
+北,Bloor St W,580,10872395,-583.51,653.18,114181,7.72,Village Market #387456107 · Canadian Centre For Language And Cultural Studies #387456577,,VILLAGE MARKET 2025-04-28~2026-05-12,580,VILLAGE MARKET,2,同门牌归段，附号及分租待核
+南,Spadina Ave,750,8418224,90.96,584.43,138451,10.37,Nice Cleaners #575245083,,,750 Spadina,Miles Nadal JCC / Nice Cleaners / 社区活动室 / Majestic Shawarma / Daily Dumpling,2,按X投影归段，附号及分租待核
+南,Bloor St W,415,772807,55.71,610.05,138030,10.06,Lawrence Freedman #575245066,Bloor Dental Health Centre · Fine Lash & Brow,,415,BLOOR DENTAL / Glossix Nail Spa,3,同门牌归段，附号及分租待核
+南,Bloor St W,417,772809,47.2,606.18,137988,8.55,WooJoo Bunsik #13117130716,The Annex Exchange · WOOJOO BUNSIK Korean Street Food,WOOJOO 2023-12-21~2026-11-03,417,WOOJOO BUNSIK,2,同门牌归段，附号及分租待核
+南,Bloor St W,425,772812,24.84,603.15,137815,5.57,Metro #22199522,Metro Supermarket,BENTO SUSHI 2024-06-25~2026-07-29 · METRO 2023-11-17~2026-07-29,425,METRO,1,同门牌归段，附号及分租待核
+南,Bloor St W,427,10736588,-41.7,603.54,138445,14.48,Jeanne Lamon Hal #13438140202 · Trinity-St. Paul's United Church #30454611,Trinity St. Paul’s United Church & Centre,ANNEX MONTESSORI 2024-06-13~2026-09-11 · TRINITY - ST. PAUL'S UNITED CHURCH 2024-05-30~2026-09-11,427,Trinity-St Paul’s,2,同门牌归段，附号及分租待核
+南,Bloor St W,459,8417595,-101.09,606.22,138441,8.1,Spirit of Math #12559166955,Sleep Country · Spirit of Math,,459,SLEEP COUNTRY,2,同门牌归段，附号及分租待核
+南,Bloor St W,459A,30122900,-102.76,613.83,138441,8.1,Spirit of Math #12559166955,,,459,SLEEP COUNTRY,2,同门牌归段，附号及分租待核
+南,Bloor St W,461,8417596,-107.1,615.81,138441,8.1,Chronic Collective Cannabis #575245044,Chronic Collective,,461,CHRONIC COLLECTIVE,2,同门牌归段，附号及分租待核
+南,Bloor St W,463,8417597,-112.46,601.19,138441,8.1,Knob Hill Cleaners #575245045,Knob Hill Cleaners,,463,KNOB HILL CLEANERS,2,同门牌归段，附号及分租待核
+南,Bloor St W,465,14075195,-114.68,606.38,138441,8.1,Knob Hill Cleaners #575245045,,,463,KNOB HILL CLEANERS,2,按X投影归段，附号及分租待核
+南,Bloor St W,467,14206205,-122.14,610.55,138441,8.1,Myeongdong Gyoza Kalguksu #575245047 · Indian Desire #575245048,,MYEONGDONG GYOZA KALGUKSU KOREAN RESTAURANT 2024-01-30~2026-11-02,467,MYEONGDONG GYOZA,3,同门牌归段，附号及分租待核
+南,Bloor St W,469,8417598,-127.44,611.87,138441,8.1,Indian Desire #575245048,Indian Desire,INDIAN DESIRE 2024-01-30~2026-11-12,469,INDIAN DESIRE,3,同门牌归段，附号及分租待核
+南,Bloor St W,471,14200355,-133.41,603.36,138441,8.1,BMV Books #336141536,BMV Books & BMV Café,,471,BMV BOOKS,3,同门牌归段，附号及分租待核
+南,Bloor St W,473,14211034,-140.65,602.78,138441,8.1,,,,471,BMV BOOKS,3,按X投影归段，附号及分租待核
+南,Bloor St W,475,772830,-147.51,610.68,138441,8.1,,,,475,475,2,体量和陈列，商户未确认
+南,Bloor St W,481,772833,-159.72,604.71,138441,8.1,,Fogelman Law · GSH Medical · Value Village Boutique,,481,VALUE VILLAGE BOUTIQUE,3,同门牌归段，附号及分租待核
+南,Bloor St W,483,772835,-196.77,615.11,138372,8.22,Future Bistro #575245038 · The lab #7575846291,Future Bistro,FUTURE BISTRO 2024-03-19~2026-11-12,483,FUTURE BISTRO,3,同门牌归段，附号及分租待核
+南,Bloor St W,485,772836,-202.61,615.13,138372,8.22,Future Bistro #575245038,,,483,FUTURE BISTRO,3,按X投影归段，附号及分租待核
+南,Bloor St W,487,772838,-208.26,615.16,138372,8.22,Brown Donkatsu #575245039,Brown Donkatsu,BROWN DONKATSU 2025-04-23~2026-11-05,487,BROWN DONKATSU,3,同门牌归段，附号及分租待核
+南,Bloor St W,489A,14115195,-211.14,607.34,138372,8.22,M Chá Bar #575245041,,,491,M CHA BAR,3,按X投影归段，附号及分租待核
+南,Bloor St W,491,772841,-213.99,605.1,138372,8.22,M Chá Bar #575245041,M Cha Bar,M CHABAR 2025-06-30~2026-07-14,491,M CHA BAR,3,同门牌归段，附号及分租待核
+南,Bloor St W,493,772843,-219.93,605.13,138372,8.22,Monkey Sushi #575245017,Monkey Sushi,MONKEY SUSHI 2024-04-03~2026-09-09,493,MONKEY SUSHI,3,同门牌归段，附号及分租待核
+南,Bloor St W,495A,14115237,-224.42,607.57,138372,8.22,Souvlaki Place #575245019,,,495,SOUVLAKI PLACE,3,同门牌归段，附号及分租待核
+南,Bloor St W,495,772845,-225.27,605.17,138372,8.22,Souvlaki Place #575245019,Souvlaki Place,SOUVLAKI PLACE 2023-11-29~2026-06-29,495,SOUVLAKI PLACE,3,同门牌归段，附号及分租待核
+南,Bloor St W,497,772847,-230.91,615.27,138372,8.22,FunGuyz #7575846294 · Blaze District #14287934466,,,497,BLAZE DISTRICT,3,物业照片核三层联檐与砖带，分户界线推测，五月分租和室内待核
+南,Bloor St W,499A,14115243,-235.91,607.76,138372,8.22,420 Zone #5424748621 · FunGuyz #7575846294 · Relocation #8319644285,,,499,420 ZONE / RELOCATION,3,同门牌归段，附号及分租待核
+南,Bloor St W,499,772848,-236.81,605.25,138372,8.22,420 Zone #5424748621 · Relocation #8319644285,420 Zone · Relocation Vintage,,499,420 ZONE / RELOCATION,3,同门牌归段，附号及分租待核
+南,Bloor St W,501,772849,-244.15,601.63,138372,8.22,Ahmetzade #575245026,Ahmetzade,AHMETZADE 2026-05-15~2026-10-08 · SIMIT-CHI 2025-04-09~2026-01-02,501,AHMETZADE,2,同门牌归段，附号及分租待核
+南,Bloor St W,503,772850,-255.69,601.91,138372,8.22,Bulk Barn #310146977 · Annex Billiard Club #575245031,Bulk Barn,BULK BARN 2025-08-28~2025-08-28,503,BULK BARN,2,同门牌归段，附号及分租待核
+南,Bloor St W,505,14211029,-260.71,601.63,138372,8.22,,,,503,BULK BARN,2,按X投影归段，附号及分租待核
+南,Bloor St W,507,14211028,-262.05,596.17,138372,8.22,,Annex Billiards Club,THE ANNEX BILLIARDS CLUB 2024-01-15~2026-11-05,507,ANNEX BILLIARDS,2,同门牌归段，附号及分租待核
+南,Bloor St W,509,772852,-267.08,601.94,138372,8.22,Mezcalero #575245033 · Seekers Books #7575846299,Mezcalero · Seekers Books · Wildhearts Cafe,MEZCALERO & TAPAS 2024-04-05~2026-10-13 · WILD HEARTS CAFE 2024-04-05~2026-10-13,509,SEEKERS BOOKS / MEZCALERO / WILDHEARTS CAFE,2,同门牌归段，附号及分租待核
+南,Bloor St W,509A,14211027,-267.71,596.8,138372,8.22,Mezcalero #575245033 · Seekers Books #7575846299,,,509,SEEKERS BOOKS / MEZCALERO / WILDHEARTS CAFE,2,同门牌归段，附号及分租待核
+南,Bloor St W,509B,14211026,-270.48,592.53,138372,8.22,Mezcalero #575245033 · Seekers Books #7575846299,,,509,SEEKERS BOOKS / MEZCALERO / WILDHEARTS CAFE,2,同门牌归段，附号及分租待核
+南,Bloor St W,511,10736615,-293.93,607.19,138354,7.89,Crafty Coyote #575248139,Crafty Coyote · DestinationWeddings.com,THE CRAFTY COYOTE 2024-04-05~2026-09-30,511,CRAFTY COYOTE,2,同门牌归段，附号及分租待核
+南,Bloor St W,513,10736616,-299.26,607.28,138354,7.89,Presse Internationale #339423478 · EAT BKK #575248140,Eat BKK,EAT BKK THAI KITCHEN 2024-05-08~2026-11-18,513,EAT BKK,2,同门牌归段，附号及分租待核
+南,Bloor St W,515,10736617,-305.88,605.27,138354,7.89,Presse Internationale #339423478 · Red Lantern #575248141 · Knifewear #575248142,Presse Internationale,PEACEFUL RESTAURANT 2025-08-28~2026-03-23 · Red Lantern 2026-10-26~2026-10-26,515,PEACEFUL RESTAURANT / Presse Internationale,2,同门牌归段，附号及分租待核
+南,Bloor St W,517,10736618,-311.04,606.47,138354,7.89,Knifewear #575248142 · Glass Monocle #575248143,Knifewear Toronto,,517,KNIFEWEAR,3,同门牌归段，附号及分租待核
+南,Bloor St W,519,10736619,-315.51,608.21,138354,7.89,Glass Monocle #575248143 · Gully #575248144 · Academy of Music #6359437463,Annex Academy of Music · Glass Monocle,,519,GLASS MONOCLE,3,同门牌归段，附号及分租待核
+南,Bloor St W,521,10736620,-320.27,609.96,138354,7.89,Gully #575248144 · Toronto Beauty Room #12817266842,Gully · Toronto Beauty Room,GULLY 2023-12-20~2026-11-13,521,GULLY / Toronto Beauty Room 二楼,2,同门牌归段，附号及分租待核
+南,Bloor St W,523A,14115517,-324.98,607.27,138354,7.89,easy financials #575248145,,,523,EASYFINANCIAL,3,同门牌归段，附号及分租待核
+南,Bloor St W,523,10736621,-325.93,610.3,138354,7.89,easy financials #575248145 · Sushi on Bloor #575248146,Easy Financial,,523,EASYFINANCIAL,3,同门牌归段，附号及分租待核
+南,Bloor St W,525,10736622,-330.92,607.26,138354,7.89,Sushi on Bloor #575248146,Sushi on Bloor,SUSHI ON BLOOR 2024-01-24~2026-10-27,525,SUSHI ON BLOOR,3,同门牌归段，附号及分租待核
+南,Bloor St W,527,12107170,-343.82,606.73,138358,9.32,Penguin Pickup #4697780129 · Dance Annex #6359437465 · Ghost Bureau #6359437466,Common Sort · Dance Annex · Jasmina Pilasanovic MSW RSW · Jaya Integrative Health Centre,,527,COMMON SORT / Dance Annex,3,同门牌归段，附号及分租待核
+南,Bloor St W,529,12107171,-356.35,601.73,138358,9.32,Lee's Palace #575254670 · Bombay Roti #6359437464 · Zabardast Biryanis #13115501698,Bombay Roti · Lee’s Palace,BOMBAY ROTI 2024-05-21~2026-11-02,529,Lee’s Palace / Zabardast Biryanis,2,同门牌归段，附号及分租待核
+南,Bloor St W,533,12107172,-364.78,612.29,138358,9.32,Barber Shisha #339423902,,Flymood Cafe and lounge 2026-02-24~2026-05-20 · La Mixteca 2026-08-11~2026-09-11,533,FLYMOOD,3,同门牌归段，附号及分租待核
+南,Bloor St W,535,12107173,-368.9,615.96,138358,9.32,Mr. Mart #339423490,Mr. Mart,MR. MART 2024-08-13~2026-12-03,535,MR. MART,3,同门牌归段，附号及分租待核
+南,Bloor St W,535B,14206203,-372.74,598.39,138358,9.32,Altima Dental #339423484 · Mr. Mart #339423490,,,535,MR. MART,3,Altima 门见紧邻 537 组，楼上 535 号，分租待核
+南,Bloor St W,535A,14206204,-372.89,602.25,138358,9.32,Altima Dental #339423484 · Mr. Mart #339423490,,,535,MR. MART,3,Altima 门见紧邻 537 组，楼上 535 号，分租待核
+南,Bloor St W,537,12107174,-378.52,616.35,138358,9.32,Altima Dental #339423484,,Taisho Japanese BBQ 2026-07-15~2026-11-18,537,535 Altima Dental 二楼 / 537 TAISHO 筹备 / 537A,2,物业照核实两层、斜门、上层凸窗、诊所双牌，露台细部推测，五月分租和室内待核
+南,Bloor St W,539,3633153,-407.92,607.13,138365,8.68,Paupers Pub #303251580,Paupers Pub,PAUPERS PUB 2024-07-03~2026-12-04,539,PAUPERS PUB,2,同门牌归段，附号及分租待核
+南,Bloor St W,549,3633156,-415.35,612.61,138365,8.68,Kibo Sushi #575254662,Kibo Sushi Annex,KIBO ANNEX 2023-11-16~2026-10-27,549,KIBO SUSHI,3,同门牌归段，附号及分租待核
+南,Bloor St W,551,3633157,-422.29,611.38,138365,8.68,Shelby's #575254652,Shelby’s · XBow Barber’s Lounge (Formerly Mancave Barbers),SHELBY'S LEGENDARY SHAWARMA 2023-11-27~2026-10-07,551,SHELBY'S,3,同门牌归段，附号及分租待核
+南,Bloor St W,553,3633158,-426.42,616.21,138365,8.68,Popeyes #575254656,Popeye’s,POPEYES LOUISIANA KITCHEN 2024-02-22~2026-07-31,553,POPEYES,3,同门牌归段，附号及分租待核
+南,Bloor St W,553A,6362743,-428.72,615.46,138365,8.68,Popeyes #575254656,,,553,POPEYES,3,同门牌归段，附号及分租待核
+南,Bloor St W,555,3633155,-437.42,610.35,138365,8.68,Midoco Art & Office Supplies #2321073227 · FORTE Massage Therapy #12817266840,Aatash Intuitive Healing Arts · Eric Mills Editing/DTP · FORTE Massage Therapy · Midoco · Modus Research,,555,MIDOCO,3,同门牌归段，附号及分租待核
+南,Bloor St W,559,3633159,-453.14,605.66,138338,9.72,Big Way Hot Pot #303252636 · Drop the Ink #13115501696,Big Way Hot Pot,BIG WAY HOT POT 2025-08-14~2026-10-08,559,BIG WAY HOT POT / Drop the Ink 二楼,3,同门牌归段，附号及分租待核
+南,Bloor St W,561,3633160,-461.73,606.58,138337,9.51,,Bellis Café & Bar (inside Nomas Hotel) · Nomas Hotel,Bellis 2026-03-05~2026-10-27,561,BELLIS / Nomas Hotel,3,同门牌归段，附号及分租待核
+南,Bloor St W,563,3633161,-468.76,604.68,138336,6.55,Insomnia #575254646 · LaView Photography & Flower #13290063160,Insomnia Restaurant,INSOMNIA 2024-02-12~2026-10-07,563,INSOMNIA,3,同门牌归段，附号及分租待核
+南,Bathurst St,787,30028847,-477.72,580.18,139631,7.6,Fresh Burger #575254650 · Vape World #11034675422,,,787 Bathurst,PANAGO,9,同门牌归段，开间估算
+南,Bathurst St,793,768009,-480.09,594.24,138340,8.96,Fresh Burger #575254650 · George's Deli & B.B.Q. #2796374569 · Aki Donburi #6551628747,,,793 Bathurst,AKI DONBURI,3,同门牌归段，开间估算
+南,Bloor St W,565,3633154,-480.09,613.31,138340,8.96,Fresh Burger #575254650 · George's Deli & B.B.Q. #2796374569 · Aki Donburi #6551628747,The Fancy Induced Burger · Vape World,FANCY BURGER 2024-03-22~2026-05-21,565,565 / VAPE WORLD / FANCY BURGER,2,同门牌归段，附号及分租待核
+南,Bathurst St,791,768008,-480.2,591.49,138340,8.96,Fresh Burger #575254650 · George's Deli & B.B.Q. #2796374569 · Aki Donburi #6551628747,,,791 Bathurst,THE BARBER SHOP,3,同门牌归段，开间估算
+南,Bathurst St,795,768011,-481.16,602.82,138340,8.96,Fresh Burger #575254650 · George's Deli & B.B.Q. #2796374569 · Aki Donburi #6551628747,,,795 Bathurst,GEORGE’S DELI BBQ,3,同门牌归段，开间估算
+南,Bathurst St,780,30108772,-516.74,591.86,101719,7.95,,,,567,Mirvish Village / LCBO (Bathurst),26,按X投影归段，附号及分租待核
+南,Bathurst St,770,30108773,-517.33,576.4,101719,7.95,,,,567,Mirvish Village / LCBO (Bathurst),26,按X投影归段，附号及分租待核
+南,Bloor St W,567,30135688,-522.7,608.47,101719,7.95,,,,567,Mirvish Village / LCBO (Bathurst),26,按X投影归段，附号及分租待核
+南,Bloor St W,571,10872397,-525.55,606.89,101719,7.95,,,,567,Mirvish Village / LCBO (Bathurst),26,按X投影归段，附号及分租待核
+南,Bloor St W,569,30108771,-534.5,612.05,101719,7.95,,,,567,Mirvish Village / LCBO (Bathurst),26,按X投影归段，附号及分租待核
+南,Bloor St W,571,30108747,-538.78,599.9,101719,7.95,,,,567,Mirvish Village / LCBO (Bathurst),26,按X投影归段，附号及分租待核
+南,Bloor St W,573,30135872,-556.3,611.92,106427,12.17,,,,575,Mirvish Village / BMO,26,按X投影归段，附号及分租待核
+南,Bloor St W,581,10872401,-566.72,593.27,106428,15.88,,,,575,Mirvish Village / BMO,26,按X投影归段，附号及分租待核
+南,Bloor St W,575,30108751,-570.4,610.86,106427,12.17,,,,575,Mirvish Village / BMO,26,按X投影归段，附号及分租待核
+南,Markham St,625,30108746,-579.9,598.49,106427,12.17,BMO #12044125439,,,575,Mirvish Village / BMO,26,按X投影归段，附号及分租待核
+南,Markham St,615,30108756,-580.84,584.29,106427,12.17,BMO #12044125439,,,575,Mirvish Village / BMO,26,按X投影归段，附号及分租待核

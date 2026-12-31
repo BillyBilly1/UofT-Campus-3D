@@ -1,0 +1,569 @@
+inventory,csv_line,address,subject,evidence_or_limit,frame,album
+north-units,2,820 Yonge,,无主标识　52 @1435–1670,F220,../qa/yonge2/index.html#F220
+north-units,3,820 Yonge,,无主标识　52 @1435–1670,F219,../qa/yonge2/index.html#F219
+north-units,4,820 Yonge,CUMBERLAND TERRACE,有影像线索　52 @1435–1670　OSM 同号同名,F218,../qa/yonge2/index.html#F218
+north-units,5,765 Yonge,,无主标识　52 @1435–1670,F217,../qa/yonge2/index.html#F217
+north-units,6,767 Yonge,,无主标识　52 @1435–1670,F216,../qa/yonge2/index.html#F216
+north-units,7,769 Yonge,,无主标识　52 @1435–1670,F215,../qa/yonge2/index.html#F215
+north-units,8,771 Yonge,,无主标识　52 @1435–1670,F214,../qa/yonge2/index.html#F214
+north-units,9,826 Yonge,,无主标识　52 @1435–1670,F212,../qa/yonge2/index.html#F212
+north-units,10,775 Yonge,,无主标识　52 @1435–1670,F213,../qa/yonge2/index.html#F213
+north-units,11,828 Yonge,,无主标识　52 @1435–1670,F211,../qa/yonge2/index.html#F211
+north-units,12,830 Yonge,,无主标识　52 @1435–1670,F210,../qa/yonge2/index.html#F210
+north-units,13,832 Yonge,,无主标识　52 @1435–1670,F209,../qa/yonge2/index.html#F209
+north-units,14,834 Yonge,,无主标识　52 @1435–1670,F208,../qa/yonge2/index.html#F208
+north-units,15,836 Yonge,,无主标识　52 @1435–1670,F207,../qa/yonge2/index.html#F207
+north-units,16,838 Yonge,1 YORKVILLE DENTAL,"有影像线索　52 @1518,1530　两库无同号全名匹配",F206,../qa/yonge2/index.html#F206
+north-units,17,840 Yonge,QB HOUSE,"有影像线索　52 @1518,1530　两库无同号全名匹配",F205,../qa/yonge2/index.html#F205
+north-units,18,842 Yonge,,"无主标识　52 @1518,1530",F204,../qa/yonge2/index.html#F204
+north-units,19,844 Yonge,,"无主标识　52 @1518,1530",F203,../qa/yonge2/index.html#F203
+north-units,20,846 Yonge,,"无主标识　52 @1518,1530",F202,../qa/yonge2/index.html#F202
+north-units,21,848 Yonge,,"无主标识　52 @1518,1530",F201,../qa/yonge2/index.html#F201
+north-units,22,850 Yonge,THE ONE CAVIAR BAR,"有影像线索　52 @1518,1530　两库无同号全名匹配",F200,../qa/yonge2/index.html#F200
+north-units,23,852 Yonge,INFINITY MART,"有名录线索　52 @1518,1530　DineSafe 同号同名",F199,../qa/yonge2/index.html#F199
+north-units,24,18 Yorkville,TIM HORTONS,有名录线索　52 @1435–1670　两库无同号全名匹配,F198,../qa/yonge2/index.html#F198
+north-units,25,18 Yorkville,MARKIE'S,有名录线索　52 @1435–1670　两库无同号全名匹配,F197,../qa/yonge2/index.html#F197
+north-units,26,807 Yonge,MAMMA'S PIZZA,有影像线索　52 @1569–1577　OSM、DineSafe 同号同名,F196,../qa/yonge2/index.html#F196
+north-units,27,860 Yonge,SOLO BACE,有名录线索　52 @1435–1670　OSM 同号同名,F194,../qa/yonge2/index.html#F194
+north-units,28,809 Yonge,WEEDJAR,有影像线索　52 @1581　OSM 同号同名,F195,../qa/yonge2/index.html#F195
+north-units,29,811 Yonge,BURRITO BOYZ,有名录线索　52 @1435–1670　OSM、DineSafe 同号同名,F193,../qa/yonge2/index.html#F193
+north-units,30,813 Yonge,LEE CHEN ASIAN BISTRO,有影像线索　52 @1587　OSM、DineSafe 同号同名,F192,../qa/yonge2/index.html#F192
+north-units,31,862 Yonge,,无主标识　52 @1435–1670,F191,../qa/yonge2/index.html#F191
+north-units,32,817 Yonge,TORONTO ISLAMIC CENTRE,有影像线索　52 @1591–1596　两库无同号全名匹配,F190,../qa/yonge2/index.html#F190
+north-units,33,874 Yonge,POPPADUM,有名录线索　52 @1435–1670　OSM、DineSafe 同号同名,F189,../qa/yonge2/index.html#F189
+north-units,34,876 Yonge,RANDY'S ROTI,有名录线索　52 @1435–1670　两库无同号全名匹配,F188,../qa/yonge2/index.html#F188
+north-units,35,819 Yonge,DOWNTOWN DENTAL,有名录线索　52 @1435–1670　两库无同号全名匹配,F187,../qa/yonge2/index.html#F187
+north-units,36,878 Yonge,CAFE ROSARIUM,有名录线索　52 @1435–1670　DineSafe 同号同名,F186,../qa/yonge2/index.html#F186
+north-units,37,821 Yonge,,无主标识　52 @1435–1670,F185,../qa/yonge2/index.html#F185
+north-units,38,823 Yonge,BEAUTE D'AMOUR,有名录线索　52 @1435–1670　两库无同号全名匹配,F184,../qa/yonge2/index.html#F184
+north-units,39,890 Yonge,IN STYLE HOME,有影像线索　53 @0–325　两库无同号全名匹配,F183,../qa/yonge2/index.html#F183
+north-units,40,890 Yonge,COSMETIC SURGERY CLINIC,有影像线索　53 @0–325　两库无同号全名匹配,F182,../qa/yonge2/index.html#F182
+north-units,41,890 Yonge,LENSR OPTICAL,有影像线索　53 @0–325　两库无同号全名匹配,F181,../qa/yonge2/index.html#F181
+north-units,42,890 Yonge,890,address only　53 @0–325,F180,../qa/yonge2/index.html#F180
+north-units,43,890 Yonge,ROSEDALE DENTAL,有影像线索　53 @0–325　两库无同号全名匹配,F179,../qa/yonge2/index.html#F179
+north-units,44,900 Yonge,900,address only　53 @0–325,F178,../qa/yonge2/index.html#F178
+north-units,45,890 Yonge,CROWN & DRAGON,有影像线索　53 @0–325　两库无同号全名匹配,F177,../qa/yonge2/index.html#F177
+north-units,46,906 Yonge,RIDPATH'S,有影像线索　53 @13.2–17.1　两库无同号全名匹配,F176,../qa/yonge2/index.html#F176
+north-units,47,908 Yonge,,无主标识　53 @13.2–42.1,F175,../qa/yonge2/index.html#F175
+north-units,48,912 Yonge,,无主标识　53 @13.2–42.1,F173,../qa/yonge2/index.html#F173
+north-units,49,869 Yonge,,无主标识　53 @36–43,F174,../qa/yonge2/index.html#F174
+north-units,50,871 Yonge,,无主标识　53 @36–43,F172,../qa/yonge2/index.html#F172
+north-units,51,914 Yonge,,无主标识　53 @13.2–42.1,F171,../qa/yonge2/index.html#F171
+north-units,52,873 Yonge,,无主标识　53 @36–43,F170,../qa/yonge2/index.html#F170
+north-units,53,920 Yonge,OXFORD COLLEGE,有影像线索　53 @13.2–42.1　两库无同号全名匹配,F169,../qa/yonge2/index.html#F169
+north-units,54,877 Yonge,JACKMAN PERFORMANCE CENTRE,有影像线索　53 @56–61　两库无同号全名匹配,F168,../qa/yonge2/index.html#F168
+north-units,55,926 Yonge,,无主标识　53 @47.5–64,F167,../qa/yonge2/index.html#F167
+north-units,56,879 Yonge,,无主标识　53 @56–61,F166,../qa/yonge2/index.html#F166
+north-units,57,920 Yonge,COFFEE LUNAR,有影像线索　53 @47.5–64　DineSafe 同号同名,F165,../qa/yonge2/index.html#F165
+north-units,58,881 Yonge,HAPPY BURGER,有影像线索　53 @56–61　OSM、DineSafe 同号同名,F164,../qa/yonge2/index.html#F164
+north-units,59,885 Yonge,TIRE BITER,有影像线索　53 @56–61　OSM 同号同名,F163,../qa/yonge2/index.html#F163
+north-units,60,930 Yonge,,无主标识　53 @47.5–64,F162,../qa/yonge2/index.html#F162
+north-units,61,887 Yonge,CIVELLO,有名录线索　53 @0–325　OSM 同号同名,F161,../qa/yonge2/index.html#F161
+north-units,62,932 Yonge,SUBWAY,有影像线索　53 @61–94　OSM、DineSafe 同号同名,F160,../qa/yonge2/index.html#F160
+north-units,63,889 Yonge,889 YOGA,有名录线索　53 @0–325　两库无同号全名匹配,F159,../qa/yonge2/index.html#F159
+north-units,64,891 Yonge,GENTLE BEAU CLEANERS,有名录线索　53 @0–325　OSM 同号同名,F158,../qa/yonge2/index.html#F158
+north-units,65,934 Yonge,TAO TEA LEAF,有影像线索　53 @61–94　OSM 同号同名,F157,../qa/yonge2/index.html#F157
+north-units,66,893 Yonge,CONTAX,有名录线索　53 @0–325　OSM 同号同名,F155,../qa/yonge2/index.html#F155
+north-units,67,936 Yonge,EXPEDIA CRUISES,有影像线索　53 @61–94　OSM 同号同名,F156,../qa/yonge2/index.html#F156
+north-units,68,938 Yonge,,无主标识　53 @61–94,F154,../qa/yonge2/index.html#F154
+north-units,69,895 Yonge,ROBOT BOIL HOUSE,有影像线索　53 @98　OSM、DineSafe 同号同名,F153,../qa/yonge2/index.html#F153
+north-units,70,944 Yonge,DAVID MITCHELL,有影像线索　53 @61–94　两库无同号全名匹配,F152,../qa/yonge2/index.html#F152
+north-units,71,901 Yonge,MONKEY SUSHI,有影像线索　53 @98　DineSafe 同号同名,F151,../qa/yonge2/index.html#F151
+north-units,72,946 Yonge,ROLLSTAR SUSHI,有影像线索　53 @61–94　OSM、DineSafe 同号同名,F150,../qa/yonge2/index.html#F150
+north-units,73,901 Yonge,U TEA,有名录线索　53 @0–325　OSM、DineSafe 同号同名,F149,../qa/yonge2/index.html#F149
+north-units,74,948 Yonge,INS MARKET,有影像线索　53 @61–94　两库无同号全名匹配,F148,../qa/yonge2/index.html#F148
+north-units,75,901 Yonge,JDED,有名录线索　53 @0–325　两库无同号全名匹配,F147,../qa/yonge2/index.html#F147
+north-units,76,901 Yonge,WAY YOUNG,有名录线索　53 @0–325　两库无同号全名匹配,F146,../qa/yonge2/index.html#F146
+north-units,77,909 Yonge,EL TENEDOR,有影像线索　53 @120–126　DineSafe 同号同名,F145,../qa/yonge2/index.html#F145
+north-units,78,950 Yonge,EFFORT TRUST,有名录线索　53 @0–325　两库无同号全名匹配,F143,../qa/yonge2/index.html#F143
+north-units,79,913 Yonge,SILVER4U,实拍金字为 913，OSM 列 911　53 @126.75–127.15　两库无同号全名匹配,F144,../qa/yonge2/index.html#F144
+north-units,80,917 Yonge,SPARK SHOP & COFFEE,有影像线索　53 @128–130　两库无同号全名匹配,F142,../qa/yonge2/index.html#F142
+north-units,81,919 Yonge,ROSEDALE COMPUTERS,有名录线索　53 @0–325　OSM 同号同名,F141,../qa/yonge2/index.html#F141
+north-units,82,921 Yonge,POWER INSTITUTE,有影像线索　53 @138　两库无同号全名匹配,F140,../qa/yonge2/index.html#F140
+north-units,83,950 Yonge,,无主标识　53 @0–325,F138,../qa/yonge2/index.html#F138
+north-units,84,925 Yonge,THE AUTOMATED GROUP,店方地址与影片相符　53 @141.2　两库无同号全名匹配,F139,../qa/yonge2/index.html#F139
+north-units,85,925 Yonge,PEARL ALTERATION,有影像线索　53 @142–146　两库无同号全名匹配,F137,../qa/yonge2/index.html#F137
+north-units,86,927 Yonge,CHRISTIAN SCIENCE READING ROOM,有影像线索　53 @147.3–151.2　OSM 同号同名,F136,../qa/yonge2/index.html#F136
+north-units,87,980 Yonge,,无主标识　53 @0–325,F135,../qa/yonge2/index.html#F135
+north-units,88,980 Yonge,KERHOULAS DENTAL,有名录线索　53 @0–325　两库无同号全名匹配,F134,../qa/yonge2/index.html#F134
+north-units,89,931 Yonge,SPRING CAFE,有名录线索　53 @0–325　两库无同号全名匹配,F133,../qa/yonge2/index.html#F133
+north-units,90,980 Yonge,,无主标识　53 @0–325,F132,../qa/yonge2/index.html#F132
+north-units,91,1000 Yonge,,无主标识　53 @0–325,F131,../qa/yonge2/index.html#F131
+north-units,92,2 Crescent Rd,PARIS GROCERY,有影像线索　53 @292　两库无同号全名匹配,N092,../qa/yonge2/index.html#N092
+north-units,93,4 Crescent Rd,BLACK CAMEL,有名录线索　53 @292　两库无同号全名匹配,N093,../qa/yonge2/index.html#N093
+north-units,94,1044 Yonge,,无主标识　53 @0–325,F130,../qa/yonge2/index.html#F130
+north-units,95,1007 Yonge,DOGFATHER & CO,有名录线索　　OSM 同号同名,F128,../qa/yonge2/index.html#F128
+north-units,96,1046 Yonge,PAL INSURANCE,有名录线索　　两库无同号全名匹配,F129,../qa/yonge2/index.html#F129
+north-units,97,1052 Yonge,,无主标识　,F127,../qa/yonge2/index.html#F127
+north-units,98,1009 Yonge,LATHER & STEEL,有名录线索　　OSM 同号同名,F126,../qa/yonge2/index.html#F126
+north-units,99,1054 Yonge,CLEMENTINES,有名录线索　　两库无同号全名匹配,F125,../qa/yonge2/index.html#F125
+north-units,100,1011 Yonge,DRY CLEANERS PLUS,有名录线索　　OSM 同号同名,F124,../qa/yonge2/index.html#F124
+north-units,101,1056 Yonge,,无主标识　,F123,../qa/yonge2/index.html#F123
+north-units,102,1013 Yonge,COLOUR LAB,有名录线索　　OSM 同号同名,F122,../qa/yonge2/index.html#F122
+north-units,103,1017 Yonge,HOUSE OF TEA,有名录线索　　两库无同号全名匹配,F121,../qa/yonge2/index.html#F121
+north-units,104,1027 Yonge,SHOPPERS DRUG MART,正面照片与租户资料　　两库无同号全名匹配,F115,../qa/yonge2/index.html#F115
+north-units,105,1058 Yonge,PAUL HAHN & CO,有名录线索　　两库无同号全名匹配,F120,../qa/yonge2/index.html#F120
+north-units,106,1060 Yonge,LE TIGRE,有名录线索　　DineSafe 同号同名,F119,../qa/yonge2/index.html#F119
+north-units,107,1062 Yonge,VERT,有名录线索　　两库无同号全名匹配,F117,../qa/yonge2/index.html#F117
+north-units,108,1064 Yonge,COCO MARKET,有名录线索　　DineSafe 同号同名,F116,../qa/yonge2/index.html#F116
+north-units,109,1027 Yonge,OWL HEARING,正面照片与租户资料　　OSM 同号同名,F118,../qa/yonge2/index.html#F118
+north-units,110,1066 Yonge,,无主标识　,F114,../qa/yonge2/index.html#F114
+north-units,111,1027 Yonge,MINERAL,正面照片与租户资料　　两库无同号全名匹配,F112,../qa/yonge2/index.html#F112
+north-units,112,1068 Yonge,THE REBEL HOUSE,有名录线索　　OSM、DineSafe 同号同名,F113,../qa/yonge2/index.html#F113
+north-units,113,1070 Yonge,JAMES PERSE,有名录线索　　OSM 同号同名,F111,../qa/yonge2/index.html#F111
+north-units,114,1080 Yonge,,无主标识　,F110,../qa/yonge2/index.html#F110
+north-units,115,1082 Yonge,CHAMPION TAEKWONDO,有名录线索　　两库无同号全名匹配,F109,../qa/yonge2/index.html#F109
+north-units,116,1084 Yonge,,无主标识　,F108,../qa/yonge2/index.html#F108
+north-units,117,2 Roxborough E,TOTUM,有名录线索　　两库无同号全名匹配,F105,../qa/yonge2/index.html#F105
+north-units,118,1086 Yonge,PIZZA HUT,有名录线索　　两库无同号全名匹配,F107,../qa/yonge2/index.html#F107
+north-units,119,1088 Yonge,,无主标识　,F106,../qa/yonge2/index.html#F106
+north-units,120,1055 Yonge,LANGUAGE STUDIES INTERNATIONAL,有名录线索　　OSM 同号同名,F103,../qa/yonge2/index.html#F103
+north-units,121,1094 Yonge,PANTRY,有名录线索　　DineSafe 同号同名,F104,../qa/yonge2/index.html#F104
+north-units,122,1096 Yonge,ELLIE MAE,有名录线索　　两库无同号全名匹配,F102,../qa/yonge2/index.html#F102
+north-units,123,1055 Yonge,,无主标识　,F101,../qa/yonge2/index.html#F101
+north-units,124,1098 Yonge,MITFAR,有名录线索　　两库无同号全名匹配,F100,../qa/yonge2/index.html#F100
+north-units,125,1055 Yonge,THE QUAIL & FIRKIN,有名录线索　　两库无同号全名匹配,F098,../qa/yonge2/index.html#F098
+north-units,126,1100 Yonge,NEW WAY CLEANERS,有名录线索　　两库无同号全名匹配,F099,../qa/yonge2/index.html#F099
+north-units,127,1102 Yonge,,无主标识　,F097,../qa/yonge2/index.html#F097
+north-units,128,1104 Yonge,PUTTI,有名录线索　　两库无同号全名匹配,F096,../qa/yonge2/index.html#F096
+north-units,129,1106 Yonge,,无主标识　,F095,../qa/yonge2/index.html#F095
+north-units,130,1067 Yonge,VAUGHAN BUILD,有名录线索　　两库无同号全名匹配,F094,../qa/yonge2/index.html#F094
+north-units,131,1108 Yonge,AVANT GOUT,有名录线索　　DineSafe 同号同名,F093,../qa/yonge2/index.html#F093
+north-units,132,1110 Yonge,THE LATEST SCOOP,有名录线索　　两库无同号全名匹配,F092,../qa/yonge2/index.html#F092
+north-units,133,1112 Yonge,QUANTO BASTA,有名录线索　　两库无同号全名匹配,F090,../qa/yonge2/index.html#F090
+north-units,134,1071 Yonge,,无主标识　,F091,../qa/yonge2/index.html#F091
+north-units,135,1073 Yonge,JUNO VETERINARY,有名录线索　　OSM 同号同名,F089,../qa/yonge2/index.html#F089
+north-units,136,1114 Yonge,PARTERRE FLOWERS,有名录线索　　两库无同号全名匹配,F088,../qa/yonge2/index.html#F088
+north-units,137,1075 Yonge,RAINY DAYS,有名录线索　　两库无同号全名匹配,F087,../qa/yonge2/index.html#F087
+north-units,138,1116 Yonge,SMYTHE,有名录线索　　两库无同号全名匹配,F086,../qa/yonge2/index.html#F086
+north-units,139,1075 Yonge,ROSEDALE GENERAL STORE,有名录线索　　两库无同号全名匹配,F085,../qa/yonge2/index.html#F085
+north-units,140,1118 Yonge,CAREN'S,有名录线索　　DineSafe 同号同名,F084,../qa/yonge2/index.html#F084
+north-units,141,1120 Yonge,THE LOBBY,有名录线索　　两库无同号全名匹配,F083,../qa/yonge2/index.html#F083
+north-units,142,1075 Yonge,BOMOU,有名录线索　　DineSafe 同号同名,F082,../qa/yonge2/index.html#F082
+north-units,143,1128 Yonge,ROGERS,有名录线索　　两库无同号全名匹配,F081,../qa/yonge2/index.html#F081
+north-units,144,1128 Yonge,NARWHAL,有名录线索　　两库无同号全名匹配,F080,../qa/yonge2/index.html#F080
+north-units,145,1128 Yonge,FARROW & BALL,有名录线索　　OSM 同号同名,F079,../qa/yonge2/index.html#F079
+north-units,146,1130 Yonge,THURSDAY'S,有名录线索　　两库无同号全名匹配,F078,../qa/yonge2/index.html#F078
+north-units,147,1132 Yonge,1132 CONSIGNMENT,有名录线索　　两库无同号全名匹配,F077,../qa/yonge2/index.html#F077
+north-units,148,1077 Yonge,SHELL SELECT,有名录线索　　两库无同号全名匹配,F075,../qa/yonge2/index.html#F075
+north-units,149,1134 Yonge,WOLF & MOON,有名录线索　　两库无同号全名匹配,F076,../qa/yonge2/index.html#F076
+north-units,150,1140 Yonge,,无主标识　,F074,../qa/yonge2/index.html#F074
+north-units,151,1087 Yonge,RUNNING ROOM,有名录线索　　两库无同号全名匹配,F073,../qa/yonge2/index.html#F073
+north-units,152,1140 Yonge,,无主标识　,F071,../qa/yonge2/index.html#F071
+north-units,153,1091 Yonge,SLEEP COUNTRY,有名录线索　　两库无同号全名匹配,F072,../qa/yonge2/index.html#F072
+north-units,154,1095 Yonge,TERRONI,有名录线索　　OSM、DineSafe 同号同名,F070,../qa/yonge2/index.html#F070
+north-units,155,1097 Yonge,PISCES GOURMET,有名录线索　　OSM、DineSafe 同号同名,F069,../qa/yonge2/index.html#F069
+north-units,156,1148 Yonge,TD,有名录线索　　两库无同号全名匹配,F067,../qa/yonge2/index.html#F067
+north-units,157,1097A Yonge,OLLIFFE,有名录线索　　DineSafe 同号同名,F068,../qa/yonge2/index.html#F068
+north-units,158,1099 Yonge,NADEGE,有名录线索　　DineSafe 同号同名,F066,../qa/yonge2/index.html#F066
+north-units,159,1150 Yonge,SQUINT EYEWEAR,有名录线索　　两库无同号全名匹配,F065,../qa/yonge2/index.html#F065
+north-units,160,1101 Yonge,,无主标识　,F064,../qa/yonge2/index.html#F064
+north-units,161,1152 Yonge,,无主标识　,F063,../qa/yonge2/index.html#F063
+north-units,162,1103 Yonge,HARVEST WAGON,有名录线索　　OSM 同号同名,F062,../qa/yonge2/index.html#F062
+north-units,163,1154 Yonge,CADOGAN,有名录线索　　两库无同号全名匹配,F061,../qa/yonge2/index.html#F061
+north-units,164,1156 Yonge,A COTE,有名录线索　　两库无同号全名匹配,F060,../qa/yonge2/index.html#F060
+north-units,165,1158 Yonge,SORREL,有名录线索　　两库无同号全名匹配,F059,../qa/yonge2/index.html#F059
+north-units,166,1160 Yonge,,无主标识　,F058,../qa/yonge2/index.html#F058
+north-units,167,1162 Yonge,PETITE THUET,有名录线索　　DineSafe 同号同名,F057,../qa/yonge2/index.html#F057
+north-units,168,1164 Yonge,MANITA,有名录线索　　OSM 同号同名,F056,../qa/yonge2/index.html#F056
+north-units,169,1166 Yonge,HUNNY POT,有名录线索　　两库无同号全名匹配,F055,../qa/yonge2/index.html#F055
+north-units,170,1170 Yonge,THE DETOX MARKET,有名录线索　　两库无同号全名匹配,F054,../qa/yonge2/index.html#F054
+north-units,171,1172 Yonge,WALKING ON A CLOUD,有名录线索　　两库无同号全名匹配,F053,../qa/yonge2/index.html#F053
+north-units,172,1174 Yonge,,无主标识　,F052,../qa/yonge2/index.html#F052
+north-units,173,1176 Yonge,SUMMERHILL MD,有名录线索　　两库无同号全名匹配,F051,../qa/yonge2/index.html#F051
+north-units,174,1190 Yonge,,无主标识　,F050,../qa/yonge2/index.html#F050
+north-units,175,1196 Yonge,,无主标识　,F049,../qa/yonge2/index.html#F049
+north-units,176,1198 Yonge,DEBONAIR DOGS,有名录线索　　两库无同号全名匹配,F048,../qa/yonge2/index.html#F048
+north-units,177,1202 Yonge,JOSEPH'S,有名录线索　　两库无同号全名匹配,F047,../qa/yonge2/index.html#F047
+north-units,178,1133 Yonge,SASH,有名录线索　　DineSafe 同号同名,F045,../qa/yonge2/index.html#F045
+north-units,179,1204 Yonge,GV & CO,有名录线索　　两库无同号全名匹配,F046,../qa/yonge2/index.html#F046
+north-units,180,1206 Yonge,,无主标识　,F044,../qa/yonge2/index.html#F044
+north-units,181,1208 Yonge,BOXCAR SOCIAL,有名录线索　　OSM、DineSafe 同号同名,F043,../qa/yonge2/index.html#F043
+north-units,182,1133 Yonge,SILK & SNOW,有名录线索　　两库无同号全名匹配,F041,../qa/yonge2/index.html#F041
+north-units,183,1210 Yonge,THE SOBER MARKET,有名录线索　　OSM 同号同名,F042,../qa/yonge2/index.html#F042
+north-units,184,1212 Yonge,,无主标识　,F040,../qa/yonge2/index.html#F040
+north-units,185,1214 Yonge,THIRTY SIX KNOTS,有名录线索　　两库无同号全名匹配,F039,../qa/yonge2/index.html#F039
+north-units,186,1216 Yonge,ULTIMATE ATHLETICS,有名录线索　　两库无同号全名匹配,F038,../qa/yonge2/index.html#F038
+north-units,187,1220 Yonge,SPINCO,有名录线索　　OSM 同号同名,F037,../qa/yonge2/index.html#F037
+north-units,188,1155 Yonge,ARCHDIOCESE OF TORONTO,有名录线索　　OSM 同号同名,F036,../qa/yonge2/index.html#F036
+north-units,189,1222 Yonge,IMPACT KITCHEN,有名录线索　　两库无同号全名匹配,F035,../qa/yonge2/index.html#F035
+north-units,190,1224 Yonge,,无主标识　,F034,../qa/yonge2/index.html#F034
+north-units,191,1224A Yonge,LEMONWOOD,有名录线索　　OSM 同号同名,F033,../qa/yonge2/index.html#F033
+north-units,192,1226 Yonge,SEAHORSE,有名录线索　　两库无同号全名匹配,F032,../qa/yonge2/index.html#F032
+north-units,193,1177 Yonge,OXLEY,有名录线索　　两库无同号全名匹配,F031,../qa/yonge2/index.html#F031
+north-units,194,1177 Yonge,FORMA,有名录线索　　两库无同号全名匹配,F030,../qa/yonge2/index.html#F030
+north-units,195,1228 Yonge,STUDIO3,有名录线索　　两库无同号全名匹配,F029,../qa/yonge2/index.html#F029
+north-units,196,1177 Yonge,LUNI TUNI,有名录线索　　两库无同号全名匹配,F028,../qa/yonge2/index.html#F028
+north-units,197,1230 Yonge,MUSE GALLERY,有名录线索　　OSM 同号同名,F027,../qa/yonge2/index.html#F027
+north-units,198,1177 Yonge,MEPHISTO,有名录线索　　两库无同号全名匹配,F026,../qa/yonge2/index.html#F026
+north-units,199,1232 Yonge,SPARLING LANDSCAPE ARCHITECTS,有名录线索　　两库无同号全名匹配,F025,../qa/yonge2/index.html#F025
+north-units,200,1177 Yonge,MANIPEDI,有名录线索　　两库无同号全名匹配,F024,../qa/yonge2/index.html#F024
+north-units,201,1234 Yonge,NEW BALANCE,有名录线索　　OSM 同号同名,F023,../qa/yonge2/index.html#F023
+north-units,202,1234A Yonge,WYLIE'S,有名录线索　　两库无同号全名匹配,F022,../qa/yonge2/index.html#F022
+north-units,203,1177 Yonge,,无主标识　,F021,../qa/yonge2/index.html#F021
+north-units,204,1236 Yonge,ABSOLUTELY NORTH,有名录线索　　两库无同号全名匹配,F020,../qa/yonge2/index.html#F020
+north-units,205,1177 Yonge,GERRY WEBER,有名录线索　　两库无同号全名匹配,F018,../qa/yonge2/index.html#F018
+north-units,206,1238 Yonge,FORMULA FIG,有名录线索　　两库无同号全名匹配,F019,../qa/yonge2/index.html#F019
+north-units,207,1177 Yonge,KEARNS & CO,有名录线索　　两库无同号全名匹配,F017,../qa/yonge2/index.html#F017
+north-units,208,1199 Yonge,D & E LAKE,有名录线索　　两库无同号全名匹配,F016,../qa/yonge2/index.html#F016
+north-units,209,1240 Yonge,NUTBAR,有名录线索　　DineSafe 同号同名,F015,../qa/yonge2/index.html#F015
+north-units,210,1242 Yonge,,无主标识　,F014,../qa/yonge2/index.html#F014
+north-units,211,1244A Yonge,LUCIE ME,有名录线索　　OSM 同号同名,F013,../qa/yonge2/index.html#F013
+north-units,212,1246 Yonge,WAXON,有名录线索　　两库无同号全名匹配,F012,../qa/yonge2/index.html#F012
+north-units,213,1248 Yonge,AMANI,有名录线索　　两库无同号全名匹配,F011,../qa/yonge2/index.html#F011
+north-units,214,1250 Yonge,STRETCH WELL,有名录线索　　两库无同号全名匹配,F010,../qa/yonge2/index.html#F010
+north-units,215,1219 Yonge,FRAN & CO,有名录线索　　两库无同号全名匹配,F009,../qa/yonge2/index.html#F009
+north-units,216,1252 Yonge,UMAMI POKE,有名录线索　　OSM 同号同名,F008,../qa/yonge2/index.html#F008
+north-units,217,1221 Yonge,DENTAL LAND,有名录线索　　两库无同号全名匹配,F007,../qa/yonge2/index.html#F007
+north-units,218,1223 Yonge,FUSION,有名录线索　　两库无同号全名匹配,F006,../qa/yonge2/index.html#F006
+north-units,219,1256 Yonge,POST CITY MAGAZINES,有名录线索　　OSM 同号同名,F005,../qa/yonge2/index.html#F005
+north-units,220,1225 Yonge,MATHNASIUM,有名录线索　　OSM 同号同名,F004,../qa/yonge2/index.html#F004
+north-units,221,1258 Yonge,ALCORN HAIR,有名录线索　　OSM 同号同名,F003,../qa/yonge2/index.html#F003
+north-units,222,1227 Yonge,,无主标识　,F002,../qa/yonge2/index.html#F002
+north-units,223,1231 Yonge,,无主标识　,F001,../qa/yonge2/index.html#F001
+mid-units,2,764 Yonge St,Rogers,实名线索，宽度及装修推定　OSM 同号同名,F221,../qa/yonge2/index.html#F221
+mid-units,3,762 Yonge St,Oklahoma Burgers,官网 762A 与检查记录 762 号及店面图　OSM、DineSafe 同号同名,F222,../qa/yonge2/index.html#F222
+mid-units,4,760 Yonge St,Mogouyan,实名线索，宽度及装修推定　两库无同号全名匹配,F223,../qa/yonge2/index.html#F223
+mid-units,5,758 Yonge St,Rolltation,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F224,../qa/yonge2/index.html#F224
+mid-units,6,756 Yonge St,,2026 招租线索，尚未证实承租人,F225,../qa/yonge2/index.html#F225
+mid-units,7,754 Yonge St,Jongro,752 地产包括 752A 与 754 入口，列门楣号　DineSafe 同号同名,F226,../qa/yonge2/index.html#F226
+mid-units,8,750 Yonge St,BSW,实名线索，宽度及装修推定　OSM 同号同名,F228,../qa/yonge2/index.html#F228
+mid-units,9,730 Yonge St,Dollarama,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F231,../qa/yonge2/index.html#F231
+mid-units,10,730 Yonge St,Bingz,实名线索，宽度及装修推定　OSM 同号同名,F234,../qa/yonge2/index.html#F234
+mid-units,11,728 Yonge St,Shoppers Drug Mart,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F238,../qa/yonge2/index.html#F238
+mid-units,12,720 Yonge St,,未确认首层租户,F240,../qa/yonge2/index.html#F240
+mid-units,13,718 Yonge St,,未确认首层租户,F242,../qa/yonge2/index.html#F242
+mid-units,14,716 Yonge St,,未确认首层租户,F244,../qa/yonge2/index.html#F244
+mid-units,15,714 Yonge St,,未确认首层租户,F245,../qa/yonge2/index.html#F245
+mid-units,16,712 Yonge St,,未确认首层租户,F246,../qa/yonge2/index.html#F246
+mid-units,17,710 Yonge St,,未确认首层租户,F248,../qa/yonge2/index.html#F248
+mid-units,18,702 Yonge St,,未确认首层租户,F251,../qa/yonge2/index.html#F251
+mid-units,19,696 Yonge St,,未确认首层租户,F256,../qa/yonge2/index.html#F256
+mid-units,20,694 Yonge St,H R Block,实名线索，宽度及装修推定　OSM 同号同名,F259,../qa/yonge2/index.html#F259
+mid-units,21,692 Yonge St,Monga,实名线索，宽度及装修推定　DineSafe 同号同名,F261,../qa/yonge2/index.html#F261
+mid-units,22,690 Yonge St,Cheese Baker,实名线索，宽度及装修推定　DineSafe 同号同名,F262,../qa/yonge2/index.html#F262
+mid-units,23,688 Yonge St,Bez Bazaar,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F263,../qa/yonge2/index.html#F263
+mid-units,24,686 Yonge St,Liberty Tax,实名线索，宽度及装修推定　两库无同号全名匹配,F264,../qa/yonge2/index.html#F264
+mid-units,25,684 Yonge St,Blu Shaak,实名线索，宽度及装修推定　两库无同号全名匹配,F265,../qa/yonge2/index.html#F265
+mid-units,26,680 Yonge St,IAM Yoga,实名线索，宽度及装修推定　两库无同号全名匹配,F266,../qa/yonge2/index.html#F266
+mid-units,27,678 Yonge St,The Diners Corner,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F267,../qa/yonge2/index.html#F267
+mid-units,28,676 Yonge St,Adele Hair and Beauty,"品牌官网列 Downtown, 676 Yonge St，室内与字样推定　两库无同号全名匹配",F269,../qa/yonge2/index.html#F269
+mid-units,29,674 Yonge St,Yogost,实名线索，宽度及装修推定　DineSafe 同号同名,F271,../qa/yonge2/index.html#F271
+mid-units,30,672 Yonge St,,未确认首层租户,F273,../qa/yonge2/index.html#F273
+mid-units,31,670 Yonge St,Hero Tea,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F275,../qa/yonge2/index.html#F275
+mid-units,32,668 Yonge St,Taco Mania,实名线索，宽度及装修推定　DineSafe 同号同名,F276,../qa/yonge2/index.html#F276
+mid-units,33,666 Yonge St,Nails Attraction,实名线索，宽度及装修推定　OSM 同号同名,F277,../qa/yonge2/index.html#F277
+mid-units,34,664 Yonge St,A BBQ House,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F279,../qa/yonge2/index.html#F279
+mid-units,35,662 Yonge St,ABC Books,实名线索，宽度及装修推定　OSM 同号同名,F280,../qa/yonge2/index.html#F280
+mid-units,36,660 Yonge St,Gogo Pets,实名线索，宽度及装修推定　OSM 同号同名,F282,../qa/yonge2/index.html#F282
+mid-units,37,658 Yonge St,Kokii and,实名线索，宽度及装修推定　OSM 同号同名,F284,../qa/yonge2/index.html#F284
+mid-units,38,656 Yonge St,Pidapipo,实名线索，宽度及装修推定　两库无同号全名匹配,F285,../qa/yonge2/index.html#F285
+mid-units,39,654 Yonge St,Vape Magic,实名线索，宽度及装修推定　两库无同号全名匹配,F287,../qa/yonge2/index.html#F287
+mid-units,40,652 Yonge St,M Square Cake,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F289,../qa/yonge2/index.html#F289
+mid-units,41,650 Yonge St,Sansotei Ramen,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F290,../qa/yonge2/index.html#F290
+mid-units,42,648 Yonge St,CoCo,实名线索，宽度及装修推定　两库无同号全名匹配,F292,../qa/yonge2/index.html#F292
+mid-units,43,646 Yonge St,Shamshiri,实名线索，宽度及装修推定　两库无同号全名匹配,F295,../qa/yonge2/index.html#F295
+mid-units,44,644 Yonge St,Cash Money,实名线索，宽度及装修推定　OSM 同号同名,F298,../qa/yonge2/index.html#F298
+mid-units,45,642 Yonge St,,未确认首层租户,F299,../qa/yonge2/index.html#F299
+mid-units,46,640 Yonge St,Green Merchant,实名线索，宽度及装修推定　两库无同号全名匹配,F300,../qa/yonge2/index.html#F300
+mid-units,47,638 Yonge St,Hockridge China,实名线索，宽度及装修推定　OSM 同号同名,F301,../qa/yonge2/index.html#F301
+mid-units,48,636 Yonge St,Shisha and Co,历史门面图和营业目录交叉核对，具体年份陈列未核　两库无同号全名匹配,F302,../qa/yonge2/index.html#F302
+mid-units,49,634 Yonge St,Fat Bastard,实名线索，宽度及装修推定　两库无同号全名匹配,F303,../qa/yonge2/index.html#F303
+mid-units,50,632 Yonge St,,未确认首层租户,F304,../qa/yonge2/index.html#F304
+mid-units,51,630 Yonge St,Gyou Ramen,实名线索，宽度及装修推定　DineSafe 同号同名,F306,../qa/yonge2/index.html#F306
+mid-units,52,628 Yonge St,Super Chicken,实名线索，宽度及装修推定　OSM 同号同名,F307,../qa/yonge2/index.html#F307
+mid-units,53,626 Yonge St,Bake Code,实名线索，宽度及装修推定　OSM 同号同名,F309,../qa/yonge2/index.html#F309
+mid-units,54,624 Yonge St,D M Footwear,实名线索，宽度及装修推定　OSM 同号同名,F310,../qa/yonge2/index.html#F310
+mid-units,55,622 Yonge St,Pay2Day,实名线索，宽度及装修推定　OSM 同号同名,F311,../qa/yonge2/index.html#F311
+mid-units,56,620 Yonge St,Vava,实名线索，宽度及装修推定　两库无同号全名匹配,F313,../qa/yonge2/index.html#F313
+mid-units,57,618 Yonge St,The Peachy,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F316,../qa/yonge2/index.html#F316
+mid-units,58,616 Yonge St,,未确认首层租户,F317,../qa/yonge2/index.html#F317
+mid-units,59,614 Yonge St,,未确认首层租户,F318,../qa/yonge2/index.html#F318
+mid-units,60,610 Yonge St,,老照片连续蓝色招牌，未单独确认门户品牌,F319,../qa/yonge2/index.html#F319
+mid-units,61,608 Yonge St,RBC,分行及两台 ATM 可查，店内设备位置推定　两库无同号全名匹配,F320,../qa/yonge2/index.html#F320
+mid-units,62,604 Yonge St,Molly Tea,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F322,../qa/yonge2/index.html#F322
+mid-units,63,602 Yonge St,Pick Vapes,实名线索，宽度及装修推定　OSM 同号同名,F323,../qa/yonge2/index.html#F323
+mid-units,64,600 Yonge St,,未确认首层租户,F324,../qa/yonge2/index.html#F324
+mid-units,65,598 Yonge St,Quickfix,实名线索，宽度及装修推定　两库无同号全名匹配,F326,../qa/yonge2/index.html#F326
+mid-units,66,596 Yonge St,Bloom,实名线索，宽度及装修推定　DineSafe 同号同名,F327,../qa/yonge2/index.html#F327
+mid-units,67,594 Yonge St,K9 Couture,实名线索，宽度及装修推定　OSM 同号同名,F329,../qa/yonge2/index.html#F329
+mid-units,68,592 Yonge St,Bao House,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F331,../qa/yonge2/index.html#F331
+mid-units,69,590 Yonge St,Seoulicious,实名线索，宽度及装修推定　DineSafe 同号同名,F333,../qa/yonge2/index.html#F333
+mid-units,70,588 Yonge St,Cash 4 You,实名线索，宽度及装修推定　OSM 同号同名,F335,../qa/yonge2/index.html#F335
+mid-units,71,586 Yonge St,,未确认首层租户,F337,../qa/yonge2/index.html#F337
+mid-units,72,584 Yonge St,Kung Fu Tea,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F339,../qa/yonge2/index.html#F339
+mid-units,73,582 Yonge St,Chungchun,实名线索，宽度及装修推定　两库无同号全名匹配,F341,../qa/yonge2/index.html#F341
+mid-units,74,578 Yonge St,Mabu Generation,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F342,../qa/yonge2/index.html#F342
+mid-units,75,576 Yonge St,ChaHalo,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F344,../qa/yonge2/index.html#F344
+mid-units,76,574 Yonge St,,未确认首层租户,F346,../qa/yonge2/index.html#F346
+mid-units,77,570 Yonge St,,旧店已停止营业，春季在租情况未确认,F348,../qa/yonge2/index.html#F348
+mid-units,78,568 Yonge St,Ultra Convenience,实名线索，宽度及装修推定　OSM 同号同名,F349,../qa/yonge2/index.html#F349
+mid-units,79,566 Yonge St,,未确认首层租户,F350,../qa/yonge2/index.html#F350
+mid-units,80,564 Yonge St,,未确认首层租户,F351,../qa/yonge2/index.html#F351
+mid-units,81,558 Yonge St,Invictus,实名线索，宽度及装修推定　两库无同号全名匹配,F353,../qa/yonge2/index.html#F353
+mid-units,82,558 Yonge St,Galleria Express,实名线索，宽度及装修推定　DineSafe 同号同名,F354,../qa/yonge2/index.html#F354
+mid-units,83,556 Yonge St,Lamoure,实名线索，宽度及装修推定　OSM 同号同名,F356,../qa/yonge2/index.html#F356
+mid-units,84,552 Yonge St,McDonalds,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F357,../qa/yonge2/index.html#F357
+mid-units,85,550 Yonge St,Woojoo,实名线索，宽度及装修推定　两库无同号全名匹配,F359,../qa/yonge2/index.html#F359
+mid-units,86,548 Yonge St,Mr Tonkatsu,实名线索，宽度及装修推定　DineSafe 同号同名,F361,../qa/yonge2/index.html#F361
+mid-units,87,546 Yonge St,Charlies Tea,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F362,../qa/yonge2/index.html#F362
+mid-units,88,544 Yonge St,El Pastorcito,实名线索，宽度及装修推定　两库无同号全名匹配,F364,../qa/yonge2/index.html#F364
+mid-units,89,542 Yonge St,Havana,实名线索，宽度及装修推定　两库无同号全名匹配,F365,../qa/yonge2/index.html#F365
+mid-units,90,540 Yonge St,,未确认首层租户,F367,../qa/yonge2/index.html#F367
+mid-units,91,538 Yonge St,Adult Mart,实名线索，宽度及装修推定　OSM 同号同名,F368,../qa/yonge2/index.html#F368
+mid-units,92,534 Yonge St,Dollarama,实名线索，宽度及装修推定　DineSafe 同号同名,F371,../qa/yonge2/index.html#F371
+mid-units,93,530 Yonge St,Offset Bar,实名线索，宽度及装修推定　DineSafe 同号同名,F374,../qa/yonge2/index.html#F374
+mid-units,94,528 Yonge St,The Fry,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F376,../qa/yonge2/index.html#F376
+mid-units,95,526 Yonge St,Kream,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F377,../qa/yonge2/index.html#F377
+mid-units,96,524 Yonge St,,未确认首层租户,F378,../qa/yonge2/index.html#F378
+mid-units,97,522 Yonge St,Bone Soup,实名线索，宽度及装修推定　两库无同号全名匹配,F379,../qa/yonge2/index.html#F379
+mid-units,98,520 Yonge St,,未确认首层租户,F381,../qa/yonge2/index.html#F381
+mid-units,99,518 Yonge St,Effi Bike,实名线索，宽度及装修推定　OSM 同号同名,F382,../qa/yonge2/index.html#F382
+mid-units,100,516 Yonge St,,未确认首层租户,F384,../qa/yonge2/index.html#F384
+mid-units,101,514 Yonge St,Taning,实名线索，宽度及装修推定　两库无同号全名匹配,F385,../qa/yonge2/index.html#F385
+mid-units,102,512 Yonge St,Diyijia,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F387,../qa/yonge2/index.html#F387
+mid-units,103,510 Yonge St,Mars Village,实名线索，宽度及装修推定　两库无同号全名匹配,F388,../qa/yonge2/index.html#F388
+mid-units,104,508 Yonge St,Darvish,实名线索，宽度及装修推定　两库无同号全名匹配,F390,../qa/yonge2/index.html#F390
+mid-units,105,506 Yonge St,,未确认首层租户,F391,../qa/yonge2/index.html#F391
+mid-units,106,504 Yonge St,Milano Nails,实名线索，宽度及装修推定　两库无同号全名匹配,F393,../qa/yonge2/index.html#F393
+mid-units,107,502A Yonge St,,未确认首层租户,F394,../qa/yonge2/index.html#F394
+mid-units,108,502 Yonge St,,未确认首层租户,F395,../qa/yonge2/index.html#F395
+mid-units,109,500 Yonge St,White Cross Drugs,实名线索，宽度及装修推定　OSM 同号同名,F397,../qa/yonge2/index.html#F397
+mid-units,110,496 Yonge St,Thai Mart,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F398,../qa/yonge2/index.html#F398
+mid-units,111,494 Yonge St,Marugame Udon,Halo 重建段，沿用入口号，窗内陈列推定　DineSafe 同号同名,F401,../qa/yonge2/index.html#F401
+mid-units,112,484 Yonge St,,未确认首层租户,F403,../qa/yonge2/index.html#F403
+mid-units,113,480 Yonge St,,未确认首层租户,F404,../qa/yonge2/index.html#F404
+mid-units,114,478 Yonge St,Dominos,实名线索，宽度及装修推定　OSM 同号同名,F406,../qa/yonge2/index.html#F406
+mid-units,115,476 Yonge St,Souper Hot Pot and Tea,官网与店面及食材柜实照　两库无同号全名匹配,F407,../qa/yonge2/index.html#F407
+mid-units,116,474 Yonge St,Four Four,实名线索，宽度及装修推定　两库无同号全名匹配,F408,../qa/yonge2/index.html#F408
+mid-units,117,472 Yonge St,Flaming Kitchen,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F410,../qa/yonge2/index.html#F410
+mid-units,118,470 Yonge St,McDonalds,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F411,../qa/yonge2/index.html#F411
+mid-units,119,460 Yonge St,Meridian,实名线索，宽度及装修推定　两库无同号全名匹配,F413,../qa/yonge2/index.html#F413
+mid-units,120,456 Yonge St,Hoops,官网列 456，市政 458 及 7 Grenville 关联不另设店　两库无同号全名匹配,F415,../qa/yonge2/index.html#F415
+mid-units,121,452 Yonge St,Edo Japan,实名线索，宽度及装修推定　DineSafe 同号同名,F417,../qa/yonge2/index.html#F417
+mid-units,122,450 Yonge St,Gold24,实名线索，宽度及装修推定　两库无同号全名匹配,F418,../qa/yonge2/index.html#F418
+mid-units,123,450 Yonge St,Tokyo Smoke,实名线索，宽度及装修推定　两库无同号全名匹配,F420,../qa/yonge2/index.html#F420
+mid-units,124,707 Yonge St,Pizzaiolo,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F227,../qa/yonge2/index.html#F227
+mid-units,125,703 Yonge St,H Mart,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F229,../qa/yonge2/index.html#F229
+mid-units,126,701 Yonge St,Brass Rail,官网为 701，旧分隔 699 号，未扩大范围　OSM 同号同名,F230,../qa/yonge2/index.html#F230
+mid-units,127,695 Yonge St,Ginger,实名线索，宽度及装修推定　两库无同号全名匹配,F232,../qa/yonge2/index.html#F232
+mid-units,128,691 Yonge St,Naan Kabob,实名线索，宽度及装修推定　OSM 同号同名,F233,../qa/yonge2/index.html#F233
+mid-units,129,689 Yonge St,bb.q Chicken,实名线索，宽度及装修推定　OSM 同号同名,F235,../qa/yonge2/index.html#F235
+mid-units,130,685 Yonge St,Uomo,同一体块另设 687 无名入口，旧店已停业　两库无同号全名匹配,F236,../qa/yonge2/index.html#F236
+mid-units,131,675 Yonge St,McDonalds,实名线索，宽度及装修推定　DineSafe 同号同名,F237,../qa/yonge2/index.html#F237
+mid-units,132,673 Yonge St,Da Si Mar,实名线索，宽度及装修推定　两库无同号全名匹配,F239,../qa/yonge2/index.html#F239
+mid-units,133,667 Yonge St,Twilight Cafe,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F241,../qa/yonge2/index.html#F241
+mid-units,134,665 Yonge St,Artist Alley,实名线索，宽度及装修推定　两库无同号全名匹配,F243,../qa/yonge2/index.html#F243
+mid-units,135,663 Yonge St,Tim Hortons,同一体块另设 661 号 Levelup Reality 地下入口，官网确认　OSM、DineSafe 同号同名,F247,../qa/yonge2/index.html#F247
+mid-units,136,659 Yonge St,Popeyes Supplements,实名线索，宽度及装修推定　两库无同号全名匹配,F249,../qa/yonge2/index.html#F249
+mid-units,137,657 Yonge St,180 Smoke,实名线索，宽度及装修推定　两库无同号全名匹配,F250,../qa/yonge2/index.html#F250
+mid-units,138,655 Yonge St,Bulk Mine,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F252,../qa/yonge2/index.html#F252
+mid-units,139,651 Yonge St,CAA Theatre,实名线索，宽度及装修推定　两库无同号全名匹配,F253,../qa/yonge2/index.html#F253
+mid-units,140,649 Yonge St,Xihe Peking Duck,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F254,../qa/yonge2/index.html#F254
+mid-units,141,647 Yonge St,The Pet Store,实名线索，宽度及装修推定　OSM 同号同名,F255,../qa/yonge2/index.html#F255
+mid-units,142,645 Yonge St,Popeyes,实名线索，宽度及装修推定　OSM 同号同名,F257,../qa/yonge2/index.html#F257
+mid-units,143,641 Yonge St,Shinyi,实名线索，宽度及装修推定　两库无同号全名匹配,F258,../qa/yonge2/index.html#F258
+mid-units,144,639 Yonge St,O Bong,实名线索，宽度及装修推定　OSM 同号同名,F260,../qa/yonge2/index.html#F260
+mid-units,145,637 Yonge St,Miss Fu in Chengdu,实名线索，宽度及装修推定　DineSafe 同号同名,F268,../qa/yonge2/index.html#F268
+mid-units,146,629 Yonge St,Gadgets Plus,实名线索，宽度及装修推定　OSM 同号同名,F270,../qa/yonge2/index.html#F270
+mid-units,147,627 Yonge St,Rock Variety,实名线索，宽度及装修推定　OSM 同号同名,F272,../qa/yonge2/index.html#F272
+mid-units,148,625 Yonge St,,未确认首层租户,F274,../qa/yonge2/index.html#F274
+mid-units,149,623 Yonge St,Cosmetic World,实名线索，宽度及装修推定　OSM 同号同名,F278,../qa/yonge2/index.html#F278
+mid-units,150,619 Yonge St,,未确认首层租户,F281,../qa/yonge2/index.html#F281
+mid-units,151,617 Yonge St,Money Mart,实名线索，宽度及装修推定　OSM 同号同名,F283,../qa/yonge2/index.html#F283
+mid-units,152,615 Yonge St,,未确认首层租户,F286,../qa/yonge2/index.html#F286
+mid-units,153,613 Yonge St,Broken Rice,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F288,../qa/yonge2/index.html#F288
+mid-units,154,611 Yonge St,Relx,实名线索，宽度及装修推定　OSM 同号同名,F291,../qa/yonge2/index.html#F291
+mid-units,155,609 Yonge St,Bootmaster,实名线索，宽度及装修推定　OSM 同号同名,F293,../qa/yonge2/index.html#F293
+mid-units,156,607 Yonge St,Natural Nail Bar,实名线索，宽度及装修推定　OSM 同号同名,F294,../qa/yonge2/index.html#F294
+mid-units,157,605 Yonge St,Dal Moros,实名线索，宽度及装修推定　两库无同号全名匹配,F296,../qa/yonge2/index.html#F296
+mid-units,158,601 Yonge St,,601–603 同一角铺，KaleMart24 曾预告 2026 年 6 月开业，按春季遮挡处理,F297,../qa/yonge2/index.html#F297
+mid-units,159,599 Yonge St,Sushi Kiwami,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F305,../qa/yonge2/index.html#F305
+mid-units,160,595 Yonge St,Sense Maker,实名线索，宽度及装修推定　两库无同号全名匹配,F308,../qa/yonge2/index.html#F308
+mid-units,161,593 Yonge St,Goa,实名线索，宽度及装修推定　两库无同号全名匹配,F312,../qa/yonge2/index.html#F312
+mid-units,162,591 Yonge St,Dentistry,实名线索，宽度及装修推定　两库无同号全名匹配,F314,../qa/yonge2/index.html#F314
+mid-units,163,591 Yonge St,,未确认首层租户,F315,../qa/yonge2/index.html#F315
+mid-units,164,579 Yonge St,Fresh Picked Market,实名线索，宽度及装修推定　DineSafe 同号同名,F321,../qa/yonge2/index.html#F321
+mid-units,165,577 Yonge St,Pay More,实名线索，宽度及装修推定　OSM 同号同名,F325,../qa/yonge2/index.html#F325
+mid-units,166,575 Yonge St,Machi Machi,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F328,../qa/yonge2/index.html#F328
+mid-units,167,573 Yonge St,Mix 40,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F330,../qa/yonge2/index.html#F330
+mid-units,168,571 Yonge St,Dream Beauty,实名线索，宽度及装修推定　OSM 同号同名,F332,../qa/yonge2/index.html#F332
+mid-units,169,569 Yonge St,Puffs Haven,实名线索，宽度及装修推定　OSM 同号同名,F334,../qa/yonge2/index.html#F334
+mid-units,170,567 Yonge St,Gong Cha,实名线索，宽度及装修推定　DineSafe 同号同名,F336,../qa/yonge2/index.html#F336
+mid-units,171,565 Yonge St,Gungun,实名线索，宽度及装修推定　两库无同号全名匹配,F338,../qa/yonge2/index.html#F338
+mid-units,172,563 Yonge St,Hoki Poke,实名线索，宽度及装修推定　DineSafe 同号同名,F340,../qa/yonge2/index.html#F340
+mid-units,173,561 Yonge St,,未确认首层租户,F343,../qa/yonge2/index.html#F343
+mid-units,174,559 Yonge St,Canna Cabana,实名线索，宽度及装修推定　两库无同号全名匹配,F345,../qa/yonge2/index.html#F345
+mid-units,175,559 Yonge St,Good Earth,实名线索，宽度及装修推定　两库无同号全名匹配,F347,../qa/yonge2/index.html#F347
+mid-units,176,555 Yonge St,Scotiabank,实名线索，宽度及装修推定　两库无同号全名匹配,F352,../qa/yonge2/index.html#F352
+mid-units,177,555 Yonge St,Tim Hortons,实名线索，宽度及装修推定　DineSafe 同号同名,F355,../qa/yonge2/index.html#F355
+mid-units,178,549 Yonge St,Dollarama,实名线索，宽度及装修推定　OSM 同号同名,F358,../qa/yonge2/index.html#F358
+mid-units,179,547 Yonge St,LCBO,实名线索，宽度及装修推定　OSM 同号同名,F360,../qa/yonge2/index.html#F360
+mid-units,180,543 Yonge St,Trebas Institute,实名线索，宽度及装修推定　两库无同号全名匹配,F363,../qa/yonge2/index.html#F363
+mid-units,181,535 Yonge St,The Village Pharmacy,实名线索，宽度及装修推定　OSM 同号同名,F366,../qa/yonge2/index.html#F366
+mid-units,182,533 Yonge St,PP Pet,实名线索，宽度及装修推定　OSM 同号同名,F369,../qa/yonge2/index.html#F369
+mid-units,183,531 Yonge St,Egg Club,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F370,../qa/yonge2/index.html#F370
+mid-units,184,531 Yonge St,Churchs Chicken,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F372,../qa/yonge2/index.html#F372
+mid-units,185,529 Yonge St,Cash 4 You,实名线索，宽度及装修推定　两库无同号全名匹配,F373,../qa/yonge2/index.html#F373
+mid-units,186,527 Yonge St,Toronto Tees,实名线索，宽度及装修推定　OSM 同号同名,F375,../qa/yonge2/index.html#F375
+mid-units,187,517 Yonge St,Hi Bowl,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F380,../qa/yonge2/index.html#F380
+mid-units,188,515 Yonge St,Fit4Less,实名线索，宽度及装修推定　OSM 同号同名,F383,../qa/yonge2/index.html#F383
+mid-units,189,513 Yonge St,Firehouse Subs,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F386,../qa/yonge2/index.html#F386
+mid-units,190,511 Yonge St,Clutch Vape,实名线索，宽度及装修推定　OSM 同号同名,F389,../qa/yonge2/index.html#F389
+mid-units,191,509 Yonge St,Japadog,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F392,../qa/yonge2/index.html#F392
+mid-units,192,505 Yonge St,Heytea,505 餐饮检查，507 号招商册，模型合并展示　OSM 同号同名,F396,../qa/yonge2/index.html#F396
+mid-units,193,503 Yonge St,INS Market,招商册第 16 页红色门头与饮料柜，宽度推定　OSM 同号同名,F399,../qa/yonge2/index.html#F399
+mid-units,194,501 Yonge St,Me Va Me,实名线索，宽度及装修推定　两库无同号全名匹配,F400,../qa/yonge2/index.html#F400
+mid-units,195,475 Yonge St,Seoul Gamjatang,实名线索，宽度及装修推定　OSM、DineSafe 同号同名,F402,../qa/yonge2/index.html#F402
+mid-units,196,475 Yonge St,Courtyard,实名线索，宽度及装修推定　两库无同号全名匹配,F405,../qa/yonge2/index.html#F405
+mid-units,197,475 Yonge St,,未确认首层租户,F409,../qa/yonge2/index.html#F409
+mid-units,198,475 Yonge St,Daon,实名线索，宽度及装修推定　DineSafe 同号同名,F412,../qa/yonge2/index.html#F412
+mid-units,199,471 Yonge St,Pizza Pizza,实名线索，宽度及装修推定　DineSafe 同号同名,F414,../qa/yonge2/index.html#F414
+mid-units,200,465 Yonge St,,卡尔顿大楼门厅，未确认首层独立租户,F416,../qa/yonge2/index.html#F416
+mid-units,201,465 Yonge St,Shoppers Drug Mart,商家官网及邮局共址，横街 2 Carlton 分列 Bulk Barn　OSM 同号同名,F419,../qa/yonge2/index.html#F419
+college-units,2,7 Carlton St,SCOTIABANK,地块照片+地址或POI　营业日及装修待核　两库无同号全名匹配,C002,../qa/yonge2/index.html#C002
+college-units,3,439A Yonge St,TIGER SUGAR,地块照片+地址或POI　营业日及装修待核　两库无同号全名匹配,C003,../qa/yonge2/index.html#C003
+college-units,4,439 Yonge St,LEBANON EXPRESS,地块照片+地址或POI　营业日及装修待核　OSM、DineSafe 同号同名,C004,../qa/yonge2/index.html#C004
+college-units,5,439 Yonge St,CELLPHONE 2GO,地块照片+地址或POI　营业日及装修待核　两库无同号全名匹配,C005,../qa/yonge2/index.html#C005
+college-units,6,437A Yonge St,COLLEGE CURRENCY,地块照片+地址或POI　营业日及装修待核　两库无同号全名匹配,C006,../qa/yonge2/index.html#C006
+college-units,7,437 Yonge St,HERO DUMPLING,地块照片+地址或POI　营业日及装修待核　OSM、DineSafe 同号同名,C007,../qa/yonge2/index.html#C007
+college-units,8,435B Yonge St,CANNA CABANA,地块照片+地址或POI　营业日及装修待核　两库无同号全名匹配,C008,../qa/yonge2/index.html#C008
+college-units,9,435 Yonge St,POPEYES,地块照片+地址或POI　营业日及装修待核　OSM、DineSafe 同号同名,C009,../qa/yonge2/index.html#C009
+college-units,10,433 Yonge St,,地块照片+地址或POI　未确认租户,C010,../qa/yonge2/index.html#C010
+college-units,11,431 Yonge St,401 GAMES,地块照片+地址或POI　营业日及装修待核　OSM 同号同名,C011,../qa/yonge2/index.html#C011
+college-units,12,429 Yonge St,INDIAN STUDIO KITCHEN,地址或POI　营业日及装修待核　OSM 同号同名,C012,../qa/yonge2/index.html#C012
+college-units,13,429A Yonge St,AMATO GYRO,地址或POI　营业日及装修待核　OSM 同号同名,C013,../qa/yonge2/index.html#C013
+college-units,14,427 Yonge St,RADIANT PHARMACY,地址或POI　营业日及装修待核　OSM 同号同名,C014,../qa/yonge2/index.html#C014
+college-units,15,425 Yonge St,GLOBAL GIFTS,地址或POI　营业日及装修待核　OSM 同号同名,C015,../qa/yonge2/index.html#C015
+college-units,16,423 Yonge St,423,地址或POI　门厅,C016,../qa/yonge2/index.html#C016
+college-units,17,421 Yonge St,BARONESS,地址或POI　营业日及装修待核　DineSafe 同号同名,C017,../qa/yonge2/index.html#C017
+college-units,18,419 Yonge St,BARBURRITO,地址或POI　营业日及装修待核　OSM、DineSafe 同号同名,C018,../qa/yonge2/index.html#C018
+college-units,19,415B Yonge St,LUCKY DONKATSU,地块照片+地址或POI　营业日及装修待核　两库无同号全名匹配,C019,../qa/yonge2/index.html#C019
+college-units,20,415A Yonge St,NAILS ON YONGE,地块照片+地址或POI　营业日及装修待核　两库无同号全名匹配,C020,../qa/yonge2/index.html#C020
+college-units,21,415 Yonge St,415,地块照片+地址或POI　门厅,C021,../qa/yonge2/index.html#C021
+college-units,22,411 Yonge St,SWEET & NATURAL,地块照片+地址或POI　营业日及装修待核　两库无同号全名匹配,C022,../qa/yonge2/index.html#C022
+college-units,23,409 Yonge St,SHAIR DENTAL,地块照片+地址或POI　营业日及装修待核　两库无同号全名匹配,C023,../qa/yonge2/index.html#C023
+college-units,24,407A Yonge St,FUSETTES,地址或POI　营业日及装修待核　DineSafe 同号同名,C024,../qa/yonge2/index.html#C024
+college-units,25,405A Yonge St,,地址或POI　未确认租户,C025,../qa/yonge2/index.html#C025
+college-units,26,403 Yonge St,,地址或POI　未确认租户,C026,../qa/yonge2/index.html#C026
+college-units,27,401 Yonge St,,地址或POI　未确认租户,C027,../qa/yonge2/index.html#C027
+college-units,28,399 Yonge St,,地址或POI　未确认租户,C028,../qa/yonge2/index.html#C028
+college-units,29,361 Yonge St,DALDONGNAE,地址或POI　营业日及装修待核　两库无同号全名匹配,C029,../qa/yonge2/index.html#C029
+college-units,30,361 Yonge St,BODY AND SPIRIT,地址或POI　营业日及装修待核　两库无同号全名匹配,C030,../qa/yonge2/index.html#C030
+college-units,31,359 Yonge St,ZANZIBAR,地块照片+地址或POI　营业日及装修待核　两库无同号全名匹配,C031,../qa/yonge2/index.html#C031
+college-units,32,357 Yonge St,SHELBY'S,地址或POI　营业日及装修待核　两库无同号全名匹配,C032,../qa/yonge2/index.html#C032
+college-units,33,357 Yonge St,PITA AND HUMMUS,地址或POI　营业日及装修待核　OSM、DineSafe 同号同名,C033,../qa/yonge2/index.html#C033
+college-units,34,355 Yonge St,FIREFLY BURGER,地址或POI　营业日及装修待核　两库无同号全名匹配,C034,../qa/yonge2/index.html#C034
+college-units,35,333 Yonge St,RAVEN GALLERY,地块照片+地址或POI　营业日及装修待核　DineSafe 同号同名,C035,../qa/yonge2/index.html#C035
+college-units,36,333 Yonge St,ONE PLANT,One Plant Toronto Yonge & Dundas 官网　营业日及装修待核　两库无同号全名匹配,C036,../qa/yonge2/index.html#C036
+college-units,37,329 Yonge St,FIVE GUYS,Toronto business licensing + DineSafe　首层门面宽度推估　OSM 同号同名,C037,../qa/yonge2/index.html#C037
+college-units,38,329 Yonge St,BANH MI BOYS,Toronto business licensing + HappyCow 门口照片　二楼营业地面仅狭门与红梯　DineSafe 同号同名,C038,../qa/yonge2/index.html#C038
+college-units,39,329 Yonge St,,独立审查 A 核实旧店已迁出　保留无名入口,C039,../qa/yonge2/index.html#C039
+college-units,40,380 Yonge St,,市政380及OSM与市府照片　同栋西端侧入口位置推定,C040,../qa/yonge2/index.html#C040
+college-units,41,376 Yonge St,SUPER EATER,地块照片+地址或POI　营业日及装修待核　OSM、DineSafe 同号同名,C041,../qa/yonge2/index.html#C041
+college-units,42,374 Yonge St,COTTI COFFEE,地块照片+地址或POI　营业日及装修待核　DineSafe 同号同名,C042,../qa/yonge2/index.html#C042
+college-units,43,374A Yonge St,IKKOUSHA,地块照片+地址或POI　营业日及装修待核　两库无同号全名匹配,C043,../qa/yonge2/index.html#C043
+college-units,44,372 Yonge St,OSMOW'S,地址或POI　营业日及装修待核　OSM、DineSafe 同号同名,C044,../qa/yonge2/index.html#C044
+college-units,45,372 Yonge St,PASTABLE,地址或POI　营业日及装修待核　OSM、DineSafe 同号同名,C045,../qa/yonge2/index.html#C045
+college-units,46,368 Yonge St,CRAZY GROTTO,地址或POI　营业日及装修待核　OSM 同号同名,C046,../qa/yonge2/index.html#C046
+college-units,47,370 Yonge St,CANADA GIFTS,地址或POI　营业日及装修待核　OSM 同号同名,C047,../qa/yonge2/index.html#C047
+college-units,48,366 Yonge St,PINOCHO,地址或POI　营业日及装修待核　OSM 同号同名,C048,../qa/yonge2/index.html#C048
+college-units,49,366 Yonge St,SHAWARMA ROYALE,地址或POI　营业日及装修待核　DineSafe 同号同名,C049,../qa/yonge2/index.html#C049
+college-units,50,364 Yonge St,KODAK LENS,地址或POI　营业日及装修待核　两库无同号全名匹配,C050,../qa/yonge2/index.html#C050
+college-units,51,362 Yonge St,CONGEE QUEEN,地块照片+地址或POI　营业日及装修待核　DineSafe 同号同名,C051,../qa/yonge2/index.html#C051
+college-units,52,356 Yonge St,MCDONALD'S,地址或POI　营业日及装修待核　OSM、DineSafe 同号同名,C052,../qa/yonge2/index.html#C052
+college-units,53,340 Yonge St,SALAD KING,地址或POI　营业日及装修待核　OSM、DineSafe 同号同名,C053,../qa/yonge2/index.html#C053
+college-units,54,346 Yonge St,OKYO,地址或POI　营业日及装修待核　两库无同号全名匹配,C054,../qa/yonge2/index.html#C054
+college-units,55,338 Yonge St,H MART,地址或POI　营业日及装修待核　OSM 同号同名,C055,../qa/yonge2/index.html#C055
+college-units,56,336 Yonge St,YONGE ST WAREHOUSE,地址或POI　营业日及装修待核　DineSafe 同号同名,C056,../qa/yonge2/index.html#C056
+college-units,57,334 Yonge St,JOLLIBEE,地址或POI　营业日及装修待核　OSM、DineSafe 同号同名,C057,../qa/yonge2/index.html#C057
+college-units,58,332 Yonge St,ROUNDABOUT,地址或POI　营业日及装修待核　两库无同号全名匹配,C058,../qa/yonge2/index.html#C058
+college-units,59,330 Yonge St,AHMETZADE,地址或POI　营业日及装修待核　DineSafe 同号同名,C059,../qa/yonge2/index.html#C059
+college-units,60,328 Yonge St,DAVE'S HOT CHICKEN,地址或POI　营业日及装修待核　DineSafe 同号同名,C060,../qa/yonge2/index.html#C060
+college-units,61,322 Yonge St,HEALTHY PLANET,地块照片+地址或POI　营业日及装修待核　OSM、DineSafe 同号同名,C061,../qa/yonge2/index.html#C061
+college-units,62,3 Carlton St,ROLLTATION,地址或POI　转角或附属商户，开间估计　两库无同号全名匹配,C062,../qa/yonge2/index.html#C062
+college-units,63,5 Carlton St,BOYD'S,地址或POI　转角或附属商户，开间估计　两库无同号全名匹配,C063,../qa/yonge2/index.html#C063
+college-units,64,415 Yonge St,PRINTLAND,地址或POI　转角或附属商户，开间估计　两库无同号全名匹配,C064,../qa/yonge2/index.html#C064
+college-units,65,372 Yonge St,CHUNG CHUN,地址或POI　转角或附属商户，开间估计　两库无同号全名匹配,C065,../qa/yonge2/index.html#C065
+college-units,66,372 Yonge St,COCO,地址或POI　转角或附属商户，开间估计　两库无同号全名匹配,C066,../qa/yonge2/index.html#C066
+college-units,67,3 Elm St,CONG CA PHE,地址或POI　转角或附属商户，开间估计　两库无同号全名匹配,C067,../qa/yonge2/index.html#C067
+college-units,68,7 Elm St,BARBERIAN'S,地址或POI　转角或附属商户，开间估计　两库无同号全名匹配,C068,../qa/yonge2/index.html#C068
+college-units,69,10 Edward St,BMV,地址或POI　转角或附属商户，开间估计　两库无同号全名匹配,C069,../qa/yonge2/index.html#C069
+college-units,70,10 Edward St,ALMADINA,地址或POI　转角或附属商户，开间估计　两库无同号全名匹配,C070,../qa/yonge2/index.html#C070
+college-units,71,351 Yonge St,BASIL BOX,地址或POI　转角或附属商户，开间估计　两库无同号全名匹配,C071,../qa/yonge2/index.html#C071
+college-units,72,341 Yonge St,STARBUCKS,地址或POI　转角或附属商户，开间估计　OSM、DineSafe 同号同名,C072,../qa/yonge2/index.html#C072
+college-units,73,335 Yonge St,POKE BURGER,OSM 或 DineSafe+市场照片　档位位置为推定　OSM 同号同名,C073,../qa/yonge2/index.html#C073
+college-units,74,335 Yonge St,BURRITO BOYZ,OSM 或 DineSafe+市场照片　档位位置为推定　DineSafe 同号同名,C074,../qa/yonge2/index.html#C074
+college-units,75,335 Yonge St,CHOCO CHURROS,OSM 或 DineSafe+市场照片　档位位置为推定　DineSafe 同号同名,C075,../qa/yonge2/index.html#C075
+college-units,76,335 Yonge St,MEHERS DESSERTS,OSM 或 DineSafe+市场照片　档位位置为推定　DineSafe 同号同名,C076,../qa/yonge2/index.html#C076
+college-units,77,335 Yonge St,KORDOG,OSM 或 DineSafe+市场照片　档位位置为推定　DineSafe 同号同名,C077,../qa/yonge2/index.html#C077
+college-units,78,335 Yonge St,SPICE 66,OSM 或 DineSafe+市场照片　档位位置为推定　DineSafe 同号同名,C078,../qa/yonge2/index.html#C078
+college-units,79,335 Yonge St,STEAK & CHEESE FACTORY,OSM 或 DineSafe+市场照片　档位位置为推定　两库无同号全名匹配,C079,../qa/yonge2/index.html#C079
+college-units,80,335 Yonge St,QUICK PITA,OSM 或 DineSafe+市场照片　档位位置为推定　两库无同号全名匹配,C080,../qa/yonge2/index.html#C080
+college-units,81,335 Yonge St,VEGAN BEAR,OSM 或 DineSafe+市场照片　档位位置为推定　OSM 同号同名,C081,../qa/yonge2/index.html#C081
+college-units,82,335 Yonge St,BODEGA BURGERS,OSM 或 DineSafe+市场照片　档位位置为推定　DineSafe 同号同名,C082,../qa/yonge2/index.html#C082
+college-units,83,335 Yonge St,TAGPUAN,OSM 或 DineSafe+市场照片　档位位置为推定　两库无同号全名匹配,C083,../qa/yonge2/index.html#C083
+college-units,84,335 Yonge St,BIRRIA LA CATRINA,OSM 或 DineSafe+市场照片　档位位置为推定　DineSafe 同号同名,C084,../qa/yonge2/index.html#C084
+college-units,85,378 Yonge St,,市府文物照片及2026年9月执照　旧Dominion Bank立面保留无名铺面且室内推定,C085,../qa/yonge2/index.html#C085
+college-units,86,364A Yonge St,,市政及OSM的地址点位　窄门位置宽度推定且无商户名,C086,../qa/yonge2/index.html#C086
+park,2,444 Yonge,Tim Hortons,双面同店计一次　DineSafe 同号同名,K002,../qa/yonge2/index.html#K002
+park,3,444 Yonge,Winners,店宽和门扇估计　两库无同号全名匹配,K003,../qa/yonge2/index.html#K003
+park,4,444 Yonge,The Carlu,仅旗帜,K004,../qa/yonge2/index.html#K004
+park,5,444 Yonge,Metro,仅旗帜,K005,../qa/yonge2/index.html#K005
+park,6,444 Yonge,Freedom Mobile,近窗陈设及租期未核　两库无同号全名匹配,K006,../qa/yonge2/index.html#K006
+park,7,444 Yonge,Real Fruit Bubble Tea,租期及店界待核　DineSafe 同号同名,K007,../qa/yonge2/index.html#K007
+park,8,444 Yonge,Alleen,窗饰陈列推定　两库无同号全名匹配,K008,../qa/yonge2/index.html#K008
+park,9,444 Yonge,The Brick,家具陈列推定　OSM 同号同名,K009,../qa/yonge2/index.html#K009
+park,10,444 Yonge,Planet Fitness,店界及入口未逐一核对　两库无同号全名匹配,K010,../qa/yonge2/index.html#K010
+park,11,444 Yonge,Bell,门面宽度推定　两库无同号全名匹配,K011,../qa/yonge2/index.html#K011
+park,12,424 Yonge,424 Yonge Street Apartments,住宅门厅,K012,../qa/yonge2/index.html#K012
+park,13,382–388 Yonge,IKEA,双面同店计一次　两库无同号全名匹配,K013,../qa/yonge2/index.html#K013
+park,14,382–388 Yonge,RBC Royal Bank,银行柜台推定　两库无同号全名匹配,K014,../qa/yonge2/index.html#K014
+park,15,382–388 Yonge,BMO,营业期及装修待核　两库无同号全名匹配,K015,../qa/yonge2/index.html#K015
+park,16,382–388 Yonge,Globe Car & Truck Rentals,门牌和朝向未核　两库无同号全名匹配,K016,../qa/yonge2/index.html#K016
+park,17,382–388 Yonge,Le Génie,门牌和朝向未核　两库无同号全名匹配,K017,../qa/yonge2/index.html#K017
+park,18,382–388 Yonge,Aden Camera,门牌和朝向未核　两库无同号全名匹配,K018,../qa/yonge2/index.html#K018
+park,19,382–388 Yonge,The Alley,门牌和朝向未核　两库无同号全名匹配,K019,../qa/yonge2/index.html#K019
+park,20,382–388 Yonge,Marshalls,仅楼上标识,K020,../qa/yonge2/index.html#K020
+square,2,302–316 Yonge,Atrium on Bay · Rogers | Foot Locker | Bluenotes,316归595 Bay。租期、铺宽和陈列推定，Edward入口按商场导览，后勤面推定　Rogers　两库无同号全名匹配　Foot Locker　两库无同号全名匹配　Bluenotes　两库无同号全名匹配,YS01,../qa/yonge2/index.html#YS01
+square,3,10 Dundas E / 327–323 Yonge,The Tenor · Presotea | Winners | Chipotle | Rolltation | Little Canada | Shake Shack | Starbucks | Tim Hortons,321/319/317/311为辅址。西侧顺序按2025图，Dundas侧三处过渡铺面遮板推定　Presotea　两库无同号全名匹配　Winners　两库无同号全名匹配　Chipotle　两库无同号全名匹配　Rolltation　两库无同号全名匹配　Little Canada　两库无同号全名匹配　Shake Shack　两库无同号全名匹配　Starbucks　两库无同号全名匹配　Tim Hortons　两库无同号全名匹配,YS02,../qa/yonge2/index.html#YS02
+square,4,279 Yonge,Former Hard Rock Café · Shoppers Drug Mart,含283/281。北窗、药妆架数量及退距推定　OSM 同号同名,F453,../qa/yonge2/index.html#F453
+square,5,275 Yonge,Pub · 3 Brewers,含277。发酵罐与桌位推定　OSM 同号同名,F454,../qa/yonge2/index.html#F454
+square,6,273 Yonge,Restaurant · Popeyes,点餐机与上层窗框推定　DineSafe 同号同名,F455,../qa/yonge2/index.html#F455
+square,7,271 Yonge,Restaurant · Alforat,旧照只用于楼体。转角柜台推定　两库无同号全名匹配,F456,../qa/yonge2/index.html#F456
+square,8,267–269 Yonge,Retail · EB Games,竖屏和游戏展台数量待核　两库无同号全名匹配,F457,../qa/yonge2/index.html#F457
+square,9,263 Yonge / 244 Victoria,CAA Ed Mirvish Theatre,双入口及后台分建。拱廊、售票口、舞台塔高度及分窗推定,F458,../qa/yonge2/index.html#F458
+square,10,261 Yonge,Restaurant · Khazana,含261A。桌位和吊灯推定，菜单未复刻　OSM 同号同名,F459,../qa/yonge2/index.html#F459
+square,11,257 Yonge,Retail · Downtown Jewellery Mart,珠宝橱窗和楼上招牌分列。标志时期与具体楼层待核　OSM 同号同名,F460,../qa/yonge2/index.html#F460
+square,12,253 Yonge,Gabled brick restaurant · Paramount,2026年9月照片核四拱窗、双老虎窗及烟囱。首层折门细部及陈设推定　两库无同号全名匹配,F461,../qa/yonge2/index.html#F461
+square,13,247 Yonge,Two front bays · Octo Zone,双色机柜、框架及灯条按照片推定，数量不确定　两库无同号全名匹配,F462,../qa/yonge2/index.html#F462
+square,14,245 Yonge,Restaurant · Alpha's Shawarma,按2026年5月餐饮检查名，烤炉与柜台推定　OSM、DineSafe 同号同名,F463,../qa/yonge2/index.html#F463
+square,15,243 Yonge,Restaurant · Burger King,小红门楣和上方深色百叶按241邻楼照片推定　DineSafe 同号同名,F464,../qa/yonge2/index.html#F464
+square,16,241 Yonge,Art Metropole · Money Mart,参照2025正面照重建拱窗与金属带。MoneyGram为同店服务牌　OSM 同号同名,F465,../qa/yonge2/index.html#F465
+square,17,239 Yonge,Retail · Stag Shop | INBLACK Escape Room,地下商铺街面入口与首层分开。门窗比例和上方广告右半推定　Stag Shop　OSM 同号同名　INBLACK Escape Room　两库无同号全名匹配,F466,../qa/yonge2/index.html#F466
+square,18,237 Yonge,Restaurant · Haidilao,含237A。四层。入口、上楼动线和窗边座位推定　DineSafe 同号同名,F467,../qa/yonge2/index.html#F467
+square,19,225–235 Yonge,Shuter corner · Urban Outfitters | Sweat and Tonic,235/235A/227/227A同归229。Shuter转角、衣架和接待区推定　Urban Outfitters　两库无同号全名匹配　Sweat and Tonic　两库无同号全名匹配,F468,../qa/yonge2/index.html#F468
+square,20,221 Yonge / Shuter,Shuter shops · easyfinancial | H&R Block | Diamonds for Less,含223。Shuter两铺相邻关系及办公桌位置待核　easyfinancial　两库无同号全名匹配　H&R Block　两库无同号全名匹配　Diamonds for Less　两库无同号全名匹配,F469,../qa/yonge2/index.html#F469
+square,21,211–219 Yonge,Adams Building · Circle K | Clutch Vape,219/219A/215归211。七层，地铁口按TTC文字位置。二层目录、店界和出入口形式待核　Circle K　两库无同号全名匹配　Clutch Vape　两库无同号全名匹配,F470,../qa/yonge2/index.html#F470
+square,22,207–209 Yonge,Yonge Suites · Firkin on Yonge | Yonge Suites,大堂入口和吧台陈设待核　Firkin on Yonge　两库无同号全名匹配　Yonge Suites　两库无同号全名匹配,F471,../qa/yonge2/index.html#F471
+square,23,205 Yonge,Former Bank of Toronto,参考2005年正面和俯拍补中央拱窗、花环、无字匾。穹顶及柱础尺寸推定,F472,../qa/yonge2/index.html#F472
+square,24,197–199 Yonge,Massey Tower and heritage bank,197双柱、凹框端墩、褐牌、三级石窗与台阶按修复后照片。含199连接体，201为197辅址,F474,../qa/yonge2/index.html#F474
+square,25,193–195 Yonge,Retail and offices · HomeSense,店内布置推定，办公层及193门牌待核　两库无同号全名匹配,F475,../qa/yonge2/index.html#F475
+square,26,189 Yonge,Elgin and Winter Garden Theatre,售票亭饰件、舞台塔及Victoria立面疏散梯推定,F476,../qa/yonge2/index.html#F476
+square,27,21 Dundas Sq,HNR Building,入口、装卸面和门牌位置推定,YS26,../qa/yonge2/index.html#YS26
+square,28,220 Victoria,Opus,首层雨棚、阳台、后巷百叶和机房推定,YS27,../qa/yonge2/index.html#YS27
+square,29,200–210 Victoria,Pantages,首层雨棚、幕墙分格及设备层推定,YS28,../qa/yonge2/index.html#YS28
+square,30,178 Victoria / Shuter,Massey Hall,Shuter正面三组双门、上层三拱及霓虹。两翼、侧面玻璃和坡顶尺寸推定,YS29,../qa/yonge2/index.html#YS29
+square,31,220 Yonge,CF Toronto Eaton Centre · H&M | BMO | Eataly | Simons | Roots | Club Monaco | Milestones,294归1 Dundas W。七组陈列和屋面设备推定，南侧品牌外招与店位关系待核　H&M　两库无同号全名匹配　BMO　两库无同号全名匹配　Eataly　两库无同号全名匹配　Simons　两库无同号全名匹配　Roots　两库无同号全名匹配　Club Monaco　两库无同号全名匹配　Milestones　两库无同号全名匹配,YS30,../qa/yonge2/index.html#YS30
+square,32,250 Yonge,Office tower,大堂及连廊估计,YS31,../qa/yonge2/index.html#YS31
+square,33,2 Queen W,Heritage corner,2 Queen West入口和中性陈列。新铺位待核,YS32,../qa/yonge2/index.html#YS32
+square,34,20 Queen W,Office tower,塔身和连桥高程估计,YS33,../qa/yonge2/index.html#YS33
+square,35,176 Yonge,Former Hudson's Bay,停业拆牌，按2025年10月照片作三组内退双门、TTC金属门斗和椭圆铭牌。Simpsons旧痕位置推定,YS34,../qa/yonge2/index.html#YS34
+square,36,Queen W west of Yonge,Office behind former Bay,轮廓级,YS35,../qa/yonge2/index.html#YS35
+square,37,2 Queen E / 181 Yonge,Manulife and former Bank of Montreal · BMO,179经177归2 Queen E。银行外牌和取款机位置待核　两库无同号全名匹配,YS36,../qa/yonge2/index.html#YS36
+square,38,1 Queen E,Queen East tower · CIBC,含南侧后排。银行取款机布置推定　两库无同号全名匹配,YS37,../qa/yonge2/index.html#YS37
+square,39,60 Queen W,Old City Hall,重点东南轮廓,YS38,../qa/yonge2/index.html#YS38
+square,40,277 Victoria,Sam the Record Man rooftop sign,霓虹静态分段,YS39,../qa/yonge2/index.html#YS39
+square,41,285 Victoria,Victoria Building,轮廓级,YS40,../qa/yonge2/index.html#YS40
+square,42,33 Dundas E,Citytv,转角屏尺寸估计,YS41,../qa/yonge2/index.html#YS41
+square,43,1 Dundas E,Sankofa Square,广场地铁口车库亭及舞台单列,P01,../qa/yonge2/index.html#P01

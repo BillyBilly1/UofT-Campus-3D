@@ -1,3 +1,4 @@
+import { laneWalls } from './lane-walls.js';
 import { roxborough } from './roxborough.js';
 import { sandwichShop, passage, fascia, upperWing, southReturn, shoppingRoof, pinkWing } from './memphis.js';
 import { oxford, office } from './oxford.js';
@@ -784,6 +785,7 @@ function building([oid, x, a, b, r, h, type, units], side) {
     } else terrace(ring, h, ash);
     place(v(Math.max(x, r), a), Y, () => roof(oid, units, W, d, h, type));
   });
+  laneWalls(oid, ring);
 }
 export function frontages() {
   cornerStores();
@@ -818,6 +820,7 @@ export function frontages() {
         pewter,
       );
     });
+    laneWalls(oid, ring);
   }
 }
 // From the northbound approach the grocery fascia sits below a wood screen

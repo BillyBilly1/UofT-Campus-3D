@@ -2,6 +2,7 @@
 // Spadina in #93 45–94 s. The compact bay returns and the number of
 // tiers are especially clear in the Toronto Society of Architects set.
 // #186 904–936 s shows the east undercroft, columns and service walk.
+import { lobbyBay, westDoors, casements } from './new-lobby.js';
 import { M, V, B, quad, rod, pole, block, group, wall, sub, reveal, sign,
   rail, grille, stone, steel, frame, glazing, shopPane, upperPane } from './details.js';
 const cladding=new M(0xabb0b1,0.416), graphite=new M(0x46474d,0.417),rim=new M(0x555558,0.331),
@@ -29,7 +30,8 @@ function room(f,bay,tier,side=false){
   f.panel(0,a,l,t,0,m);
   f.panel(b,w,l,t,0,m);
   f.panel(0,w,t,h,0,m);
-  reveal(f,a,b,l,t,{frame:rim,glass:dorm,plane:-0.127,depth:2.252,tint:0x394453});
+  reveal(f,a,b,l,t,{frame:rim,glass:dorm,plane:-0.127,depth:2.252,tint:0x394453,blind:side});
+  if (!side) casements(f,a,b,l,t,bay,tier,left);
   f.ledge(r-0.034,r+0.032,l,t,-0.147,0.045,steel);
   const x=left?r:a,u=left?b:r;
   for(const v of [x,u])f.ledge(v-0.034,v+0.036,l-0.056,t+0.057,-0.089,0.254,pale);
@@ -153,12 +155,14 @@ function westLobby(){
     if(j<n){
       const l=x+0.016,r=x+dy-0.016;
       curtain(f,l,r,0.662,4.42,3,0.438,true);
+      lobbyBay(f,l,r,j);
       f.ledge(l,r,0.092,0.691,-1.138,1.811,buff);
       f.ledge(l,r,0.64,0.736,1.297,1.874,plinth);
     }
   }
   const mid=3.353;
   leaves(f,mid,4);
+  westDoors(f);
   for(const [a,b] of [[0,mid-2.156],[mid+2.156,6.585]])curtain(f,a,b,0.167,4.417,1,0.59,true);
   f.ledge(mid-2.155,mid+2.156,4.227,4.482,-0.364,0.029,graphite);
   B(166.418,-71.493,0.073,167.471,-70.939,level,buff);

@@ -35,5 +35,11 @@ export class SurveyView {
     this.zoom = cam.zoom;
     this.focal = 0.5 * height * cam.projectionMatrix.elements[5];
     this.matrix.makeScale(1 / this.guard, 1 / this.guard, 1);
+    // On a fresh survey match the inverse projection used by reuse().
+    // The overscanned camera is centred, the street sample is off-axis.
+    if (guard !== 1) {
+      const p = cam.projectionMatrix.elements;
+      this.matrix.setPosition(p[8] / guard, p[9] / guard, 0);
+    }
   }
 }

@@ -1,3 +1,4 @@
+import { receivingDeck } from '../streets/junctions.js';
 import { pole, quad, rod, PI, B } from '../core/geometry.js';
 import { M, group, block } from '../../../engine/geometry/context.js';
 import { oval } from '../core/shapes.js';
@@ -431,7 +432,8 @@ export function receiving(f) {
       let l = edges[0],
         r = edges[1];
       let concrete = b > -16.88 ? new M(0x5b5351, 0.0213) : new M(0x9f9991, 0.0214);
-      quad(pt(l, a), pt(r, a), pt(r, b), pt(l, b), duplicate(concrete));
+      const deck = b > -16.88 ? receivingDeck : quad;
+      deck(pt(l, a), pt(r, a), pt(r, b), pt(l, b), duplicate(concrete));
       if (l > 224) {
         quad(
           pt(l, a).add(Z.scale(0.001)),

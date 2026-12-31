@@ -1,3 +1,4 @@
+import {raisedGrate} from '../../downtown/streets/axis-grates.js';
 import { courtTrees } from '../../buildings/axis-civic/plan.js';
 // Heritage Landscape Study B27–B37, existing conditions, compared to OSM
 // tree wells and city EWMS. The 1962 drawings include many lost features.
@@ -23,7 +24,7 @@ import {
 } from '../../buildings/bloor/detail.js';
 import { Tree } from '../../landscape/grove.js';
 import { trees } from '../../../../simulation/campus/axis-trees.js';
-import { beds, seats, vents, profile, islands, islandWidth } from '../../../../simulation/campus/axis-profile.js';
+import { beds, seats, vents, profile, islands, islandWidth, islandSpans } from '../../../../simulation/campus/axis-profile.js';
 import { paving } from './paving.js';
 import { facilities } from './fixtures.js';
 const coping = new M(0xd3c8b5, 0.0212),
@@ -115,17 +116,16 @@ function planter(x, y, rx, ry, height, seed, shear = 0) {
     );
 }
 function interior(id, a, b) {
-  const n = Math.ceil((b - a) / 1.23),
-    get = (y, d, h) => v(profile(y)[0] + d * islandWidth(y, profile(y)[2]), y, h);
-  for (let i = 0; i < n; i++) {
-    const y = a + (i * (b - a)) / n,
-      t = a + ((i + 1) * (b - a)) / n;
+  const spans=islandSpans(a,b);
+  const get=(y,d,h)=>v(profile(y)[0]+d*islandWidth(y,profile(y)[2]),y,h);
+  for (let i=0;i+1<spans.length;i++){
+    const y=spans[i],t=spans[i+1],inset=Math.min(.009,.21*(t-y));
     quad(get(y, -1, 0.224), get(y, 1, 0.224), get(t, 1, 0.224), get(t, -1, 0.224), id === 'C' ? ash : joint);
     const count = id === 'C' ? 1 : id === 'G' ? 10 : 8;
     for (let k = 0; k < count; k++) {
       const u = -1 + (2 * k) / count + 0.003,
         w = -1 + (2 * (k + 1)) / count - 0.003;
-      const grass = id === 'K' && k >= 2 && k <= 5 && i > 6 && i < 27;
+      const grass = id === 'K' && k >= 2 && k <= 5 && y > a+7*(b-a)/42-.0001 && y < a+27*(b-a)/42-.0001;
       const mat =
         id === 'C'
           ? ash
@@ -134,7 +134,7 @@ function interior(id, a, b) {
             : id === 'G' || id === 'J'
               ? pavingMat[(i + k) % 2 ? 2 : 4]
               : pavingMat[(i * 7 + k) % 4];
-      quad(get(y + 0.009, u, 0.23), get(y + 0.009, w, 0.23), get(t - 0.009, w, 0.23), get(t - 0.009, u, 0.23), mat);
+      quad(get(y+inset,u,.23),get(y+inset,w,.23),get(t-inset,w,.23),get(t-inset,u,.23),mat);
     }
     for (const s of pair) {
       quad(get(y, s, 0.099), get(t, s, 0.099), get(t, s, 0.23), get(y, s, 0.23), granite);
@@ -246,7 +246,7 @@ function median(id, a, b) {
   for (const [key, ...details] of seats) if (key === id) bench(...details);
   for (const [y, r] of vents) if (y > a && y < b) vent(y, r);
   if (id === 'C') {
-    works(a, b);
+    works(-1434.86, b);
     return;
   }
   if (id === 'D') {
@@ -294,24 +294,36 @@ export function boulevard() {
   facilities();
   for (const row of islands) median(...row);
   group('沿街树池 · Avenue and University tree pits');
-  for (const [x, y, , dbh] of trees) {
+  for (const [x, y, , dbh, id] of trees) {
     const [c, w, m] = profile(y);
     if ((y < 0 && Math.abs(x - c) < m) || dbh > 70) continue;
+    if(raisedGrate(x,y,dbh))continue;
     const r = Math.min(0.817, 0.457 + dbh * 0.005);
-    B(x - r, y - r, 0.028, x + r, y + r, 0.196, loam);
+    // EWMS 08423430 sits close to the south curb of Yorkville (EOR
+    // 4887). Preserve the trunk and collider. The well extends inland.
+    const north = id==='08423430' ? 818.542 : y+r, south=north-2*r;
+    B(x - r, south, 0.028, x + r, north, 0.196, loam);
     for (const s of pair) {
-      B(x - r, y + s * r, 0.18, x + r, y + s * r + 0.045, 0.207, ash);
-      B(x + s * r, y - r, 0.18, x + s * r + 0.045, y + r, 0.207, ash);
+      const edge = s > 0 ? north : south;
+      B(x - r, edge, 0.18, x + r, edge + 0.045, 0.207, ash);
+      B(x + s * r, south, 0.18, x + s * r + 0.045, north, 0.207, ash);
     }
     for (let i = 0; i < 9; i++) {
       const a = i * 0.698,
         b = v(Math.cos(a), Math.sin(a)),
         p = v(x, y, 0.215);
-      rod(p.add(b.scale(0.12 + dbh * 0.004)), p.add(b.scale(r)), 0.019, charcoal, 5);
+      const reach = id==='08423430'
+        ? Math.min(r/Math.abs(b.x), b.y===0 ? Infinity : (b.y>0?north-y:south-y)/b.y)
+        : r;
+      rod(p.add(b.scale(Math.min(reach*.68,0.12 + dbh * 0.004))), p.add(b.scale(reach)), 0.019, charcoal, 5);
     }
   }
 }
+import {Plane} from '../../landscape/tree-sites.js';
+import {richmond} from '../../../../simulation/campus/richmond-survey.js';
 export function streetTrees(g) {
+  for(const [i,[x,y]] of richmond.trees.entries())
+    g.placements.push(new Tree(Plane,v(x,y,.228),i*1.82,.51,.63,54));
   for (const [x, y, model, f, angle] of courtTrees)
     g.placements.push(new Tree(model, v(x, y, 0.19), angle, f * 0.91, f, 0));
   for (const [x, y, code, d, id] of trees) {

@@ -106,7 +106,7 @@ export class Dust {
       source.value.set(p[0] - x, p[1] - y, p[2] - z, Math.min(p[3] * 0.51, 6.8));
     });
   }
-  resolve(sight, viewport) {
+  resolve(sight, viewport, steps = 12, phaseOffset) {
     const { sun, sunVector, sunColor, night } = this.view;
     const depthTexture = sun.shadow.map.depthTexture;
     return Fn(() => {
@@ -122,7 +122,7 @@ export class Dust {
         const phase = incident.pow(6).mul(0.695).add(incident.pow(32).mul(0.19)).add(0.115);
         const jitter = fract(fract(dot(screenUV.mul(viewport), vec2(0.06711056, 0.00583715))).mul(52.982)).toVar();
         const exposure = float(0).toVar();
-        const steps = 12;
+        if (phaseOffset) jitter.assign(fract(jitter.add(phaseOffset)));
         for (let j = 0; j < steps; j++) {
           const uvz = origin.add(step.mul(jitter.add(j).div(steps))).toVar();
           const visibility = texture(depthTexture, vec2(uvz.x, uvz.y.oneMinus())).compare(uvz.z.sub(0.00003));

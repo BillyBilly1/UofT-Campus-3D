@@ -1,3 +1,5 @@
+import { hildaRows,hildaPanels } from '../../../../simulation/campus/devonshire-drive.js';
+import { block } from '../../../../engine/geometry/context.js';
 // St Hilda's, 44 Devonshire Place. The main eaves and the flat top of
 // the mansard occupy separate survey rings. The west dining room has
 // its own lower garden roof. Do not stack the overlapping 1938 footprints.
@@ -501,48 +503,30 @@ export function hildaRoof() {
     }
     place(v(565.21, s.y + d * 3.11), v(0, d), () => shrubs(0, 8.41, 0, 0.137, 0.837));
   }
-  plate(
-    [
-      [565.651, 390.68],
-      [568.495, 390.665],
-      [569.66, 389.702],
-      [570.632, 386.427],
-      [573.561, 378.122],
-      [576.021, 377.109],
-      [576.217, 379.733],
-      [573.349, 388.224],
-      [572.911, 393.069],
-      [574.84, 402.484],
-      [576.721, 405.943],
-      [575.421, 407.504],
-      [572.946, 405.558],
-      [569.627, 397.691],
-      [568.292, 395.737],
-      [565.654, 395.747],
-    ],
-    0.17,
-    new M(0x7e7972, 0.0222),
-  );
-  plate(
-    [
-      [565.981, 390.479],
-      [568.677, 390.48],
-      [570.431, 385.461],
-      [573.61, 378.173],
-      [576.412, 377.892],
-      [573.036, 388.119],
-      [573.412, 396.042],
-      [576.186, 406.246],
-      [574.313, 406.866],
-      [569.184, 396.177],
-      [566.357, 395.938],
-    ],
-    0.172,
-    new M(0x787570, 0.0214),
-  );
-  B(572.61, 392.016, 0.08, 577.191, 394.36, 0.176, ash);
-  const board = segment([574.011, 389.513], [574.007, 387.144]);
-  for (const x of [0.052, 2.327]) board.ledge(x - 0.057, x + 0.057, 0.164, 1.916, -0.132, 0.058, iron);
+  // One continuous surfaced loop and two flush concrete tapers. Use
+  // actual ramp heights at both street kerbs and the original stair foot.
+  const drive=new M(0x7e7972,.0222),apron=new M(0xaba294,.0214);
+  const count=(hildaRows.length-1)*2;
+  for(const [i,points] of hildaPanels.entries()) {
+    const [a,b,c]=points.map(p=>v(...p));
+    const m=i>=count?ash:i<4||i>=count-4?apron:drive;
+    if((b.x-a.x)*(c.y-a.y)>(b.y-a.y)*(c.x-a.x))tri(a,b,c,m);
+    else tri(a,c,b,m);
+  }
+  for(let i=1;i<hildaRows.length;i++)for(const k of [0,2]){
+    if(i===13)continue;
+    const p=hildaRows[i-1],q=hildaRows[i];
+    const a=v(p[k],p[k+1],p[4]),b=v(q[k],q[k+1],q[4]);
+    const l=v(a.x,a.y,.094),r=v(b.x,b.y,.094);
+    if(k)quad(a,b,r,l,apron);
+    else quad(l,r,b,a,apron);
+  }
+  const board = segment([575.411, 389.513], [575.407, 387.144]);
+  for (const x of [0.052, 2.327]) {
+    board.ledge(x - 0.057, x + 0.057, 0.082, 1.916, -0.132, 0.058, iron);
+    block(575.27,389.45-x,575.47,389.58-x);
+  }
+  block(575.27,387.24,575.47,389.41);
   board.ledge(0.104, 2.27, 0.582, 1.906, -0.079, 0.032, iron);
   board.panel(0.158, 2.204, 0.666, 1.823, 0.049, light);
   const enamel = new M(0x353743, 0.26),

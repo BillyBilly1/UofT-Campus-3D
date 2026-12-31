@@ -1,3 +1,5 @@
+import { arcadeBack, arcadeLip } from '../../../simulation/campus/galbraith.js';
+import { bayAt } from '../../../simulation/campus/bloor-road.js';
 import { centre, front, landing, base, descent, end } from '../../../simulation/campus/trinity.js';
 import { group, M, scene, block } from '../../../engine/geometry/context.js';
 import { place, emitter, label, Dice } from '../buildings/design.js';
@@ -163,7 +165,9 @@ export function bloorStreet() {
     B(787.246 + i * 1.66, 614.771, 0.169, 788.898 + i * 1.66, 618.054, 0.18, new M(d.tint(0xb9b2a7, 0.02), 0.0214));
   }
   for (let j = -7; j < 14; j++) {
-    let x = 714.5 + j * 24.6,
+    // The regular ninth bay lands inside Avenue Road's north crossing.
+    // Keep its lamp, light and collider together on the west approach.
+    let x = j === 9 ? 924.1 : 714.5 + j * 24.6,
       s = j % 2 ? 1 : -1,
       y = siteAxis(x) + s * 7.927;
     pole(x, y, 0.15, 0.752, 0.137, new M(0x434843));
@@ -178,7 +182,7 @@ export function bloorStreet() {
   for (let i = 0; i < 6; i++) {
     let x = [746, 767, 785, 802, 815, 846][i];
     let side = i % 2 ? 1 : -1,
-      dy = side * 4.29;
+      dy = side * (bayAt(x) - 1.08);
     let y = siteAxis(x) + dy;
     place(new V(x, y, crown(dy)), X.scale(side), () => {
       car(0, 0, [0x355260, 0xb9b9b6, 0x474b54, 0x682529, 0xe1e2db, 0x394652][i], true);
@@ -204,7 +208,24 @@ export function streetDetails() {
   }
   group('Galbraith / paving to both thresholds');
   arcadeFloor(527.58, -255.84, -235.317, 1.767);
-  arcadeFloor(527.58, -235.317, -225.92, 2.24);
+  // The side skirting previously continued through the dropped curb
+  // into Galbraith Road. End on the sidewalk, clear of the road edge
+  // at y=-228.392. Preserve the two south entrance landings.
+  arcadeFloor(527.58, -235.317, -230.395, 2.24);
+  // Two metre curb ramp between the plinths. Share the surveyed skew
+  // at the road edge. The flares rise back to the adjacent paving.
+  const apron=new M(0xb5aca1,.0214);
+  const lip = (x,h) => new V(x,arcadeLip(x),h);
+  const back = x => new V(x,arcadeBack,.176);
+  quad(back(526.27),back(528.89),lip(528.89,.021),lip(526.27,.021),apron);
+  for (const [outer,inner] of [[525.34,526.27],[529.82,528.89]]) {
+    // Split the two nonplanar wings explicitly for independent normals.
+    const heel=back(outer), toe=lip(inner,.021), shoulder=lip(outer,.166);
+    const tri=(a,b,c)=>outer<inner?quad(a,b,c,c,apron):quad(a,c,b,b,apron);
+    tri(heel,back(inner),toe);
+    tri(heel,toe,shoulder);
+    tri(toe,lip(outer,.021),shoulder);
+  }
   for (let s of [-1, 1]) {
     let x = 527.58 + 2.19 * s;
     B(x, -235.52, 0.051, x + 3.7 * s, -228.95, 0.178, new M(0x978979));

@@ -1,18 +1,7 @@
 // Each parcel has its own service run, taken from its surveyed front edge.
 // Positions of equipment, ducts, shutters and service wiring are estimates.
 import {v,B,rod,span,brass,chalk,oak,pewter,lead,lamp,ink,clay,cream,wine,stone,iron,concrete,ash,zinc,pair,glazing,pane,plant,grille,panel,door} from '../axis-north/fabric.js';
-// usable depth (m), delivery width, stair entrance on right, roof equipment
-// (compressors, stairs, hoods, skylights and chimneys).
-const plantings={
- games:[18.07,3.48,true,'SHVGC'],fus:[22,1.89,false,'GHC'],stewart:[27.6,2.46,true,'CVCGG'],gerrard:[30.2,3.1,false,'SVGHH'],
- montreal:[30,1.54,true,'GGCS'],eater:[12.71,2.26,true,'VH'],ramen:[17.21,1.65,false,'VHC'],walton:[18.17,2.1,true,'HCVH'],
- gift:[25.13,1.8,false,'GVC'],shawarma:[25.75,2.21,true,'HHCV'],kodak:[25.62,2.69,false,'GVCG'],
- congee:[30.3,3.41,true,'SHHVHC'],mac:[30.1,3.27,false,'VVHHS'],salad:[33.86,3.17,true,'SCVHHSG'],
- mart:[52.48,2.88,true,'SVVGGCH'],warehouse:[54.4,2.64,false,'CGHHSGV'],jolly:[61.27,2.37,true,'HGCVVSHH'],escape:[61.12,2.73,false,'SCGSVG'],
- baklava:[19.51,1.42,false,'CHV'],daves:[19.7,1.72,true,'HCVH'],planet:[20.13,3.26,false,'VSVV'],
- bbq:[39.43,2.33,true,'HCHHSV'],spirit:[39.15,1.9,false,'SCVVC'],shaw:[38.62,1.68,true,'HHGCV'],pita:[31.31,2.1,false,'HVHGS'],
- snail:[36.54,3.62,true,'SVVHHSC'],bmv:[29.81,3.26,false,'GGVSC'],books:[19.4,2.39,true,'CHHG'],
-};
+import { plantings,serviceParts } from '../../downtown/blocks/service-plan.js';
 export function mechanical(id,p,f,z){
  const [depth,,,parts]=plantings[id];
  span(p[f],p[(f+1)%p.length],w=>{
@@ -58,7 +47,7 @@ export function mechanical(id,p,f,z){
  });
 }
 export function service(id,w,z,h,l,m){
- const [,loading,right]=plantings[id],x=right?.274:w-.274-loading;
+ const {loading,right,p,q,door:leaf,meter,straps}=serviceParts(id,w),x=right?.274:w-.274-loading;
  const n=Math.max(1,Math.round(w/(right?2.69:3.14))),dy=(h-z)/l;
  for(let i=0;i<l;i++){
    const base=z+i*dy;
@@ -76,17 +65,16 @@ export function service(id,w,z,h,l,m){
  B(x,-.152,.15,x+loading,.021,2.806,iron);
  for(let j=0;j<15;j++)B(x+.077,-.184,.221+j*.159,x+loading-.071,-.135,.363+j*.159,right?ash:zinc);
  B(x-.076,-.326,2.667,x+loading+.069,-.036,2.872,lead);
- const p=right?w-1.353:1.353;
- B(p-.523,-.244,.193,p+.517,.012,2.349,lead);
- B(p-.389,-.258,1.46,p+.393,-.234,2.069,iron);
- B(p+.346,-.308,1.083,p+.403,-.226,1.247,brass);
+ B(...leaf[0],lead);
+ B(...leaf[1],iron);
+ B(...leaf[2],brass);
  B(p-.228,-.311,2.469,p+.237,-.19,2.586,lamp);
- for(const s of [w-.151,.171]){
+ for(const [a,d,b,e] of straps){
+   const s=a+.091;
    rod(v(s,-.172,.371),v(s,-.172,h+.073),.058,zinc,7);
-   for(let t=.573;t<h;t+=2.531)B(s-.091,-.248,t,s+.093,.011,t+.073,iron);
+   for(let t=.573;t<h;t+=2.531)B(a,d,t,b,e,t+.073,iron);
  }
- const q=right?p-1.052:p+1.052;
- B(q-.244,-.224,1.271,q+.241,.013,1.898,ash);
+ B(...meter,ash);
  rod(v(q,-.174,1.89),v(q,-.174,3.051),.03,ink,5);
  for(const t of [3.067,3.183])rod(v(0,-.109,t),v(w,-.109,t),.027,iron,5);
  if(w>10.1){

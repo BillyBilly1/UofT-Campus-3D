@@ -1,3 +1,4 @@
+import {stoneStep} from '../../streets/stone-step.js';
 // Street elevations use a local tangent (+x to the right, +y into the room).
 // Each reveal is a hole through the masonry with its own glazing and interior.
 import { M } from '../../../../engine/geometry/context.js';
@@ -183,8 +184,7 @@ export function steps(f) {
   for (let i = 0; i < f.n; i++) {
     const y = -f.landing - (f.n - i) * f.run,
       h = 0.175 + (i + 1) * f.rise;
-    B(-r, y, 0.06, r, y + f.run, h, ash);
-    B(-r, y - 0.02, h - 0.061, r, y + f.run, h, cream);
+    stoneStep(-r,y,.06,r,y+f.run,h,ash,cream,.061,.02);
   }
   const h = 0.175 + f.n * f.rise;
   B(-r, -f.landing, 0.05, r, f.recess, h, ash);

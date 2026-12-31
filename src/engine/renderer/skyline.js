@@ -1,6 +1,6 @@
 import { SurveyView } from './survey-view.js';
-import { makeSkyData } from './horizon-data.js';
-import { silhouette, silhouetteMaterial, woodlands, woodMaterial } from './distance.js';
+import { makeSkyData, supportsTint } from './horizon-data.js';
+import { handoffDistance, silhouette, silhouetteMaterial, woodlands, woodMaterial } from './distance.js';
 import { buildings, forest } from './horizon-cells.js';
 // The distant city has its own depth range. It is drawn before the local
 // street and used for the very end of the fog transition. This retains
@@ -41,7 +41,7 @@ export function makeSkyGeometry(zone, data = makeSkyData(zone, survey)) {
   return geo;
 }
 
-function skylineMaterial(view, range) {
+function skylineMaterial(view, range, regional=false, local=false) {
   const material = new T.MeshBasicNodeMaterial({ fog: false, side: T.DoubleSide });
   const colour = attribute('hue', 'vec4');
   const p = positionWorld;
@@ -49,8 +49,15 @@ function skylineMaterial(view, range) {
   const d = ray.xy.length();
   const landmark = step(1.6, colour.w);
   const margin = d.div(range);
-  material.maskNode = margin.greaterThan(0.73);
-  const known = smoothstep(0.73, 0.872, margin);
+  // Unclaimed parcels use ONE geometry, with the same colour at both
+  // depths. In the local pass their roofs must depth-test against the
+  // ground and other nearby surfaces. The distant pass keeps a guard
+  // band for the filtered survey texture and camera reprojection.
+  if (regional) {
+    const distance = handoffDistance(range);
+    material.maskNode = local ? distance.lessThanEqual(range.mul(.965)) : distance.greaterThan(range.mul(.935));
+  } else material.maskNode = margin.greaterThan(0.73);
+  const known = regional ? float(1) : smoothstep(0.73, 0.872, margin);
   const facade = attribute('bays', 'vec4');
   const high = step(0.6, colour.w).mul(landmark.oneMinus());
   const y = fract(facade.y);
@@ -108,17 +115,19 @@ export class Skyline {
     this.sky.renderOrder = -10;
     this.scene.add(this.sky);
     this.landscape = skylineMaterial(view, this.range);
+    this.regional = skylineMaterial(view, this.range, true);
+    this.street = skylineMaterial(view, this.range, true, true);
     this.branches = woodMaterial(view, this.range);
     this.nearby = silhouetteMaterial(view, this.range);
-    // Reproject a slightly wider survey into the current view. All
-    // coordinates here precede the main camera's temporal jitter.
+    this.compact = silhouetteMaterial(view, this.range, true);
+    // Reproject the wider survey along the same rays as the street.
     this.survey = new SurveyView(this.camera);
     this.warp = uniform(this.survey.matrix);
     const clip = screenUV.mul(vec2(2, -2)).add(vec2(-1, 1));
     const projected = this.warp.mul(vec4(clip, 0.5, 1));
     const uv = projected.xy.div(projected.w.max(0.00001)).mul(vec2(0.5, -0.5)).add(0.5);
     const background = texture(this.target.texture, uv).rgb;
-    const dist = positionWorld.xy.sub(cameraPosition.xy).length();
+    const dist = handoffDistance(this.range);
     const fraction = dist.div(this.range);
     // A block seen from 75 metres away should have the same air column
     // on every quality setting. Only the geometry hand-off depends on LOD.
@@ -144,18 +153,21 @@ export class Skyline {
     if (!district.background) {
       const group = new T.Group();
       group.matrixAutoUpdate = false;
-      const mesh = new T.Mesh(makeSkyGeometry(district.zone, district.outline?.city), this.landscape);
+      const mesh = new T.Mesh(makeSkyGeometry(district.zone, district.outline?.city), district.zone === 'Campus' ? this.regional : this.landscape);
       group.add(mesh);
+      const nearby = supportsTint(district.outline?.blocks) ? this.compact : this.nearby;
+      // Store the source solely for CPU flight and lifecycle ownership.
       const outline = district.outline ? new T.Mesh(silhouette(district.outline), this.nearby) : null;
-      if (outline) buildings(group, outline.geometry, this.nearby, district.outline?.blocks);
+      if (outline) buildings(group, outline.geometry, nearby, district.outline?.blocks);
+      const blocks = group.children.slice(1).map(m=>m.geometry);
       const trees = forest(group, woodlands(district), this.branches);
-      district.background = { group, mesh, outline, trees };
+      district.background = { group, mesh, outline, blocks, trees };
     }
   }
-  draw(view, district) {
-    const { cam, renderer } = view;
+  draw(view, district, cam = view.cam, output = view.canvas) {
+    const { renderer } = view;
     const c = this.camera;
-    if (this.zone !== district.zone) {
+    if (this.zone !== district.zone || this.blocks !== district.background?.group) {
       this.blocks?.removeFromParent();
       this.stage(district);
       const { group, mesh, outline, trees } = district.background;
@@ -169,9 +181,11 @@ export class Skyline {
     }
     view.sky.material = this.screen;
     this.local.value = 1;
-    if (!this.dirty && this.time === view.time && this.survey.reuse(cam, this.range.value)) return;
-    const guard = view.gpu && view.quality === 2 ? 1.09 : 1;
-    this.survey.reset(cam, view.canvas.height, guard);
+    // The radio feed and pilot alternate on one skyline target. Cache only
+    // within the same camera and measure reprojection in its output pixels.
+    if (!this.dirty && this.source === cam && this.time === view.time && this.survey.reuse(cam, this.range.value)) return false;
+    const guard = cam === view.cam && view.gpu && view.quality === 2 && !cam.view?.enabled ? 1.09 : 1;
+    this.survey.reset(cam, output.height, guard);
     for (const tree of this.trees) {
       const { center, radius } = tree.geometry.boundingSphere;
       tree.visible = (center.x - cam.position.x) ** 2 + (center.y - cam.position.y) ** 2 < (538 + radius) ** 2;
@@ -183,13 +197,27 @@ export class Skyline {
     c.aspect = cam.aspect;
     c.updateProjectionMatrix();
     this.sky.position.copy(c.position);
+    // A background texture alone cannot occlude a nearer pass's ground.
+    // Move the same indexed object back into the active district for the
+    // street camera (also for the radio and the offline photo renderer).
+    // A cached survey skips this section and leaves the object local.
+    if (district.campus) {
+      this.blocks.add(this.mesh);
+      this.mesh.material = this.regional;
+    }
     renderer.setRenderTarget(this.target);
     try {
       renderer.render(this.scene, c);
     } finally {
+      if (district.campus) {
+        this.mesh.material = this.street;
+        district.group.add(this.mesh);
+      }
       renderer.setRenderTarget(null);
     }
+    this.source = cam;
     this.dirty = false;
     this.time = view.time;
+    return true;
   }
 }

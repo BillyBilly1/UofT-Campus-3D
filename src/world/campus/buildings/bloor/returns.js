@@ -1,3 +1,5 @@
+import { mosaicFace, lobby, northWing } from './mosaic.js';
+import { library } from '../../spadina-north/library.js';
 import {forecourt} from './porch-gardens.js';
 import { bayCorner } from './bay-cumberland.js';
 import { stPeter,centre } from './bathurst-north.js';
@@ -32,7 +34,8 @@ export function crossStreets(only = '') {
     // These two survey entries repeat the exact ring of 357916.
     if (!only && (id===360133 || id===360134)) continue;
     group('Bloor / side street return '+id);
-    if(!bayCorner(id,h,ring))crossFront(id,h,ring);
+    if(id===357491)library(ring);
+    else if(!bayCorner(id,h,ring))crossFront(id,h,ring);
     forecourt(id);
   }
   const label='Bloor / Walmer rear court at 378';
@@ -43,6 +46,8 @@ export function crossStreets(only = '') {
 // Spadina. OSM parts 993204191–200 give the steps, municipal rings give Z.
 function mosaic(){
   group('Spadina / Mosaic, 736 Spadina, curving podium and residential balconies');
+  northWing();
+  lobby();
   for(const [id,h,ring] of mosaicParts){
     const roof=id>=139678;
     const z=id<=139673?.06:roof?59.34:22.82;
@@ -52,6 +57,7 @@ function mosaic(){
     if(id===139671||id===139672)continue;
     crown(ring,h,roof?zinc:concrete,.233);
     perimeter(ring,(w,i)=>{
+      if(id===139673 && i>=23 && i<=36) return mosaicFace(i,w);
       const [x,y]=ring[i],[u,t]=ring[(i+1)%ring.length];
       const north=x>u&&Math.abs(t-y)<.44*w;
       if(w<1.31||roof) {

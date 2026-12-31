@@ -113,7 +113,7 @@ export function fleetNumber(map, width, height, mat) {
 }
 
 let destinationFont;
-export function destination(pos, pitch, shortSign) {
+export function destination(pos, pitch, shortSign, spadina = false) {
   let font = (destinationFont ??= Object.fromEntries([
     ['6', [14, 16, 16, 30, 17, 17, 14]],
     ['C', [15, 16, 16, 16, 16, 16, 15]],
@@ -135,7 +135,7 @@ export function destination(pos, pitch, shortSign) {
     ['E', [31, 16, 16, 30, 16, 16, 31]],
     ['T', [31, 4, 4, 4, 4, 4, 4]],
   ]));
-  let word = shortSign ? '505' : '505 DUNDAS WEST';
+  const word = spadina ? (shortSign ? '510' : '510 SPADINA') : shortSign ? '505' : '505 DUNDAS WEST';
   let left = -0.5 * (word.length * 6 - 1) * pitch;
   for (let letter of word) {
     let rows = font[letter];
@@ -194,7 +194,8 @@ export function badge(x, side, z) {
 }
 
 export class End {
-  constructor(driver) {
+  constructor(driver, spadina = false) {
+    this.spadina = spadina;
     this.cab = driver;
     this.sign = this.cab ? -1 : 1;
     this.a = this.cab ? nose : tail;
@@ -493,7 +494,7 @@ export class End {
         return at(edge + 0.004 * this.sign, this.sign * x, 2.478 + z);
       },
       0.0142,
-      !this.cab,
+      !this.cab, this.spadina,
     );
     panel(this.a - this.sign * 0.232, this.a + this.sign * 0.64, -0.795, 0.795, 0.295, 1.124, new M(0x34363b));
     panel(this.a - this.sign * 0.26, this.a + this.sign * 0.647, -0.946, 0.946, 1.099, 1.167, duplicate(rubber));
@@ -976,7 +977,7 @@ export function seat(x, s, rider, seatPair) {
   riderAt(at(x + 0.002, outer - 0.049 * s, 0.985), rider);
 }
 
-export function module(i) {
+export function module(i, spadina = false) {
   let a = i ? hinges[i - 1] + gap * 0.5 : nose,
     b = i < 4 ? hinges[i] - gap * 0.5 : tail;
   let c = (a + b) * 0.5;
@@ -1061,7 +1062,7 @@ export function module(i) {
       panel(signX - 0.758, signX + 0.758, s * 1.121, s * 1.194, 2.294, 2.535, new M(black));
       destination((u, z) => {
         return at(signX - u, 1.202, z + 2.35);
-      }, 0.0153);
+      }, 0.0153, false, spadina);
     }
     for (let j = 0; j < 5; j++) {
       let x = a + 0.53 + (j * (b - a - 1.06)) / 4;
@@ -1079,8 +1080,8 @@ export function module(i) {
   }
 }
 
-export function tram() {
-  group('TTC / 505 Dundas - unit 4642');
+export function tram(spadina = false) {
+  group(spadina ? 'TTC / 510 Spadina at Sullivan' : 'TTC / 505 Dundas - unit 4642');
   let rig = (car, bellows, build) => {
     build();
   };
@@ -1091,14 +1092,14 @@ export function tram() {
       });
     }
     rig(i, false, () => {
-      module(i);
+      module(i, spadina);
     });
   }
   rig(0, false, () => {
-    new End(true).build();
+    new End(true, spadina).build();
   });
   rig(4, false, () => {
-    new End(false).build();
+    new End(false, spadina).build();
   });
   rig(1, false, () => {
     pantograph();

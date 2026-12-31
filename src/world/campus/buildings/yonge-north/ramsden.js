@@ -1,3 +1,7 @@
+import { laneWalls } from './lane-walls.js';
+import { northGroundMasks, northPaving } from './exclusions.js';
+import { laneAprons, laneCuts } from '../../streets/yonge/ramsden-aprons.js';
+import { outside } from '../../streets/axis/joins.js';
 // Measured edges matter here. South of Gibson the backs (not the entries)
 // face Ramsden Park. Hillsboro and Roxborough have their own setbacks.
 import {
@@ -76,14 +80,8 @@ const point = (x, y, z) => v(x, y, rise(y) + z);
 function ground(x, a, r, b, m, h = 0.21) {
   for (let y = a; y < b; y += 3) {
     const t = Math.min(y + 3, b);
-    quad(point(x, y, h), point(r, y, h), point(r, t, h), point(x, t, h), m);
-  }
-}
-function road(x, r, y, width) {
-  ground(x, y - width, r, y + width, asphalt, 0.251);
-  for (const u of [y - width - 1.51, y + width]) {
-    ground(x, u, r, u + 1.51, concrete, 0.281);
-    ground(x, u, r, u + 0.13, stone, 0.303);
+    const points = [point(x, y, h), point(r, y, h), point(r, t, h), point(x, t, h)];
+    outside(points, m, m === green && r > 1504 ? [...laneCuts, ...northGroundMasks] : northGroundMasks);
   }
 }
 function plot() {
@@ -97,34 +95,19 @@ function plot() {
   ground(1443, 1409.08, 1506, 1413.6, pasture);
   ground(1320, 1460, 1505.42, 1543, green);
   ground(1251, 1280, 1466, 1335.58, cinder);
-  ground(1318, 1335.56, 1449, 1348.08, asphalt, 0.246);
+  // Basil Johnston's EOR 3587 strip and walk are cut by northGroundMasks.
+  // The former 12.52 m-wide asphalt proxy crossed both rows of trees.
+  ground(1320, 1335.58, 1449, 1348.08, green);
   ground(1467, 1285, 1537.19, 1320, cinder);
   ground(1385, 1478.96, 1505.61, 1491.11, cinder, 0.235);
   ground(1496.22, 1296, 1529.56, 1314.13, asphalt, 0.23);
-  road(1201, 1453, 1551.09, 3.28);
-  road(1384.3, 1468.05, 1454.76, 3.11);
-  road(1414.41, 1461.68, 1416.94, 2.31);
-  road(1178, 1342.6, 1310.8, 2.69);
-  ground(1505.6, 1417.01, 1508.1, 1545, asphalt, 0.236);
+  northPaving('ramsden');
+  // The return survey already owns the lane between the streets.
+  laneAprons(asphalt, concrete);
   ground(1468.6, 1421.14, 1503.87, 1428.31, cinder, 0.231);
-  ground(1145.04, 1490.42, 1506, 1492.96, asphalt, 0.265);
-  // Park lanes and the short south turn to the Works yard.
-  for (const [x, y, r, t] of [
-    [1344, 1344, 1455, 1344],
-    [1455, 1344, 1484, 1326.1],
-    [1285, 1383, 1318, 1355],
-    [1318, 1355, 1344, 1344],
-  ]) {
-    const n = Math.ceil(Math.hypot(t - y, r - x) / 3);
-    const dir = v(r - x, t - y).unit();
-    for (let j = 0; j < n; j++) {
-      const p = (k, s) => point(x + ((r - x) * k) / n + s * dir.y, y + ((t - y) * k) / n - s * dir.x, 0.267);
-      quad(p(j, 2.55), p(j + 1, 2.55), p(j + 1, -2.55), p(j, -2.55), asphalt);
-    }
-  }
   for (const [x, y, r] of [
     [1410, 1421.39, 1504],
-    [1354, 1347.24, 1454],
+    [1354, 1348.15, 1454],
     [1321, 1510.2, 1500],
   ]) {
     const h = rise(y);
@@ -330,5 +313,6 @@ export function ramsden() {
       else if (site === 'Depot' || site === 'Rink') works(row);
       else home(row, i, bounds);
     });
+    laneWalls(oid, p);
   }
 }

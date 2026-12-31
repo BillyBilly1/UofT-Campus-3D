@@ -1,3 +1,5 @@
+import {hildaLevel} from './devonshire-drive.js';
+import {bedfordLevel} from './bedford-road.js';
 // A single profile for the raised eastern doors, loading-side return ramp,
 // and the two routes onto the rounded terrace at the music library.
 export const musicDoor = {
@@ -62,22 +64,43 @@ export const lawDoor = {
   rise: 0.137,
 };
 export const masseyDoor = { x: 952.726, y: 580.824, rise: 0.156, count: 9, tread: 0.318, half: 5.317 };
+const rampY = 524.91;
 export const plaza = {
   lower: { x: 954.18, tread: 0.61, count: 5, rise: 0.147 },
   upper: { x: 963.36, tread: 0.431, count: 3, rise: 0.147 },
   south: 530.111,
   north: 537.253,
-  rampY: 524.91,
+  rampY,
   rampStart: 954.136,
   rampEnd: 970.833,
+  planterWest: 954.304,
+  turnX: 969.47,
+  turnStart: rampY + 0.876,
+  turnEnd: rampY + 1.592,
+  deckEast: 973.289,
 };
 export const plazaMid = stairTop(plaza.lower),
   plazaTop = plazaMid + plaza.upper.count * plaza.upper.rise;
+const rampGradient = (plazaTop - approach) / (plaza.rampEnd - plaza.rampStart);
+export const turnInside = plazaTop - rampGradient * (plaza.rampEnd - plaza.turnX);
+
+// The retaining wall meets the high landing. A raster-only footprint
+// admitted a ground-level channel narrower than one grid cell here.
+export function gardinerPlanter(x, y) {
+  return x >= plaza.planterWest && x < plaza.turnX && y >= plaza.turnStart && y < plaza.south;
+}
 function museumFront(x, y) {
   const p = plaza;
-  if (y > p.rampY - 1.125 && y < p.rampY + 0.876 && x >= p.rampStart && x < 973.284)
+  if (y > p.rampY - 1.125 && y < p.turnStart && x >= p.rampStart && x < p.deckEast)
     return approach + (plazaTop - approach) * Math.min(1, (x - p.rampStart) / (p.rampEnd - p.rampStart));
-  if (x >= 969.47 && x < 973.281 && y >= p.rampY + 0.876 && y < p.south) return plazaTop;
+  if (x >= p.turnX && x < p.deckEast && y >= p.turnStart && y < p.south) {
+    if (x >= p.rampEnd || y >= p.turnEnd) return plazaTop;
+    // The approach turns north across two triangles. Both share the
+    // diagonal from the inside corner to the high northeast corner.
+    const u = (x - p.turnX) / (p.rampEnd - p.turnX);
+    const v = (y - p.turnStart) / (p.turnEnd - p.turnStart);
+    return turnInside + (plazaTop - turnInside) * Math.max(u, v);
+  }
   if (y > p.north || y < p.south || x < p.lower.x || x > 974.83) return null;
   if (x < p.upper.x)
     return approach + Math.min(p.lower.count, 1 + Math.floor((x - p.lower.x) / p.lower.tread)) * p.lower.rise;
@@ -184,18 +207,25 @@ export function parkWestLevel(x, y) {
   if (x > 479 && x < 484.75 && Math.abs(y - kayStair.y) < kayStair.half)
     return step(kayStair, kayStair.x - x);
   if (x > 565.4 && x < 570 && Math.abs(y - hildaDoor.y) < hildaDoor.half)
-    return step(hildaDoor, x - hildaDoor.x - hildaDoor.depth);
+    {
+      const z=step(hildaDoor,x-hildaDoor.x-hildaDoor.depth);
+      if(z!==null)return z;
+    }
+  if(x>565&&x<586&&y>369&&y<419){
+    const z=hildaLevel(x,y);
+    if(z!=null)return z;
+  }
   if (x > 598 && x < 611 && y > 353 && y < 359 && Math.abs(y - larkinDoor.y) < larkinDoor.half)
     return step(larkinDoor, larkinDoor.x - x);
   if (x > 599.69 && x < 601.315 && y > 396.42 && y < lawsonDoor.y - lawsonDoor.half)
     return approach + ((stairTop(lawsonDoor) - approach) * (y - 396.42)) / (lawsonDoor.y - lawsonDoor.half - 396.42);
   if (x > 597 && x < 604 && y > 406 && y < 414 && Math.abs(y - lawsonDoor.y) < lawsonDoor.half)
     return step(lawsonDoor, lawsonDoor.x - x);
-  if (y > 641 && y < 663 && x > 558 && x < 672) {
+  const bedford=bedfordLevel(x,y);
+  if(bedford!=null)return bedford;
+  if (y > 641 && y < 663 && x > 558 && x < 655) {
     if (y < 647.84 && x > 568 && x < 601) return oiseLevel(x, y);
     if (y >= 641.806) {
-      if (x > 654.931 && x < 658.231) return 0.174;
-      if (x >= 658.231 && x < 671.384) return 0.118;
       if (x > 633.516 && x < 654.97 && y < 644.863) return 0.174;
       if (x > 558.63 && x < 568.23 && y < 647.926) return 0.173;
     }

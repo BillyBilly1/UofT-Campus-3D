@@ -11,6 +11,7 @@ export const replaced = [
   356936, // Spadina east, bank, brick row, hoarding
   139600,
   139601,
+  139602, 139603, 139604, 139605, // renovated south wing, foyer and clerestory
   139606, // University of Toronto Schools
   360502,
   360503,

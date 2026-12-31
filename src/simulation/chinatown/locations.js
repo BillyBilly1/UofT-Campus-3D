@@ -1,3 +1,4 @@
+import { southStops } from '../spadina.js';
 import { Spawn } from './coordinates.js';
 import { duplicate, clamp } from '../../engine/geometry/math.js';
 import { starts, detailsViews, blocked, surface } from './scene.js';
@@ -24,7 +25,7 @@ export const list = [
   new Stop(duplicate(detailsViews[3]), 1.655, '0   消防栓旁的积水'),
   new Stop(new Spawn(16.41, 2.714, -3, 4), 1.654, '505 / 305 候车亭', 'Spadina 至 Huron'),
   new Stop(new Spawn(14.1, -13.21, -55, 8), 1.655, 'National Bank  ·  转角玻璃门'),
-  new Stop(new Spawn(40.34, -13.43, -25, 9), 1.655, '華南藥材行  ·  入口台阶'),
+  new Stop(new Spawn(36.875, -13.43, -25, 9), 1.655, '華南藥材行  ·  入口台阶'),
   new Stop(new Spawn(71.902, 0.819, 69, -8), 1.52, '福顺小馆  ·  门前菜单'),
   new Stop(new Spawn(91.61, 1.858, 31, 8), 1.655, '红伞下的商铺'),
   new Stop(new Spawn(112.03, 1.952, 9, 22), 1.655, '纪念品店  ·  加拿大国旗'),
@@ -45,18 +46,25 @@ export const list = [
   new Stop(new Spawn(174.45, 2.57, 46, 7), 1.655, '31   Dundas · 教堂与退阶前厅'),
   new Stop(new Spawn(60.57, 2.35, 88, 1), 1.655, '32   Dundas · 铺面之间的巷道'),
   new Stop(new Spawn(79.56, -19.22, -86, -2), 1.655, '33   地下车库 · 南侧入口'),
-  new Stop(new Spawn(46.69, -17.53, -90, -7), 1.655, '34   華南藥材行 · 十级台阶'),
+  new Stop(new Spawn(42.275, -17.53, -90, -7), 1.655, '34   華南藥材行 · 十级台阶'),
   new Stop(new Spawn(61.21, 50.77, 2, -3), 1.655, '35   后街 · 东向窄巷'),
   new Stop(new Spawn(151.16, 53.64, -102, -2), 1.655, '36   Huron · 广场北端'),
   new Stop(new Spawn(81.49, -50.29, 91, -4), 1.655, '37   后勤巷 · 东南支路'),
   new Stop(new Spawn(-22.93, -24.96, 96, 3), 1.655, '38   Spadina · 西侧人行道'),
 ];
 
+export const spadinaBase = list.length;
+for(const [i,[zh,en,x,y,yaw,pitch]] of southStops.entries()) {
+  list.push(new Stop(new Spawn(x,y,yaw,pitch),1.635,
+    (spadinaBase+i+1)+'   '+en+' · '+zh,i===0?'Spadina Avenue　士巴丹拿大道':null));
+}
+
 // Only off-line stills start at a chosen instant. The in-game menu
 // preserves the live clock and avoids occupied camera marks.
 export const stillAt = [
   0.8, 1.5, 2.08, 1.42, 0.96, 3.1, 1.8, 1.1, 128.65, 2.32, 0.39, 3.17, 2, 0.52, 0.18, 1, 3.1, 2.25, 1.59, 1.23, 1, 1, 1,
   1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3,
+  ...southStops.map(()=>1.3),
 ];
 
 export function landing(wanted, boxes, fixed, traffic) {

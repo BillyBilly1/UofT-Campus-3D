@@ -1,3 +1,6 @@
+import {huronApron,huronInlet} from '../../../simulation/spadina-beverley.js';
+import {marketMasts} from '../streets/market-masts.js';
+import { northServiceLane } from '../spadina-south/dundas-west.js';
 import { garageBays } from './garage-bay.js';
 import { group, M } from '../../../engine/geometry/context.js';
 import { Variation, faded } from './shopfit.js';
@@ -6,7 +9,7 @@ import { V, clamp, copyRows, duplicate } from '../../../engine/geometry/math.js'
 import { quad, PI, rod, face, ring, B, pole, iron, steel, box } from '../core/geometry.js';
 import { Z, X, Y } from '../../../simulation/chinatown/coordinates.js';
 import { strap, bills } from '../streets/dundas-masts.js';
-import { brick, concrete as _concrete, section, chinatownCanopy, wares } from './china-blocks.js';
+import { brick, concrete as _concrete, section, wares } from './china-blocks.js';
 import { paper as _paper, Panel, teaCard } from './china-signs.js';
 import { rainpipe } from './china-return.js';
 import { glazing } from './interiors.js';
@@ -200,68 +203,7 @@ export function garage() {
 
 export function outerBays() {
   group('Dundas / western shops, window shelves and sill assemblies');
-  let r = new Variation(771.52);
-  // Dragon City and the three north-west bank parcels have their own interiors.
-  {
-    const side=1;
-    for (let j = 3; j < 6; j++) {
-      let left = -33.5 - 8.5 * j,
-        y = side > 0 ? 5 : -16.6;
-      let style = (j * 3 + side + 6) % 5;
-      section(new V(side > 0 ? left : left + 8.5, y, 0), new V(side > 0 ? left + 8.5 : left, y, 0), (w) => {
-        let stain = new M([0x665044, 0x434b52, 0x81423e, 0x884728, 0x2f483e][style], 0.21);
-        let door = side > 0 ? w * 0.63 : w * 0.65;
-        if (j || side < 0) {
-          B(0.053, -0.345, 3.192, w - 0.057, -0.287, 4.162, duplicate(stain));
-          for (let z of [3.228, 4.093]) {
-            B(0.016, -0.405, z, w - 0.012, -0.297, z + 0.044, new M(0xc8b991, 0.38));
-          }
-          for (let i = 0; i < 9; i++) {
-            let x = 0.189 + i * 0.91;
-            B(x, -0.377, 3.362, x + 0.833, -0.343, 4.004, new M(0x3c3733, 0.37));
-            B(x + 0.048, -0.389, 3.398, x + 0.783, -0.372, 3.97, duplicate(stain));
-            if ((i + style) % 3 == 2) {
-              for (let l = 0; l < 5; l++) {
-                B(x + 0.121 + l * 0.137, -0.413, 3.475, x + 0.156 + l * 0.137, -0.378, 3.914, new M(0x9e845e));
-              }
-            }
-          }
-        }
-        for (let x of [0.16, w - 0.16]) {
-          rainpipe(x, 6.81);
-        }
-        for (let x of [0.59, w - 0.61, door]) {
-          B(x - 0.186, -0.538, 2.96, x + 0.167, -0.012, 3.073, new M(0x3f3a34));
-          B(x - 0.152, -0.498, 2.937, x + 0.13, -0.297, 2.96, new M(0xe6c083, 1.72));
-        }
-        if (style % 2) {
-          chinatownCanopy(0.37, w - 0.334, 3.137, 1.372, stain.col | 0);
-        } else {
-          B(0.282, -1.213, 3.114, w - 0.278, 0.017, 3.182, duplicate(stain));
-        }
-        for (let x of [door - 0.792, door + 0.79]) {
-          B(x - 0.034, -0.049, 0.165, x + 0.037, 0.732, 2.921, new M(0x524744));
-          for (let z of [0.241, 2.697]) {
-            B(x - 0.049, -0.083, z, x + 0.046, -0.036, z + 0.16, new M(0xa29079));
-          }
-        }
-        for (let u of [0.366, door + 1.09]) {
-          let end = u < 1 ? door - 1.09 : w - 0.362;
-          B(u, -0.089, 0.513, end, 0.162, 0.623, _concrete(0x85756a));
-          for (let z of [0.803, 1.176, 1.582, 1.975]) {
-            B(u, 0.141, z, end, 0.446, z + 0.031, new M(0x624935));
-            B(u, 0.102, z - 0.016, end, 0.156, z + 0.009, new M(0xe8d7ad, 1.51));
-            for (let x = u + 0.019; x < end - 0.165; x += 0.169) {
-              let top = z + r.sample(0.175, 0.323);
-              let color = [0xa78348, 0x74413a, 0xc6c2a9, 0x3d5256, 0x936354, 0x686754][Math.trunc(r.sample(0, 5.99))];
-              B(x, 0.189, z + 0.032, x + 0.126, 0.384, top, new M(color));
-              B(x + 0.019, 0.182, z + 0.087, x + 0.106, 0.19, top - 0.031, new M(0xddd3ac));
-            }
-          }
-        }
-      });
-    }
-  }
+  northServiceLane();
 }
 
 // The outer two blocks and the tea shop were originally viewed only
@@ -279,7 +221,6 @@ export function returns() {
   }
   for (let g of [
     new Gable(213.5, 5, 23, 8.78, 2),
-    new Gable(213.5, -34.6, -16.6, 9.91, 3),
     new Gable(143.15, 4.34, 22.34, 7.64, 4),
   ]) {
     let k = g.family;
@@ -423,6 +364,15 @@ export function returns() {
 
 // Drainage shells, tree pots and benches share the edges of the existing
 // plaza. The centre line remains clear all the way up the Huron leg.
+import {splitHuron} from '../../../simulation/chinatown/huron-levels.js';
+function inlet(l,b,r,t,m){
+  const ys=[b,...huronInlet.filter(y=>y>b&&y<t),t];
+  const xs=[l,...[162.42].filter(x=>x>l&&x<r),r];
+  for(let i=1;i<xs.length;i++)for(let j=1;j<ys.length;j++){
+    const point=(k,h)=>new V(xs[k],ys[h],huronApron(xs[k],ys[h]));
+    quad(point(i-1,j-1),point(i,j-1),point(i,j),point(i-1,j),m);
+  }
+}
 export function plazaFit() {
   group('Huron / red column socket, curb, planters and bench fittings');
   let fastener = new M(0x78675e, 0.58),
@@ -452,15 +402,24 @@ export function plazaFit() {
     let side = x == 146 ? -1 : 1;
     for (let j = 0; j < 43; j++) {
       let y = 9.11 + j * 1.874;
-      if (y > 28.41) {
+      const crossing=side===1 && j>=21 && j<=24;
+      if(crossing)inlet(x,y,x+.197,y+1.874,_concrete(0xa39b8b));
+      else if (y > 28.41) {
         B(x, y, 0.011, x + 0.183 * side, y + 1.857, 0.136, _concrete(0xa39b8b));
       }
       for (let i = 0; i < (side < 0 ? 1 : 2); i++) {
         let t = x + side * (0.197 + 1.527 * i);
-        B(t, y, 0.023, t + side * 1.51, y + 1.856, 0.149, _concrete(faded(0xb2ab9f, r.sample(0.92, 1.04))));
+        const material=_concrete(faded(0xb2ab9f,r.sample(.92,1.04)));
+        if(crossing){
+          // The bottom corner shares the actual stair cut of 81 Huron.
+          splitHuron(t,y,i===0?t+1.527:163.8,y+1.874,(l,b,r,u)=>inlet(l,b,r,u,material));
+        } else if(side===1&&i===1)splitHuron(t,y,t+1.51,y+1.856,(l,b,r,u)=>B(l,b,.023,r,u,.149,material));
+        else B(t,y,.023,t+side*1.51,y+1.856,.149,material);
       }
     }
     for (let y of [25.06, 31.81, 44.448, 57.55, 69.187]) {
+      // Keep the pot in front of the centre handrail, clear of both doors.
+      if(side===1&&y===44.448)y=46.264;
       let a = x + 0.947 * side;
       B(a - 0.438, y - 0.457, 0.139, a + 0.438, y + 0.457, 0.644, _concrete(0x827970));
       B(a - 0.474, y - 0.491, 0.593, a + 0.474, y + 0.491, 0.667, _concrete(0xb0a295));
@@ -498,23 +457,21 @@ export function plazaFit() {
   for (let y of [10.316, 16.774, 21.109, 27.441]) {
     grate(146.724, y, 0.122);
   }
-  for (let x of [146, 160.5]) {
-    for (let y of [18, 40, 62]) {
-      pole(x, y, 0.126, 0.245, 0.257, duplicate(fastener), 12);
-      for (let z of [0.643, 1.37, 1.556, 2.69, 7.41]) {
-        pole(x, y, z, z + 0.042, z < 0.7 ? 0.219 : 0.121, new M(0x655f55, 0.37), 12);
-      }
-      for (let s of [-1, 1]) {
-        let a = new V(x, y, 7.46),
-          b = new V(x + s * 1.69, y, 7.98);
-        rod(a.add(Z.scale(0.455)), b.sub(X.scale(s * 0.305)), 0.018, new M(iron), 6);
-        pole(b.x, b.y, 7.773, 7.863, 0.144, new M(0xffe6ad, 1.573), 12);
-        pole(b.x, b.y, 7.861, 7.913, 0.189, new M(0x4c4740, 0.33), 12);
-      }
-      for (let j = 0; j < 6; j++) {
-        let angle = (j * PI) / 3;
-        pole(x + 0.218 * Math.cos(angle), y + 0.218 * Math.sin(angle), 0.238, 0.275, 0.021, new M(0x686052, 0.41), 6);
-      }
+  for(const {x,y,kind} of marketMasts)if(kind==='plaza'){
+    pole(x, y, 0.126, 0.245, 0.257, duplicate(fastener), 12);
+    for (let z of [0.643, 1.37, 1.556, 2.69, 7.41]) {
+      pole(x, y, z, z + 0.042, z < 0.7 ? 0.219 : 0.121, new M(0x655f55, 0.37), 12);
+    }
+    for (let s of [-1, 1]) {
+      let a = new V(x, y, 7.46),
+        b = new V(x + s * 1.69, y, 7.98);
+      rod(a.add(Z.scale(0.455)), b.sub(X.scale(s * 0.305)), 0.018, new M(iron), 6);
+      pole(b.x, b.y, 7.773, 7.863, 0.144, new M(0xffe6ad, 1.573), 12);
+      pole(b.x, b.y, 7.861, 7.913, 0.189, new M(0x4c4740, 0.33), 12);
+    }
+    for (let j = 0; j < 6; j++) {
+      let angle = (j * PI) / 3;
+      pole(x + 0.218 * Math.cos(angle), y + 0.218 * Math.sin(angle), 0.238, 0.275, 0.021, new M(0x686052, 0.41), 6);
     }
   }
   for (let x of [161.5, -22]) {

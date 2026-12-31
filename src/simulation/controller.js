@@ -19,7 +19,9 @@ import { supply } from '../engine/geometry/input.js';
 
 const keys = [13, 1, 0, 2, 123, 124, 126, 125];
 export class Controller {
-  state = new Float32Array(11);
+  // Keep the pose in simulation precision until Three builds view-space
+  // transforms. At the edges of campus float32 already quantizes each step.
+  state = new Float64Array(11);
   constructor(zone) {
     this.campus = zone === 'Campus';
     this.sim = this.campus ? new Campus() : new Chinatown();
@@ -77,7 +79,7 @@ export class Controller {
   follow() {
     if (!this.preview?.active()) return;
     this.stop();
-    this.player.stand();
+    this.player.stand(this.player.standingEye);
     this.player.itinerary = this.preview;
     this.preview = new Route();
   }
@@ -168,7 +170,7 @@ export class Controller {
       }
     s[0] = p.p.x;
     s[1] = p.p.y;
-    s[2] = p.z;
+    s[2] = p.z + p.bob * Math.sin(p.phase);
     s[3] = p.p.yaw;
     s[4] = p.p.pitch;
     s[5] = t.seconds;

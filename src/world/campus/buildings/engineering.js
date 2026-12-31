@@ -1,4 +1,6 @@
 import { wallberg } from '../../../simulation/campus/college-steps.js';
+import { wallbergCourt } from './survey/wallberg-labs.js';
+import { pressBuilding } from './survey/press-annex.js';
 import { M, group, block } from '../../../engine/geometry/context.js';
 import { face, B, rod, pole, PI, quad } from '../core/geometry.js';
 import { V, duplicate } from '../../../engine/geometry/math.js';
@@ -124,7 +126,7 @@ export function wbEntrance(x, y, w, h, east) {
     let stair = new M(0xafa89d, 0.0214),
       ink = new M(0x877965, 0.041),
       frame = new M(0x575753, 0.41);
-    B(-w, -1.9, -0.114, w, 0.75, level, duplicate(stair));
+    B(-w, -1.9, -0.114, w, 0.75, level - .132, duplicate(stair));
     B(-7.482, -8.09, -0.132, 7.476, -4.903, 0.156, new M(0xaea69b, 0.0214));
     for (let k of [0, 4, 9]) {
       let z = 0.326 + 0.167 * k,
@@ -139,14 +141,14 @@ export function wbEntrance(x, y, w, h, east) {
     for (let i = 0; i < 10; i++) {
       let z = 0.159 + 0.167 * (i + 1),
         a = -5.241 + i * 0.328;
-      B(-7.412, a, -0.123, 7.412, a + 0.338, z, duplicate(stair));
+      B(-7.412, a, -0.123, 7.412, i===9?-2.023:a+.328, z, duplicate(stair));
       B(-7.434, a - 0.021, z - 0.049, 7.434, a + 0.05, z + 0.002, duplicate(wbAshlar));
       face(new V(-7.4, a + 0.051, z + 0.003), X.scale(14.8), Y.scale(0.027), duplicate(wbCoping));
       for (let k = -2; k <= 2; k++) {
         face(
           new V(k * 2.97 + (i % 2 ? 0.615 : -0.615), a + 0.052, z + 0.003),
           X.scale(0.012),
-          Y.scale(0.27),
+          Y.scale(i===9?.214:.27),
           new M(0x706d67),
         );
       }
@@ -484,4 +486,6 @@ export function engineeringEntrances() {
   run(new V(566.62, -378.15, 0), new V(581.11, -378.14, 0), 3, 15.16);
   run(new V(599.33, -377.88, 0), new V(631.76, -377.86, 0), 8, 15.16);
   for(const entry of wallberg) wbEntrance(...entry);
+  wallbergCourt();
+  pressBuilding();
 }

@@ -11,13 +11,6 @@ const offsets = [
   [0.375, 0.125],
   [-0.375, -0.125],
 ];
-export function shift(cam, view) {
-  const p = cam.projectionMatrix;
-  const [x, y] = offsets[view.frame % offsets.length];
-  p.elements[8] = (2 * x) / view.canvas.width;
-  p.elements[9] = (2 * y) / view.canvas.height;
-  cam.projectionMatrixInverse.copy(p).invert();
-}
 
 export class History {
   constructor(colour, sight) {
@@ -30,13 +23,16 @@ export class History {
     this.eye = new T.Vector3();
     this.facing = new T.Quaternion();
     this.currentToPrevious = uniform(new T.Matrix4());
-    this.shift = uniform(new T.Vector2());
+    // Reproject between the two sampled grids, but present at the fixed
+    // pixel centres. Projection subtracts (p[8], p[9]) from NDC and screen
+    // UVs run downwards, so the display lookup has opposite X/Y signs.
+    this.displayOffset = uniform(new T.Vector2());
     this.weight = uniform(0);
     this.previous = texture(this.images[0].texture);
-    this.result = texture(this.images[1].texture, screenUV);
+    this.result = texture(this.images[1].texture, screenUV.add(this.displayOffset));
     const m = new T.MeshBasicNodeMaterial({ depthTest: false, depthWrite: false });
     m.fragmentNode = Fn(() => {
-      const ray = vec3(sight.xy.add(this.shift), -1);
+      const ray = vec3(sight.xy, -1);
       const clip = this.currentToPrevious.mul(vec4(ray.mul(sight.z), 1)).toVar();
       const uv = clip.xy.div(clip.w.max(0.001)).mul(vec2(0.5, -0.5)).add(0.5).toVar();
       const edge = abs(uv.sub(0.5));
@@ -56,6 +52,16 @@ export class History {
     })();
     this.quad = new T.QuadMesh(m);
   }
+  shift(cam, view) {
+    // View.draw starts with a fresh centred projection. At rest let MSAA
+    // and history converge without cycling the coverage of thin edges.
+    if (this.eye.equals(cam.position) && this.facing.equals(cam.quaternion)) return;
+    const p = cam.projectionMatrix;
+    const [x, y] = offsets[view.frame % offsets.length];
+    p.elements[8] = (2 * x) / view.canvas.width;
+    p.elements[9] = (2 * y) / view.canvas.height;
+    cam.projectionMatrixInverse.copy(p).invert();
+  }
   draw(view, cam) {
     const { renderer, canvas, frame } = view;
     const [a, b] = this.images;
@@ -67,7 +73,7 @@ export class History {
       cam.position.distanceToSquared(this.eye) < 1.44 &&
       Math.abs(this.facing.dot(cam.quaternion)) > 0.999;
     this.weight.value = keep ? (view.rain.value ? 0.22 : 0.56) : 0;
-    this.shift.value.set(p[8] / p[0], p[9] / p[5]);
+    this.displayOffset.value.set(-p[8] * 0.5, p[9] * 0.5);
     this.currentToPrevious.value.multiplyMatrices(this.last, cam.matrixWorld);
     this.last.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
     this.eye.copy(cam.position);

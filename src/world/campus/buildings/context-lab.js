@@ -1,4 +1,5 @@
 import { inscription } from '../../chinatown/buildings/dundas-inscriptions.js';
+import { wrightService } from './quad/west/college-roofs.js';
 import { tile, rod, B, pole, quad, PI } from '../core/geometry.js';
 import { Dice, label, place, Wall, slabs, hedge } from './design.js';
 import { M } from '../../../engine/geometry/context.js';
@@ -7,7 +8,9 @@ import { glazing, shopPane } from './interiors.js';
 import { Front } from './context-skin.js';
 import { flue } from './flues.js';
 import { Y } from '../../../simulation/campus/coordinates.js';
-import { cycle } from '../../../simulation/campus/context-traffic.js';
+import { serviceLanes } from './north-model.js';
+import { outside } from '../streets/axis/joins.js';
+import { cycle, wrightParking } from '../../../simulation/campus/context-traffic.js';
 import { campusLawn } from '../landscape/turf.js';
 import { axis } from '../../../simulation/campus/plan.js';
 
@@ -213,10 +216,21 @@ export function labsForecourt() {
   let edge = 452.515;
   B(406.14, 129.243, -0.068, edge, 192.126, 0.117, new M(0x4c622e, -0.693));
   B(406.14, 192.126, -0.068, edge, 198.751, 0.114, new M(0x4b5d2a, -0.693));
-  B(382.572, 105.008, -0.158, 405.052, 133.421, 0.088, new M(0x506730, -0.693));
-  B(405.052, 105.008, -0.159, 436.264, 129.496, 0.109, tile('road', 5.7, 0xb9b8b2));
-  B(404.852, 105.019, 0.073, 405.191, 127.563, 0.18, tile('curb', 2.35, 0xa1998c));
+  // The verge, yard and kerb formerly crossed the service entrance.
+  const strip=(l,b,z,r,t,h,m)=>{
+    const ring=[new V(l,b,h),new V(r,b,h),new V(r,t,h),new V(l,t,h)];
+    outside(ring,m,serviceLanes);
+    for(let i=0;i<4;i++){
+      const a=ring[i],c=ring[(i+1)%4];
+      outside([new V(a.x,a.y,z),new V(c.x,c.y,z),c,a],m,serviceLanes);
+    }
+  };
+  const row=wrightParking;
+  strip(382.572,105.008,-.158,405.052,133.421,.088,new M(0x506730,-.693));
+  strip(405.052,105.008,-.159,436.264,129.496,row.deck,tile('road',5.7,0xb9b8b2));
+  strip(404.852,105.019,.073,405.191,127.563,.18,tile('curb',2.35,0xa1998c));
   B(407.017, 113.499, 0.081, 413.258, 121.735, 0.193, labsConcrete());
+  wrightService();
   B(407.681, 113.542, 2.785, 413.201, 121.659, 2.968, new M(0x5d5b59, 0.253));
   B(412.873, 117.212, 0.192, 413.009, 119.659, 2.398, new M(0x4e5151, 0.25));
   for (let i = 0; i < 12; i++) {
@@ -225,14 +239,17 @@ export function labsForecourt() {
   for (let y of [113.581, 114.73, 120.205, 121.712]) {
     pole(413.518, y, 0.09, 0.99, 0.071, new M(0xb18b35), 7);
   }
-  for (let y of [106.317, 120.777]) {
-    for (let i = y > 120 ? 3 : 0; i <= 9; i++) {
-      let x = 407.039 + 2.884 * i;
-      B(x - 0.046, y, 0.098, x + 0.046, y + 5.072, 0.119, new M(0xb4ad9d));
-      if (i < 9) {
-        B(x + 0.462, y + 4.752, 0.091, x + 2.423, y + 4.907, 0.237, new M(0x928c83));
-      }
-    }
+  // 2025 orthophoto: the through path passes the south wall of the
+  // brick service room. Parallel spaces leave the bollards clear.
+  const lines=new M(0xb4ad9d);
+  for(let i=0;i<=5;i++){
+    const x=row.x+row.pitch*i;
+    B(x-.046,row.y,.098,x+.046,row.y+row.depth,row.deck+.005,lines);
+  }
+  for(let i=3;i<=9;i++){
+    const x=407.039+2.884*i,y=120.777;
+    B(x-.046,y,.098,x+.046,y+5.072,row.deck+.005,lines);
+    if(i<9)B(x+.462,y+4.752,.091,x+2.423,y+4.907,.237,new M(0x928c83));
   }
   slabs(405.192, 436.264, 127.032, 129.243, 0.145, 1.587, 1.213, 0xb1ada0);
   slabs(447.221, 452.519, 150.689, 153.659, 0.146, 1.377, 1.486, 0xbdb7b1);

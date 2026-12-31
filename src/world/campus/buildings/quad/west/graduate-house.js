@@ -1,3 +1,5 @@
+import { roofStep, commonRoom } from './graduate-return.js';
+import { graduateLobby } from './graduate-lobby.js';
 import { tables } from '../../../../../simulation/campus/harbord-west.js';
 // Graduate House. Spadina is on the left of the plan. The glazed sign
 // projects south across Harbord, independently of the entrance screen.
@@ -66,7 +68,7 @@ export function spadina(){
     }
   });
   turn(168.47,222.03,0,()=>{
-    storefront(0,27.97,4.78,60);
+    storefront(0,14.8,4.78,60);
     flutes(27.97,5,[[0.26,13.9],[14.81,25.77]],661);
   });
   turn(177.67,283.69,2,()=>{
@@ -145,14 +147,14 @@ export function harbord(){
       if(x>9.4&&x<12.65)continue;
       B(x,-0.187,x>15?10.94:3.86,x+0.029,-0.09,27.87,alloy);
     }
-    sign('GRADUATE HOUSE',5.07,-0.204,4.53,5.86,0.393,iron);
+    sign('GRADUATE HOUSE',5.07,-0.204,5.932,5.86,0.393,iron);
     for(const x of [2.17,5.64,8.11,14.4,23.54])downlight(x,1.88,3.744);
     B(-0.22,0.29,27.87,13.51,4.36,28.07,alloy);
-    for(const x of [1.47,7.68,11.35])B(x,-0.13,0.09,x+0.24,2.16,1.003,concrete);
-    for(const y of [0.29,1.92])line(1.53,y,1.09,11.48,y,1.09,0.061,zinc);
+
   });
+  graduateLobby();
+  commonRoom();
   turn(196.44,218.37,0,()=>{
-    storefront(0,13.61,9.12,603);
     flutes(13.61,2,[[1.37,12.49]],604);
     const windows=[];
     for(let i=0;i<6;i++){
@@ -213,6 +215,49 @@ export function court(){
     }
   }
 }
+// On the East Lane service elevation the lower panels are opaque.
+// The continuous upper lights and parking direction are separate from
+// the west retail row and the Harbord lobby. Hardware spacing inferred.
+function eastLane(){
+  const plaque=new M(0x245a92,.178),base=3.541;
+  wall(0,62.8,.06,base,charcoal);
+  for(let j=0;j<23;j++){
+    const a=j*62.8/23,b=(j+1)*62.8/23;
+    B(a+.015,-.042,.147,b-.016,.009,.943,concrete);
+    for(const u of [a+.236,b-.236]) for(const z of [.311,.767])
+      line(u,-.042,z,u,-.047,z,.028,basalt,6);
+  }
+  for(const x of [12.729,32.487,46.672]){
+    B(x-.647,-.074,.147,x+.647,.023,2.523,iron);
+    B(x-.571,-.096,.182,x+.556,-.059,2.464,alloy);
+    B(x+.331,-.141,1.011,x+.481,-.094,1.271,iron);
+    B(x+.206,-.158,1.121,x+.447,-.136,1.166,rim);
+    B(x-.617,-.132,.192,x+.621,-.093,.332,zinc);
+    B(x-.449,-.129,2.393,x+.426,-.073,2.448,zinc);
+  }
+  for(const x of [23.031,48.731]){
+    B(x-.472,-.156,.769,x+.461,.039,1.876,zinc);
+    for(const dx of [-.213,.218]){
+      const u=x+dx;
+      B(u-.201,-.181,.814,u+.193,-.147,1.832,alloy);
+      B(u+.081,-.191,1.292,u+.147,-.175,1.528,iron);
+      line(u,-.093,1.864,u,-.093,3.413,.033,rim,6);
+    }
+  }
+  const openings=[];
+  for(let j=0;j<10;j++){
+    const x=2.693+j*5.184;
+    openings.push(cut(x,4.973,5.21,6.624,{trim:iron,tint:blue,split:6.299,count:4,use:'residential',room:1.42}));
+    B(x-2.571,-.065,3.638,x+2.574,.013,5.167,enamel);
+    B(x-.018,-.093,3.659,x+.016,-.065,5.159,zinc);
+  }
+  openings.push(cut(57.216,10.426,3.826,6.744,{trim:iron,tint:blue,split:6.176,count:7,room:2.14}));
+  wall(0,62.8,base,7.02,basalt,openings,809);
+  B(51.92,-.162,2.821,62.526,-.021,3.62,plaque);
+  sign('UNDERGROUND PARKING GARAGE',56.723,-.168,3.019,8.657,.369,ivory);
+  B(61.378,-.176,3.17,62.13,-.158,3.255,ivory);
+  for(const k of [-1,1])line(61.921,-.173,3.212+k*.197,62.151,-.173,3.212,.045,ivory,4);
+}
 export function tower(){
   group('研究生公寓东翼 · Graduate House / east veil, study rooms and mechanical crown');
   turn(196.44,281.17,3,()=>{
@@ -231,11 +276,12 @@ export function tower(){
     }
   });
   turn(210.05,218.37,1,()=>{
-    grid(62.8,27.9,8,13,basalt,808);
+    eastLane();
+    grid(62.8,27.9,6,13,basalt,808,7.02);
     for(let i=0;i<52;i++){
       const x=i*1.206;
       B(x,-0.351,3.83,x+0.058,-0.267,27.95,alloy);
-      for(let j=1;j<8;j++){
+      for(let j=2;j<8;j++){
         const z=j*3.48;
         if((i+3*j)%13<3)continue;
         for(let t=0;t<6;t++)drip(x,x+1.2,-0.253,z+0.42+t*0.535,0.123,0.276,screen);
@@ -245,10 +291,7 @@ export function tower(){
   });
   turn(210.05,281.17,2,()=>grid(13.61,27.9,5,3,enamel,909,11.67));
   sheet(196.44,210.05,218.29,281.17,27.92,porcelain);
-  B(190.07,224,20.39,196.44,231.36,27.91,charcoal);
-  B(190.07,224,27.91,204.31,230.96,31.06,alloy);
-  sheet(189.97,204.42,223.9,231.06,31.16,rim);
-  for(const x of [192.81,199.41,202.34])intake(x,223.98,29.56,2.38,1.62);
+  roofStep();
   for(const x of [199.1,207.61])for(const y of [237.41,259.54,277.13])vent(x,y,27.92,0.594,0.21);
 }
 export function graduateHouse(){

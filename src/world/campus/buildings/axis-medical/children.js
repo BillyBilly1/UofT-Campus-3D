@@ -98,9 +98,17 @@ function labatt(f) {
   }
   emitter(f.at(28.73, 3.226, 2.12), 6.334, 22.601, 0xffe3bf);
 }
-function atrium(f, h) {
+function atrium(f, h, link = false) {
   const w = f.width;
-  screen(f, 0.113, h, 11, Math.ceil(w / 1.56), prism, metal, zinc);
+  if (link) {
+    const end = (-745.09 - f.o.y) / f.u.y;
+    const piece = shift(f, 0, end, w);
+    const sill = shift(f, 0, 0, end);
+    screen(piece, .113, h, 11, Math.ceil(piece.width/1.56), prism, metal, zinc);
+    screen(sill, .113, 8.529, 2, 1, prism, metal, zinc);
+    screen(sill, 15.579, h, 7, 1, prism, metal, zinc);
+    f.ledge(end-.069,end+.064,8.477,15.629,-2.52,.11,aluminium);
+  } else screen(f, 0.113, h, 11, Math.ceil(w / 1.56), prism, metal, zinc);
   for (let j = 0; j < 1; j++) {
     const r = w / 2,
       x = r;
@@ -146,15 +154,36 @@ export function children() {
       coping(f, h, light);
     });
   }
-  plant(1066.034, -789.68, 56.78, 1.646, 4);
   plant(1037.75, -699.48, 33.76, 1.353, 3);
   group('儿童医院中庭 · SickKids / Elizabeth atrium and clinical links');
   for (const id of [3, 4, 9, 10, 11, 12, 13, 14, 17, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34, 35]) {
     const name = 'w' + (8000 + id);
     shell(name, (f, i, z, h) => {
-      if ((id === 23 && i === 2) || (id === 24 && i === 1)) atrium(f, h);
+      // The east bay is inset above the lower Elizabeth wing. Only
+      // its three upper levels face outdoors. Keep its original roof.
+      if (id === 22 && i >= 23 && i <= 27) {
+        if (i === 23 || i === 27) f.panel(0, f.width, 33.2, h, 0, copper);
+        else ribbon(f, 33.2, h, 3, copper, teal, 2.05, metal, .53);
+        coping(f, h, zinc);
+        return;
+      }
+      // Two pairs of party walls lie inside the terminal in plan.
+      // Stop the old reveals behind the occupied depth of the vestibule.
+      if ((id === 24 || id === 25) && i === 0 || id === 23 && i === 3 || id === 25 && i === 16) {
+        const cut = (1177.87 - f.o.x) / f.u.x;
+        const inner = shift(f,0,f.u.x>0?0:cut,f.u.x>0?cut:f.width);
+        const rim = shift(f,0,f.u.x>0?cut:0,f.u.x>0?f.width:cut);
+        ribbon(inner,z,h,Math.max(1,Math.round(h/3.586)),copper,teal,2.05,metal,.53);
+        rim.panel(0,rim.width,z,8.529,0,copper);
+        rim.panel(0,rim.width,15.579,h,0,copper);
+        coping(f,h,zinc);
+        return;
+      }
+      if ((id === 23 && i === 2) || (id === 24 && i === 1)) atrium(f, h, id === 24);
       else if (id === 25 && i === 17) {
-        screen(f, z, h, 9, 3, prism, metal, zinc);
+        screen(f,z,8.529,2,3,prism,metal,zinc);
+        screen(f,15.579,h,5,3,prism,metal,zinc);
+        f.ledge(0,.156,8.451,15.671,-2.21,.088,aluminium);
         shop(shift(f, 0.168), 0.185, 3.54, [2.15], metal, 1.79);
         f.ledge(-8.476, 12.91, 4.349, 4.637, -0.212, 3.927, zinc);
         for (const a of [-7.123, -1.373, 5.377, 11.913])

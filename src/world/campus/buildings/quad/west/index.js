@@ -48,6 +48,9 @@ import { kwong } from './kwong.js';
 import { uHouse } from './uhouse.js';
 import { cooperative } from './coop.js';
 import { westSurveyRoof } from './mask.js';
+import { classicCourt, serviceLots } from './college-roofs.js';
+import { gluskin, ernescliff, bpNicholYard } from './george-campus.js';
+import { lambda, kirkland, george162 } from './george-houses.js';
 
 import { graduateHouse } from './graduate-house.js';
 import { learning } from './learning.js';
@@ -107,6 +110,13 @@ export function buildWest() {
   glenCottage();
   learning();
   harbordSite();
+  classicCourt();
+  gluskin();
+  lambda();
+  ernescliff();
+  kirkland();
+  george162();
+  bpNicholYard();
 }
 export function surveyWall(a, b, z, h, family, fidelity, oid, frontage) {
   return westSurveyRoof(oid);
@@ -116,6 +126,6 @@ export function surveyWall(a, b, z, h, family, fidelity, oid, frontage) {
 const contextLots = new Set([137777, 137768, 137753,
   137806, 138802, 138803, 138804, 138805, 138806, 138807, 138808,
   138809, 138810, 138811, 138812, 138813, 138814]);
-export function contextWall(f, id) { return contextLots.has(id); }
-export function contextRoof(p) { return contextLots.has(p.id); }
+export function contextWall(f, id) { return contextLots.has(id) || serviceLots.has(id); }
+export function contextRoof(p) { return contextLots.has(p.id) || serviceLots.has(p.id); }
 export { finishWest } from './washington-lane.js';

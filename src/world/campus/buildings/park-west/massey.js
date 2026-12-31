@@ -247,7 +247,8 @@ function mainPorch(f) {
     x = w * 0.5,
     back = shift(f, -3.665),
     z = 11.95;
-  f.ledge(0, w, -0.142, floor, -4.04, 0.171, base);
+  f.ledge(0, w, -0.142, floor - .197, -4.04, .171, base);
+  f.ledge(0, w, floor - .197, floor, -4.04, -.814, base);
   f.ledge(-0.109, w + 0.109, floor - 0.197, floor, -0.814, 0.307, bright);
   const side = x - 1.78;
   for (const a of [0, w - side]) {

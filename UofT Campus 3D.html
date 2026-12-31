@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-text="app">UofT Campus 3D</title>
-<link rel="stylesheet" href="data/walk.css?v=911">
+<link rel="stylesheet" href="data/walk.css?v=photo1">
 </head>
 <body>
 <canvas id="street" data-label="streetView" tabindex="0"></canvas>
@@ -18,6 +18,9 @@
     </button>
     <button id="drone" data-label="drone" aria-pressed="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l5 5m4 0 5-5M5 19l5-5m4 0 5 5M9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/><circle cx="5" cy="5" r="3.5"/><circle cx="19" cy="5" r="3.5"/><circle cx="5" cy="19" r="3.5"/><circle cx="19" cy="19" r="3.5"/></svg>
+    </button>
+    <button id="openStudio" data-label="studio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4q1 0 1 1v11q0 1-1 1H3q-1 0-1-1V8q0-1 1-1Z"/><circle cx="12" cy="13" r="4"/><path d="M18 10h1"/></svg>
     </button>
     <button id="language" data-language></button>
     <button id="help" data-label="options">?</button>
@@ -49,9 +52,6 @@
     <button class="close" data-label="close">×</button>
   </div>
   <section id="picker" hidden>
-    <div class="tabs">
-      <button data-zone="Campus" data-text="Campus"></button><button data-zone="Chinatown" data-text="Chinatown"></button>
-    </div>
     <input id="filter" data-label="search" type="search" autocomplete="off">
     <div id="stops"></div>
   </section>
@@ -80,6 +80,7 @@
       <button id="fullscreen" data-text="fullscreen"></button>
       <button id="switch" data-text="switchDistrict"></button>
       <button id="tour" data-text="tour"></button><button id="tram" data-text="tram"></button><button id="photo" data-text="photo"></button>
+      <button id="photoMode" data-text="studio"></button>
     </div>
     <small><span id="backend"></span> · <span data-text="attribution"></span> · <a target="_blank" href="data/notices/credits.txt" data-text="credits"></a></small>
   </section>
@@ -95,6 +96,6 @@
   </div>
 </div>
 <script src="data/catalogue.js?v=911"></script>
-<script src="data/walk.js?v=911"></script>
+<script src="data/walk.js?v=photo1"></script>
 </body>
 </html>

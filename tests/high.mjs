@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import * as T from 'three/webgpu';
+import { vec3 } from 'three/tsl';
+import { History } from '../src/engine/renderer/history.js';
 import { SurveyView } from '../src/engine/renderer/survey-view.js';
 import { Visibility } from '../src/engine/streaming/visibility.js';
 import { packViews } from '../src/engine/streaming/packet.js';
@@ -39,6 +41,48 @@ for (const system of [T.WebGPUCoordinateSystem, T.WebGLCoordinateSystem]) {
   cam.zoom = 1;
   cam.rotateY(0.2);
   assert(!cache.reuse(cam, 226));
+}
+
+// Track a fixed landmark through all four temporal samples. The street,
+// both fresh and reused skylines, and the presented image must agree.
+{
+  const canvas = { width: 1633, height: 919 };
+  const view = { canvas, renderer: { setRenderTarget() {} }, rain: { value: 0 } };
+  const camera = new T.PerspectiveCamera(68, canvas.width / canvas.height, 0.068, 248);
+  camera.coordinateSystem = T.WebGPUCoordinateSystem;
+  camera.position.set(642, -89, 1.72);
+  camera.lookAt(642, 0, 9);
+  const point = new T.Vector3(650, 130, 24);
+  const survey = new SurveyView(camera.clone());
+  const history = new History(vec3(0), vec3(1));
+  history.quad.render = () => {}; // Exercise the actual per-frame uniforms without a GPU.
+  const phases = new Set();
+  for (let frame = 0; frame < 9; frame++) {
+    view.frame = frame;
+    if (frame < 8) camera.rotateY(0.003);
+    camera.updateMatrixWorld();
+    camera.updateProjectionMatrix();
+    const centred = point.clone().project(camera);
+    history.shift(camera, view);
+    const sample = point.clone().project(camera);
+    if (frame % 2 === 0) {
+      survey.reset(camera, canvas.height, 1.09);
+      survey.camera.copy(camera);
+      survey.camera.zoom /= 1.09;
+      survey.camera.updateProjectionMatrix();
+    } else assert(survey.reuse(camera, 226));
+    const sky = point.clone().project(survey.camera);
+    const lookup = sample.clone().applyMatrix4(survey.matrix);
+    assert(Math.hypot(lookup.x - sky.x, lookup.y - sky.y) < 1e-10);
+    history.draw(view, camera);
+    const offset = history.displayOffset.value;
+    assert(Math.abs(sample.x - 2 * offset.x - centred.x) < 1e-10);
+    assert(Math.abs(sample.y + 2 * offset.y - centred.y) < 1e-10);
+    if (frame < 8) phases.add(offset.toArray().join(','));
+    else assert.equal(offset.length(), 0, 'projection still cycling at rest');
+  }
+  assert.equal(phases.size, 4);
+  history.dispose();
 }
 
 // A roof straddles the fog boundary. Hiding the entire tile must

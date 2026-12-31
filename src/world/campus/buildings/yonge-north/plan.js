@@ -154,7 +154,8 @@ export const stops = [
   ['共济会堂', 'Masonic Temple and Concert Hall', 1562.97, 941.22, 2.42, 0.41],
   ['科利尔街餐馆', 'Collier Street restaurants', 1562.91, 850.57, 1.21, 0.24],
   ['多伦多参考图书馆', 'Toronto Reference Library', 1547.56, 740.41, 0.71, 0.41],
-  ['约克维尔一号', 'One Yorkville', 1562.69, 779.14, 2.79, 0.73],
+  // Keep M488 on the sidewalk south of the Asquith scaffold upright.
+  ['约克维尔一号', 'One Yorkville', 1562.69, 777.98, 2.79, 0.73],
 ];
 export function level(x, y) {
   if (y >= 1092.408 && y <= 1104.113 && x >= (y < 1099.81 ? 1525.922 : 1529.119) && x <= 1535.287) {

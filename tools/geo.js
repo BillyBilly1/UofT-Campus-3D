@@ -1,4 +1,7 @@
+import {wallSlices} from './roads/wall-slices.js';
+import {applySurvey, linework, refreshGrades} from './roads/survey.js';
 import { walk90 } from '../src/simulation/campus/quad-planetarium.js';
+import { collegeRowSolid, designHaus } from '../src/simulation/campus/college-row.js';
 import { westSurveyRoof } from '../src/world/campus/buildings/quad/west/mask.js';
 import { coreSurveyRoof } from '../src/world/campus/buildings/quad/core/mask.js';
 import { footprints } from './bloor-outlines.js';
@@ -206,6 +209,7 @@ export function campus() {
   const w = writer('UTW4'),
     layers = read('layers'),
     surfaces = read('surfaces');
+  applySurvey(surfaces);
   const kinds = ['', '', 'curbs', 'crossings', 'lines', 'steps', 'facades', 'planting', 'bands', 'joints'];
   // The survey roof has no ID. Match its boundary to the same civic walls
   // as the new building, leaving the original survey and map rings intact.
@@ -241,11 +245,17 @@ export function campus() {
       w.u8(1);
       w.int(indices.length / 3);
       w.int(vertices.length);
-      w.int(surface);
+      // UTW4 layer flag 0x100 selects 0.1 mm coordinates. The old
+      // centimetre quantization changed topology *after* triangulation,
+      // in particular at short lane wedges and shared curb noses.
+      const fine = vertices.some(({x,y})=>Math.abs(x*100-Math.round(x*100))>1e-6 ||
+                                         Math.abs(y*100-Math.round(y*100))>1e-6);
+      const precision = fine ? 10000 : 100;
+      w.int(surface | (fine ? 0x100 : 0));
       w.float(z);
       for (const { x, y } of vertices) {
-        w.int(Math.round(x * 100));
-        w.int(Math.round(y * 100));
+        w.int(Math.round(x * precision));
+        w.int(Math.round(y * precision));
       }
       for (const i of indices) w.int(i);
     } else {
@@ -253,9 +263,10 @@ export function campus() {
         features = key === 'planting' ? parkPlantings(read(key)) : key === 'steps' ? read(key).filter(([x,y]) => Math.hypot(x-242.45,y-289.51)>.05 && Math.hypot(x-293.2,y+176.33)>.05 && Math.hypot(x-441.2,y+112.61)>.05 && Math.hypot(x-360.91,y+182.78)>.05 && Math.hypot(x-450.51,y+274.2)>.05 && Math.hypot(x-928.07,y+373.84)>.05 && Math.hypot(x-951.3,y-441)>.05) :
         key === 'facades' ? walls.filter(r => r[8] !== 137696 && !bloorLot(r[8]) && !bloorFront(r[8])) : read(key);
       if (kind < 2) throw Error('Unknown layer ' + key);
+      const segments=linework(key,features);
       w.u8(kind);
-      w.int(features.length);
-      for (const row of features) {
+      w.int(segments.length);
+      for (const row of segments) {
         if (row.length !== [0, 0, 4, 3, 4, 5, 9, 7, 4, 4][kind]) throw Error('Wrong number of columns in ' + key);
         // Surveyed tree trunks coinciding with rebuilt stone or paving
         // are shifted onto the nearest verge, retaining the same specimen.
@@ -298,6 +309,9 @@ export function campus() {
           }
           if(tag===2&&Math.hypot(x-327.35,y+124.8)<0.05)row[2]=-121.523;
           if(tag===7&&Math.hypot(x-363.316,y+181.52)<0.05)row[1]=364.91;
+          // Central Steam Plant. Keep the original tree on the north verge,
+          // clear of the loading aisle and its painted turning envelope.
+          if(tag===1&&Math.hypot(x-356.6314,y+243.149)<.025)row.splice(1,3,347.55,-199.78,.095);
           if(tag===1&&Math.hypot(x-348.76,y+241.2)<0.047) row.splice(1,3,309.769,-234.942,0.136);
           // Film 171 at 04:39 shows a low tree behind the hedge beside
           // Flavelle's service stair, beneath the eaves.
@@ -514,9 +528,16 @@ function expand(key, stride) {
 function sourceTerrain() {
   const data = expand('terrain', cols * 3);
   for (const link of [...links, ...approaches]) stroke(data, 6, link, Math.round(link.z / 0.005) + 76);
+  // Clear the four demolished buildings and make the old gaps solid.
+  // Preserve nonzero pavement grades for the final mesh rasterizer.
+  for(let j=31;j<300;j++)for(let i=(westOffset+310)*6;i<(westOffset+343)*6;i++){
+    const wall=collegeRowSolid(i/6-westOffset,j/6-460), k=j*cols*3+i;
+    if(wall!==undefined)data[k]=wall?0:data[k]||106;
+  }
+  refreshGrades(data,cols*3);
   return data;
 }
-export function terrain(data = sourceTerrain(), filename = 'paths') {
+export function terrain(data = sourceTerrain(), filename = 'paths', trunks=[],walls=[]) {
   const w = writer('WALK'),
     width = cols * 3;
   for (let start = 0; start < data.length; start += width) {
@@ -533,6 +554,18 @@ export function terrain(data = sourceTerrain(), filename = 'paths') {
       w.u16(r);
       w.u8(z);
     }
+  }
+  if(trunks.length||walls.length) {
+    w.append(Buffer.from('BARK'));
+    w.int(trunks.length);
+    for(const {left,right,bottom,top} of trunks) {
+      w.float(left);w.float(right);w.float(bottom);w.float(top);
+    }
+  }
+  if(walls.length){
+    w.append(Buffer.from('FACE'));
+    w.int(walls.length);
+    for(const segment of walls)for(const value of segment)w.float(value);
   }
   w.save(filename);
 }
@@ -611,6 +644,10 @@ export function guide(data, filename = 'guide', stops = []) {
     edges = new Uint8Array(cols * rows);
   const delta = [1, cols, -1, -cols, cols + 1, cols - 1, -cols - 1, 1 - cols];
   for (const link of links) stroke(free, 2, link, Math.max(1, Math.min(20, Math.round(link.width * 3))));
+  for(let j=11;j<100;j++)for(let i=(westOffset+310)*2;i<(westOffset+343)*2;i++){
+    const wall=collegeRowSolid(i/2-westOffset,j/2-460), k=j*cols+i;
+    if(wall!==undefined)free[k]=wall?0:free[k]||1;
+  }
   if (data) freeEdges(data, free, edges, delta);
   else
     for (let i = 0; i < free.length; i++) {
@@ -625,7 +662,7 @@ export function guide(data, filename = 'guide', stops = []) {
   w.append(free);
   w.append(edges);
   const outlines = read('outlines');
-  outlines[1].push(...footprints);
+  outlines[1].push(...footprints,designHaus);
   for (const link of [...links, ...entries, ...approaches])
     for (let i = 1; i < link.points.length; i++) {
       const [x, y] = link.points[i - 1],
@@ -652,10 +689,11 @@ export function guide(data, filename = 'guide', stops = []) {
   }
   w.save(filename);
 }
-export function walkable(zone, mesh, stops) {
+export function walkable(zone, mesh, stops, marketWalls=[]) {
   if (zone !== 'Campus') return streetAccess(mesh, stops);
-  const data = campusAccess(mesh, sourceTerrain(), stops);
-  terrain(data, 'live-paths');
+  const trunks=[];
+  const data = campusAccess(mesh, sourceTerrain(), stops,trunks);
+  terrain(data, 'live-paths',trunks,[...wallSlices(mesh),...marketWalls]);
   guide(data, 'live-guide', stops);
 }
 export function survey() {

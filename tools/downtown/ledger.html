@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四街之间 · 多伦多市中心逐栋复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#203337;background:#f9f8f3;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}h1,h2,h3,p{margin:0}h1{font-size:21px;font-weight:620}h2{font-size:19px;line-height:1.4}h3{font-size:13px;letter-spacing:.04em}header{display:flex;align-items:center;gap:22px;padding:16px 24px;background:#102e36;color:#f8f6e8}header div:first-child{flex:1}small,.tiny{font:11px/1.5 ui-monospace,"SF Mono",monospace;letter-spacing:.05em}header small{color:#a3c6bd}a{color:#16665b;text-underline-offset:3px}header a{color:#c9e5d9}button,input,select{border-radius:6px;padding:7px 10px;border:1px solid #cad5d0;color:inherit;background:#fff;font:inherit}button,select{cursor:pointer}button:hover,button:focus-visible{border-color:#16746c;color:#116961}nav{padding:11px 20px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:#fff;border-bottom:1px solid #d2d9d6}nav input{flex:1;min-width:140px}main{display:grid;grid-template-columns:minmax(0,1fr) 365px;min-height:0;flex:1}.sheet{position:relative;overflow:hidden;min-height:350px;background:#e8e9e2}canvas{display:block;touch-action:none;width:100%;height:100%;position:absolute;inset:0;cursor:grab}canvas:active{cursor:grabbing}.ctrl,.key,.total{position:absolute;box-shadow:0 2px 8px #112d3114;border-radius:8px;background:#fffef9f5}.ctrl{right:18px;top:17px;display:flex;gap:1px}.ctrl button{border:none;background:transparent;font-size:18px}.key{bottom:14px;left:16px;display:flex;flex-wrap:wrap;gap:8px 12px;padding:8px 12px;font-size:11px;max-width:calc(100% - 32px)}.key i,.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}.total{top:17px;left:16px;padding:9px 15px;max-width:60%}#num{font-variant-numeric:tabular-nums;font-size:20px;margin-right:5px}.total p{color:#465d5f;font-size:11px}aside{border-left:1px solid #d2dbd3;display:flex;flex-direction:column;min-height:0;background:#fafaf6}#panel{overflow:auto;padding:19px 20px;flex:1;min-height:0;overflow-wrap:anywhere}#panel h3{color:#60726d;margin:16px 0 5px}#panel p{margin:5px 0}#panel img{width:100%;object-fit:contain}.tag{display:inline-block;padding:3px 9px;border:1px solid #d5dfd7;background:#f2f5ef;color:#345853;border-radius:12px;font-size:11px;margin:5px 4px 5px 0}.sources{border-top:1px solid #d5dbd0;padding:12px 18px;font-size:12px;color:#536466}.metric{display:flex;justify-content:space-between;gap:10px;margin-top:7px;padding-bottom:6px;border-bottom:1px solid #e2e7dc;font-size:13px}.metric b{font-weight:600;font-variant-numeric:tabular-nums}.row{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #e2e7dc;border-radius:0;padding:8px 0;background:transparent}.row small{display:block;color:#617875}body{display:flex;flex-direction:column;height:100dvh}#next{display:flex;gap:8px;margin:12px 0}#next button{font-size:12px}#note{font-size:12px;color:#58716b}#name{margin-top:7px}.badge{color:#19574c;font-weight:600}.warning{color:#85512d}
+@media(max-width:860px){main{display:flex;flex-direction:column}body{height:auto}header{padding:13px 15px;gap:10px;flex-wrap:wrap}header div:first-child{min-width:235px}nav{padding:10px}nav>*{max-width:100%}.sheet{height:63dvh}aside{border-top:1px solid #cad5d0}h1{font-size:18px}.key{gap:4px 9px}.total p{max-width:185px}.total{padding:6px 10px}}
+</style>
+<header><div><h1>四街之间 · 多伦多市中心</h1><small id="time"></small></div><a href="blocks.csv">街块清单</a><a href="streets.csv">路段清单</a><a href="rework.csv">返工记录</a><a href="independent.csv">逐镜审核</a><a id="export" href="mass.csv">本层 CSV</a></header>
+<nav><select id="layer" aria-label="数据图层"></select><select id="geo" aria-label="地理范围"></select><select id="sector" aria-label="街块"></select><select id="status" aria-label="进度"></select><input type="search" id="query" placeholder="查门牌、店名、测绘编号或旧模型组" aria-label="在当前图层中搜索"><button id="clear">清空筛选</button></nav>
+<main><section class="sheet"><canvas id="map" aria-label="实测建筑与施工状态地图" tabindex="0"></canvas><div class="total"><b id="num"></b><span id="unit"></span><p id="reading"></p></div><div class="ctrl"><button id="more" aria-label="放大">＋</button><button id="less" aria-label="缩小">−</button><button id="reset">全区</button></div><div id="key" class="key"></div></section>
+<aside><div id="panel"></div><div class="sources">含多伦多市政府 <a href="https://open.toronto.ca/open-data-licence/" target="_blank">OGL–Toronto</a> 授权数据及 <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap 贡献者</a> 数据，衍生资料适用 <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank">ODbL 1.0</a>。<br>各层记录会相互覆盖，不能相加成楼数。</div></aside></main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+'use strict'
+const S=JSON.parse(document.getElementById('data').textContent),$=id=>document.getElementById(id),C=$('map'),ctx=C.getContext('2d')
+const colors={hold:'#a7a79b',old:'#6f9c9d',todo:'#d18a56',build:'#dbb545',stage:'#5581b2',fix:'#bd4d51',pass:'#2b825c',skip:'#ada2b5'}
+const setOptions=(id,items)=>{for(const [k,v] of Object.entries(items))$(id).add(new Option(v,k))}
+const clean=t=>String(t??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]))
+const link=(u,l)=>'<a href="'+clean(u)+'" target="_blank" rel="noopener">'+clean(l)+'</a>'
+const field=(title,t)=>t!==''&&t!==undefined?'<h3>'+clean(title)+'</h3><p>'+clean(t)+'</p>':''
+const fmt=x=>Number(x).toLocaleString('zh-CN',{maximumFractionDigits:2}),dot=q=>'<i class="dot" style="background:'+colors[q]+'"></i>',metric=(l,v)=>'<div class="metric"><span>'+l+'</span><b>'+v+'</b></div>'
+const fix=(x,l,r)=>Math.min(r,Math.max(l,x)),label=o=>o.title||o.street[0]||o.extra||o.id
+const tags=q=>[q.title,q.id,q.street.join(' '),q.b,q.old,q.poi.join(' '),...Object.values(q.ref).flat()].join(' ').toLowerCase()
+setOptions('layer',S.kinds)
+setOptions('geo',{main:'界内与对街',...S.scope,all:'全部候选'})
+setOptions('sector',{'*':'全部街块',...Object.fromEntries([...new Set(Object.values(S.rows).flatMap(a=>a.map(q=>q.b)))].sort().map(b=>[b,b]))})
+setOptions('status',{'*':'全部阶段',...S.states})
+$('time').textContent='TORONTO  /  58 BLOCKS  /  '+S.date
+$('key').innerHTML=Object.entries(S.states).map(([k,n])=>'<span>'+dot(k)+clean(n)+'</span>').join('')
+let W=0,H=0,scale=1,x0=862,y0=-923,all=[],rows=[],active=null,pressed=null,L=null,scheduled=false
+function poly(path,close=true){const p=new Path2D();for(const ring of path){for(let i=0;i<ring.length;i++){const [x,y]=ring[i];i?p.lineTo(x,y):p.moveTo(x,y)}if(close)p.closePath()}return p}
+function xy(x,y){return [W*.5+(x-x0)*scale,H*.5-(y-y0)*scale]}
+function pos(u,v){return [x0+(u-W*.5)/scale,y0-(v-H*.5)/scale]}
+function focus(a){let l=Infinity,b=Infinity,r=-Infinity,t=-Infinity;for(const q of a){l=Math.min(l,q.l);b=Math.min(b,q.lo);r=Math.max(r,q.r);t=Math.max(t,q.hi)}if(!isFinite(l+r))return reset();x0=(l+r)/2;y0=(b+t)/2;scale=fix(Math.min((W-54)/(r-l+18),(H-124)/(t-b+18)),.13,26);paint()}
+function reset(){x0=872;y0=-907;scale=Math.max(.10,Math.min((W-36)/1620,(H-94)/1240));paint()}
+function zoom(by,u=W/2,v=H/2){const [x,y]=pos(u,v);scale=fix(scale*by,.10,44);x0=x-(u-W/2)/scale;y0=y+(v-H/2)/scale;paint()}
+const boundary=poly([S.outline]),roads=S.roads.map(a=>({...a,trace:poly([a.p],false)})),parts=S.blocks.map(a=>({...a,trace:poly(a.p)}))
+function paint(){if(!scheduled){scheduled=true;requestAnimationFrame(draw)}}
+function draw(){scheduled=false;const dpr=C.width/W;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H)
+ctx.save();ctx.translate(W/2,H/2);ctx.scale(scale,-scale);ctx.translate(-x0,-y0)
+ctx.fillStyle='#f6f5ee';ctx.fill(boundary)
+for(let i=0;i<parts.length;i++){ctx.fillStyle=parts[i].code===$('sector').value?'#ebe3c7':i%2?'#f0f0e8':'#f6f5ee';ctx.fill(parts[i].trace,'evenodd')}
+ctx.lineCap='round';ctx.lineJoin='round'
+for(const a of roads){const lane=a.kind==='Laneway';ctx.strokeStyle=lane?'#dadbd2':'#ffffff';ctx.lineWidth=lane?2.7:a.kind.includes('Arterial')?12:a.kind==='Walkway'||a.kind==='Trail'?2:6.5;ctx.stroke(a.trace)}
+ctx.lineWidth=1.7/scale;ctx.strokeStyle='#324c4f';ctx.setLineDash([5/scale,3/scale]);ctx.stroke(boundary);ctx.setLineDash([])
+const [ll,tt]=pos(0,0),[rr,bb]=pos(W,H)
+for(const q of all){if(q.r<ll||q.l>rr||q.hi<bb||q.lo>tt)continue;ctx.fillStyle=q.ok?colors[q.t]:'#d9dfd9';ctx.fill(q.trace,'evenodd');ctx.lineWidth=.65/scale;ctx.strokeStyle=q.ok?'#fffdf1':'#ecede5';ctx.stroke(q.trace)}
+if(active){ctx.fillStyle='#10353c';ctx.strokeStyle='#dc923a';ctx.lineWidth=2.8/scale;ctx.fill(active.trace,'evenodd');ctx.stroke(active.trace)}
+ctx.restore()
+ctx.font='11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle'
+const put=(text,x,y,a=0)=>{ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.lineWidth=3.2;ctx.strokeStyle='#fffdf6ea';ctx.strokeText(text,0,0);ctx.fillStyle='#203f42';ctx.fillText(text,0,0);ctx.restore()}
+const placed=[]
+if(scale>1.25){for(const q of roads){if(!q.name||q.kind==='Laneway'&&scale<3)continue
+let ide=0,dir=0,mx=0,my=0
+for(let i=1;i<q.p.length;i++){const a=xy(...q.p[i-1]),b=xy(...q.p[i]),s=Math.hypot(a[0]-b[0],a[1]-b[1]),xx=(a[0]+b[0])/2,yy=(a[1]+b[1])/2;if(s<ide||xx<8||xx>W-8||yy<8||yy>H-8)continue;ide=s;dir=Math.atan2(b[1]-a[1],b[0]-a[0]);mx=xx;my=yy}
+if(ide<ctx.measureText(q.name).width+12||placed.some(([x,y,n])=>Math.hypot(x-mx,y-my)<(n===q.name?205:55)))continue
+if(Math.abs(dir)>Math.PI/2)dir+=Math.PI;put(q.name,mx,my,dir);placed.push([mx,my,q.name])}}
+else{for(const [a,x,y,b] of [['College St',760,-397,0],['Queen St W',870,-1448,0],['Spadina Ave',146,-850,-1.57],['Yonge St',1578,-850,-1.57],['University Ave',955,-765,-1.57],['Dundas St W',633,-969,0],['Bay St',1335,-1110,-1.57]])put(a,...xy(x,y),b)}
+const len=[1,2,5,10,20,50,100,200,500,1000].find(n=>n*scale>53)||1000
+ctx.fillStyle='#1d3938';ctx.fillRect(W-26-len*scale,H-74,len*scale,2.2);put(len+' m',W-26-len*scale*.5,H-84);put('N ↗',W-45,77)
+}
+function summary(){active=null;paint();let h='<h2>逐栋复核</h2><p id="note">点击楼体或下方记录看资料。滚轮缩放，拖动平移。对街由边界逐段向外测得，临界候选另列。</p>'
+for(const [k,n] of Object.entries(S.states)){const v=rows.filter(a=>a.t===k).length;if(v)h+=metric(dot(k)+n,fmt(v))}
+h+='<h3>筛选结果</h3>';if(!rows.length)h+='<p>当前范围无匹配项，可清空筛选或换到其他图层。</p>'
+$('panel').innerHTML=h+'<div id="items"></div>'
+let start=0;const append=()=>{for(const q of rows.slice(start,start+45)){const b=document.createElement('button');b.className='row';b.innerHTML=dot(q.t)+clean(label(q))+'<small>'+clean(q.b+' · '+q.id+' · '+S.states[q.t])+'</small>';b.onclick=()=>show(q,true);$('items').appendChild(b)}
+start+=45;if(start<rows.length){const b=document.createElement('button');b.textContent='继续显示';b.onclick=()=>{b.remove();append()};$('items').appendChild(b)}};append();$('panel').scrollTop=0}
+function show(q,center){active=q;if(center)focus([q]);paint()
+const ix=rows.indexOf(q),p=$('panel')
+let h='<div id="next"><button id="back">全部结果</button><button id="prev">上一个</button><button id="nextone">下一个</button></div><small>'+clean(q.b+' / '+q.id)+' · '+(ix+1)+' / '+rows.length+'</small><h2 id="name">'+clean(label(q))+'</h2>'
+h+='<span class="tag">'+dot(q.t)+clean(S.states[q.t])+'</span><span class="tag">'+clean(q.who)+'</span><span class="tag">'+clean(S.scope[q.s])+'</span>'
+h+=field('门牌',q.street.join(' · '))+field('测绘说明',q.extra)
+h+=metric('代表点 X / Y',fmt(q.x)+' / '+fmt(q.y))+metric('轮廓投影',fmt(q.area)+' m²')+metric('参考高度',q.z?clean(q.z)+' m':'待测')+metric('层数线索',clean(q.floors||'待查'))+metric('材料线索',clean(q.material||'待查'))
+h+=field('施工记录',q.geometry)
+if(q.evidence){let k=0;h+='<h3>依据</h3><p>'+q.evidence.split(/(https?:\/\/[^\s]+)/).map(w=>/^https?:\/\//.test(w)?link(w,'资料 '+(++k)):clean(w)).join('')+'</p>'}
+h+=field('待核实',q.needs)+field('独立复审',q.audit)
+if(q.shots.length)for(const shot of q.shots){if(!/^[\w\-./]+\.(png|jpg|webp)$/i.test(shot))continue;h+='<a href="'+clean(shot)+'"><img loading="lazy" src="'+clean(shot)+'" alt="实机复查"></a>'}
+h+=field('D48 旧近景投影',q.old||'无有效组命中')+field('原模型位置',q.source)+field('D48 检查线索',q.pre)
+h+=field('同位置商户与设施，须另核实际临街面',q.poi.join(' · '))+field('遗产号与年代',q.heritage.length?q.heritage.join(' / ')+' · '+q.year:'')+field('建筑许可线索',q.perm.join(' / '))+field('2025 正射图幅',q.ortho.join(' / '))
+h+='<h3>原始资料与关联图层</h3><p>'+link(q.map,S.kinds[L])+'</p>'
+p.innerHTML=h;for(const [k,v] of Object.entries(q.ref)){if(k===L||!v.length)continue;const t=document.createElement('h3');t.textContent=S.kinds[k];p.append(t);for(const x of v){const b=document.createElement('button');b.textContent=x;b.className='tag';b.onclick=()=>{$('layer').value=k;clear('all');const a=all.find(g=>g.id===x);if(a)show(a,true)};p.append(b)}}
+$('back').onclick=summary;$('prev').onclick=()=>show(rows[(ix+rows.length-1)%rows.length],true);$('nextone').onclick=()=>show(rows[(ix+1)%rows.length],true);p.scrollTop=0}
+function filter(){if(L!==$('layer').value){L=$('layer').value;all=S.rows[L];for(const q of all){if(q.trace)continue;q.trace=poly(q.path.flat());q.info=tags(q);const grid=q.path.flat(2);q.l=Math.min(...grid.map(a=>a[0]));q.r=Math.max(...grid.map(a=>a[0]));q.lo=Math.min(...grid.map(a=>a[1]));q.hi=Math.max(...grid.map(a=>a[1]))}all.sort((a,b)=>b.area-a.area)}
+const g=$('geo').value,b=$('sector').value,s=$('status').value,v=$('query').value.trim().toLowerCase().split(/\s+/).filter(Boolean)
+rows=all.filter(q=>q.ok=(g==='all'||g==='main'&&['inside','frontage'].includes(q.s)||q.s===g)&&(b==='*'||q.b===b)&&(s==='*'||q.t===s)&&v.every(w=>q.info.includes(w)))
+rows.sort((a,b)=>a.b.localeCompare(b.b)||b.y-a.y)
+$('num').textContent=fmt(rows.length);$('unit').textContent=S.kinds[L]+'记录';$('reading').textContent='已独立通过 '+fmt(rows.filter(a=>a.t==='pass').length)+' 条 · 各图层分别计数';$('export').href=L+'.csv';if((b!=='*'||v.length)&&rows.length)focus(rows);summary();if(v.length&&rows.length===1)show(rows[0],true)}
+function clear(g='main'){$('geo').value=g;$('status').value=$('sector').value='*';$('query').value='';filter();reset()}
+const pointer=e=>{const b=C.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]}
+C.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0018),...pointer(e))}
+C.onpointerdown=e=>{pressed=[...pointer(e),x0,y0];C.setPointerCapture(e.pointerId)}
+C.onpointermove=e=>{if(!pressed)return;const [u,v]=pointer(e);x0=pressed[2]-(u-pressed[0])/scale;y0=pressed[3]+(v-pressed[1])/scale;paint()}
+C.onpointerup=e=>{if(!pressed)return;const [u,v]=pointer(e),d=Math.hypot(u-pressed[0],v-pressed[1]);pressed=null;if(d>4)return;const [x,y]=pos(u,v);ctx.save();ctx.setTransform(1,0,0,1,0,0);const found=rows.filter(q=>q.l<=x&&x<=q.r&&q.lo<=y&&y<=q.hi&&ctx.isPointInPath(q.trace,x,y,'evenodd')).sort((a,b)=>a.area-b.area);ctx.restore();if(found.length)show(found[0],false);else summary()}
+C.onpointercancel=()=>pressed=null
+C.onkeydown=e=>{if(e.key==='+'||e.key==='=')zoom(1.4);if(e.key==='-')zoom(.7);if(e.key==='Escape')summary()}
+$('more').onclick=()=>zoom(1.5);$('less').onclick=()=>zoom(1/1.5);$('reset').onclick=reset;$('clear').onclick=()=>clear()
+for(const id of ['layer','geo','sector','status'])$(id).onchange=filter
+$('query').oninput=filter
+$('query').onkeydown=e=>{if(e.key==='Enter'&&rows.length)show(rows[0],true)}
+new ResizeObserver(()=>{const first=!W;W=Math.max(1,C.clientWidth);H=Math.max(1,C.clientHeight);C.width=W*devicePixelRatio;C.height=H*devicePixelRatio;first?reset():paint()}).observe(C)
+filter()
+</script></html>

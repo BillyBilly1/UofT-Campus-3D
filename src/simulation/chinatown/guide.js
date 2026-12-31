@@ -3,12 +3,14 @@
 // colliders as free walking, without another geometry or navigation packet.
 import { MinHeap, V, clamp } from '../../engine/geometry/math.js';
 import { bodyRadius, indexBarriers, sweep } from '../barriers.js';
-import { blocked, boundary, surface } from './scene.js';
+import { blocked, boundary, surface, westEdge, eastEdge } from './scene.js';
 
 const { left, bottom, right, top } = boundary;
 const scale = 4;
-const width = (right - left) * scale + 1,
-  height = (top - bottom) * scale + 1;
+// The Queen boundary is measured to a decimetre. Count only complete
+// grid intervals inside it. Fractional strides silently miss neighbours.
+const width = Math.floor((right - left) * scale) + 1,
+  height = Math.floor((top - bottom) * scale) + 1;
 const size = width * height,
   wall = 255;
 const X = (i) => left + (i % width) / scale;
@@ -45,12 +47,13 @@ function paint(cells, boxes) {
 function visible(a, b, boxes, keepLane = false) {
   const n = Math.ceil(Math.hypot(a.x - b.x, a.y - b.y) / 0.04);
   // Corners are tested continuously, samples below are only for
-  // elevation and road preferences. The map boundary is convex.
+  // elevation, road preferences and the two re-entrant district corners.
   if (blocked(a.x, a.y, []) || blocked(b.x, b.y, []) || sweep(a, b, boxes)) return false;
   let z = surface(a.x, a.y);
   for (let j = 1; j <= n; j++) {
     const x = a.x + ((b.x - a.x) * j) / n,
       y = a.y + ((b.y - a.y) * j) / n;
+    if (blocked(x,y,[])) return false;
     if (keepLane && y >= -8.65 && y <= -2.12 && Math.abs(a.x - b.x) > 2.5) return false;
     const h = surface(x, y);
     if (Math.abs(h - z) > 0.34) return false;
@@ -92,7 +95,30 @@ export class StreetGuide {
 
   raster() {
     if (!this.map) {
-      const cells = new Uint8Array(size);
+      const cells = new Uint8Array(size), limits = [];
+      // Fill the missing corners before route search, using whole scanlines.
+      for(let j=0;j<height;j++){
+        const y=Y(j*width);
+        // West of the continuous corridor, the small courts extend
+        // varying distances beyond the roadway. A route must stay within
+        // their outline even when both endpoints are inside the district.
+        if (y <= -75) {
+          const row = j * width;
+          const check = (a,b) => {
+            for (let k = row + a; k < row + b; ++k)
+              if (blocked(X(k), y, limits)) cells[k] = wall;
+          };
+          if (y < -680) check(0,width);
+          else {
+            check(0,Math.ceil((-224-left)*scale));
+            check(Math.floor((259-left)*scale)+1,width);
+          }
+        } else {
+          const west=y>112?150:westEdge(y);
+          cells.fill(wall,j*width,j*width+Math.ceil((west-left)*scale));
+          cells.fill(wall,j*width+Math.floor((eastEdge(y)-left)*scale)+1,(j+1)*width);
+        }
+      }
       paint(cells, this.boxes);
       this.map = { cells, width, height, left, bottom, scale };
     }
@@ -143,7 +169,9 @@ export class StreetGuide {
         const cross = y >= -8.5 && y <= -2.25;
         // Prefer a short transverse crossing. Waiting for live traffic
         // happens while walking. A passing car is never a permanent wall.
-        const lane = cross ? (d === 1 || d === 3 ? 26 : 160) : y >= -11.75 && y <= 1 ? 17 : 0;
+        const lane = y < -95 && X(i)>-18 && X(i)<8
+          ? (Math.abs(y+242.83)<8 || Math.abs(y+490.95)<12 ? 6 : 32)
+          : cross ? (d === 1 || d === 3 ? 26 : 160) : y >= -11.75 && y <= 1 ? 17 : 0;
         const value = cost + (d >= 4 ? 141 : 100) + lane + cells[j] + (prev[i] === d ? 0 : 7);
         if (g[j] <= value) continue;
         // Only stair and door cells can have abrupt vertical transitions.

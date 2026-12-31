@@ -1,3 +1,6 @@
+import { northGroundMasks } from './exclusions.js';
+import { onGrade } from '../../streets/yonge/section.js';
+import { mask, outside } from '../../streets/axis/joins.js';
 import { rearTrees, woodRise } from './gardens.js';
 import { Tree } from '../../landscape/grove.js';
 import {
@@ -75,13 +78,13 @@ function bench(x, y, orientation) {
   });
 }
 const point = (x, y, h = 0.207) => v(x, y, rise(y) + h);
-function band(x, a, r, t, h, m) {
+function band(x, a, r, t, h, m, cuts=northGroundMasks) {
   for (let b = a; b < t; b += 2) {
     const e = Math.min(b + 2, t);
-    quad(point(x, b, h), point(r, b, h), point(r, e, h), point(x, e, h), m);
+    outside([point(x, b, h), point(r, b, h), point(r, e, h), point(x, e, h)], m, cuts);
   }
 }
-function walk(points, half, m, h = 0.224) {
+function walk(points, half, m, h = 0.224, cuts=[...northGroundMasks]) {
   let last;
   for (let i = 0; i < points.length; i++) {
     const a = points[Math.max(0, i - 1)],
@@ -90,7 +93,11 @@ function walk(points, half, m, h = 0.224) {
     const d = v(b[0] - a[0], b[1] - a[1]).unit();
     const p = point(c[0] + d.y * half, c[1] - d.x * half, h),
       q = point(c[0] - d.y * half, c[1] + d.x * half, h);
-    if (last) quad(last[0], p, q, last[1], m);
+    if (last) {
+      const slab=[last[0],p,q,last[1]];
+      onGrade(slab,piece=>outside(piece,m,cuts));
+      cuts.push(mask(slab));
+    }
     last = [p, q];
   }
 }
@@ -152,34 +159,6 @@ function gardens() {
     label('RAMSDEN PARK', 0, -0.08, 0.97, 2.08, 0.206, glowing);
   });
   group('巴德苏格曼公园 · Budd Sugarman Park and Rosedale loop');
-  band(1561.34, 1258.09, 1600.73, 1333.72, 0.205, lawn);
-  band(1560.22, 1333.72, 1597.49, 1393.28, 0.205, lawn);
-  walk(
-    [
-      [1561.44, 1285],
-      [1566.25, 1285],
-      [1571.22, 1288.62],
-      [1575.46, 1295.5],
-      [1579.87, 1301.69],
-    ],
-    0.96,
-    path,
-    0.221,
-  );
-  walk(
-    [
-      [1560.5, 1326.5],
-      [1563.15, 1332],
-      [1569.3, 1346],
-      [1576.52, 1361],
-      [1581.4, 1373],
-      [1587.56, 1385.43],
-      [1584.4, 1397],
-    ],
-    1.1,
-    path,
-    0.219,
-  );
   const loop = [
     [1592.64, 1401.12],
     [1592.64, 1385.78],
@@ -200,8 +179,40 @@ function gardens() {
     [1592.63, 1345],
     [1592.64, 1385.78],
   ];
-  walk(loop, 3.09, concrete, 0.231);
-  walk(loop, 2.91, road, 0.243);
+  // Rosedale Station is an actual turning loop. Cut the converging
+  // return against the outbound lane. The narrower carriageway owns the
+  // centre and the concrete survives only along the two outside edges.
+  const loopCuts=[...northGroundMasks];
+  walk(loop, 2.91, road, 0.243,loopCuts);
+  walk(loop, 3.09, concrete, 0.231,loopCuts);
+  band(1561.34, 1258.09, 1600.73, 1333.72, 0.205, lawn, loopCuts);
+  band(1560.22, 1333.72, 1597.49, 1393.28, 0.205, lawn, loopCuts);
+  walk(
+    [
+      [1561.44, 1285],
+      [1566.25, 1285],
+      [1571.22, 1288.62],
+      [1575.46, 1295.5],
+      [1579.87, 1301.69],
+    ],
+    0.96,
+    path,
+    0.221, [...loopCuts],
+  );
+  walk(
+    [
+      [1560.5, 1326.5],
+      [1563.15, 1332],
+      [1569.3, 1346],
+      [1576.52, 1361],
+      [1581.4, 1373],
+      [1587.56, 1385.43],
+      [1584.4, 1397],
+    ],
+    1.1,
+    path,
+    0.219, [...loopCuts],
+  );
   for (const [x, y] of seats) bench(x, y, x < 1540 ? Y : Y.scale(-1));
   for (let y = 1325; y < 1381; y += 2.5) {
     const x = 1560.72 + (y - 1325) * 0.44;

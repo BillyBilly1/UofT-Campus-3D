@@ -1,3 +1,9 @@
+import { replaced } from '../src/world/campus/downtown/ownership.js';
+import { linkClaims } from '../src/world/campus/spadina-link/plan.js';
+import { annexRings } from '../src/simulation/campus/annex.js';
+import { lots, southClaims, southRings } from '../src/world/chinatown/spadina-south/plan.js';
+import { edgeRings as queenEdges } from '../src/world/chinatown/spadina-south/edge-plan.js';
+import { fronts } from '../src/world/chinatown/spadina-south/frontages.js';
 import { queensStops } from '../src/simulation/campus/queens-views.js';
 import { robartsStreetViews } from '../src/ui/robarts-names.js';
 import { parkStreetViews } from '../src/ui/park-names.js';
@@ -60,6 +66,17 @@ const campusViews = [
   ['Massey College /', 395], ['Devonshire House /', 396], ['Wycliffe College /', 397], ['65 St George /', 398], ['63 St George /', 399],
   ["Soldiers' Tower / archivolts", 112],
 ];
+// Index the individual signs even where several shops occupy one shell.
+// The bilingual display name remains available in both language modes.
+const southTitles = new Map();
+for(const [face,shops] of Object.entries(fronts)){
+  const id=Number(face.split('/')[0]), name=lots.find(q=>q[0]===id)?.[4];
+  if(!name)continue;
+  if(!southTitles.has(name))southTitles.set(name,new Set());
+  for(const [,no,title,second] of shops){
+    if(title!==no)southTitles.get(name).add(no+' '+title+(second?' '+second:''));
+  }
+}
 export function entries(zone) {
   const root = 'src/world/' + zone.toLowerCase() + '/buildings/';
   const stops = load(zone).stops;
@@ -71,6 +88,7 @@ export function entries(zone) {
     match = g.name.match(/^[NS] \/ (\w+) (\d+)$/);
     if (match) parcel = match[1] + '-' + match[2];
     if (match && signs[match[1]]) g.title = signs[match[1]];
+    if (southTitles.has(g.name)) g.title=[...southTitles.get(g.name)].join(' / ');
     if (g.name.includes('South China Herbs')) g.title = '華南藥材行 · 华南药材行';
     if (g.name.includes('Spadina - Rexall')) g.title = 'Rexall 药房';
     const file = root + 'parcels/' + parcel + '.js';
@@ -131,11 +149,14 @@ export async function index() {
       .readFileSync('assets/' + zone + '/context.txt', 'utf8')
       .trim()
       .split('\n')
+      .filter(line => zone!=='Chinatown' || (!southClaims.has(parseInt(line,10)) && !linkClaims.has(parseInt(line,10)) && !replaced.has(parseInt(line,10))))
       .map((line) => {
         const [, , n, ...xy] = line.trim().split(/\s+/).map(Number);
         return Array.from({ length: n }, (_, i) => xy.slice(i * 2, i * 2 + 2));
       });
   }
+  data.footprints.Campus.push(...annexRings);
+  data.footprints.Chinatown.push(...southRings,...queenEdges);
   const code = await bundle('src/ui/atlas.js');
   const template = fs.readFileSync('tools/atlas.html', 'utf8').replace('/* atlas.js */', () => code);
   fs.writeFileSync(

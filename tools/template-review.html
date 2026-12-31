@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UofT Campus 3D · 待核对的建筑立面</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#1b3937;--rust:#a64228;--pine:#116959;--line:#d8e0da}
+body{margin:0;background:#f5f4ee;color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{max-width:1460px;margin:auto;padding:24px 4vw}
+header,nav,.bar,.tools,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.bar,footer{justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:26px;font-weight:650;letter-spacing:.02em}h2{font-size:20px;line-height:1.3}
+small,.sub,footer{font-size:12px;color:#566e69}
+.eyebrow{font-weight:650;font-size:11px;letter-spacing:.18em;color:var(--pine)}
+a{color:var(--pine);text-underline-offset:4px}
+header{padding-bottom:16px;border-bottom:1px solid #bac7c0}nav{margin:18px 0 14px;gap:8px}
+input,select,button,textarea{font:inherit;color:inherit;border:1px solid #c6d1ca;border-radius:6px;background:white;padding:8px 12px;max-width:100%}
+input[type=search]{flex:1;min-width:200px}input[type=checkbox]{width:17px;height:17px;accent-color:var(--pine);cursor:pointer;vertical-align:middle}
+button,select{cursor:pointer}button:hover{border-color:var(--pine)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid #09876e;outline-offset:2px}
+.primary{background:var(--pine);color:#fff;border-color:var(--pine)}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(340px,1fr);gap:18px;align-items:start;margin:10px 0 14px}
+section,aside{border:1px solid var(--line);background:white;border-radius:12px;overflow:hidden}
+.scroll{height:clamp(460px,60vh,810px);overflow:auto}
+table{border-collapse:separate;border-spacing:0;text-align:left;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px 9px;border-bottom:1px solid #edf0ed;vertical-align:middle}
+th{position:sticky;top:0;background:#eff3ef;font-size:12px;z-index:1}
+tbody tr{cursor:pointer}tbody tr:hover{background:#f6f7f3}
+tr.active{background:#e3f3ec!important;box-shadow:inset 4px 0 var(--pine)}
+td:first-child,th:first-child{text-align:center}td:last-child{white-space:nowrap}@media(min-width:551px){td:nth-child(3){min-width:156px}}
+.rowName{display:block;border:0;font:inherit;font-weight:600;background:transparent;text-align:left;line-height:1.3;padding:0}
+td small{display:block;margin-top:3px}
+.red{color:var(--rust)}.dot{display:inline-block;width:8px;height:8px;border-radius:2px;background:#82a4a4;margin-right:5px}
+.red .dot{background:#b45638}.green .dot{background:#075749}
+aside{padding:16px}aside p{margin:6px 0}aside .bar{margin:12px 0 3px}
+canvas{display:block;width:100%;height:clamp(176px,24vh,310px);background:#f4f3ec;border-radius:6px;margin:12px 0 6px;cursor:crosshair}
+details{padding-top:7px;font-size:13px}summary{cursor:pointer}#walls{max-height:150px;overflow:auto;font-size:12px}
+.tools{gap:6px}textarea{display:block;width:100%;margin:8px 0 14px;font-size:13px;resize:vertical}
+footer{border-top:1px solid var(--line);padding:12px 0;gap:6px}
+@media(max-width:900px){main{padding:16px}.grid{grid-template-columns:1fr}.scroll{height:42vh}header{gap:6px}}
+@media(max-width:550px){main{padding:10px}nav{margin:10px 0}input[type=search]{flex-basis:100%}td,th{padding:8px 5px;font-size:12px}td:last-child,th:last-child{display:none}aside{padding:12px}h1{font-size:22px}}
+</style>
+<main>
+<header>
+<div><div class="eyebrow">UOFT CAMPUS 3D &nbsp; / &nbsp; 现场复核</div><h1>待核对的建筑立面</h1></div>
+<div><p id="overview"></p><p class="sub">按模型体块列出。同一栋楼可有多行，匹配的楼名仅供定位。</p></div>
+</header>
+<nav>
+<input type="search" id="query" aria-label="查找建筑" placeholder="查楼名、编号、地点或材料，如 One Bedford、M129">
+<select id="zone" aria-label="范围"><option value="">两个街区</option><option value="walk">小径与 Bloor 对街</option><option value="Campus">校园及周边</option><option value="Chinatown">唐人街</option></select>
+<select id="tone" aria-label="材料"><option value="">全部材料</option><option value="red">含红砖</option><option value="other">其他材料</option></select>
+<select id="kind" aria-label="生成方式"><option value="">全部生成方式</option><option>通用窗格</option><option>通用外墙</option><option>近街立面</option><option>背景体块</option><option>店后增补</option><option>混合</option></select>
+<button id="reset">重置筛选</button>
+</nav>
+<div class="bar"><p id="total" aria-live="polite"></p><div class="tools"><label><input type="checkbox" id="only"> 只看已选</label> <a href="template-review.csv" download>下载完整 CSV</a></div></div>
+<div class="grid">
+<section><div class="scroll"><table>
+<thead><tr><th>选</th><th>楼名线索 / 编号</th><th>模板及用量</th><th>附近</th></tr></thead><tbody id="list"></tbody>
+</table><p id="empty" hidden style="padding:22px">没有符合条件的体块，可重置筛选。</p></div></section>
+<aside id="info">
+<div class="bar" style="margin:0 0 6px"><span id="code" class="eyebrow"></span><label><input type="checkbox" id="check"> 加入待确认清单</label></div>
+<h2 id="name"></h2><p id="note" class="sub"></p>
+<canvas id="map" aria-label="附近模型体块平面图，北向上"></canvas>
+<div class="bar sub" style="margin:0"><span class="green"><i class="dot"></i>当前体块</span><span class="red"><i class="dot"></i>含红砖</span><span><i class="dot"></i>其他材料</span><span>金线为窗墙 · 点轮廓切换</span></div>
+<p id="types"></p><p id="pos" class="sub"></p><a id="game" target="_blank" rel="noopener"></a>
+<details id="extent"><summary>查看窗墙端点及高程</summary><div id="walls"></div></details>
+</aside>
+</div>
+<div class="bar"><strong id="selected"></strong><div class="tools"><button id="clear">清空勾选</button><button class="primary" id="copy">复制编号</button></div></div>
+<textarea id="output" rows="2" readonly aria-label="确认用的编号" placeholder="勾选后可复制编号。选择仅保留在本页，关闭前请复制，不会改动游戏。"></textarea>
+<footer><span>红砖按游戏材质筛选。近街立面可能已有专门细节。M 点为最近的导览落点，视线可能被遮挡。</span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> <span>City of Toronto · Open Government Licence – Toronto</span></footer>
+</main>
+<script>
+const {rows,roads,markers,background}=/*__DATA__*/null;
+const $=id=>document.getElementById(id);
+const zones={Campus:'校园',Chinatown:'唐人街'};
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const num=n=>n.toLocaleString('en-US');
+const picked=new Set();
+let active=0,visible=[],targets=[];
+const labels=r=>r.names.join(' / ')||'待辨认 · '+r.near+'附近';
+const search=rows.map(r=>[r.key,...r.names,...r.types,r.near,r.stop,...r.extra].join(' ').toLowerCase());
+$('overview').textContent=num(rows.length)+' 个体块 · '+num(rows.filter(r=>r.red).length)+' 个含红砖 · '+num(rows.filter(r=>r.corridor).length)+' 个在小径周边';
+function sync(){
+  $('selected').textContent='待确认 · '+picked.size+' 个体块';
+  $('output').value=Object.entries(zones).map(([zone,label])=>{const codes=[...picked].filter(i=>rows[i].zone===zone).map(i=>rows[i].key);return codes.length?label+' '+codes.join('、'):'';}).filter(Boolean).join('\n');
+  $('copy').disabled=$('clear').disabled=!picked.size;
+  $('copy').textContent='复制编号';
+  $('check').checked=picked.has(active);
+}
+function toggle(i,on){
+  if(on)picked.add(i);else picked.delete(i);
+  if($('only').checked)filter();else{const cb=$('r'+i)?.querySelector('input');if(cb)cb.checked=on;sync()}
+}
+function filter(){
+  const q=$('query').value.trim().toLowerCase().split(/\s+/),area=$('zone').value,t=$('tone').value,k=$('kind').value;
+  visible=[];
+  rows.forEach((r,i)=>{
+    if(area&&(area==='walk'?!r.corridor:r.zone!==area))return;
+    if(t&&r.red!==(t==='red')||k&&!r.extra.includes(k)||$('only').checked&&!picked.has(i))return;
+    if(q.every(s=>/^m\d+$/.test(s)?r.stop.toLowerCase()===s:search[i].includes(s)))visible.push(i);
+  });
+  $('total').textContent='当前 '+num(visible.length)+' 个体块 · 含红砖 '+num(visible.filter(i=>rows[i].red).length)+' 个';
+  $('empty').hidden=!!visible.length;
+  $('list').innerHTML=visible.map(i=>{
+    const r=rows[i];
+    return '<tr id="r'+i+'" data-i="'+i+'"><td><input aria-label="选择 '+r.key+'" type="checkbox" '+(picked.has(i)?'checked':'')+'></td><td><button class="rowName">'+esc(labels(r))+'</button><small>'+zones[r.zone]+' · '+r.key+(r.extra.includes('混合')?' · 混合':'')+'</small></td><td><span class="'+(r.red?'red':'')+'"><i class="dot"></i>'+esc(r.types[0])+'</span><small>'+r.extra[0]+' · '+r.segments+' 段</small></td><td>'+r.stop+'<small>'+r.distance+' 米</small></td></tr>';
+  }).join('');
+  document.querySelector('.scroll').scrollTop=0;
+  show(visible[0]);
+}
+function show(i){
+  $('r'+active)?.classList.remove('active');
+  active=i;sync();
+  $('info').hidden=i==null;
+  if(i==null)return;
+  $('r'+i)?.classList.add('active');
+  const r=rows[i];
+  $('code').textContent=zones[r.zone]+' / '+r.key;
+  $('name').textContent=labels(r);
+  $('note').textContent=r.extra.join(' · ')+(r.names.length>1?' · 多个轮廓相交，名称待核':r.names.length?' · 按平面相交推定楼名':' · 尚未匹配楼名');
+  $('types').textContent=r.types.join('，');
+  $('pos').textContent='平面范围 ('+r.bounds.slice(0,2).join(', ')+') 至 ('+r.bounds.slice(2).join(', ')+') 米';
+  $('game').href='../UofT%20Campus%203D.html?zone='+r.zone+'&stop='+r.stop.slice(1);
+  $('game').textContent='在游戏打开 '+r.stop+' · '+r.near+'（约 '+r.distance+' 米） ↗';
+  $('extent').hidden=!r.walls?.length;
+  $('walls').innerHTML=(r.walls||[]).map(([x,y,u,v,z,h,f,n])=>'<div>('+x+', '+y+') → ('+u+', '+v+') · 高程 '+z+' 至 '+h+' 米 · '+n+' 格</div>').join('');
+  draw();
+}
+function draw(){
+  if(active==null)return;
+  const r=rows[active],c=$('map'),w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1;
+  c.width=w*d;c.height=h*d;const ctx=c.getContext('2d');ctx.scale(d,d);
+  const [x,y,u,v]=r.bounds,cx=(x+u)/2,cy=(y+v)/2,scale=Math.min(w/Math.max(116,(u-x)*1.8),h/Math.max(85,(v-y)*1.8));
+  const xy=([a,b])=>[w/2+(a-cx)*scale,h/2-(b-cy)*scale];
+  function path(poly,fill,stroke,lw=1){
+    if(!poly?.length)return;
+    const [a,b]=xy(poly[0]);if(Math.abs(a-w/2)>w+150*scale||Math.abs(b-h/2)>h+150*scale)return;
+    const p=new Path2D();for(const point of poly)p.lineTo(...xy(point));
+    if(fill){p.closePath();ctx.fillStyle=fill;ctx.fill(p)}
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke(p)}
+    return p;
+  }
+  if(r.zone==='Campus'){
+    for(const poly of background)path(poly,'#e5e4dc','#d6d7ce');
+    for(const [,minor,pts]of roads)path(pts,null,minor?'#d9d8cd':'#fff',minor?1.6:5);
+  }
+  targets=[];
+  for(const j of [...visible,active]){
+    const other=rows[j];if(r.zone!==other.zone)continue;
+    const [a,b,s,t]=other.bounds;
+    if(a>cx+w/scale||s<cx-w/scale||b>cy+h/scale||t<cy-h/scale)continue;
+    const p=path(other.poly||[[a,b],[a,t],[s,t],[s,b]],j===active?'#116959':other.red?'#cc8062':'#99b4b7','#fff');
+    if(p)targets.push([p,j]);
+  }
+  for(const [a,b,s,t]of r.walls||[])path([[a,b],[s,t]],null,'#efbf50',2.5);
+  ctx.font='bold 11px sans-serif';ctx.fillStyle='#1b3937';ctx.fillText('北 ↑',w-36,18);
+  ctx.fillRect(12,h-13,20*scale,2);ctx.fillText('20 m',12,h-17);
+  const m=markers[r.zone].find(q=>q[2]===r.stop);
+  if(m){const [a,b]=xy(m);if(a>0&&a<w&&b>0&&b<h){ctx.fillStyle='#183c37';ctx.fillRect(a-4,b-4,8,8);ctx.strokeStyle='white';ctx.lineWidth=3;ctx.strokeText(r.stop,a+7,b+4);ctx.fillText(r.stop,a+7,b+4)}}
+}
+$('map').onclick=e=>{
+  const ctx=$('map').getContext('2d'),d=devicePixelRatio||1;
+  const hit=targets.slice().reverse().find(([p,i])=>i!==active&&ctx.isPointInPath(p,e.offsetX*d,e.offsetY*d));
+  if(hit){show(hit[1]);$('r'+active).scrollIntoView({block:'nearest'})}
+};
+$('list').onclick=e=>{
+  const tr=e.target.closest('tr');if(!tr)return;
+  const i=Number(tr.dataset.i);show(i);if(e.target.tagName==='INPUT')toggle(i,e.target.checked);
+};
+$('check').onchange=e=>toggle(active,e.target.checked);
+for(const id of ['zone','kind','tone','only','query'])$(id).oninput=filter;
+$('reset').onclick=()=>{for(const id of ['zone','kind','tone','query'])$(id).value='';$('only').checked=false;filter()};
+$('clear').onclick=()=>{picked.clear();filter()};
+$('copy').onclick=async()=>{
+  const o=$('output');o.select();
+  try{await navigator.clipboard.writeText(o.value);$('copy').textContent='已复制'}catch{$('copy').textContent='已选中，请手动复制'}
+};
+window.onresize=draw;
+const params=new URLSearchParams(location.search);
+$('query').value=params.get('q')||'';
+if(params.get('zone')==='walk')$('zone').value='walk';
+filter();
+</script></html>

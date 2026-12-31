@@ -20,7 +20,7 @@ import {
   emitter,
   pair,
 } from '../park-east/common.js';
-import { plaza as p, plazaMid as mid, plazaTop as top, approach } from '../../../../simulation/campus/park-west.js';
+import { plaza as p, plazaMid as mid, plazaTop as top, approach, turnInside } from '../../../../simulation/campus/park-west.js';
 import { shrubs } from './music-yard.js';
 const limestone = new M(0xb7ada3, 0.0216),
   bed = new M(0x53463c, 0.0217),
@@ -53,7 +53,7 @@ function approachSlope() {
     y = p.rampY;
   const a = v(x, y - 1.125, approach),
     b = v(u, y - 1.125, top),
-    v1 = v(0, 2.001);
+    v1 = v(0, p.turnStart - a.y);
   quad(a, b, b.add(v1), a.add(v1), light);
   B(x, y - 1.349, 0.035, 973.481, y - 1.125, 1.822, ash);
   B(x, y - 1.369, 1.82, 973.481, y - 1.104, 1.891, light);
@@ -67,12 +67,12 @@ function approachSlope() {
       rod(h.sub(Z.scale(0.917)), h, 0.024, zinc, 6);
     }
   }
-  stoneDeck(u, y - 1.125, 973.289, y + 0.876, top);
+  stoneDeck(u, y - 1.125, p.deckEast, p.turnStart, top);
   // The last 1.36 m of the turn follows the slope on its inside edge.
-  const stop = v(969.47, y + 0.876, top - 0.096);
-  quad(stop, v(u, y + 0.876, top), v(u, y + 1.591, top), v(969.47, y + 1.591, top), light);
-  stoneDeck(969.47, y + 1.592, 973.289, p.south, top);
-  stoneDeck(u, y + 0.876, 973.291, y + 1.594, top);
+  const stop = v(p.turnX, p.turnStart, turnInside);
+  quad(stop, v(u, p.turnStart, top), v(u, p.turnEnd, top), v(p.turnX, p.turnEnd, top), light);
+  stoneDeck(p.turnX, p.turnEnd, p.deckEast, p.south, top);
+  stoneDeck(u, p.turnStart, p.deckEast, p.turnEnd, top);
 }
 function terraces() {
   stairs(p.lower, approach, p.south, p.north);
@@ -111,7 +111,7 @@ function terraces() {
   const north = segment([957.449, 537.29], [957.449, 544.817]);
   letters(north, 'GARDINER MUSEUM', north.width * 0.51, 0.567, 5.107, 0.309, 0.017, pale);
   const south = segment([954.301, 525.911], [954.301, p.south]);
-  B(954.304, 525.812, 0.077, 969.442, p.south, 1.024, basalt);
+  B(p.planterWest, p.turnStart, 0.077, p.turnX, p.south, 1.024, basalt);
   B(954.492, 525.927, 1.024, 969.291, p.south - 0.197, 1.047, bed);
   B(966.683, 525.807, 1.025, 969.569, p.south, 1.379, ash);
   B(966.578, 525.811, 1.371, 969.617, 530.137, 1.457, pale);

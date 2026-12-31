@@ -241,16 +241,20 @@ export function southStreet() {
   group('Huron / south leg, curbs and parked vehicles');
   for (let s of [1, -1]) {
     let x = s > 0 ? 160.5 : 146;
-    B(x, -133, -0.019, x + s * 4.931, -17.23, 0.129, concrete(0x676058));
+    // Huron south of this station belongs to the swept Grange junction
+    // (Toronto Edge of Road 33780/30881), including both pavement edges.
+    const tie = -90;
+    B(x, tie, -0.019, x + s * 4.931, -17.23, 0.129, concrete(0x676058));
     B(x, -17.239, 0.008, x + s * 0.223, -15.585, 0.143, concrete(0xb3ada2));
     for (let j = 0; j < 59; j++) {
       let y = -17.235 - j * 1.946;
-      B(x, y - 1.932, 0.013, x + s * 0.227, y, 0.145, concrete(0xada499));
+      if (y <= tie) break;
+      B(x, Math.max(tie, y - 1.932), 0.013, x + s * 0.227, y, 0.145, concrete(0xada499));
       for (let i = 0; i < 3; i++) {
         let l = 0.24 + 1.566 * i;
-        B(x + s * l, y - 1.935, 0.138, x + s * (l + 1.554), y, 0.145, concrete((i * 3 + j) % 4 ? 0xbcb4a9 : 0xaaa297));
+        B(x + s * l, Math.max(tie, y - 1.935), 0.138, x + s * (l + 1.554), y, 0.145, concrete((i * 3 + j) % 4 ? 0xbcb4a9 : 0xaaa297));
       }
-      B(x - s * 0.006, y - 1.945, 0.001, x - s * 0.224, y, 0.004, new M(0x736e67, 0.0213));
+      B(x - s * 0.006, Math.max(tie, y - 1.945), 0.001, x - s * 0.224, y, 0.004, new M(0x736e67, 0.0213));
     }
     for (let y of [-18.313, -35.178, -61.247]) {
       grate(x - s * 0.413, y, 0.003);
@@ -266,11 +270,6 @@ export function southStreet() {
     face(new V(x, -14.961, 0.007), X.scale(0.553), Y.scale(2.37), new M(0xd4cec2));
   }
   grate(155.341, -16.431, 0.005);
-  for (let j = 0; j < 4; j++) {
-    let x = 160.5,
-      y = -29 - j * 22;
-    block(x - 0.21, y - 0.21, x + 0.21, y + 0.21);
-  }
   for (let [y, c] of [
     [-26.28, 0xd9d8ce],
     [-39.69, 0x394652],

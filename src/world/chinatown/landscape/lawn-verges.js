@@ -111,7 +111,7 @@ function planters() {
   for (const x of [145.053, 161.447])
     for (const y of [25.06, 31.81, 44.448, 57.55, 69.187]) {
       const rand = new Random(Math.floor(20731 * x + 5107 * y));
-      const surface = new V(x, y, 0.68),
+      const surface = new V(x, x>160 && y===44.448 ? 46.264 : y, 0.68),
         phase = rand.range(0, 6.28);
       for (let i = 0; i < 139; i++) {
         const p = surface.add(new V(rand.range(-0.371, 0.371), rand.range(-0.391, 0.391), 0));

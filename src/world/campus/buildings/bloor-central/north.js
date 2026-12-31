@@ -1,3 +1,5 @@
+import {bedfordPaving,arthurVerge,arthurWalk} from '../../streets/bedford-paving.js';
+import {bedfordLast} from '../../../../simulation/campus/bedford-road.js';
 // Additional rings above the St George station and the Annex street ends.
 // 2025 City of Toronto 3D Massing (OGL Toronto), 2024 orthophotography,
 // paths and seats © OpenStreetMap contributors (ODbL). References and
@@ -7,6 +9,7 @@ import {
   group, panel, door, glazing, lightbox, roofUnit, inscription, pair, iron, zinc, ash,
   lead, pale, stone, brick, brown, cream, green, white, black, oak, lamp, slate,
 } from './fittings.js';
+import { junctions } from '../../../../simulation/campus/bloor-road.js';
 import { shrubs } from '../park-west/music-yard.js';
 import { southParked } from '../assets.js';
 import { block } from '../../../../engine/geometry/context.js';
@@ -191,8 +194,21 @@ function yorkCourt(){
   }
 }
 
+import { martelPanels, martelCrossings } from '../../streets/martel-walk.js';
+import { mask, outside } from '../../streets/axis/joins.js';
+function martelPavement(){
+  // Match the overlap allowances in walk(), including the 214 mm ends.
+  const cuts=martelCrossings.map(([[x,y],[a,b],width])=>{
+    const len=Math.hypot(a-x,b-y),dx=(a-x)/len,dy=(b-y)/len,r=width/2;
+    const p=(d,t)=>v(x+dx*d-dy*t,y+dy*d+dx*t);
+    return mask([p(-.214,-r),p(len+.214,-r),p(len+.214,r),p(-.214,r)]);
+  });
+  const material={soil:grass,walk:path,apron:new M(0x9e9184,.0216),sill:ash};
+  martelPanels((loop,part)=>outside(loop.map(p=>v(...p)),material[part],cuts));
+}
 function paulMartel(){
   group('Paul Martel Park / Madison Avenue');
+  martelPavement();
   B(186.67,689.54,.093,209.57,727.544,.153,grass);
   walk([[190.81,705.32],[196.43,704.94]],1.186,cinder,.164);
   walk([[197.36,696.16],[194.65,694.02],[191.73,694.03],[190.31,695.56],[189.36,699.72],[190.81,705.32],
@@ -225,8 +241,23 @@ function estonianCentre(){
   group('9 Madison / KESKUS construction and Tartu rear court');
   // The heritage house at 11 Madison belongs to the cross-street survey.
   // The hall had a frame and a partly enclosed west wall by spring 2026.
-  B(226.271,684.11,.062,250.49,688.284,.15,tar);
-  B(247.36,672.686,.069,263.352,688.076,.149,tar);
+  // Tie the apron to the east sidewalk on Madison (Bloor approach).
+  // The parking bay and the lane share one L-shaped surface and edge.
+  const {x:mid,r}=junctions.find(j=>j.north==='Madison Ave'),edge=mid+r+2.08;
+  const row=[
+    v(edge,683.68,.199),v(226.884,684.11,.149),v(247.36,684.11,.149),
+    v(247.36,672.686,.149),v(263.352,672.686,.149),v(263.352,688.076,.149),
+    v(250.49,688.076,.149),v(250.49,688.284,.149),v(226.884,688.284,.149),v(edge,688.72,.199),
+  ];
+  const [a,b,c,d,e,f,g,h,i,j]=row,k=v(c.x,f.y,f.z);
+  quad(a,b,i,j,tar);
+  quad(b,c,k,i,tar);
+  quad(i,k,g,h,tar);
+  quad(d,e,f,k,tar);
+  for(let n=1;n<row.length;n++){
+    const u=row[n-1],t=row[n];
+    quad(v(u.x,u.y,.054),v(t.x,t.y,.054),t,u,tar);
+  }
   for(let j=0;j<5;j++){
     const y=673.26+j*2.558;
     B(257.95,y,.139,263.02,y+.081,.159,cream);
@@ -289,17 +320,20 @@ function estonianCentre(){
   }
 }
 
-function princeArthurStreet(){
+export function princeArthurStreet(){
   group('Prince Arthur Avenue / Huron, St George and Bedford');
-  // Continue the four truncated arms into the next block. The playable
-  // route and stop lines in the Bloor scene are unchanged.
-  B(169.488,749.72,-.084,717.108,828.13,.082,grass);
+  // Madison now has a continuous measured profile from the Bloor tie
+  // at 750.66 through Lowther. Leave its 15 m transition and both walks
+  // to the Annex generator. Keep the grass returns under the outer slabs.
+  B(169.488,749.72,-.084,214.75,828.13,.082,grass);
+  arthurVerge(grass);
+  bedfordPaving();
   B(318.117,765.779,.094,719.23,775.497,.177,tar);
-  const arms=[[219.95,3.76,750.66],[318.36,3.85,748.55],[460.03,6.32,745.16],[664.19,4.37,723.92]];
+  const arms=[[318.36,3.85,748.55],[460.03,6.32,745.16],[664.19,4.37,bedfordLast]];
   for(const [x,r,y]of arms){
     B(x-r,y,.048,x+r,827.884,.186,tar);
     for(const s of pair){
-      for(const [lo,hi]of x===219.95||x===318.36&&s<0?[[y,827.851]]:[[y,765.783],[775.527,827.851]]){
+      for(const [lo,hi]of x===318.36&&s<0?[[y,827.851]]:[[y,765.783],[775.527,827.851]]){
         const a=x+s*r,b=a+s*2.079;
         B(a,lo,.101,b,hi,.198,path);
         B(a,lo,.118,a+s*.187,hi,.231,stone);
@@ -310,8 +344,11 @@ function princeArthurStreet(){
   }
   for(const [l,r]of [[322.21,453.71],[466.35,659.82],[668.56,718.86]]){
     for(const y of [763.538,775.496]){
-      B(l,y,.132,r,y+2.234,.202,path);
-      for(let x=l+1.84;x<r;x+=1.84)B(x,y,.193,x+.018,y+2.234,.207,ash);
+      // The TTC alley opening traverses the full width of this walk.
+      const ttc=l===466.35&&y===763.538;
+      const course=(a,b,z,m)=>ttc?arthurWalk(a,b,y,z,m):B(a,y,z===.202?.132:.193,b,y+2.234,z,m);
+      course(l,r,.202,path);
+      for(let x=l+1.84;x<r;x+=1.84)course(x,x+.018,.207,ash);
       for(let x=l+6.76;x<r;x+=35.913)pole(x,y+.512);
     }
     if(r-l>90){

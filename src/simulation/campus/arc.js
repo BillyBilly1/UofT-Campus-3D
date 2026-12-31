@@ -1,3 +1,4 @@
+import {danielsBank} from './heritage-levels.js';
 import { spadina } from './plan.js';
 import { clamp, V } from '../../engine/geometry/math.js';
 import { Z } from './coordinates.js';
@@ -121,4 +122,47 @@ export function southbound(arc) {
 
 export function heading(arc) {
   return tangent(-1, arc - noseToStart);
+}
+
+// Invert the same monotone curve the rail sweeps use. Include the poured
+// curbs, outer lanes and walk. Preserve grading inside the island.
+export function crescentRoadHeight(x,y) {
+  const side=x<spadina?-1:1;
+  let l=0,r=crescentLength(side);
+  for(let k=0;k<14;k++){
+    const m=(l+r)*.5;
+    const {p,t}=crescentSample(side,m);
+    if((x-p.x)*t.x+(y-p.y)*t.y>0)l=m;
+    else r=m;
+  }
+  const {p,n}=crescentSample(side,(l+r)*.5);
+  const d=(x-p.x)*n.x+(y-p.y)*n.y;
+  if(d< -1.65){
+    if(y>=-164 && y<=-124 && Math.abs(x-spadina)>32 && d> -8){
+      // The grassy slope is swept horizontally from the inside curb,
+      // not from the centreline. Stay outside the studio walk.
+      l=0;r=branch(side).mid;
+      for(let k=0;k<14;k++){
+        const m=(l+r)*.5;
+        if(position(side,m,-1.65).y>y)l=m;
+        else r=m;
+      }
+      const edge=position(side,(l+r)*.5,-1.65).x;
+      const f=clamp((x-edge)/(spadina-edge),0,1);
+      const z=.119+danielsBank(x,y)*Math.min(1,f*5.6);
+      if(f<.18)return z;
+    }
+    return;
+  }
+  const width=streetWidth((l+r)*.5);
+  if(d>width+2.15){
+    // Beyond the outer sidewalk the verge drops from .126 to .088
+    // across a 23 m strip. Stop at the edge of the old road survey.
+    if((y> -112||y< -261) && side>0 && d<width+7.5)
+      return .126-.038*(d-width-2.15)/23;
+    return;
+  }
+  if(d>=width)return .145;
+  if(d>1.54)return .002;
+  return d< -1.485?.119:d>1.35?.114:.012;
 }

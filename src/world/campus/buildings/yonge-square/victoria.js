@@ -35,6 +35,9 @@ import {
   ivory,
 } from './parts.js';
 import { rect, citytv } from './plan.js';
+import { eastDundas, dundasHalf, dundasZ, victoriaLine, victoriaHalf, victoriaZ, victoriaRows } from '../../streets/yonge/dundas.js';
+import { armMasks } from '../../streets/yonge/ownership.js';
+import { outside } from '../../streets/axis/joins.js';
 const blue = new M(0x85b1d3, -7),
   neon = new M(0xa1f4fc, 1.67);
 function records() {
@@ -135,38 +138,40 @@ function offices() {
 function crossStreet() {
   group('Victoria Street • eastern end of Dundas');
   const road = new M(0x555457, 0.0213);
-  const p = [
-    [1679.35, -941.86],
-    [1681.19, -1022.74],
-    [1682.73, -1105.6],
-    [1684.13, -1250.66],
-    [1686.62, -1443.06],
-  ];
-  for (let i = 0; i < p.length - 1; i++)
+  const p = victoriaLine;
+  for (let i = 1; i < victoriaRows.length; ++i) {
+    const a = victoriaRows[i-1], b = victoriaRows[i];
+    for (let k = 0; k < 2; ++k)
+      outside([v(...a[k]), v(...b[k]), v(...b[k+1]), v(...a[k+1])], road, armMasks);
+  }
+  for (let i = 0; i < p.length - 1; i++) {
     span(p[i], p[i + 1], (w) => {
-      face(v(0, -4.28, 0.194), X.scale(w), Y.scale(8.56), road);
-      for (let s of [-4.28, 4.28]) {
+      for (let s of [-victoriaHalf, victoriaHalf]) {
         const a = i === 1 ? 10 : 6,
           b = w - (i === 0 ? 10 : 7);
-        B(a, s - 0.1, 0.18, b, s + 0.1, 0.251, stone);
-        for (let j = a + 11; j < b; j += 27) rodZ(j, s * 0.86, 0.194, 0.21, 0.295, iron, 12);
+        // Open the western kerb across the real Dundas Square throat.
+        const runs=i===1 && s<0 ? [[a,26.47],[45.11,b]] : [[a,b]];
+        for (const [l,r] of runs) {
+          B(l, s - 0.1, 0.18, r, s + 0.1, 0.251, stone);
+          for (let j = a + 11; j < b; j += 27)
+            if(j>=l && j<=r) rodZ(j, s * 0.86, victoriaZ, 0.21, 0.295, iron, 12);
+        }
       }
     });
-  const q = [
-    [1680.8, -1022.98],
-    [1722.14, -1050.13],
-    [1735.19, -1055.27],
-  ];
+  }
+  const q = eastDundas.slice(1);
   for (let i = 0; i < 2; i++) {
     const a = q[i],
       b = q[i + 1];
     for (const [k, t, m] of [
-      [0, 6.31, road],
+      [0, dundasHalf, road],
       [0, 0.071, ivory],
-      ...[-2.36, -0.865, 0.865, 2.36].map((v) => [v, 0.05, zinc]),
+      ...[-2.3595, -0.8645, 0.8645, 2.3595].map((v) => [v, 0.036, zinc]),
     ]) {
-      const c = (p, r) => v(p[0], p[1] + k + r, m === road ? 0.199 : 0.215);
-      quad(c(a, -t), c(b, -t), c(b, t), c(a, t), m);
+      const c = (p, r) => v(p[0], p[1] + k + r, m === road ? dundasZ : dundasZ + 0.016);
+      // Resume the centre stripe past the far curb. The rails carry on.
+      const start = m === ivory && !i ? [a[0] + 5.2, a[1] + (b[1] - a[1]) * 5.2 / (b[0] - a[0])] : a;
+      quad(c(start, -t), c(b, -t), c(b, t), c(start, t), m);
     }
     for (let d of [-1.612, 1.612]) rod(v(a[0], a[1] + d, 5.755), v(b[0], b[1] + d, 5.755), 0.023, iron, 5);
   }

@@ -41,6 +41,7 @@ import { Garden } from './garden-api.js';
 import { objects } from '../../../simulation/campus/trail-grade.js';
 import { corridor } from './garden-corridor.js';
 import { habit } from './trees.js';
+import { gb, position } from '../../../simulation/campus/galbraith.js';
 import { eastTrees } from '../buildings/heritage-wings.js';
 export function southPlant(g) {
   fleet(g);
@@ -218,6 +219,16 @@ export function southPlant(g) {
       west = Math.abs(p.x - 453.429) < 0.06;
     let corner = p.y < -371 && p.y > -382 && p.x > 445 && p.x < 461;
     if (!east && !west && !corner) {
+      continue;
+    }
+    // One original avenue tree fell inside the new Galbraith apron.
+    // Move the same trunk, both crowns and its litter into the north bed.
+    if (east && Math.abs(p.y + 265.11) < .06) {
+      const [x, y] = position(gb, -11.33, -7.5);
+      t.origin = new V(x, y, .265);
+      g.placements[i] = t;
+      nursery.soil(new V(x, y, .271), .641);
+      block(x - .19, y - .19, x + .19, y + .19);
       continue;
     }
     if (east && (Math.abs(p.y + 158.2) < 0.3 || Math.abs(p.y + 171.19) < 0.3)) {

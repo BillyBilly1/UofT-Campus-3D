@@ -1,3 +1,5 @@
+import {collegePavement,universityMouth} from '../../downtown/streets/college-paving.js';
+import { cutSlab, offLane } from '../../streets/survey-cuts.js';
 // OSM 5213459, 30679706, 244248087 and 244093699. The centreline
 // continues as Avenue Road north of Bloor. Widths from the paired walks.
 import {
@@ -21,7 +23,7 @@ import {
   place,
   oak,
 } from '../bloor/detail.js';
-import { siteAxis, crown } from '../../../../simulation/campus/site-levels.js';
+import { siteAxis, crown, avenueGrade } from '../../../../simulation/campus/site-levels.js';
 import { cutEmit } from '../site-ground.js';
 import { street } from '../../../../simulation/campus/museum.js';
 const granite = new M(0x999694, 0.0214),
@@ -208,7 +210,9 @@ export function avenue() {
   ]) {
     for (let y = a, j = 0; y < b; y += 1.75, j++) {
       const t = Math.min(b, y + 1.75);
-      strip(y, t, -8.62, 8.62, 0.171, asphalt);
+      const start = a < 620 ? y : Math.max(y, 638.68);
+      const finish = a < 620 ? Math.min(t, 616.37) : t;
+      if (start < finish) strip(start, finish, -8.62, 8.62, 0.171, asphalt);
       for (const s of pair) {
         const band = (x, u, z, m) => strip(y, t, s > 0 ? x : -u, s > 0 ? u : -x, z, m);
         if (Math.abs(y - 459) > 6 && Math.abs(y - 627.7) > 17 && Math.abs(y - 356) > 6) {
@@ -265,7 +269,30 @@ export function avenue() {
     for (const y of [290, 294, 298, 302, 306]) B(x, y, 0.09, x + 0.135, y + 0.135, 0.64, lead);
   // Through junction: replace both raised sidewalk crossings and paint
   // zebra bars across all four arms, without a continuous curb blocking it.
-  B(928.86, 617.1, 0.09, 946.47, 640.01, 0.187, asphalt);
+  // Bloor owns the crown across the intersection. Both arms descend
+  // from their normal grades to the edges of that crowned surface.
+  for (const s of pair) {
+    const y = s < 0 ? 616.37 : 638.68;
+    const end = k => v(centre(y) + k * 8.62, y, .171);
+    const mouth = k => {
+      const x = 937.64 + k * 8.8;
+      return v(x, siteAxis(x) + s * 7.13, crown(7.13));
+    };
+    for (const k of [-1, 0]) {
+      if (s === 1 && k === 0) {
+        // The east Bloor sidewalk ends square at x=946.44. Keep that
+        // normal up to the first Avenue curb, which starts at y=637.5.
+        const y0 = 637.5, left = centre(y0) + 8.62;
+        const toe = v(left, y0, avenueGrade(left, y0));
+        const edge = v(946.44, y0, avenueGrade(946.44, y0));
+        quad(mouth(0), mouth(1), edge, toe, asphalt);
+        quad(mouth(0), toe, end(1), end(0), asphalt);
+        continue;
+      }
+      const corners = [mouth(k), mouth(k + 1), end(k + 1), end(k)];
+      quad(...(s > 0 ? corners : corners.reverse()), asphalt);
+    }
+  }
   const cross = (x, d) => v(x, siteAxis(x) + d, crown(d) + 0.005);
   for (const x of [924.54, 947.93])
     for (let i = 0; i < 16; i++) {
@@ -276,7 +303,10 @@ export function avenue() {
   for (const y of [616.37, 635.23, 452.7, 351.2])
     for (let i = 0; i < 18; i++) {
       const x = centre(y) - 8.44 + i * 0.958;
-      B(x, y, 0.132, x + 0.437, y + 3.45, 0.192, mark);
+      if (y > 600) {
+        const at = (u,t) => v(u, t, avenueGrade(u,t) + .005);
+        quad(at(x,y), at(x+.437,y), at(x+.437,y+3.45), at(x,y+3.45), mark);
+      } else B(x, y, 0.132, x + 0.437, y + 3.45, 0.192, mark);
     }
   for (const s of pair) {
     signal(937.63 + s * 9.68, 627.7 + s * 8.63, -1, 'BLOOR ST W', s > 0 ? 0 : Math.PI);
@@ -307,7 +337,11 @@ export function university() {
     for (let i = 0; i < 23; i++) {
       const y = -458 + i * 5.5,
         c = x + (y + 398) * dx;
-      paving(c - 6.68, y, c + 6.68, y + 5.5, 0.167, asphalt);
+      // The three interface edges share vertices with College. Preserve
+      // the carriageways beyond the junction and all legacy markings.
+      if(y===-414)universityMouth(x,asphalt,cutEmit);
+      if(y+5.5<=-414||y>=-384)paving(c-6.68,y,c+6.68,y+5.5,.167,asphalt);
+      else if(y+5.5> -384)paving(c-6.68,-384,c+6.68,y+5.5,.167,asphalt);
       if (Math.abs(y + 399) > 16)
         for (const s of pair) B(c + s * 2.17, y, 0.167, c + s * 2.17 + 0.097, y + 3.18, 0.171, mark);
     }
@@ -340,59 +374,16 @@ export function university() {
     [971, -433, 984, -417.85],
   ])
     paving(x, y, u, t, 0.184, stone[1]);
-  // Continue College past the hospital wing to Elizabeth and Bay. A strip
-  // of open grass previously separated the MaRS forecourt from the street.
-  B(1002.921,-386.441,.017,1344.55,-377.633,.158,stone[1]);
-  B(1158.123,-425.157,.051,1344.62,-407.675,.16,stone[2]);
-  // Cable and pole pairs on the existing 506 alignment.
-  const wire=new M(0x353537,.37);
-  const ys=x=>-399.34+(x-947)*.0046;
-  for(const x of [982.016,1019.76,1054.15,1083.174,1112.019,1140.122,1179.894,1221.744,1251.094,1281.418,1310.68]){
-    const y=ys(x);
-    for(const s of pair){
-      const a=y+11.582*s;
-      rod(v(x,a,.133),v(x,a,7.466),.068,zinc,8,.053);
-      rod(v(x,a,.146),v(x,a,.792),.112,charcoal,9);
-      rod(v(x,a,6.938),v(x,a-s*3.11,7.134),.056,zinc,7);
-      B(x-.174,a-s*3.11-.359,7.114,x+.16,a-s*3.11+.354,7.229,charcoal);
-      B(x-.137,a-s*3.11-.326,7.082,x+.128,a-s*3.11+.326,7.126,lamp);
-      rod(v(x,a,6.576),v(x,y,5.84),.019,wire,4);
-    }
-  }
-  for(const s of pair)for(let x=975;x<1323;x+=29){
-    rod(v(x,ys(x)+1.65*s,5.923),v(x+29,ys(x+29)+1.65*s,5.923),.021,wire,5);
-  }
-  B(1198.3,-459.94,.062,1209.89,-321.83,.153,asphalt);
-  B(1194.81,-385.28,.101,1198.27,-327.491,.176,stone[0]);
-  B(1209.91,-385.33,.062,1213.65,-327.361,.177,stone[2]);
-  for (let x = 659; x < 1353; x += 2) {
-    const y = -399.34 + (x - 947) * 0.0046;
-    B(x, y - 10.12, 0.04, x + 2, y + 10.12, 0.174, asphalt);
-    if (x < 925 || (x > 970 && (x < 1197 || x > 1209) && x < 1327))
-      for (const s of pair) {
-        B(x, y + s * 10.12, 0.06, x + 2, y + s * 14.16, 0.182, stone[Math.round(x / 2) % 4]);
-        B(x, y + s * 4.18, 0.174, x + 1.23, y + s * 4.3, 0.178, mark);
-      }
-    for (const s of pair)
-      for (const t of pair) {
-        const a = y + s * 1.65 + t * 0.7475;
-        B(x, a - 0.076, 0.174, x + 2, a + 0.076, 0.177, charcoal);
-        B(x, a - 0.037, 0.177, x + 2, a + 0.037, 0.183, silver);
-      }
-  }
-  for (const s of pair) {
-    const y = -399 + s * 12.2;
-    const lx=1203.91+s*8.672;
-    signal(lx,y,-1,'COLLEGE ST',s>0?0:Math.PI);
-    signal(1203.91-s*8.672,y,1,s > 0 ? 'DR EMILY STOWE WAY' : 'ELIZABETH ST',s*Math.PI*.5);
-    for(let j=0;j<20;j++)B(lx-1.351,-408.691+j,.172,lx+1.322,-408.311+j,.194,mark);
-    for(let j=0;j<12;j++)B(1198.219+j,y-1.611,.174,1198.624+j,y+1.641,.194,mark);
-    signal(947.5 + s * 18.5, y, -1, 'COLLEGE ST', s > 0 ? 0 : Math.PI);
-    signal(947.5 - s * 18.38, y, 1, 'UNIVERSITY AVE', (s * Math.PI) / 2);
-    for (let i = 0; i < 36; i++) B(930 + i * 0.97, y - 1.42, 0.17, 930.43 + i * 0.97, y + 1.42, 0.194, mark);
-    for (let i = 0; i < 21; i++) B(946 + s * 19.4, -409 + i, 0.174, 949 + s * 19.4, -408.55 + i, 0.198, mark);
-    for (let k = 0; k < 4; k++) streetlight(947.45 + s * 17.94, -451 + k * 34, -s);
-  }
+  // Flaring Elizabeth/Dr Emily Stowe and College share real edges.
+  // Neither MaRS forecourt now projects up through either arm.
+  cutSlab(1002.921,-386.441,.017,1192.83,-377.633,.158,stone[1]);
+  cutSlab(1217.5,-386.441,.017,1325.47,-377.633,.158,stone[1]);
+  cutSlab(1158.123,-425.157,.051,1192.83,-407.675,.16,stone[2]);
+  cutSlab(1217.5,-425.157,.051,1344.62,-407.675,.16,stone[2]);
+  cutSlab(1192.83,-385.52,.069,1196.82,-377.633,.158,stone[1]);
+  cutSlab(1209.78,-385.52,.062,1217.5,-377.633,.177,stone[2]);
+  B(1209.78,-377.633,.062,1213.65,-327.361,.177,stone[2]);
+  collegePavement({offLane,asphalt,stone,mark,signal,streetlight});
   for (const [l, r] of [
     [-384, -344],
   ]) {

@@ -24,10 +24,11 @@ import {
   vec4,
 } from 'three/tsl';
 
-function contacts(depthMap, viewport, halfFov, nearFar, strength) {
+export function contacts(depthMap, viewport, halfFov, nearFar, strength, shift, count = 18) {
   return Fn(() => {
     const pixel = ivec2(screenUV.mul(viewport)).toVar();
-    const slope = screenUV.mul(2).sub(1).mul(halfFov).toVar();
+    const rayXY = screenUV.mul(2).sub(1).mul(halfFov);
+    const slope = (shift ? rayXY.add(shift) : rayXY).toVar();
     const perPixel = halfFov.mul(2).div(viewport).toVar();
     // 1/z is linear in the depth attachment on both backends. Use depth
     // sample 0 when the source has hardware MSAA, leaving colour AA intact.
@@ -55,7 +56,6 @@ function contacts(depthMap, viewport, halfFov, nearFar, strength) {
       const sum = float(0).toVar();
       // A fixed sunflower kernel has neither temporal grain nor a history
       // buffer to ghost across a teleport or an abrupt change in lighting.
-      const count = 18;
       for (let i = 0; i < count; i++) {
         const angle = (i + 0.11) * 2.39996323;
         const length = radius.mul(((i + 0.8) / count) ** 1.65).add(1.75);
@@ -88,6 +88,7 @@ export class Atmosphere {
     this.target.texture.name = 'Street HDR';
     this.viewport = uniform(new T.Vector2());
     this.halfFov = uniform(new T.Vector2());
+    this.rayOffset = uniform(new T.Vector2());
     this.nearFar = uniform(new T.Vector2());
     this.strength = uniform(1);
     this.dust = new Dust(view);
@@ -137,7 +138,8 @@ export class Atmosphere {
   }
 
   compose(view) {
-    const visibility = contacts(this.target.depthTexture, this.viewport, this.halfFov, this.nearFar, this.strength);
+    const offset = view.cascades && view.gpu && !this.reduced ? this.rayOffset : null;
+    const visibility = contacts(this.target.depthTexture, this.viewport, this.halfFov, this.nearFar, this.strength, offset);
     const hdr = texture(this.target.texture, screenUV);
     const optical = vec4(this.dust.resolve(visibility, this.viewport), visibility.w);
     let field = optical;
@@ -152,11 +154,11 @@ export class Atmosphere {
     }
     const ambient = hdr.rgb.mul(mix(vec3(1), vec3(field.w), vec3(0.92, 1, 1)));
     let column = ambient.add(field.rgb);
-    if (view.cascades && view.gpu && !this.reduced) {
+    if (offset) {
       const pixel = ivec2(screenUV.mul(this.viewport));
       const depth = textureLoad(this.target.depthTexture, pixel).x;
       const z = this.nearFar.x.add(depth.mul(this.nearFar.y)).reciprocal();
-      const ray = screenUV.mul(2).sub(1).mul(this.halfFov);
+      const ray = screenUV.mul(2).sub(1).mul(this.halfFov).add(offset);
       this.history = new History(column, vec3(ray, z));
       column = this.history.result.rgb;
     }
@@ -222,6 +224,7 @@ export class Atmosphere {
     const projection = camera.projectionMatrix.elements;
     this.nearFar.value.set(1 / near, 1 / far - 1 / near);
     this.halfFov.value.set(1 / projection[0], -1 / projection[5]);
+    this.rayOffset.value.set(projection[8] / projection[0], projection[9] / projection[5]);
     renderer.setRenderTarget(this.target);
     try {
       renderer.render(scene, camera);

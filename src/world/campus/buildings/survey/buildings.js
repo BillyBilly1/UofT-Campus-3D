@@ -1,3 +1,10 @@
+import { robertCollege, robertRoof } from './robert-college.js';
+import { retailBase } from './the-college.js';
+import { oslerHall, oslerRoof } from './huron-455.js';
+import { walmerPlace, walmerCap } from './walmer-place.js';
+import { sussexElevation, sussexRoofs, mews, condoApron } from './sussex-west.js';
+import { rossHouse, rossRoof } from './gage.js';
+import { oneTerraceWall } from './campus-one.js';
 import {lanes} from '../bay-east/lanes.js';
 import {bayNorth} from '../bay-east/north.js';
 import {baySouth} from '../bay-east/residences.js';
@@ -34,6 +41,8 @@ import { flavelle, flavelleRoof } from '../park-west/flavelle.js';
 import { falconer, falconerRoof } from '../park-west/falconer.js';
 import { massey, masseyRoof } from '../park-west/massey.js';
 import { emmanuel, fitzgerald } from './heritage.js';
+import { galbraith, galbraithRoof } from './galbraith.js';
+import { collegeLabProjects } from './college-labs.js';
 import { fleming, flemingRoof } from './fleming.js';
 
 import { residence, tartu, miles, flahiff, health, humanities, studentCentre } from './colleges.js';
@@ -43,6 +52,13 @@ import { naylor, exams, addison, alumni, continuing } from './faculties.js';
 
 export const projects = [
   ...baySouth, ...bayNorth, ...lanes,
+  ['罗伯特街与学院街北排 · Robert and College / Grant Building and former theatre',robertCollege,[138884],robertRoof],
+  ['学院街297与301号大统华及银行 · The College / supermarket and bank',retailBase,[140449]],
+  ['休伦街455号 · Osler Hall / New Hope Fellowship',oslerHall,[359874,359875],oslerRoof],
+  ['沃尔默广场公寓与裙房后翼 · Walmer Place / tower and Bloor service courts',walmerPlace,[359927,359928],walmerCap],
+  ['萨塞克斯大道57至65号 · Sussex Avenue paired houses and solar roof',sussexElevation,[138004,137934,138230],sussexRoofs],
+  ['萨塞克斯巷156号 · Sussex Mews coach house',mews,[138279]],
+  ['学院街公寓南露台 · The College / south service terrace',condoApron,[140450]],
   ['机械工程楼 · Mechanical Engineering Building / limestone clock tower and laboratories', mechanical,[138659,138660,138661,138662,138663,138664,138666,138667,138669],mechanicalRoof],
   ['霍尔坦楼 · Haultain Building / brick laboratory and enclosed bridge',haultain,[138665,138668],haultainRoof],
   ['矿业楼北院 · Lassonde Mining / north court and gabled roof',miningCourt,[138670,138671,138672,138673],miningRoof],
@@ -71,6 +87,10 @@ export const projects = [
     fitzgerald,
     [138674, 138675, 138676, 138677, 138678, 138679, 138680, 138681, 138682],
   ],
+  ...collegeLabProjects,
+  ['34 Ross Street / former residence', rossHouse, [140974], rossRoof],
+  ['CampusOne / glazed east dining room and stepped south lane', oneTerraceWall, [141679,141680,141682,141683,141686,141687]],
+  ['Galbraith Building / St George, engineering court and plant', galbraith, [138635], galbraithRoof],
   ['Sandford Fleming / eastern engineering wings', fleming, [138633, 138634, 138638, 138639], flemingRoof],
   ['Tartu College / horizontal bands facing Bloor', tartu, [360502, 360503, 360505, 360506, 360507]],
   ['Miles Nadal JCC / glazed corner on Spadina', miles, [138451, 138452, 138450, 138447, 138448]],
@@ -96,7 +116,7 @@ export const projects = [
   ['Muzzo Family Alumni Hall / stone wings', alumni, [139167, 139168, 139169, 139170]],
   ['Wycliffe College / Hoskin entrance, chapel and lodge', wycliffe, [138593, 137770], wycliffeRoof],
   ['Hart House / quadrangle, north lane, pool and gymnasium', hart, [138588, 138589, 138590, 138591], hartCourt],
-  ['Medical Sciences / service court, stair cores and Gerstein link', clinical, [138686, 138695, 138706, 138709, 138704, 138710], clinicalRoof],
+  ['Medical Sciences / service court, stair cores and Gerstein link', clinical, [138686, 138695, 138700, 138706, 138709, 138704, 138710], clinicalRoof],
   ['Rosebrugh Building / arcaded wall and Donnelly atrium', rosebrugh, [137741], roseRoof],
   ['Ontario Institute for Studies in Education / podium and folded lights', oise, [360519], oiseBuilding],
   ['Factor-Inwentash Faculty of Social Work / McColl-Frontenac Building', faculty, [356905], facultyRoof],
@@ -110,7 +130,11 @@ export const projects = [
   ['Enrolment Services / copper gable and corner turret', enrolment, [360520, 360521], enrolmentRoof],
   ...parkProjects,
 ];
-const lookup = new Map(projects.flatMap((project) => project[2].map((id) => [id, project])));
+const lookup = new Map();
+for (const project of projects) for (const id of project[2]) {
+  if (lookup.has(id)) throw Error('Two survey owners for ' + id + ': ' + lookup.get(id)[0] + ' / ' + project[0]);
+  lookup.set(id, project);
+}
 const key = (r) =>
   r
     .slice(0, 4)
@@ -121,8 +145,9 @@ const key = (r) =>
 // taller exposure, retaining all free edges of the lower building.
 export function selectProject(r) {
   const [x, y, u, v, , , , , id] = r;
+  if (id === 141686 && Math.abs(x-205.5)<.1 && Math.abs(u-205.5)<.1) return; // Spadina collegeService
   if (id === 138699 && y > -187 && u < x) return;
-  if (id === 138639 && Math.max(x, u) < 559) return; // Galbraith Hall
+  if (id === 138639 && Math.max(x, u) < 561.5) return lookup.get(138635); // shared Galbraith / Fleming perimeter
   if (id === 139292 && Math.max(x, u) < 1012 && Math.min(y, v) > 477) return lookup.get(139293);
   return lookup.get(id);
 }

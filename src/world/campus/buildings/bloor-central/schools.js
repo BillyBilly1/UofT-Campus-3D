@@ -1,3 +1,5 @@
+import { schoolSouth } from './school-south.js';
+import {westWing as oise, blindCorner, serviceEnd, siteSign} from './school-west.js';
 import { elevation, gates } from './observatory-wall.js';
 import { roof as observatoryRoof } from './observatory-roof.js';
 import { drum } from './observatory-drum.js';
@@ -297,6 +299,10 @@ export function school() {
   ];
   perimeter(plan, (w, i) => {
     if (i === 17) return colonnade();
+    if(i===1)return oise(w);
+    if(i>=9&&i<=12)return; // party faces against the extension
+    if(i===2)return serviceEnd(w);
+    if(i===24)return blindCorner(w);
     const west = i === 0 || i === 1 || i === 2 || i === 3 || i === 22 || i === 23 || i === 24;
     const h = west ? 12.33 : 17.58;
     if (w < 3) B(0, 0.02, 0.09, w, 0.487, h, clay);
@@ -310,6 +316,7 @@ export function school() {
         row(0, w, 0, z, t, n, Math.min(1.633, w / n - 0.421), z + 0.673, t - 0.772, terra, buff, false, 2);
         B(0, -0.116, z + 0.373, w, 0.186, z + 0.542, buff);
       }
+
       if (i === 13)
         for (let x = 1.14; x < w; x += 6.437) {
           B(x, -0.49, 0.113, x + 0.636, 0.036, h + 0.171, terra);
@@ -323,8 +330,11 @@ export function school() {
   B(191.137, 586.26, 12.18, 191.59, 607.481, 17.59, terra);
   B(187.232, 586.275, 12.224, 191.393, 586.69, 17.597, terra);
   B(166.119, 592.52, 12.23, 191.64, 607.4, 12.422, ash);
+  siteSign();
+  schoolSouth();
   const westWing = rect(167.13, 544.21, 187.343, 592.582);
   perimeter(westWing, (w, i) => {
+    if(i===0||i===3)return;
     row(0, w, 0, 12.231, 16.04, Math.ceil(w / 3.97), 1.638, 13.054, 15.192, terra, buff, false, 2);
     B(0, -0.131, 15.564, w, 0.381, 15.766, buff);
   });

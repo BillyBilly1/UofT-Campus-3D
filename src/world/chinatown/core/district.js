@@ -1,3 +1,4 @@
+import { treeInstances } from '../../spadina/trees.js';
 import { additions } from '../additions.js';
 import { scene } from '../../../engine/geometry/context.js';
 import { asset } from '../../../engine/geometry/input.js';
@@ -54,8 +55,9 @@ export function beginDistrict(observe) {
   scene.gen.seed(mesh.detail.seed);
   return mesh;
 }
-export function generateCity(observe) {
+export function generateCity(observe,joined = false) {
   const mesh = beginDistrict(observe);
+  mesh.joined = joined;
 
   street();
   city();
@@ -105,6 +107,7 @@ export function generateCity(observe) {
     t.tint & 0xffffff,
   ]);
 
+  treeInstances(mesh);
   mesh.groups = scene.groups;
   mesh.boxes = scene.obstacles;
   mesh.tiles = scene.tiles;

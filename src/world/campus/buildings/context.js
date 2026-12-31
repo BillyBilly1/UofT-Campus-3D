@@ -1,3 +1,10 @@
+import { collegeCondo, collegeSlab, collegePlant } from './survey/the-college.js';
+import { mansionLots } from './survey/cawthra.js';
+import { oneElevation, oneParcel, oneServices } from './survey/campus-one.js';
+import {janissDatum} from '../spadina-west/janiss.js';
+import {harbordMass} from '../spadina-west/harbord.js';
+import {westElevation} from '../spadina-west/fronts.js';
+import {linkClaims} from '../spadina-link/plan.js';
 import { contextElevation, contextCap } from './quad/index.js';
 import { bloorFront } from './bloor/sites.js';
 import { charlesLot, museumLot, bloorEastLot, universityLot } from './charles/sites.js';
@@ -11,8 +18,7 @@ import { resize, V, duplicate, clamp } from '../../../engine/geometry/math.js';
 import { Tokens } from '../../../engine/geometry/input.js';
 import { scene, M, group } from '../../../engine/geometry/context.js';
 import { quad, B } from '../core/geometry.js';
-import { skinStyle, close, Front, skinDot, decorate, contains, area as _area, Exposure } from './context-skin.js';
-import { classicFace } from './north-classic.js';
+import { close, Front, skinDot, contains, area as _area, Exposure } from './context-skin.js';
 import { collegeFront } from './front.js';
 import { graduateKnox, hoskin, avenues } from './context-south.js';
 import { harbordBuild } from './context-harbord.js';
@@ -26,7 +32,7 @@ import { willParked } from './heritage-willcocks.js';
 import { cycle } from '../../../simulation/campus/context-traffic.js';
 import { aprons } from '../landscape/context-verges.js';
 import { westWingBuild } from './context-wilson.js';
-import { nearby } from './context-near.js';
+import { villageWall, villageRoof, villageCap } from './village/index.js';
 import { theatreBuild } from './context-return.js';
 
 export class Plan {
@@ -79,6 +85,7 @@ export function survey() {
       break;
     }
     // The 250 College entrance canopy is one level in the street photos.
+    janissDatum(p);
     if (p.id === 138849) p.height = 17.79; // flues extend to the top of the recorded mass
     if (p.id === 138880) p.height = 4.56;
     if (p.id === 137786) p.height = 7.21;
@@ -157,9 +164,9 @@ export function mass(p, buildings, sun, visit) {
   // Survey 137794 is a suspended service wing. Its through-drive, roof,
   // utility rooms and steelwork are modelled together in streets/access.js.
   if (parkEnvelope(p.id)) return;
+  if (harbordMass(p)) { visit?.('exposed'); return; }
   if (p.id === 137794) return;
-  if (p.id === 138616) return; // Macdonald-Mowat House in additions.js
-  let style = new skinStyle(p);
+  if (p.id >= 138616 && p.id <= 138618) return; // Macdonald-Mowat House in additions.js
   let adjacent = [];
   for (let b of buildings) {
     if (b != p && close(b, p)) {
@@ -205,16 +212,13 @@ export function mass(p, buildings, sun, visit) {
       let dist = sun.view(left.clone(), right.clone(), f.n.clone(), p.height);
       let seed = ((Math.imul(p.id >>> 0, 1913) >>> 0) + i * 6271) >>> 0;
       visit?.('exposed');
+      if (collegeSlab(f,p.id,base,p.height))return;
+      if (oneElevation(f,p.id,base,p.height))return;
+      if (westElevation(f,p.id,i,base,p.height))return;
       if (contextElevation(f, p.id, i, base, p.height, seed)) return;
       if (westWall(f, p.id, i, base, p.height, seed)) return;
       if (bahenWall(f, p.id, i, base, p.height)) return;
       if (districtWall(f, p.id, i, base, p.height)) return;
-      if (p.id == 138828 && classicFace(f, base, p.height, seed)) {
-        return;
-      }
-      if (p.id == 138825 || p.id == 138824) {
-        dist = Math.min(dist, 42);
-      }
       // Keep the penthouse above the roof. The podium is in the surveyed
       // layer, so ordinary same-layer overlap detection misses it here.
       const floor = p.id === 139738 ? 39 : p.id === 139731 ? 19.415 : base;
@@ -230,37 +234,10 @@ export function mass(p, buildings, sun, visit) {
         hoskin(f, p.id, base, p.height, dist, seed);
         return;
       }
-      if (nearby(f, p, style, floor, p.height, seed)) {
-        visit?.('nearby');
-        return;
-      }
-      visit?.('skinStyle');
-      let high = style.family == 3 || style.family == 4;
-      let procedural = (high && dist > 135) || (dist > 307 && p.height >= 11.55);
-      let fill = procedural ? new M(0x928e89, -0.508) : duplicate(style.brick);
-      if (f.width < 1.071) {
-        fill = style.brick;
-      }
-      f.panel(0, f.width, base - 0.062, p.height, 0, duplicate(fill));
-      if (!procedural) {
-        decorate(f, style, base, p.height, dist, ((Math.imul(p.id >>> 0, 631) >>> 0) + i * 2791) >>> 0);
-      } else {
-        if (dist < 325 && p.height - base > 2.21 && f.width > 3) {
-          f.ledge(0.006, f.width - 0.006, p.height - 0.297, p.height + 0.111, 0.005, 0.231, duplicate(style.ledge));
-          let depth = style.family == 3 ? 0.322 : 0.128;
-          for (let z = 3.54; z < p.height - 0.329; z += 3.54) {
-            if (z < base + 0.264) {
-              continue;
-            }
-            f.panel(0.012, f.width - 0.012, z - 0.144, z + 0.144, depth, duplicate(style.ledge));
-          }
-          let n = Math.max(1, Math.trunc(f.width / 7.905));
-          for (let i = 0; i <= n; i++) {
-            let x = ((f.width - 0.564) * i) / n;
-            f.ledge(x, x + 0.557, base, p.height - 0.291, 0.002, depth + 0.047, duplicate(style.brick));
-          }
-        }
-      }
+      if (villageWall(f, p, i, floor, p.height)) return;
+      // Every exposed segment needs an author. Never substitute a random
+      // wall when a parcel is split or when an owner stops matching.
+      throw Error('No elevation for Campus parcel ' + p.id + ' at edge ' + i);
     };
     for (let cut of cuts) {
       if (cut - previous < 0.004) {
@@ -291,16 +268,30 @@ export function mass(p, buildings, sun, visit) {
     }
     emit(width);
   }
-  if (!contextCap(p, site, cityscapeRoof) && !westRoof(p, site, cityscapeRoof)) cityscapeRoof(duplicate(p.p), p.height, new M(0x6b6966, 0.09));
+  // Keep the authored cap, including small triangles at roof folds.
+  // Reuse its original vertices for both the skyline and drone sweeps.
+  const roofStart = scene.v.length;
+  if (!contextCap(p, site, cityscapeRoof) && !westRoof(p, site, cityscapeRoof) && !villageCap(p, site, cityscapeRoof)) cityscapeRoof(duplicate(p.p), p.height, new M(0x6b6966, 0.09));
+  if (scene.currentCity && scene.v.length > roofStart)
+    (scene.currentCity.roofRuns ??= []).push([roofStart, scene.v.length]);
   districtRoof(p);
+  villageRoof(p);
 }
 
 // Street elevations in axis-medical replace the solid site envelopes.
 // Keep the surrounding hospital campus, including its rooftop equipment.
-const hospitalReplacement=new Set([142409,142411,142413,142416,142419]);
+const hospitalReplacement=new Set([141759,141761,142408,142409,142410,142411,142412,142413,142414,142415,142416,142417,142418,142419]);
 export function activePlans() {
   let active = [];
   for (let p of site) {
+    if (linkClaims.has(p.id)) continue;
+    // The engineering court uses one set of measured walls and authored
+    // roof plants. Retain the rings in site for alignment and collisions.
+    if (p.id === 140883 || p.id === 141140 || p.id === 141201) continue; // library and 197–199 College
+    if (mansionLots.has(p.id) || p.id === 141170 || p.id === 141168) continue; // Cawthra and Design Haus
+    if (p.id === 140920 || (p.id >= 141171 && p.id <= 141174)) continue; // Gage and Oddfellows
+    if (p.id === 140899) continue; // Board of Education office and bridges
+    if (p.id === 138625 || p.id === 138636 || p.id === 138637 || (p.id >= 138640 && p.id <= 138658)) continue;
     if ((p.id>=141652 && p.id<=141664)||hospitalReplacement.has(p.id)) continue;
     if (bloorFront(p.id) || universityLot(p.id) || robartsLot(p.id) || charlesLot(p.id) || museumLot(p.id) || bloorEastLot(p.id)) continue;
     if (p.right > -48 && p.left < 128 && p.top > -46 && p.bottom < 46) {
@@ -363,13 +354,6 @@ export function activePlans() {
       case 138635:
       case 138638:
       case 138639:
-      case 138645:
-      case 138646:
-      case 138648:
-      case 138652:
-      case 138656:
-      case 138657:
-      case 138658:
       case 138659:
       case 138663:
       case 138665:
@@ -501,7 +485,7 @@ export function context() {
   let views = new Exposure(active);
   for (let lot of active) {
     if (lot.id != 138611 || lot.p.length != 24) {
-      mass(lot, active, views);
+      if(!oneParcel(lot.id) && !collegeCondo(lot.id))mass(lot, active, views);
     }
   }
   for (let lot of active) {
@@ -509,6 +493,13 @@ export function context() {
       whitneyBuild(lot);
     }
   }
+  group('CampusOne / glazed spine, stepped brick bookends and College entrance');
+  for(const lot of active)if(oneParcel(lot.id))mass(lot,active,views);
+  oneServices();
+  group('学院街297号住宅退台与彩色阳台 · The College / stepped slabs and glazed west balconies');
+  for(const lot of active)if(collegeCondo(lot.id))mass(lot,active,views);
+  collegePlant();
+  group('Horizon / Toronto service yards and returns');
   rearBuild();
   parking();
   harbordBuild();

@@ -7,6 +7,7 @@ import { locate } from '../../../simulation/campus/north-walk.js';
 import { Dice } from './design.js';
 import { Front } from './context-skin.js';
 import { site, cityscapeRoof } from './context.js';
+import { wetmoreJoints } from './quad/west/college-roofs.js';
 
 export class Bay {
   constructor(a = new V(), b = new V(), n = new V(), m = new V()) {
@@ -83,7 +84,9 @@ export function collegeResidence(w, i, top, wilson, terrace, entry, d) {
     w.cap(head, 0.026, -0.26, new M(0x68594e));
     w.panel(0, 1, head, z + step, 0.002, duplicate(floor == stories - 1 ? stone : brick));
     if (floor == 0) {
-      w.cap(z, -1.433, 0.077, new M(0xa2998f, 0.0214));
+      // This is the soffit above the recessed glazing. Wind it towards
+      // the sidewalk and join the bottom of the aluminium edge strip.
+      w.cap(z - 0.077, 0.077, -1.433, new M(0xa2998f, 0.0214));
       w.panel(0, 1, z - 0.077, z, 0.077, duplicate(aluminum));
     }
   }
@@ -296,15 +299,15 @@ export function collegeCurve(plan, first, last, wilson) {
   }
 }
 
-export function straight(a, b, high, wilson, service) {
+export function straight(a, b, high, wilson, service, bottom = 0) {
   let f = new Front(a.clone(), b.clone());
-  if (f.width < 0.074) {
+  if (f.width < 0.074 || bottom >= high) {
     return;
   }
   let brick = new M(wilson ? 0x8f5246 : 0x955348, 0.0215),
     stone = new M(0xb8aea2, 0.0214),
     metal = new M(0x736d65, 0.307);
-  f.panel(0, f.width, 0.094, high + 0.07, 0, duplicate(brick));
+  f.panel(0, f.width, Math.max(0.094, bottom - 0.017), high + 0.07, 0, duplicate(brick));
   f.ledge(0, f.width, high - 0.293, high + 0.22, -0.038, 0.037, stone);
   if (f.width < 1.94) {
     return;
@@ -314,13 +317,14 @@ export function straight(a, b, high, wilson, service) {
   for (let k = 0; k < n; k++) {
     let l = k * pitch,
       r = l + pitch;
-    for (let z = high - 1.47; z > 3.36; z -= 3.06) {
+    for (let z = high - 1.47; z > Math.max(3.36,bottom + .16); z -= 3.06) {
       f.panel(l, r, z, z + 1.043, 0.022, new M(k % 5 ? 0x404649 : 0x716e67, 0.31));
       f.ledge(l, r, z - 0.043, z + 0.041, 0.023, 0.246, stone);
       f.ledge(l, r, z + 1.042, z + 1.141, 0.01, 0.244, stone);
       f.ledge(l, l + 0.114, z, z + 1.052, 0.022, 0.216, stone);
       f.ledge((l + r) * 0.5 - 0.018, (l + r) * 0.5 + 0.018, z, z + 1.052, 0.023, 0.119, metal);
     }
+    if (bottom > 0) continue;
     if (service && k % 6 == 1) {
       f.ledge(l + 0.097, r - 0.093, 3.26, 3.411, 0.016, 0.668, metal);
       f.ledge(l + 0.585, r - 0.59, 3.184, 3.269, 0.352, 0.477, new M(0xffefda, 1.287));
@@ -372,10 +376,10 @@ export function collegeBuild() {
         straight(p[i].clone(), p[i + 1].clone(), plan.height, true, i == 82);
       }
       for (let i = 96; i < 108; ++i) {
-        straight(p[i].clone(), p[(i + 1) % 108].clone(), plan.height, true, true);
+        straight(p[i].clone(), p[(i + 1) % 108].clone(), plan.height, true, true, i === 107 ? 4.43 : 0);
       }
       for (let i = 0; i < 2; ++i) {
-        straight(p[i].clone(), p[i + 1].clone(), plan.height, true, false);
+        straight(p[i].clone(), p[i + 1].clone(), plan.height, true, false, 4.43);
       }
       cityscapeRoof(duplicate(p), plan.height, new M(0x6d6860, 0.0216));
     }
@@ -383,9 +387,11 @@ export function collegeBuild() {
       wetmore = true;
       collegeCurve(plan, 42, 113, false);
       for (let i = 0; i <= 24; ++i) {
-        straight(p[i].clone(), p[i + 1].clone(), plan.height, false, i != 23);
+        // The Huron elevation, including the rooms behind its 24 bays, is built in wetmore.js.
+        if (i === 23) continue;
+        straight(p[i].clone(), p[i + 1].clone(), plan.height, false, true, wetmoreJoints[i]);
       }
-      straight(p[113].clone(), p[0].clone(), plan.height, false, false);
+      straight(p[113].clone(), p[0].clone(), plan.height, false, false, 4.43);
       cityscapeRoof(duplicate(p), plan.height, new M(0x655e57, 0.0216));
     }
   }

@@ -110,38 +110,29 @@ function shelter(){
   f.panel(1.014,3.393,1.736,1.77,.145,red);
 }
 function tactile(x,y,w,t) {
-  B(x,y,.171,x+w,y+t,.195,iron);
+  B(x,y,.164,x+w,y+t,.195,iron);
   for(let a=x+.046;a<x+w;a+=.118)
     for(let b=y+.056;b<y+t;b+=.126) B(a-.014,b-.015,.193,a+.014,b+.015,.207,zinc);
 }
 function bankCorner() {
-  // The older two-metre street strips clipped the angled corner of 800
-  // Bay to a 0.38 m footway. The apron meets the 2025 curb return.
-  const outline=[[1279.34,-388.033],[1293.16,-388.422],[1314.71,-389.361],
-    [1327.12,-389.38],[1329.497,-388.853],[1331.222,-387.51],[1332.34,-385.017]];
-  plate([...outline,[1332.339,-382.61],[1279.34,-382.633]],.187,new M(0xbeb5a8,.0214));
-  for(let i=1;i<outline.length;i++){
-    const f=segment(outline[i-1],outline[i]);
-    f.ledge(-.023,f.width+.025,.114,.203,-.032,.157,light);
-  }
-  for(let i=0;i<17;i++) {
+  // The public walk meets the building apron exactly four metres
+  // behind the gutter. The full bank radius is in EOR 7378. The
+  // canopy and metal divider stop short of its western tangent.
+  const edge=[[1279.34,-384.16],[1284,-384.16],[1291,-384.51],[1310,-386.18],
+    [1314,-386.57],[1321,-387.53923077]];
+  plate([...edge,[1321,-382.61],[1279.34,-382.633]],.182,new M(0xbeb5a8,.0214));
+  for(let i=0;i<15;i++) {
     const x=1288.151+i*2.308,y=-383.49-(x-1288.56)*.105;
-    B(x,-388.16,.183,x+.021,y,.193,ash);
+    B(x,-388.16,.179,x+.021,y,.19,ash);
   }
-  B(1311.626,-389.279,.185,1327.157,-388.697,.195,bronze);
-  for(let x=1311.91;x<1327;x+=.31) B(x,-389.278,.195,x+.019,-388.699,.201,ash);
-  for (let j=0;j<17;j++) {
-    const y=-407.17+1.082*j;
-    if(Math.abs(y+397.59)>2.61) B(1325.623,y,.171,1328.814,y+.496,.184,stripe);
-  }
-  for(let j=0;j<15;j++) {
-    const x=1333.09+j*1.053;
-    B(x,-386.961,.133,x+.536,-383.526,.154,stripe);
-  }
+  B(1311.626,-389.279,.179,1322.152,-388.697,.195,bronze);
+  for(let x=1311.91;x<1322.12;x+=.31) B(x,-389.278,.191,x+.019,-388.699,.201,ash);
+  // Stripes are now split against the College rail castings by
+  // the street generators. The former uncut boxes ran into the grooves.
   // The traffic mast is west of the curved return. A separate steel
   // post at the inside corner carries the pedestrian pushbutton.
   const x=1324.39,y=-388.116;
-  rod(v(x,y,.186),v(x,y,7.562),.129,iron,10,.082);
+  rod(v(x,y,.182),v(x,y,7.562),.129,iron,10,.082);
   for(const h of [.209,.736,2.633,4.173,5.183,6.115]) rod(v(x,y,h),v(x,y,h+.104),.163,metal,9);
   const east=segment([x,y+.94],[x,y-.94]),south=segment([x+1.683,y],[x-1.683,y]);
   east.ledge(-.081,1.968,4.754,5.184,-.132,.119,blue);
@@ -158,14 +149,17 @@ function bankCorner() {
     }
     rod(f.at(c,3.537,.02),f.at(f.width/2,3.537,.02),.074,iron,6);
   }
-  rod(v(1330.66,-386.618,.187),v(1330.66,-386.618,1.573),.089,aluminium,9);
-  rod(v(1330.66,-386.618,.194),v(1330.66,-386.618,.249),.179,metal,9);
-  B(1330.699,-386.716,.923,1330.821,-386.526,1.363,yellow);
-  rod(v(1330.817,-386.622,1.127),v(1330.846,-386.622,1.127),.068,rail,9);
+  block(x-.138,y-.138,x+.138,y+.138);
+  const push=1325.56;
+  block(push-.091,-386.709,push+.091,-386.527);
+  rod(v(push,-386.618,.182),v(push,-386.618,1.573),.089,aluminium,9);
+  rod(v(push,-386.618,.191),v(push,-386.618,.249),.179,metal,9);
+  B(push+.039,-386.716,.923,push+.161,-386.526,1.363,yellow);
+  rod(v(push+.157,-386.622,1.127),v(push+.186,-386.622,1.127),.068,rail,9);
 }
 function cycleLane() {
-  tactile(1326.78,-387.815,2.13,.531);
-  tactile(1331.79,-384.973,.524,2.317);
+  tactile(1322.48,-387.815,2.13,.531);
+  tactile(1326.106,-384.973,.524,2.317);
   tactile(1235.64,-387.91,2.16,.522);
   for(const [a,b] of [[1236.08,1258.69],[1260.14,1278.37],[1289.13,1320.63]]) {
     B(a,-390.661,.172,b,-390.415,.289,light);

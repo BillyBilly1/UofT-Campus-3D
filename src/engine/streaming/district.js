@@ -1,5 +1,7 @@
+import { streetDraw, streetReset } from './street-range.js';
+import { indexedOutline } from '../renderer/horizon-data.js';
 import { siteIndex } from './sites.js';
-import { retireSubset } from './view-instances.js';
+import { resetSelection, retireSubset } from './view-instances.js';
 import { retireHorizon } from '../renderer/horizon-cells.js';
 import { scramblePhase } from '../../simulation/campus/bloor-road.js';
 import { westOffset, cols, rows } from '../../simulation/campus/grid.js';
@@ -77,7 +79,7 @@ export class District {
     this.campus = zone === 'Campus';
     this.meta = window.Toronto[zone];
     this.materials = materials;
-    this.layout = { firstWalker: this.meta.firstWalker, stride: this.meta.stride, campus: this.campus };
+    this.layout = { street: true, firstWalker: this.meta.firstWalker, stride: this.meta.stride, campus: this.campus };
     this.group = new T.Group();
     this.group.matrixAutoUpdate = false;
     this.cells = new Map();
@@ -103,7 +105,8 @@ export class District {
     this.busy = new Map();
     this.uploads = new Set();
     const width = this.meta.width;
-    this.tiles = this.meta.cells.map(([a, b]) => ({
+    this.tiles = this.meta.cells.map(([a, b], i) => ({
+      extent: this.meta.cellBounds?.[i] ?? [a * width, b * width, (a + 1) * width, (b + 1) * width],
       key: a + '_' + b,
       x: (a + 0.5) * width,
       y: (b + 0.5) * width,
@@ -142,7 +145,7 @@ export class District {
       parallel(queue, Math.max(1, loadWidth() - 2), async (key) => {
         if (key === 'outline') {
           const buffer = await fetch(key);
-          if (!this.disposed) this.outline = buffer;
+          if (!this.disposed) this.outline = buffer.xyz ? buffer : indexedOutline(buffer);
           report(++finished / queue.length);
           return;
         }
@@ -230,7 +233,9 @@ export class District {
         // A long placement can start outside the streaming radius while its
         // near end still projects in front of the skyline. Cache a footprint
         // in the model frame once per prototype, shared by every placement.
-        const source = id % this.meta.models;
+        // Street far meshes follow the campus trees in a compact array.
+        // Their source is streetStart + ordinal, not id modulo models.
+        const source = this.sourceModel(id);
         if (this.campus && source < this.meta.far) this.canopyParts.set(id, this.prototypes.get(id));
         let r2 = 0;
         for (let k = 0; k < part.positions.length; k += 3) {
@@ -266,6 +271,11 @@ export class District {
           box[4] += 0.25;
         }
         mesh.userData = { bounds: box, screens: part.screens, pane };
+        if (part.street) {
+          mesh.userData.street = part.street;
+          mesh.onBeforeRender = streetDraw;
+          mesh.onAfterRender = streetReset;
+        }
         const bounds = group.userData.bounds;
         if (!bounds) group.userData.bounds = box.slice();
         else for (let i = 0; i < 3; i++) {
@@ -282,15 +292,26 @@ export class District {
     if (pane) mesh.layers.set(1);
     else {
       mesh.layers.enable(fixed ? 2 : 3);
+      if (!fixed) mesh.layers.enable(6);
       mesh.layers.enable(5);
     }
     group.add(mesh);
+  }
+
+  sourceModel(id) {
+    const street = id - 2 * this.meta.models - this.meta.far;
+    return street >= 0 && street < this.meta.streetFar ? this.meta.streetStart + street : id % this.meta.models;
   }
 
   indexSites(index) {
     const { models, far } = this.meta;
     const prepared = index ?? siteIndex(this.sites, models, this.campus ? far : 0, this.campus ? null : new T.Color());
     this.placements = prepared.placements;
+    if(this.meta.streetStart !== undefined){
+      const tint=new T.Color();
+      for (let i=0;i<this.sites.length;i+=9) if(this.sites[i+7]>=this.meta.streetStart)
+        tint.setHex(this.sites[i+8]).toArray(this.placements,i/9*10+7);
+    }
     this.capacity = prepared.capacity;
     this.trees = prepared.trees;
     this.blocks = prepared.blocks;
@@ -363,10 +384,12 @@ export class District {
         const fade = was === 2 ? -1.85 : was === 1 ? 1.85 : 0;
         const outer = 24;
         let level = 0;
-        if (model < this.meta.far && d2 > (outer + (was === 3 ? -3.15 : 1.32)) ** 2) level = 2;
+        const street=model-this.meta.streetStart;
+        const hasFar=street>=0 && street<this.meta.streetFar;
+        if ((model < this.meta.far || hasFar) && d2 > (outer + (was === 3 ? -3.15 : 1.32)) ** 2) level = 2;
         else if (d2 > (near + fade) ** 2) level = 1;
         this.levels[i / 9] = level + 1;
-        const index = model + level * this.meta.models;
+        const index = (level===2 && hasFar ? this.meta.far+street : model) + level*this.meta.models;
         bins[index].push(i);
       }
     }
@@ -435,14 +458,17 @@ export class District {
     for (const part of parts) {
       if (!list.length) {
         if (part.mesh) part.mesh.visible = false;
-        if (part.subset) part.subset.mesh.visible = false;
+        resetSelection(part);
         this.batches.delete(part);
         continue;
       }
       const { geo, sphere, pane } = part;
       const stride = tree && id < 2 * this.meta.models ? 11 : 10;
       if (!part.mesh) {
-        const capacity = this.capacity[id % this.meta.models];
+        // The compact far layer stores Campus tree hulls before the
+        // streetcar district's pole and trees. Allocation still belongs
+        // to the full-resolution source, not the neighbouring campus prop.
+        const capacity = this.capacity[this.sourceModel(id)];
         const buffer = (part.buffer = new T.InstancedInterleavedBuffer(new Float32Array(capacity * stride), stride));
         geo.setAttribute('siteOffset', new T.InterleavedBufferAttribute(buffer, 4, 0));
         geo.setAttribute('siteBasis', new T.InterleavedBufferAttribute(buffer, 3, 4));
@@ -460,12 +486,12 @@ export class District {
       }
       if (!pane && list.length >= 2 && geo.index.count * list.length >= 54000) this.batches.add(part);
       else if (this.batches.delete(part)) {
-        part.mesh.layers.enable(0);
-        if (part.subset) part.subset.mesh.visible = false;
+        resetSelection(part);
       }
       part.mesh.visible = true;
       part.mesh.layers.enable(0);
       part.cold = false;
+      if (list.length > part.buffer.count) throw Error("Instance overflow for model "+id);
       geo.instanceCount = list.length;
       geo.boundingSphere.makeEmpty();
       const center = sphere.center;
@@ -534,12 +560,11 @@ export class District {
     this.lastCells.set(x, y);
     this.lastRange = range;
     const generation = ++this.generation;
-    const half = this.meta.width / 2;
-    const gap = (a, b) => Math.hypot(Math.max(0, Math.abs(a) - half), Math.max(0, Math.abs(b) - half));
+    const gap = (box, px, py) => Math.hypot(Math.max(0, box[0] - px, px - box[2]), Math.max(0, box[1] - py, py - box[3]));
     const desired = [];
     for (const tile of this.tiles) {
       const { key } = tile;
-      const d = (tile.distance = gap(tile.x - x, tile.y - y));
+      const d = (tile.distance = gap(tile.extent, x, y));
       const active = d <= range + 26;
       const group = this.cells.get(key);
       if (group) {
@@ -547,7 +572,7 @@ export class District {
           this.release(group);
           this.cells.delete(key);
         } else group.visible = active;
-      } else if (active || (lead && gap(tile.x - aheadX, tile.y - aheadY) <= range + 20)) {
+      } else if (active || (lead && gap(tile.extent, aheadX, aheadY) <= range + 20)) {
         desired.push(tile);
       }
     }
@@ -707,7 +732,8 @@ export class District {
         end = 0;
       for (const lamp of lights) {
         const { pixels, side, channel } = lamp;
-        const lit = this.campus
+        const market=w.sim.market?.traffic;
+        const lit = side===6 || side===7 ? junctionLamp(channel,market.signal(side-6),market.seconds) : this.campus
           ? lampOn(channel, side === 5 ? scramblePhase(state[5]) : state[side])
           : junctionLamp(channel, state[side], state[5]);
         if (lamp.lit === lit) continue;

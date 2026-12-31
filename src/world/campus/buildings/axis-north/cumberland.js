@@ -1,5 +1,6 @@
 // Prince Arthur / Cumberland / Yorkville corners. See the principal apron
 // in clip 53 at 1397–1475. The passage under the hotel is open to both ends.
+import { hyattFront } from '../charles/hyatt-layout.js';
 import {
   B,
   M,
@@ -74,8 +75,7 @@ const basalt = new M(0x3b3533, 0.32),
   satin = new M(0xc7b99a, 0.38);
 function park() {
   group('柏悦北廊与莫顿牛排馆 · Park Hyatt / Morton’s The Steakhouse');
-  const y0 = 673.32,
-    y1 = 751.39;
+  const { start: y0, end: y1 } = hyattFront;
   // Field film 53 at 1466 s shows a lit cove behind the column line,
   // broad highlights on the piers and a lighter granite floor.
   const soffit = new M(0x827566, 0.38),
@@ -103,7 +103,7 @@ function park() {
     }
     emitter(v(924.872, y + 1.32, 4.014), 7.061, 56, 0xffd7a3, 2);
   }
-  place(v(923, y0), Y, () => {
+  place(v(hyattFront.x, y0), Y, () => {
     for (let i = 0; i < hyattColumns.length - 1; i++) {
       const a = i ? hyattColumns[i] - y0 : 0,
         b = i === hyattColumns.length - 2 ? y1 - y0 : hyattColumns[i + 1] - y0;
@@ -121,7 +121,7 @@ function park() {
           );
         panel(a, b, 0.159, 0.114, 4.356, ink);
       } else {
-        room(a, b, 4.263, '', i < 2 ? 'care' : i > 7 ? 'diner' : 'empty', matte, null, 4, 1, cream);
+        room(a, b, 4.263, '', i < 2 ? 'care' : i > 7 ? 'diner' : 'empty', matte, null, 4, 1, cream, 0, 0.31, 0, hyattFront.depth);
         if (i === 0) {
           panel(0.45, b - 0.35, -0.012, 0.45, 2.336, new M(0x83948a, 0.28));
           label('BY DR. ASARIA', b * 0.5, -0.027, 1.759, 3.07, 0.202, ink);
@@ -136,7 +136,7 @@ function park() {
       pane(lo + 0.21, lo + 3.86, 5.212, 7.28, 2, iron, -3.534, j, 1.134, 0.53);
     }
   });
-  span([923, 751.39], [881.11, 751.39], (w) => {
+  span([hyattFront.x, y1], [881.11, y1], (w) => {
     room(0, 6.23, 4.266, '', 'diner', basalt, null, 3, 1);
     for (let x of [2.168, 3.136, 4.085]) B(x - 0.051, -0.094, 0.179, x + 0.051, 0.34, 3.115, basalt);
     for (let z of [0.338, 2.636, 2.974]) B(2.188, -0.124, z, 4.111, 0.199, z + 0.102, satin);

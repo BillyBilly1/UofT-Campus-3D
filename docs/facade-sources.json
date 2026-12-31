@@ -1,0 +1,1220 @@
+[
+  {
+    "name": "Bahen Centre",
+    "change": "东入口向旧砖楼侧收拢，重建五扇门、两层门厅、台阶和扶手、悬空三面玻璃室、横向遮阳与深色圆柱。南弧楼六道带窗，西巷补双门。",
+    "limits": "本机 #174 向北及沿西侧，90–178 秒。玻璃室陈设、遮阳叶片角度和西门横向位置为估计。邻接的 44 St George 旧住宅和 Koffler 仍有通用墙段。",
+    "sources": [
+      "https://torontosocietyofarchitects.ca/buildings/bahen-centre-for-information-technology-university-of-toronto/",
+      "https://www.utmun.org/venue",
+      "https://updc.utoronto.ca/project/bahen-centre/",
+      "https://mscac.utoronto.ca/news/mscac-program-named-forbes-10-best-ai-data-science-masters-courses-2021/"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-001",
+        "name": "圣乔治街正门",
+        "pose": [
+          458,
+          -271,
+          150,
+          20
+        ]
+      },
+      {
+        "key": "Ca-083",
+        "name": "雨棚与悬窗",
+        "pose": [
+          456,
+          -274,
+          139,
+          25
+        ]
+      },
+      {
+        "key": "Ca-027",
+        "name": "东侧柱廊",
+        "pose": [
+          453,
+          -234,
+          -103,
+          15
+        ]
+      },
+      {
+        "key": "Ca-030",
+        "name": "南侧弧楼",
+        "pose": [
+          389,
+          -329,
+          99,
+          32
+        ]
+      },
+      {
+        "key": "Ca-032",
+        "name": "上层实验室",
+        "pose": [
+          474,
+          -252,
+          194,
+          27
+        ]
+      },
+      {
+        "key": "Ca-074",
+        "name": "西巷双门",
+        "pose": [
+          351.81,
+          -281,
+          65,
+          22
+        ]
+      },
+      {
+        "key": "Ca-055",
+        "name": "弧楼近景",
+        "pose": [
+          389,
+          -321,
+          88,
+          38
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Knox Presbyterian Church",
+    "change": "原红砖公寓式窗墙改为灰石教堂，三联尖拱、肋条、坡屋面和北端钟塔。",
+    "limits": "钟塔上部及中殿屋架高度为照片估计。",
+    "sources": [
+      "https://www.toronto.ca/legdocs/2005/agendas/committees/te/te051115/it020.pdf#page=23",
+      "https://www.torontojourney416.com/knox-presbyterian-church/",
+      "https://www.trip.com/travel-guide/attraction/toronto/knox-presbyterian-church-23032446/"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-015",
+        "name": "Knox",
+        "pose": [
+          140,
+          156,
+          180,
+          21
+        ]
+      },
+      {
+        "key": "Ca-071",
+        "name": "Knox north",
+        "pose": [
+          138,
+          175,
+          -150,
+          16
+        ]
+      },
+      {
+        "key": "Ca-057",
+        "name": "Knox tower",
+        "pose": [
+          143,
+          185,
+          -137,
+          17
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Central Steam Plant",
+    "change": "北墙盲砖段、大跨十格钢窗、深绿挑檐和后部收分烟囱。",
+    "limits": "本机 #174 的 200–228 秒核对通廊。烟囱顶部约 66 米，属目测。",
+    "sources": [
+      "https://cib-bic.ca/en/projects/green-infrastructure/university-of-toronto-retrofits/",
+      "https://www.miragenews.com/university-of-toronto-partners-with-canada-822146/"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-017",
+        "name": "Steam",
+        "pose": [
+          371,
+          -191,
+          -72,
+          19
+        ]
+      },
+      {
+        "key": "Ca-045",
+        "name": "Steam hall",
+        "pose": [
+          390,
+          -183,
+          -107,
+          25
+        ]
+      },
+      {
+        "key": "Ca-073",
+        "name": "Steam west",
+        "pose": [
+          352,
+          -191,
+          -22,
+          19
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Fields Institute",
+    "change": "浅石底层、红砖三排细窗、两角玻璃竖缝和后退入口的黑色钢雨棚。",
+    "limits": "本机 #174 的 82 秒见街角。西门雨棚尺寸为估计。",
+    "sources": [
+      "https://www.ineteconomics.org/events/mathematics-for-new-economic-thinking",
+      "https://mindtrip.ai/attraction/toronto-ontario/fields-institute/at-atr2NNE0"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-016",
+        "name": "Fields",
+        "pose": [
+          390,
+          -372,
+          141,
+          16
+        ]
+      },
+      {
+        "key": "Ca-046",
+        "name": "Fields east",
+        "pose": [
+          389,
+          -350,
+          184,
+          22
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cumberland House",
+    "change": "浅黄砖、深色百叶、绿色挑檐、门廊与四坡屋顶。",
+    "limits": "屋顶与烟囱定位为估计。",
+    "sources": [
+      "https://blogs.studentlife.utoronto.ca/lifeatuoft/2016/03/16/u-of-t-then-and-now/",
+      "https://www.renewarchitect.ca/portfolio-1-1"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-042",
+        "name": "Cumberland",
+        "pose": [
+          485,
+          -308,
+          -24,
+          13
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Schwartz Reisman Innovation Centre",
+    "change": "首层长玻璃、白色竖肋、凹层及东南侧悬挑体块。",
+    "limits": "主要参考南向照片。游戏可达的西北视点看不到南立面悬挑，未独立确认南侧街面。",
+    "sources": [
+      "https://salasobrien.com/projects/schwartz-reisman-innovation-campus/",
+      "https://www.utoronto.ca/celebrates/schwartz-reisman-innovation-campus-recognized-2025-american-architecture-award",
+      "https://urbantoronto.ca/forum/threads/toronto-u-of-t-schwartz-reisman-innovation-centre-phase-1-64-8m-13s-u-of-t-weiss-manfredi.28689/page-36"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-069",
+        "name": "Schwartz west",
+        "pose": [
+          972.72,
+          -343.6,
+          -23,
+          28
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Donnelly Centre",
+    "change": "临 College 的杂色幕墙、暗色转换层、侧面网屏和低弧屋顶。",
+    "limits": "玻璃各块的颜色和透明度按照片分布近似。",
+    "sources": [
+      "https://architecturetoronto.blogspot.com/2011/05/donnelly-centre-for-cellular-and.html",
+      "https://homepages.bluffton.edu/~sullivanm/canada/toronto/donnelly/clewes.html"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-054",
+        "name": "Donnelly return",
+        "pose": [
+          780,
+          -377,
+          111,
+          29
+        ]
+      },
+      {
+        "key": "Ca-075",
+        "name": "Donnelly street",
+        "pose": [
+          748,
+          -386,
+          68,
+          25
+        ]
+      },
+      {
+        "key": "Ca-033",
+        "name": "Donnelly side",
+        "pose": [
+          793.2,
+          -366.6,
+          133,
+          28
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Goldring Centre",
+    "change": "Devonshire 一侧斜向玻璃折线、水平遮阳和暗色上盖，田径场一侧为红墙与长窗带。",
+    "limits": "由 Devonshire 一侧和田径场侧交叉核对。玻璃折线角度按可见边界估计。",
+    "sources": [
+      "https://www.canadianarchitect.com/toronto-firm-to-receive-2016-architectural-firm-award/",
+      "https://torontosocietyofarchitects.ca/buildings/goldring-centre-for-high-performance-sport-university-of-toronto/",
+      "https://www.behance.net/gallery/28266505/Goldring-Centre-for-High-Performance-Sport"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-034",
+        "name": "Goldring south",
+        "pose": [
+          531,
+          477,
+          61,
+          19
+        ]
+      },
+      {
+        "key": "Ca-049",
+        "name": "Goldring oblique",
+        "pose": [
+          531,
+          510,
+          65,
+          17
+        ]
+      },
+      {
+        "key": "Ca-072",
+        "name": "Goldring east",
+        "pose": [
+          612,
+          528,
+          -175,
+          10
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Woodsworth College Residence",
+    "change": "将石色基座和高层玻璃分开，竖肋、浅色横框及通风板逐层布置。",
+    "limits": "房间隔板及开扇组合为估计。",
+    "sources": [
+      "https://wdw.utoronto.ca/new-future-residents/moving-in",
+      "https://www.destinationtoronto.com/listing/woodsworth-college-residence-university-of-toronto/43332/"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-005",
+        "name": "Woodsworth",
+        "pose": [
+          458,
+          633,
+          -42,
+          24
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Jackman Law Building",
+    "change": "顺原有折线墙体排石材鳍片、连续窗带和玻璃首层。",
+    "limits": "内院及背街侧板缝按前侧延伸。",
+    "sources": [
+      "https://www.hariripontarini.com/projects/jackman-law-building",
+      "https://updc.utoronto.ca/project/jackman-law-building/"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-008",
+        "name": "Jackman",
+        "pose": [
+          897,
+          298,
+          143,
+          15
+        ]
+      },
+      {
+        "key": "Ca-056",
+        "name": "Jackman east",
+        "pose": [
+          910,
+          318,
+          177,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Rotman School of Management",
+    "change": "沿 St George 的两组深色投影框，内退玻璃、挑边和暖光内衬。",
+    "limits": "现有红砖拼接段保留。相邻历史体块和反射效果仍有差异。",
+    "sources": [
+      "https://smapse.com/rotman-school-of-management-university-of-toronto-skola-menedzmenta-rotmana-v-universitete-toronto/",
+      "https://www.alinacornea.com/rotman-school-of-business"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-019",
+        "name": "Rotman",
+        "pose": [
+          455,
+          376,
+          -16,
+          19
+        ]
+      },
+      {
+        "key": "Ca-082",
+        "name": "Rotman centre",
+        "pose": [
+          457,
+          353,
+          -5,
+          21
+        ]
+      },
+      {
+        "key": "Ca-050",
+        "name": "Rotman south",
+        "pose": [
+          458,
+          342,
+          31,
+          20
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Medical Sciences",
+    "change": "西翼低墙、混凝土横梁、凸起的窗间肋和高区连窗。",
+    "limits": "树木遮挡部分视线，入口以已有测点为准。",
+    "sources": [
+      "https://nutrisci.med.utoronto.ca/about-us",
+      "https://torontosocietyofarchitects.ca/buildings/medical-sciences-building-university-of-toronto/"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-024",
+        "name": "Medical",
+        "pose": [
+          644,
+          -190,
+          -34,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Gardiner Museum",
+    "change": "浅色深框与内退展窗、深色石材体块、玻璃栏板和上层露台。",
+    "limits": "展柜和露台家具是推测陈设。",
+    "sources": [
+      "https://www.rom.on.ca/whats-on/events/member-events-exchange-weekends-gardiner-museum-0",
+      "https://www.destinationtoronto.com/listing/gardiner-museum/29458/"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-006",
+        "name": "Gardiner",
+        "pose": [
+          948,
+          533,
+          2,
+          12
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Edward Johnson Building",
+    "change": "音乐厅折面、柱廊、横窗和高出的红色演出厅，清理相叠墙。",
+    "limits": "保留测量轮廓，未复核后台。",
+    "sources": [
+      "https://www.youvisit.com/tour/universityoftorontostgeorge/144310?tourid=utstgeorgemusic"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-009",
+        "name": "Edward Johnson",
+        "pose": [
+          802,
+          401,
+          0,
+          15
+        ]
+      }
+    ]
+  },
+  {
+    "name": "E. J. Pratt Library",
+    "change": "保留上部书库的石材盲墙，补高侧窗与退进阅读层。",
+    "limits": "局部窗位和阅读室陈设为推测。",
+    "sources": [
+      "https://torontosocietyofarchitects.ca/buildings/e-j-pratt-library-victoria-university-university-of-toronto/"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-010",
+        "name": "Pratt",
+        "pose": [
+          1117,
+          318,
+          200,
+          14
+        ]
+      }
+    ]
+  },
+  {
+    "name": "John M. Kelly Library",
+    "change": "深窗两侧加预制板立梃和斜角窗罩，区分设备层。",
+    "limits": "斜角、设备百叶按图估计。",
+    "sources": [
+      "https://www.patheos.com/blogs/danpeterson/2019/10/avoiding-the-danger-of-permanent-human-infantilism-and-absolute-uselessness.html"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-011",
+        "name": "Kelly",
+        "pose": [
+          1175,
+          151,
+          -95,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Isabel Bader Theatre",
+    "change": "石材大墙、窄窗、立柱和挑檐下的门组。",
+    "limits": "入口区域靠近邻楼，正面机位视线局促。",
+    "sources": [
+      "https://www.utoronto.ca/news/memoriam-isabel-bader-1926-2022",
+      "https://www.earthsystemgovernance.org/navigating-the-venue/"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-070",
+        "name": "Bader corner",
+        "pose": [
+          1002,
+          413,
+          62,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Innis College",
+    "change": "长红砖街翼、底层玻璃和入口上方的砖块花格。",
+    "limits": "区分街对面独立的 Innis Residence。",
+    "sources": [
+      "https://www.utoronto.ca/news/u-t-provides-support-students-who-must-stay-residence-during-covid-19-outbreak",
+      "https://innis.utoronto.ca/find-us/"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-014",
+        "name": "Innis",
+        "pose": [
+          455,
+          404,
+          145,
+          12
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Lillian Massey Building",
+    "change": "柱廊、山花、柱头、齿饰和两翼窗套。",
+    "limits": "大门沿实测站位，石雕未逐件复刻。",
+    "sources": [
+      "https://bonafideclyde.wordpress.com/2014/07/15/feeling-historical-the-lillian-massey-building-university-of-toronto/",
+      "https://classu.sa.utoronto.ca/logo-lillian-massey-building/"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-007",
+        "name": "Massey",
+        "pose": [
+          934,
+          580,
+          0,
+          16
+        ]
+      },
+      {
+        "key": "Ca-051",
+        "name": "Massey side",
+        "pose": [
+          943,
+          554,
+          49,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Flavelle House",
+    "change": "砖墙、白色柱廊、三角山花和重点窗楣。",
+    "limits": "主入口位置沿市政斜切轮廓。",
+    "sources": [
+      "https://jackmanlaw.utoronto.ca/campus-contacts-and-resources",
+      "https://thevarsity.ca/2012/10/15/law-faculty-prepares-to-decamp-to-victoria-college/"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-013",
+        "name": "Flavelle",
+        "pose": [
+          911,
+          321,
+          148,
+          17
+        ]
+      },
+      {
+        "key": "Ca-052",
+        "name": "Flavelle garden",
+        "pose": [
+          900,
+          313,
+          129,
+          22
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Falconer Hall",
+    "change": "深色砌体、高山墙、浅色窗组和烟囱。",
+    "limits": "屋脊及烟囱细节为估计。",
+    "sources": [
+      "https://www.photrotters.com/2020/10/falconer-hall-university-of-toronto.html",
+      "https://en.wikipedia.org/wiki/List_of_oldest_buildings_and_structures_in_Toronto"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-012",
+        "name": "Falconer",
+        "pose": [
+          920,
+          417,
+          196,
+          13
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Newman Centre",
+    "change": "红砖、条石、三角屋架、圆鼓楼和锥形屋顶。",
+    "limits": "树冠遮住部分塔身。",
+    "sources": [
+      "https://www.flickr.com/photos/57156785%40N02/31053040777/",
+      "https://brunch.co.kr/%40mjkang99/107"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-025",
+        "name": "Newman",
+        "pose": [
+          464,
+          277,
+          -33,
+          17
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Annesley Hall",
+    "change": "分段红砖立面、坡顶、山墙和阁楼老虎窗。",
+    "limits": "相接 Goldring 学生活动中心沿共用墙段划分。",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Victoria_University%2C_Toronto",
+      "https://en.wikipedia.org/wiki/List_of_National_Historic_Sites_of_Canada_in_Toronto"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-021",
+        "name": "Annesley",
+        "pose": [
+          961,
+          506,
+          -4,
+          18
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Emmanuel College",
+    "change": "灰石窗间墙、拱带、山墙和垛口。",
+    "limits": "常春藤和石雕不在本轮逐件核对范围内。",
+    "sources": [
+      "https://www.wikidata.org/wiki/Q104908196"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-023",
+        "name": "Emmanuel",
+        "pose": [
+          953,
+          382,
+          0,
+          20
+        ]
+      }
+    ]
+  },
+  {
+    "name": "FitzGerald Building",
+    "change": "红砖窗间格栅、石质基座和逐层窗楣。",
+    "limits": "转角照片可见，旧楼后段未实测。",
+    "sources": [
+      "https://urbantoronto.ca/forum/threads/toronto-u-of-t-fitzgerald-building-conversion-4-89m-1s-u-of-t-rdha.29549/page-3"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-041",
+        "name": "FitzGerald",
+        "pose": [
+          790,
+          -374,
+          39,
+          19
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Sandford Fleming",
+    "change": "重排石材窗洞、窗楣和带木质门板的工程楼入口。",
+    "limits": "保留 Galbraith 共用侧的已有建模，仅覆盖东部相关段。",
+    "sources": [
+      "https://news.engineering.utoronto.ca/u-t-engineering-receives-31-6m-investment-lab-infrastructure/",
+      "https://ecp.engineering.utoronto.ca/contact-us/"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-020",
+        "name": "Fleming",
+        "pose": [
+          623,
+          -253,
+          207,
+          16
+        ]
+      },
+      {
+        "key": "Ca-053",
+        "name": "Fleming east",
+        "pose": [
+          645,
+          -240,
+          205,
+          14
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Tartu College",
+    "change": "原红砖方窗改为连续深色窄窗带、实体混凝土横带和转角竖墙。",
+    "limits": "檐口高度沿用市政体块。",
+    "sources": [
+      "https://learninglanguagesabroad.com/en/country/canada/city/toronto/school/centre-of-english-studies-ces-toronto/accommodation/residence-tartu-college/",
+      "https://www.rew.ca/buildings/10487/tartu-college-toronto-on"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-059",
+        "name": "Tartu",
+        "pose": [
+          249,
+          617,
+          92,
+          34
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Miles Nadal JCC",
+    "change": "临街浅石竖墙、连排玻璃、挑檐和转角遮阳。",
+    "limits": "转角塔体简化，街道以外背景没有补绘。",
+    "sources": [
+      "https://www.arkinc.ca/projects/miles-s-nadal",
+      "https://www.yelp.ca/biz/miles-nadal-jcc-toronto"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-060",
+        "name": "Miles Nadal",
+        "pose": [
+          139,
+          627,
+          -142,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cardinal Flahiff Building",
+    "change": "依据市府实拍重做北面浅色悬挑层、成对窄窗、入口台阶、黄色砖翼和 Newman Hall Chapel 坡顶。",
+    "limits": "95 St Joseph，参照市府档案中的既有建筑。楼层高度沿用市政体块。",
+    "sources": [
+      "https://www.toronto.ca/legdocs/mmis/2022/pb/bgrd/backgroundfile-227213.pdf#page=16",
+      "https://www.toronto.ca/legdocs/mmis/2022/pb/bgrd/backgroundfile-227213.pdf#page=17",
+      "https://www.aplaceformom.com/community/cardinal-flahiff-basilian-ct-1447005"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-076",
+        "name": "Flahiff north",
+        "pose": [
+          1248,
+          165,
+          -84,
+          12
+        ]
+      },
+      {
+        "key": "Ca-061",
+        "name": "Cardinal Flahiff",
+        "pose": [
+          1202,
+          107,
+          21,
+          23
+        ]
+      },
+      {
+        "key": "Ca-077",
+        "name": "Flahiff west",
+        "pose": [
+          1197,
+          155,
+          -32,
+          12
+        ]
+      },
+      {
+        "key": "Ca-078",
+        "name": "Flahiff courtyard",
+        "pose": [
+          1238,
+          73,
+          88,
+          11
+        ]
+      },
+      {
+        "key": "Ca-079",
+        "name": "Flahiff oblique",
+        "pose": [
+          1266,
+          159,
+          -141,
+          12
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Innis Residence",
+    "change": "四层红砖住宅，横带窗、石拱门和三层圆弧玻璃凸窗。",
+    "limits": "与 Innis College 分开核对。",
+    "sources": [
+      "https://innis.utoronto.ca/residence/tours/",
+      "https://future.utoronto.ca/housing",
+      "https://www.techno-science.net/glossaire-definition/Universite-de-Toronto-page-4.html"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-062",
+        "name": "Innis Residence",
+        "pose": [
+          457,
+          434,
+          2,
+          15
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Goldring Student Centre",
+    "change": "玻璃大堂、红色高墙、浅石突出翼楼和下方入口。",
+    "limits": "与体育中心为两处不同建筑。",
+    "sources": [
+      "https://www.rvltr.studio/writings/2014/6/19/goldring-student-center-by-moriyama-teshima",
+      "https://www.vic.utoronto.ca/future-students/visit-our-campus",
+      "https://blogs.studentlife.utoronto.ca/lifeatuoft/2021/09/02/%F0%9F%9A%86-my-experience-as-a-commuter-student-plus-tips-%F0%9F%9A%8F/"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-063",
+        "name": "Goldring Student Centre",
+        "pose": [
+          1033.06,
+          446,
+          83,
+          11
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Loretto College",
+    "change": "石材基座上分层的红砖宿舍、深色窗框和低挑檐。",
+    "limits": "背侧视线有限。",
+    "sources": [
+      "https://www.mapquest.com/ca/ontario/loretto-college-womens-residence-375823653",
+      "https://commons.wikimedia.org/wiki/File%3ALoretto_College.JPG"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-064",
+        "name": "Loretto",
+        "pose": [
+          1209,
+          361,
+          73,
+          21
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Health Sciences Building",
+    "change": "深入口、支柱、蓝色柱套和多层预制窗间构件。",
+    "limits": "主要依据入口照片，背侧使用同一柱距。",
+    "sources": [
+      "https://healthypopulationsnetwork.utoronto.ca/news/dr-hailey-banack-appointed-inaugural-novo-nordisk-research-professor-health-equity-chronic"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-065",
+        "name": "Health Sciences",
+        "pose": [
+          743,
+          -388,
+          -102,
+          22
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Jackman Humanities Building",
+    "change": "暖色石材、连续的竖向壁柱、檐线和临街柱式入口。",
+    "limits": "高处和侧翼仅沿用测得的分段。",
+    "sources": [
+      "https://philosophy.utoronto.ca/about/",
+      "https://www.doorsopenontario.on.ca/toronto/muslims-in-canada-archives",
+      "https://www.daniels.utoronto.ca/resources/galleries/jackman-humanities-institute-jhi"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-066",
+        "name": "Jackman Humanities",
+        "pose": [
+          462,
+          625,
+          135,
+          23
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Warren Stevens Building",
+    "change": "55 Harbord 的体育馆原有五层红砖窗格。改为深灰混凝土横梁、内凹红色肋板和首层玻璃，保留西北角斜切。",
+    "limits": "Spadina 外挑体块 138818 和主楼 138815 合看才能覆盖西立面。梁高、凹入深度和后场开口位置按照片估计。",
+    "sources": [
+      "https://blogs.studentlife.utoronto.ca/lifeatuoft/2019/04/02/u-of-t-gyms-where-to-work-out/",
+      "https://www.triggerfishwaterpolo.ca/facilityaccess",
+      "https://kpe.utoronto.ca/facility/athletic-centre"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-098",
+        "name": "Warren return",
+        "pose": [
+          146,
+          194,
+          -24,
+          11
+        ]
+      },
+      {
+        "key": "Ca-085",
+        "name": "Warren west",
+        "pose": [
+          145,
+          159,
+          -12,
+          14
+        ]
+      },
+      {
+        "key": "Ca-086",
+        "name": "Warren Harbord",
+        "pose": [
+          212,
+          205,
+          -71,
+          23
+        ]
+      }
+    ]
+  },
+  {
+    "name": "C. David Naylor Building",
+    "change": "斜切面上重建石框、拱形门楣、门上石栏阳台和三层高窗。",
+    "limits": "台阶和室内按游戏地坪简化，院内机位部分受树木遮挡。",
+    "sources": [
+      "https://deptmedicine.utoronto.ca/news/updated-department-medicine-moving-c-david-naylor-building",
+      "https://www.everypixel.com/image-1076456174614592224"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-087",
+        "name": "Naylor",
+        "pose": [
+          884,
+          -279,
+          -129,
+          12
+        ]
+      },
+      {
+        "key": "Ca-088",
+        "name": "Naylor north",
+        "pose": [
+          847,
+          -271,
+          -90,
+          14
+        ]
+      },
+      {
+        "key": "Ca-099",
+        "name": "Naylor east",
+        "pose": [
+          889,
+          -320,
+          180,
+          19
+        ]
+      }
+    ]
+  },
+  {
+    "name": "School of Continuing Studies",
+    "change": "158 St George 街头原有的通用红砖窗墙改为通高玻璃门厅、石材侧墙、悬挑格栅顶。",
+    "limits": "侧翼进深、格栅片数及室内布置为估计。照片中的铭文没有另造字形。",
+    "sources": [
+      "https://www.utoronto.ca/news/u-t-s-school-continuing-studies-launches-fund-support-students-those-seeking-upskill",
+      "https://learn.utoronto.ca/news-announcements"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-095",
+        "name": "Continuing Studies",
+        "pose": [
+          461,
+          547,
+          -173,
+          17
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Central Exams Facility",
+    "change": "沿 McCaul 的黄砖厂房改为通高砖垛、三层工业窗、宽窗入口段和深色钢雨棚。",
+    "limits": "McCaul 临街侧超出可达路网，落点只能看见北侧远景。临街面请查看独立模型。",
+    "sources": [
+      "https://orientation.engsci.utoronto.ca/exam-centre/",
+      "https://www.montgomerysisam.com/projects/"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-090",
+        "name": "Central Exams return",
+        "pose": [
+          687.11,
+          -430,
+          -56,
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Margaret Addison Hall",
+    "change": "原等距小窗改为庭院侧五层住宅窗组和底层，连续浅色楼层线与红棕色竖肋沿转角排列。",
+    "limits": "庭院弧线沿测得的短折面组合，窗帘及背面节奏为估计。",
+    "sources": [
+      "https://www.vic.utoronto.ca/future-students/visit-our-campus/"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-092",
+        "name": "Margaret garden",
+        "pose": [
+          1046,
+          518,
+          11,
+          28
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Muzzo Family Alumni Hall",
+    "change": "以浅色石材、三层长方窗、基座石缝与透空栏板取代误用的尖拱与褐色窗格。",
+    "limits": "入口按已有测点，保留相接翼楼。屋顶栏板间距按照片估计。",
+    "sources": [
+      "https://en.wikipedia.org/wiki/University_of_St._Michael%27s_College"
+    ],
+    "cameras": [
+      {
+        "key": "Ca-094",
+        "name": "Muzzo south",
+        "pose": [
+          1114,
+          72,
+          67,
+          13
+        ]
+      },
+      {
+        "key": "Ca-093",
+        "name": "Muzzo",
+        "pose": [
+          1090,
+          119,
+          0,
+          18
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Dundas 东段北侧三铺",
+    "change": "蓝色宽玻璃店面连接木饰框，退进的铁栅、悬挂药房灯箱、红柱和窗后楼梯。",
+    "limits": "本机 #164 沿北侧向东，255–276 秒。店号边界为沿用的 8.25 米分段，英文写业态，不能据此认定店名。",
+    "sources": [],
+    "cameras": [
+      {
+        "key": "Ch-002",
+        "name": "Dundas 2",
+        "pose": [
+          188,
+          0,
+          36,
+          15
+        ]
+      },
+      {
+        "key": "Ch-001",
+        "name": "Dundas 1",
+        "pose": [
+          181,
+          0,
+          27,
+          8
+        ]
+      },
+      {
+        "key": "Ch-003",
+        "name": "Dundas 3",
+        "pose": [
+          194,
+          2,
+          23,
+          14
+        ]
+      },
+      {
+        "key": "Ch-006",
+        "name": "Dundas 6",
+        "pose": [
+          178,
+          -9,
+          50,
+          10
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Dundas 东段南侧三铺",
+    "change": "取消随机楼高和重复的门洞、窗框、遮棚，分别处理蓝底店面、红色烘焙店和隔壁铺面。",
+    "limits": "本机 #164 从北侧斜望，251–270 秒。只能核实轮廓、色块和开窗趋势，招牌沿用原工程，侧后墙属推估。",
+    "sources": [],
+    "cameras": [
+      {
+        "key": "Ch-005",
+        "name": "Dundas 5",
+        "pose": [
+          182,
+          -6,
+          -27,
+          12
+        ]
+      },
+      {
+        "key": "Ch-004",
+        "name": "Dundas 4",
+        "pose": [
+          172,
+          -11,
+          -23,
+          12
+        ]
+      }
+    ]
+  }
+]

@@ -1,3 +1,4 @@
+import { bodyRadius } from '../barriers.js';
 import { npcEnabled } from '../config.js';
 import {
   count,
@@ -115,6 +116,14 @@ export class Motion {
   apply(a) {
     return this.rotate(a.clone()).add(this.t.clone());
   }
+}
+
+// The entry and exit of the visual loop are both walkable. Hold a
+// vehicle at its exit if any part would reappear across the player.
+function occupied(viewer, middle, y, half, width) {
+  const xGap = Math.max(0, Math.abs(viewer.x - middle) - half);
+  const yGap = Math.max(0, Math.abs(viewer.y - y) - width);
+  return xGap * xGap + yGap * yGap < bodyRadius * bodyRadius;
 }
 
 export class Traffic {
@@ -236,7 +245,7 @@ export class Traffic {
     if (npcEnabled) {
       this.riders(dt, duplicate(viewer));
     }
-    let nose = noseX + this.transforms[1].t.x;
+    const rail = this.rail, nose = noseX + this.transforms[1].t.x;
     let gap = 282 - this.rail;
     if (Math.abs(viewer.y - centreY) < 1.88 && viewer.x < nose) {
       gap = Math.min(gap, nose - viewer.x - 1.1);
@@ -258,6 +267,12 @@ export class Traffic {
       this.dwell = 5;
     }
     this.transforms[1].t.x = wrapStreet(105 - this.rail, -65, 282) - 105;
+    const next = noseX + this.transforms[1].t.x;
+    if (next > nose + length && occupied(viewer, next + length / 2, centreY, length / 2, halfWidth)) {
+      this.rail = rail;
+      this.transforms[1].t.x = nose - noseX;
+      this.tramSpeed = 0;
+    }
     let x = Array(3).fill(0);
     for (let i = 0; i < 3; i++) {
       x[i] = -24 + 86 * i + this.transforms[2 + i].t.x;
@@ -265,7 +280,11 @@ export class Traffic {
     for (let i = 0; i < 3; i++) {
       let front = x[i] + 2.38;
       let clear = wrapStreet(x[(i + 1) % 3] - x[i], 0, 258) - 6.35;
-      if (Math.abs(viewer.y + 7.04) < 1.61 && viewer.x > front) {
+      // Allow a runner to enter the crosswalk before the front bumper
+      // reaches their path. Yielding only inside the lane can strand both
+      // at a corner of the collider as the pedestrian approaches obliquely.
+      const crossing = viewer.x > -24.5 && viewer.x < -12.5;
+      if (Math.abs(viewer.y + 7.04) < (crossing ? 3.25 : 1.61) && viewer.x > front) {
         clear = Math.min(clear, viewer.x - front - 1.17);
       }
       for (let j = 0; j < 2; j++) {
@@ -274,9 +293,16 @@ export class Traffic {
           clear = Math.min(clear, d);
         }
       }
+      const distance = this.travel[i];
       this.travel[i] += Traffic.advance(this.speed[i], (value) => (this.speed[i] = value), 7.38, clear, 2.1, 3.6, dt);
       let origin = -24 + 86 * i;
       this.transforms[2 + i].t.x = wrapStreet(origin + this.travel[i], -42, 258) - origin;
+      const moved = origin + this.transforms[2 + i].t.x;
+      if (moved < x[i] - 5 && occupied(viewer, moved, -7.04, 2.38, 1.06)) {
+        this.travel[i] = distance;
+        this.transforms[2 + i].t.x = x[i] - origin;
+        this.speed[i] = 0;
+      }
       let angle = this.travel[i] / 0.332;
       for (let side = 0; side < 2; side++) {
         let axle = this.transforms[firstWheel + 2 * i + side];

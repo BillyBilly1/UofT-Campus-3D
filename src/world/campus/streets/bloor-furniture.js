@@ -23,7 +23,7 @@ export function seat() {
     B(-.91,.165+y*.23,.542+i*.078,.91,.194+y*.23,.61+i*.078,oak);
   }
 }
-export function transit(glass) {
+export function transit(glass,offset=2.85) {
   pole(0,0,0,2.94,.041,red,11);
   for(const s of pair){
     const a=.052*s;
@@ -37,7 +37,7 @@ export function transit(glass) {
   B(-.108,-.083,.945,.108,-.038,1.52,enamel);
   for(let i=0;i<10;i++)panel(-.09,.07,-.084,1.004+i*.046,1.016+i*.046,lead);
   if(!glass)return;
-  place(v(2.85,1.18),X,()=>{
+  place(v(offset,1.18),X,()=>{
     for(const x of [-1.865,-.61,.61,1.865]) {
       B(x-.04,.47,.006,x+.04,.535,2.361,zinc);
       if(x<1)panel(x,x+1.21,.495,.187,2.27,glazing(-8));
@@ -188,7 +188,9 @@ export function furniture() {
     else if(k==='bicycle_parking')postAndRing(p,axis);
     else if(k==='waste_basket')streetBin(p,axis);
     else place(p,axis,()=> {
-      if(k==='ttc'||k==='shelter')transit(k==='shelter');
+      // Set the shelter behind the stop flag at Yonge to leave the
+      // corner, curb ramp, hydrant and M433 clear of the glass side.
+      if(k==='ttc'||k==='shelter')transit(k==='shelter',x===1545.67?-5.55:2.85);
       else if(k==='bench')seat();
       else mail(k==='post_box');
     });
@@ -200,10 +202,18 @@ export function furniture() {
     if(reserve(p,.38))place(p,X.scale(s),()=>light(i%7===2));
   }
   group('Bike Share Toronto / Bloor corridor');
-  for(const [x,y,dir,count] of [[-397.43,644.6,Y,13],[-108.29,655.04,Y.scale(-1),13],
-    [303.64,620.79,X.scale(-1),34],[1339.98,589.83,Y,12],[1482.87,617.86,X.scale(-1),11],[1563.82,588.68,Y,12]]) {
-    dockLine(x,y,dir,count,true);
-    place(v(x,y,.156),dir,()=>{
+  // 2025 Toronto ortho. Albany docks sit beside the west wall on
+  // a widened footway. Dalton uses the car parking strip on the east.
+  // Position the entire rear wheel and the dock, not only the post.
+  for(const [x,y,dir,count,level] of [
+    [-401.54,645.45,Y,13,.181],[-109.61,655.04,Y.scale(-1),13,.133],
+    // Keep the full rack on the pavement behind the original tree
+    // pit at 301.044 / 619.490 and out of the bicycle through lane.
+    [303.64,617.01,X.scale(-1),34,.178],[1341.35,589.83,Y,12,.17],
+    [1482.87,619.32,X.scale(-1),11,.178],[1563.82,588.68,Y,12,.19],
+  ]) {
+    dockLine(x,y,dir,count,true,level);
+    place(v(x,y,level),dir,()=>{
       B(-1.01,-.142,0,-.514,.122,1.81,charcoal);
       B(-1.022,-.155,1.54,-.498,.144,1.827,new M(0x62a23d,.246));
       inscription('BIKE',-.962,-.156,1.647,.392,.132,enamel);

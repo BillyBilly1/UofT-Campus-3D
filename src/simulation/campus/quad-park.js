@@ -1,3 +1,4 @@
+import { grosvenorHeight } from './grosvenor.js';
 import { charlesEntry } from './charles-porch.js';
 import { elmsleyEntry } from './elmsley-stairs.js';
 import { bayApron } from './quad-wellesley.js';
@@ -31,6 +32,10 @@ function carriage(x,y,hit){
   if(v>5.389)return hit?false:.177;
   if(hit){
     if(q<1.033&&q> -1.004&&v>3.297)return true;
+    // Paired engaged shafts either side of the vestibule. Their
+    // centres project past the plane of the recessed glass on both
+    // porte-cochères. Preserve the passage between stairs and screen.
+    if ((v-2.257)**2+(q-(east?5.483:6.658))**2<(.141+.24)**2)return true;
     if(east)return q>5.487||(q>4.127&&v>3.538);
     if(q>6.564)return true;
     if(q>3.747&&q<5.104&&v<5.389)return true;
@@ -298,6 +303,10 @@ function step(x,y) {
   return null;
 }
 export function parkLevel(x,y) {
+  if(x>1052&&x<1289&&y> -321&&y< -150){
+    const road=grosvenorHeight(x,y);
+    if(road!=null)return road;
+  }
   if(x>1237.89&&x<1243.52&&y>444.41&&y<448.1){
     const h=charlesEntry(x,y,false);
     if(h!==null)return h;

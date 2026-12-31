@@ -140,7 +140,7 @@ export function sites() {
     verge(184.33, 6.03, 12, Elm, 1.38);
     verge(184.5, axis(184.5) - 5.7, 21, Amber, 2.71);
     verge(188.65, axis(188.65) - 5.31, 18, Spring, 2.51, 0.996);
-    put(192.6, axis(192.6) - 12.5, 24, BlueSpruce, 3.45, 0.94);
+    put(188.0, -12.84, 24, BlueSpruce, 3.45, 0.94); // Faculty Club, west planting bed outside the drive
     verge(195.74, axis(195.74) + 6.17, 39, Norway, 0.91);
     verge(200.5, axis(200.5) - 6.0, 49, Spreading, 3.03);
     verge(212.56, -6.85, 10, Whip, 4.37, 0.91);

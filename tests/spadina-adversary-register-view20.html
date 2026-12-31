@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Spadina · 541 项地块与门牌</title>
+<style>
+*{box-sizing:border-box}body{max-width:1360px;margin:auto;padding:3vw;background:#10272b;color:#f2f5f1;font:16px/1.65 system-ui}a{color:#7ddbc1}small{color:#b8cec9}h1{margin:1em 0 .15em}h2{margin:.45em 0}h3{font-weight:550;color:#ffdca3}button,select,input{font:inherit;color:inherit;border-radius:5px;border:1px solid #527575;background:#133338;padding:.32em .6em}button{cursor:pointer}nav{margin:1em 0;display:flex;gap:.35em;flex-wrap:wrap}#item{width:min(100%,42em)}.grid{display:grid;grid-template-columns:minmax(280px,1fr) minmax(320px,1.1fr);gap:1.8em}figure{margin:0}img,svg{width:100%;display:block}div.layer{position:relative}svg{position:absolute;inset:0}figcaption{padding-top:.45em}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #396468;padding:.36em;text-align:left}tr.selected{background:#204744}strong{color:#ffc879}section{overflow:auto}footer{margin:3em 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}article{min-height:50vh}.off{display:none} @media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+<body><a href="../index.html">第 __ROUND__ 轮实机</a>　<a href="register.csv">逐户 CSV</a>　<a href="register.json">原始结果</a>　<a href="summary.json">分组统计</a>
+<h1>Spadina 门牌与地界</h1>
+<p id="deck"></p>
+<nav><input id="query" type="search" placeholder="搜门牌、商号、街道、OID"><select id="filter"><option value="all">全部情况</option><option value="case">专门调查</option><option value="red">实机退回</option><option value="gap">需补证</option><option value="parcel">地界待查</option><option value="noline">缺同侧同地块门牌</option><option value="side">同侧同地块同轮廓</option><option value="un">无旧街景定位</option><option value="num">旧街景页门牌相符</option><option value="inf">推测体量</option></select><button id="pre">上一项</button><button id="next">下一项</button><select id="item"></select><span id="count"></span></nav>
+<article id="info"></article>
+<footer>市府开放数据用于几何与地址交叉核查。投影、轮廓、正射采集日期和产权地界各有误差，不能据此确定铺位次序、租户或室内平面。灰区须再核入口和共用门厅。旧街景定位仅保留链接和访问结论，本页不会请求或显示 Google 图片。
+<p>© City of Toronto　<a href="https://open.toronto.ca/dataset/property-boundaries/">Property Boundaries</a> · <a href="https://open.toronto.ca/dataset/toronto-centreline-tcl/">Toronto Centreline</a> · <a href="https://open.toronto.ca/dataset/address-points-municipal-toronto-one-address-repository/">One Address</a> · <a href="https://open.toronto.ca/open-data-licence/">Open Government Licence – Toronto</a></p></footer>
+<script>
+'use strict'
+const {rows,plans,plots,summary}=__DATA__
+const $=id=>document.getElementById(id),e=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const link=(url,label)=>url?'<a target="_blank" rel="noopener noreferrer" href="'+e(url)+'">'+e(label)+'</a>':''
+const tot=summary.groups['合计']
+$('deck').textContent='541 个观察单元覆盖 477 个轮廓。'+tot.cityMass+' 项有市府三维体块，'+tot.parcel+' 项目标内侧落入匹配的地块，'+tot.sameSide+' 项获同侧同地块门牌支持，'+tot.strict+' 项还能核到同一中心线与轮廓。旧街景页面定位 '+tot.knownStreetView+' 项，其中 '+tot.pastPageNumber+' 项页内门牌相符。'
+function render(t){
+ if(!t){$('info').textContent='无符合条件的项目';return}
+ const [x,y]=t.oldCentre, p=plans[t.footprint], px=([u,v])=>[126+7*(u-x),126-7*(v-y)]
+ const path=(r,c,w,dash='')=>'<polygon fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'" points="'+r.map(pt=>px(pt).join(',')).join(' ')+'"/>'
+ const circle=(pt,c,title,r)=>'<circle cx="'+px(pt)[0]+'" cy="'+px(pt)[1]+'" r="'+r+'" fill="'+c+'" stroke="#191c20" stroke-width=".7"><title>'+e(title)+'</title></circle>'
+ const layer=t.parcelDisplay.map(id=>plots[id].rings.map(r=>path(r,t.primary.includes(id)?'#ffcb52':'#f1dab0',t.primary.includes(id)?1.35:.72)).join('')).join('')+(p.city||[]).map(r=>path(r,'#f5ffff',1.27)).join('')+path(p.wall,'#18dcfb',1.02,'2 2')+t.address.map(a=>circle(a.xy,t.strict.includes(a.name)?'#52ff8e':'#f9efce',a.name,2.45)).join('')+circle(t.target,'#ff5d6c','观察目标',3.45)
+ const html='<h2>#'+t.index+'　'+e(t.label)+'</h2><p>'+e(t.key)+' · '+e(t.original)+'组 · '+e(t.status)+' · '+link('../index.html#'+t.key,'实机判读')+' · '+link(t.mapLink,'市府正射图服务')+' · '+link(t.panoLink,'Google 街景定位')+'</p>'
+ const ortho='<figure><div class="layer"><img alt="市政正射航片" src="../'+e(t.ortho)+'"><svg id="geo" viewBox="0 0 252 252">'+layer+'<path d="M9 241h35M9 239v4M44 239v4" stroke="#111" stroke-width="2"/><path d="M9 241h35M9 239v4M44 239v4" stroke="white"/><text fill="white" stroke="#131313" stroke-width=".6" paint-order="stroke" font-size="7" x="20" y="237">5 m</text></svg></div><figcaption><button onclick="$(\'geo\').classList.toggle(\'off\')">叠图开关</button>　<small>红点为本轮目标。绿点符合严格交叉条件，浅色点为其他市府门牌。黄线地界，白线市府轮廓，蓝虚线模型。原图沿场景坐标裁成 36 米见方。</small></figcaption></figure>'
+ const shots='<div class="pair">'+['','rake-'].map(pre=>'<a href="../'+pre+t.key+'.jpg"><img src="../'+pre+t.key+'.jpg" alt="实机视角"></a>').join('')+'</div>'
+ const vis=t.visit?e(t.visit.date)+' '+e(({number:'页面门牌相符',near:'邻近地段或楼群'})[t.visit.match]||'商户、室内或第三方全景'):'无旧页面记录'
+ const sources=[...new Set([...t.currentLinks,...t.sources])].map((v,i)=>link(v,'资料 '+(i+1))).join('　')
+ const a=t.axis||{},c=t.cityComparison||{}
+ const detail='<h3>'+e(t.support)+'</h3><p>'+e(t.street)+'　TCL '+e(a.line||'—')+' / '+e(a.side||'—')+'　地块 '+e(t.primary.join('、')||'目标不在地块内')+'</p><p>同侧同地块　'+e(t.sameSide.join('、')||'无')+'<br>兼同轮廓与中心线　'+e(t.strict.join('、')||'无')+'</p><p>'+(t.basis==='2025'?'市府 OID '+e(t.cityOid)+' · 轮廓 IoU '+e(c.iou??'—'):'推断体量，无市府匹配轮廓')+'<br>既有街景页　'+vis+'</p>'+(t.case?'<p><strong>'+e(t.case)+'</strong></p>':'')+'<p>'+e(t.gaps.join('。'))+'</p>'+shots
+ const trs=t.address.map(q=>'<tr class="'+(t.strict.includes(q.name)?'selected':'')+'"><td>'+e(q.name)+'</td><td>'+e(q.id)+'</td><td>'+e(q.line)+' / '+e(q.side)+'</td><td>'+e(q.properties.join('、')||'—')+'</td><td>'+(q.inWall?'是':'否')+'</td><td>'+e(q.linkedAddress||q.link||'—')+'</td><td>'+e(q.targetDistance)+'</td></tr>').join('')
+ $('info').innerHTML=html+'<div class="grid">'+ortho+'<div>'+detail+'</div></div><h3>相关门牌</h3><section><table><tr><th>市府登记</th><th>地址 ID</th><th>道路 / 侧</th><th>地块 ID</th><th>点在轮廓内</th><th>关联主点</th><th>至目标 m</th></tr>'+trs+'</table></section><h3>资料与限制</h3><p>'+e(t.documentation||'无补充说明')+'</p><p>'+sources+'</p>'
+}
+let list=[]
+function select(k,change=true){
+ const i=Math.max(0,list.findIndex(t=>t.key===k))
+ $('item').selectedIndex=i
+ $('count').textContent=list.length?(i+1)+' / '+list.length:'0'
+ if(change&&list.length)history.replaceState(null,'','#'+list[i].key)
+ render(list[i])
+}
+function filter(){
+ const q=$('query').value.trim().toLowerCase(),f=$('filter').value
+ list=rows.filter(t=>({all:true,case:t.case,red:t.status==='退回',gap:t.status==='需补证',parcel:!t.primary.length,noline:!t.sameSide.length,side:t.strict.length,un:!t.visit,num:t.visit?.match==='number',inf:t.basis!=='2025'})[f]&&[t.index,t.key,t.cityOid,t.label,t.street,...t.address.map(a=>a.name)].join(' ').toLowerCase().includes(q))
+ $('item').replaceChildren(...list.map(t=>new Option('#'+t.index+' '+t.label,t.key)))
+ select(location.hash.slice(1))
+}
+for(const k of ['query','filter'])$(k).oninput=filter
+$('item').onchange=()=>select($('item').value)
+for(const [id,delta]of [['pre',-1],['next',1]])$(id).onclick=()=>select(list[($('item').selectedIndex+delta+list.length)%list.length]?.key)
+onhashchange=()=>select(location.hash.slice(1),false)
+filter()
+</script></body></html>

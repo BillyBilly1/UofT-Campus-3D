@@ -1,3 +1,7 @@
+import {southernStreet,linkRoads} from '../spadina-corridor.js';
+import {east as eastOffset,north} from '../spadina-origin.js';
+import {southRoads} from '../spadina.js';
+import { annexZone, northRoads, sectionAt, asphalt } from '../spadina.js';
 import {inYonge} from './yonge.js';
 import {profile as yongeProfile,branch as crossRoad} from './yonge-profile.js';
 // Two 0.5 m local searches meet the original campus graph at open doorways
@@ -6,8 +10,10 @@ import {profile as yongeProfile,branch as crossRoad} from './yonge-profile.js';
 import { V, MinHeap } from '../../engine/geometry/math.js';
 import { inExtension } from './axis.js';
 import { profile, junctions, crossY } from './axis-profile.js';
-const branch = (p) => inYonge(p.x,p.y) ? 2 : (inExtension(p.x, p.y) ? Math.sign(p.y) : 0);
+const branch = (p) => southernStreet(p.x,p.y) ? 5 : annexZone(p.x,p.y) ? 4 : inYonge(p.x,p.y) ? 2 : (inExtension(p.x, p.y) ? Math.sign(p.y) : 0);
 const doors = {
+  5: [[129.5,-436],[163,-436],[137,-436],[156.5,-436]],
+  4: [[133.5,741],[115,741],[124.5,741],[215,741]],
   2: [[1547.5,635],[1564,618.5],[1556,626.5]],
   1: [
     [928, 702],
@@ -50,16 +56,28 @@ function segment(guide, a, b, sign, reach) {
   const areas=cache.get(guide);
   if(!areas.has(sign))areas.set(sign,{pass:new Map(),edges:new Map()});
   const {pass,edges}=areas.get(sign);
-  const local=sign===3, east=sign===2||local, x0=east?1376:800;
-  const index = (x, y) => Math.round((x - x0) * 2) + Math.round((y + 1550) * 2) * 768;
-  const at = (k) => new V(x0 + (k % 768) * 0.5, Math.floor(k / 768) * 0.5 - 1550);
+  const local=sign===3, east=sign===2||local, stride=sign===5?1536:sign===4?1280:768, x0=sign===4?-240:sign===5?-152:east?1376:800;
+  const index = (x, y) => Math.round((x - x0) * 2) + Math.round((y + 1750) * 2) * stride;
+  const at = (k) => new V(x0 + (k % stride) * 0.5, Math.floor(k / stride) * 0.5 - 1750);
   function cost(k) {
     const known = pass.get(k);
     if (known != null) return known;
     const p = at(k),
       { x, y } = p;
     let price = 0;
-    if(local){
+    if(sign===4){
+      if((annexZone(x,y)||(y>=736&&y<745.76&&x>=-144&&x<=325))&&guide.safe(p)){
+        const [c,r,w]=sectionAt(northRoads[0],y);
+        const d=Math.abs(x-c)-r;
+        price=d>.26&&d<w?1:asphalt(northRoads,x,y)?1.48:1.11;
+      }
+    }else if(sign===5){
+      if(x>=-138&&x<590&&y<=-430&&y>=-1658.61&&guide.safe(p)){
+        const [c,r,w]=y>=-883?sectionAt(linkRoads[0],y):y> -1036?[147.4,14.3,6]:sectionAt(southRoads[0],y-north);
+        const d=Math.abs(x-c-(y<=-1036?eastOffset:0))-r;
+        price=d>.24&&d<w?1:d<0?1.39:1.09;
+      }
+    }else if(local){
       if(stLuke(p)&&guide.safe(p))price=1;
     }else if(east){
       // The public path through McGregor Park reaches the service drive
@@ -87,7 +105,7 @@ function segment(guide, a, b, sign, reach) {
       for (let j = -n; j <= n; j++)
         for (let i = -n; i <= n; i++) {
           if (Math.abs(i) !== n && Math.abs(j) !== n) continue;
-          const k = base + i + j * 768,
+          const k = base + i + j * stride,
             q = at(k),
             d = q.sub(p).len();
           if (d < dist && cost(k) && (!start || guide.visible(p, q))) {
@@ -104,9 +122,9 @@ function segment(guide, a, b, sign, reach) {
   const heap = new MinHeap(),
     record = new Map();
   function enqueue(i, g, parent) {
-    const dx = Math.abs((i % 768) - (last % 768)),
-      dy = Math.abs(Math.floor(i / 768) - Math.floor(last / 768));
-    const node = { i, g, parent, lower: g + (east?1.59:1.23) * (Math.max(dx, dy) + 0.414 * Math.min(dx, dy)) };
+    const dx = Math.abs((i % stride) - (last % stride)),
+      dy = Math.abs(Math.floor(i / stride) - Math.floor(last / stride));
+    const node = { i, g, parent, lower: g + (east||sign===4||sign===5?1.59:1.23) * (Math.max(dx, dy) + 0.414 * Math.min(dx, dy)) };
     record.set(i, node);
     heap.push(node);
   }
@@ -131,9 +149,9 @@ function segment(guide, a, b, sign, reach) {
       return path;
     }
     for (const [dx, dy] of delta) {
-      const k = n.i + dy * 768 + dx,
+      const k = n.i + dy * stride + dx,
         f = cost(k);
-      if (!f || (dx && dy && (!cost(n.i + dx) || !cost(n.i + dy * 768)))) continue;
+      if (!f || (dx && dy && (!cost(n.i + dx) || !cost(n.i + dy * stride)))) continue;
       const g = n.g + f * (dx && dy ? Math.SQRT2 : 1);
       if (record.has(k) && record.get(k).g <= g) continue;
       const link = n.i * 8 + (dy + 1) * 3 + dx + 1 - (dy > 0 || (!dy && dx > 0) ? 1 : 0);
@@ -144,6 +162,28 @@ function segment(guide, a, b, sign, reach) {
   }
   return null;
 }
+// This connection previously searched the whole campus on a half-metre
+// grid in one operation. Break the long diagonal into walks between open
+// paths. Verify every leg against the current ground graph and retain the
+// unrestricted search if a crossing changes in a later revision.
+function throughCampus(guide,from,to,route,snap) {
+  const reverse=to.y>from.y;
+  const a=reverse?to:from, b=reverse?from:to;
+  if(a.y!==741 || a.x>146 || b.x<520 || b.x>1050 || b.y>100 || a.upper || b.upper)
+    return guide.path(from,to,route,snap);
+  const via=[[140.5,617],[199,453.5],[307,380],[383,215.5],[480.5,124.5],
+    [550,66.5],[581,-21],[696,-139.5],[788,-225],[891.5,-323.5]];
+  const middle=via.filter(([x,y])=>x<b.x-10 && y>b.y+6).map(([x,y])=>new V(x,y));
+  const path=[from,...(reverse?middle.reverse():middle),to];
+  for(let i=1;i<path.length;i++) {
+    const part=new route.constructor();
+    if(!guide.path(path[i-1],path[i],part,i===path.length-1?snap:.05))
+      return guide.path(from,to,route,snap);
+    route.points.push(...part.points.slice(i===1?0:1));
+  }
+  return true;
+}
+
 export function extensionRoute(guide, a, b, route, maxSnap) {
   const start = branch(a),
     end = branch(b);
@@ -171,7 +211,10 @@ export function extensionRoute(guide, a, b, route, maxSnap) {
           if (!path) continue;
         }
         const inner = new route.constructor();
-        if (!guide.path(left || a, right || b, inner, right ? 0.05 : maxSnap)) continue;
+        const reaches = start===4 || end===4
+          ? throughCampus(guide,left||a,right||b,inner,right ? .05 : maxSnap)
+          : guide.path(left||a,right||b,inner,right ? .05 : maxSnap);
+        if (!reaches) continue;
         path.push(...inner.points);
         if (right) {
           const tail = segment(guide, right, b, end, maxSnap);

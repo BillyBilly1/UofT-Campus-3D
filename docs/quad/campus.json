@@ -1,0 +1,344 @@
+[
+  {
+    "id": "R2687-10334992",
+    "sector": "C2",
+    "collections": [
+      "trinity"
+    ],
+    "pairs": {
+      "trinity": [
+        "hoskinRoof-01",
+        "hoskinPortrait-12",
+        "diningCourt-01",
+        "diningCourt-03",
+        "diningCourt-06",
+        "diningCourt-08",
+        "diningCourt-17",
+        "northHall-07",
+        "kitchen-06",
+        "eastRange-05"
+      ]
+    },
+    "source": "https://www.trinity.utoronto.ca/about-trinity-college/history/hoskin-at-100/",
+    "work": "按所给 42073.jpeg 重做南门双塔、灯楼、山墙、石窗、台阶和门洞。内院、礼拜堂、食堂、后勤翼、回廊和屋顶分别检查。",
+    "limits": "食堂南侧凹角已从门前、斜上方和屋顶复拍。窗花、背坡、室内和门饰按可见比例补绘。",
+    "stage": "checked"
+  },
+  {
+    "id": "O7991747",
+    "sector": "W2",
+    "collections": [
+      "robarts",
+      "common"
+    ],
+    "pairs": {
+      "robarts": [
+        "library-06",
+        "library-07",
+        "library-12",
+        "roofCheck-14",
+        "stacks-05"
+      ],
+      "common": [
+        "common-01",
+        "common-02",
+        "common-12"
+      ]
+    },
+    "source": "https://www.toronto.ca/legdocs/mmis/2027/pb/bgrd/backgroundfile-291063.pdf#page=52",
+    "work": "Robarts 主馆三向折面、预制槽板、阅览窗和六角顶。西面的 Robarts Common 单独重建折玻璃、楼梯井、悬架与学习空间，两者同属一个清单轮廓。",
+    "limits": "窗后座席为代表性布置。近观模板缝、锚孔及高层伸缩件按照片比例估算。",
+    "stage": "checked"
+  },
+  {
+    "id": "O10334995",
+    "sector": "W2",
+    "collections": [
+      "bissell"
+    ],
+    "pairs": {
+      "bissell": [
+        "library-09",
+        "library-17",
+        "sussexBays-12"
+      ]
+    },
+    "source": "https://www.toronto.ca/legdocs/mmis/2027/pb/bgrd/backgroundfile-291063.pdf#page=52",
+    "work": "Bissell 北翼五个下挂阅览间、三面织物旗、斜板与楼顶百叶设备间。",
+    "limits": "百叶内管道和室内家具推定。",
+    "stage": "checked"
+  },
+  {
+    "id": "O9916090",
+    "sector": "W2",
+    "collections": [
+      "fisher"
+    ],
+    "pairs": {
+      "fisher": [
+        "library-08",
+        "harbord-09",
+        "corners-08",
+        "harbord-12"
+      ]
+    },
+    "source": "https://www.toronto.ca/legdocs/mmis/2027/pb/bgrd/backgroundfile-291063.pdf#page=52",
+    "work": "Fisher 善本馆弧形外廊、扩展段、入口梯、窗带、设备竖井和屋顶排水。",
+    "limits": "馆藏区封闭，暗部层板和屋面小件为推测。",
+    "stage": "checked"
+  },
+  {
+    "id": "O9916087",
+    "sector": "W3",
+    "collections": [
+      "benson"
+    ],
+    "pairs": {
+      "benson": [
+        "library-04",
+        "library-18",
+        "courts-11"
+      ]
+    },
+    "source": "https://commons.wikimedia.org/wiki/File:Clara_Benson_Building.JPG",
+    "work": "Clara Benson 体育馆南北两侧场地、长跨钢架、窗后看台、遮棚、送风与光伏集热管。",
+    "limits": "光伏支架和管路的精确走向未测。",
+    "stage": "checked"
+  },
+  {
+    "id": "O9303310",
+    "sector": "W3",
+    "collections": [
+      "wright"
+    ],
+    "pairs": {
+      "wright": [
+        "wrightEntries-01",
+        "wrightEntries-17",
+        "wrightEntries-12"
+      ]
+    },
+    "source": "https://www.classfind.com/toronto/room/RW110",
+    "work": "Ramsay Wright 实验楼及讲堂各自恢复沿街转角、雨棚、门排、手栏、坡道与屋顶排风。",
+    "limits": "讲堂和实验楼合列，风管连接及门内陈设推算。",
+    "stage": "checked"
+  },
+  {
+    "id": "O8106022",
+    "sector": "W3",
+    "collections": [
+      "warren"
+    ],
+    "pairs": {
+      "warren": [
+        "athleticDoors-01",
+        "athleticDoors-08",
+        "athleticDoors-12",
+        "stevens-05"
+      ]
+    },
+    "source": "https://kpe.utoronto.ca/facility/athletic-centre",
+    "work": "Warren Stevens 北、西、南入口分别建模，保留透玻璃前厅、红色折板、泳池采光面、梁架与屋顶机房。",
+    "limits": "入口采用不同年份的资料，海报小字简化，不开放整座体育馆室内。",
+    "stage": "checked"
+  },
+  {
+    "id": "O8101762",
+    "sector": "W4",
+    "collections": [
+      "daniels"
+    ],
+    "pairs": {
+      "daniels": [
+        "daniels-17",
+        "daniels-01",
+        "daniels-12"
+      ]
+    },
+    "source": "https://www.eraarch.ca/projects/1-spadina-crescent/",
+    "work": "One Spadina 旧校钟塔、石框柳叶窗、多口烟道和新学院北翼折顶、制图室、采光带、屋顶花园。",
+    "limits": "新旧翼合列。桌位和天沟落差为推定。",
+    "stage": "checked"
+  },
+  {
+    "id": "O28516684",
+    "sector": "C2",
+    "collections": [
+      "downey"
+    ],
+    "pairs": {
+      "downey": [
+        "george-03",
+        "masonry-07",
+        "houses-15"
+      ]
+    },
+    "source": "https://www.toronto.ca/legdocs/mmis/2009/pb/bgrd/backgroundfile-20454.pdf#page=5",
+    "work": "97 St George 的 John Downey House。按底座复核砖饰、压砖过梁、折角凸窗、木窗、门廊、烟囱和后楼梯。",
+    "limits": "此无名轮廓与 95 号附连，贴近扩建楼的细部依外露部分补足。",
+    "stage": "checked"
+  },
+  {
+    "id": "O22201203",
+    "sector": "C2",
+    "collections": [
+      "rotmanSouth"
+    ],
+    "pairs": {
+      "rotmanSouth": [
+        "george-02",
+        "george-05",
+        "management-12"
+      ]
+    },
+    "source": "https://www.kpmb.com/project/the-joseph-l-rotman-school-of-management-expansion-university-of-toronto/",
+    "work": "95 St George 的 Rotman South。悬挑讲堂背后有阶梯座席和吸声肋，玻璃转角、雨棚、露台与屋面各自处理。",
+    "limits": "座位、露台种植、设备和吸声节点为近似。",
+    "stage": "checked"
+  },
+  {
+    "id": "O12000960",
+    "sector": "C2",
+    "collections": [
+      "rotmanNorth"
+    ],
+    "pairs": {
+      "rotmanNorth": [
+        "george-01",
+        "george-12",
+        "zeidler-06"
+      ]
+    },
+    "source": "https://commons.wikimedia.org/wiki/File:Fleck_Atrium,_Rotman_School_of_Management.JPG",
+    "work": "Rotman North 砖翼、浅色金属板、连续玻璃中庭、折顶、东院和天窗肋。",
+    "limits": "北侧后勤设备按航片补足。",
+    "stage": "checked"
+  },
+  {
+    "id": "O28516661",
+    "sector": "C2",
+    "collections": [
+      "chapel"
+    ],
+    "pairs": {
+      "chapel": [
+        "george-08",
+        "george-11",
+        "masonry-12"
+      ]
+    },
+    "source": "https://commons.wikimedia.org/wiki/File:St._Thomas_Aquinas_Church_with_Newman_Centre,_Toronto.JPG",
+    "work": "Newman Chapel 与住宅交接、尖拱窗花、石棂、扶壁、东门、山墙与后坡。",
+    "limits": "彩窗图案为几何概括。",
+    "stage": "checked"
+  },
+  {
+    "id": "O22201015",
+    "sector": "C2",
+    "collections": [
+      "newman"
+    ],
+    "pairs": {
+      "newman": [
+        "george-06",
+        "george-09",
+        "houses-12"
+      ]
+    },
+    "source": "https://commons.wikimedia.org/wiki/File:NewmanCentreSouthSide.JPG",
+    "work": "Newman Centre 圆塔片瓦、花岗石基座、红砖、过梁、转角窗、老虎窗与烟道泛水。",
+    "limits": "北坡收口按同楼相邻檐口补足。",
+    "stage": "checked"
+  },
+  {
+    "id": "O12874392",
+    "sector": "C3",
+    "collections": [
+      "whitney"
+    ],
+    "pairs": {
+      "whitney": [
+        "whitney-04",
+        "whitney-12",
+        "whitney-16"
+      ]
+    },
+    "source": "https://www.uc.utoronto.ca/residence",
+    "work": "Whitney Hall 砖石台阶山墙、东院窗、逐个开洞的老虎窗、坡顶交接和成组烟道。",
+    "limits": "内院色差和烟囱内衬按可见部分推算。",
+    "stage": "checked"
+  },
+  {
+    "id": "O12874330",
+    "sector": "C3",
+    "collections": [
+      "morrison"
+    ],
+    "pairs": {
+      "morrison": [
+        "morrison-03",
+        "morrison-12",
+        "morrison-13",
+        "morrison-16"
+      ]
+    },
+    "source": "https://www.uc.utoronto.ca/residence",
+    "work": "Morrison Hall 13 层锌板、外墙竖肋、通高起居室、入口基座、后部楼梯和设备层。",
+    "limits": "家具、设备件和分缝宽度为推测。",
+    "stage": "checked"
+  },
+  {
+    "id": "O13741969",
+    "sector": "C3",
+    "collections": [
+      "ferguson"
+    ],
+    "pairs": {
+      "ferguson": [
+        "ferguson-01",
+        "ferguson-12",
+        "ferguson-13"
+      ]
+    },
+    "source": "https://www.uc.utoronto.ca/students-current-students-food-howard-ferguson-dining-hall",
+    "work": "Ferguson 单层餐厅、高窗、圆窗、铜顶、灯具、东阶和北侧后勤连接。",
+    "limits": "后勤庭院依正射影像推定，餐厅只作外部可见纵深。",
+    "stage": "checked"
+  },
+  {
+    "id": "O8027962",
+    "sector": "C4",
+    "collections": [
+      "wilson"
+    ],
+    "pairs": {
+      "wilson": [
+        "wilsonGates-03",
+        "wilsonGates-12",
+        "wilsonGates-13"
+      ]
+    },
+    "source": "https://commons.wikimedia.org/wiki/File:Sir_Daniel_Wilson_Residence.JPG",
+    "work": "Sir Daniel Wilson 门洞和钟楼、六处院门、弧窗、山花、四座烟囱及钟面。",
+    "limits": "门扇色彩和部分烟道内衬推定。",
+    "stage": "checked"
+  },
+  {
+    "id": "O8032167",
+    "sector": "C4",
+    "collections": [
+      "college"
+    ],
+    "pairs": {
+      "college": [
+        "collegeControl-01",
+        "polychrome-12",
+        "polychrome-05"
+      ]
+    },
+    "source": "https://open.toronto.ca/dataset/3d-massing/",
+    "work": "University College 正门保留为对照，校正板岩朝向、色带和折纹，补西北侧三扇老虎窗。",
+    "limits": "本批仅核对屋面与南侧基准，仍需逐面复查。",
+    "stage": "revised"
+  }
+]

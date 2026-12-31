@@ -1,3 +1,30 @@
+import {collegePole} from './downtown/college.js';
+import {bridgeGrade} from '../../world/campus/downtown/east/bridge-plan.js';
+import { cityBarrier, cityFloor, closeToDistrict } from './downtown/streets.js';
+import {henrySpindles} from './downtown/henry-porches.js';
+import {retainedWall} from './downtown/retained.js';
+import {surface as facadeFloor} from './grade.js';
+import {facades} from './wall-sections.js';
+import {onTrunk} from './trail-grade.js';
+import {sussexDoor} from './sussex-doors.js';
+import { brunswickSolid } from './brunswick-solid.js';
+import { belowAwning } from './college-awning.js';
+import { sussexLanding } from './sussex-west.js';
+import { oslerLanding } from './huron-455.js';
+import { robertLanding } from './robert-village.js';
+import { collegeReturnLanding } from './college-returns.js';
+import { walmerBlocked } from './walmer-place.js';
+import { rossSouthLanding } from './ross-south.js';
+import { collegeRowSolid } from './college-row.js';
+import { gageLanding } from './gage.js';
+import { oldAdminLanding } from './old-admin.js';
+import { stewartSurface } from './college-south.js';
+import { galbraithSurface } from './galbraith.js';
+import {jccSurface} from './jcc.js';
+import {stoop} from './crescent-houses.js';
+import {southernStreet} from '../spadina-corridor.js';
+import { annexZone } from '../spadina.js';
+import { annexWall, collegeThreshold } from './annex.js';
 import { parkPassage } from './quad-park.js';
 import { eastPassage } from './quad-east.js';
 import { westPassage } from './quad-west.js';
@@ -14,6 +41,7 @@ import {inYonge,yongeBlocked} from './yonge.js';
 import { bookshop, mezcalero } from './bloor-road.js';
 import { inExtension, axisBlocked } from './axis.js';
 import { stationBarrier } from './museum.js';
+import { gardinerPlanter } from './park-west.js';
 import { standCollision } from './grandstand.js';
 import { onDeck, rail } from './bridge.js';
 import { collides } from '../barriers.js';
@@ -98,7 +126,27 @@ export function streetView(x) {
   return new Spawn(x, routeY(x), yaw, pitch);
 }
 
-export function playable(x, y) {
+export function playable(x, y, previous) {
+  if (gardinerPlanter(x, y)) return false;
+  if(y>394.87&&y<491.51&&x>141.55&&x<151.22)return false;
+  if (y>=-439 && y< -386 && x> -13 && x<326) {
+    if (annexWall(x,y)) return false;
+    if (collegeThreshold(x,y)) return true;
+  }
+  // Keep all original walls, stops and traffic islands. Only the length
+  // limits of the old side streets are superseded by continuous public paving.
+  if(closeToDistrict(x,y)){
+    if(cityBarrier(x,y,previous))return false;
+    if(cityFloor(x,y,previous)!==undefined){
+      if(x<892 && annexWall(x,y))return false;
+      if(x>636 && x<1330 && axisBlocked(x,y,true))return false;
+      // The Adlaf floor passes over the Queen construction hoarding.
+      // cityBarrier above tests the actual bridge sides at this elevation.
+      if(x>1235 && yongeBlocked(x,y,true) && bridgeGrade(x,y,previous)===undefined)return false;
+      return true;
+    }
+  }
+  if (annexZone(x,y) || southernStreet(x,y)) return !annexWall(x,y);
   if (inYonge(x,y)) return !yongeBlocked(x,y);
   if ((y>=673 || y<=-458) && inExtension(x,y)) return !axisBlocked(x,y);
   // The build retains the authored grades, fills accessible terrain between
@@ -206,6 +254,32 @@ export function playable(x, y) {
 }
 
 export function blocked(x, y, boxes, previous) {
+  if(collegePole(x,y,previous))return true;
+  if(facades.hit(x,y,previous,facadeFloor))return true;
+  // The east return of 141845 reaches the west wall of the Eaton's
+  // building. The original 777 Bay plan ended at the roof court.
+  if (x>1461.78 && x<1472.96 && y> -461.4 && y< -433.2) return true;
+  const annex = brunswickSolid(x,y);
+  if (annex !== undefined) return annex;
+  if (belowAwning(x,y)) return false;
+  if (walmerBlocked(x,y)) return true;
+  const sussex = sussexDoor(x,y);
+  if (sussex !== undefined) return sussex;
+  const design = collegeRowSolid(x,y);
+  if (design !== undefined) return design;
+  // The old rectangular collision hulls bridge the shallow door
+  // recesses. Only clear the door width, stopping at glazing or hardware.
+  // 264 has 0.66 m clear between its jambs. The radius is 0.24 m.
+  if(x>96.42&&x<97.18&&Math.abs(y-1824.119)<.236){
+    const gap=Math.abs(y-1824.119);
+    return x<96.421+Math.max(.383,.352+Math.sqrt(Math.max(0,.24**2-(.33-gap)**2)));
+  }
+  if(x>129.227&&x<130.036&&Math.abs(y+1645.619)<.343){
+    const offset=Math.abs(y+1645.619);
+    return x<129.2274+.365+Math.min(.074,offset*.41);
+  }
+  const landing=stewartSurface(x,y)??galbraithSurface(x,y)??oldAdminLanding(x,y)??gageLanding(x,y)??rossSouthLanding(x,y)??collegeReturnLanding(x,y)??robertLanding(x,y)??oslerLanding(x,y)??sussexLanding(x,y)??jccSurface(x,y,true)??stoop(x,y);
+  if(landing!==undefined)return landing<0;
   // At Museum the temporary footway is above a closed underground wall.
   // Select the station deck before testing the surface detour.
   const subway = stationBarrier(x, y, previous);
@@ -214,8 +288,12 @@ export function blocked(x, y, boxes, previous) {
     const deck = diningSurface(x,y);
     if (deck !== null) return deck < 0;
   }
+  // Cawthra gardens straddle the new zone. Their low hedges, planter
+  // screens and both gate returns also occupy the original College walk.
+  if(x>420&&x<471&&y> -422&&y< -411&&!(previous<-.15||previous>.47)&&retainedWall(x,y))return true;
+  if(henrySpindles(x,y))return true;
   const porch = westPassage(x,y) ?? corePassage(x,y) ?? parkPassage(x,y) ?? eastPassage(x,y);
-  if (porch !== null) return porch;
+  if (porch !== null) return porch || onTrunk(x,y);
   if(y>659&&y<679&&x> -195&&x< -166){
     const z=northSideLevel(x,y);
     if(z!==null)return z<0;
@@ -281,7 +359,7 @@ export function blocked(x, y, boxes, previous) {
   }
   if (rail(x, y, previous)) return true;
   if (onDeck(x, y, previous)) return false;
-  if (!playable(x, y)) {
+  if (!playable(x, y, previous)) {
     return true;
   }
   return collides(x, y, boxes);

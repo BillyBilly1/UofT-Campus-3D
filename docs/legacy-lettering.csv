@@ -1,0 +1,680 @@
+﻿记录,词条,原脚本样式,原 macOS 字体路径（相对 /System/Library/Fonts）,原三角面,同名查找采用,现用开源字体（SIL OFL 1.1）,新三角面,排版宽高比,曲线分辨率,校园调用,唐人街调用
+1,NEW COLLEGE 2003,grotesk,Supplemental/Arial.ttf,1622,是,Arimo Regular,1652,13.1080379,3,1,0
+2,NEW COLLEGE III,grotesk,Supplemental/Arial.ttf,870,是,Arimo Regular,915,11.1786432,3,1,0
+3,WILLCOCKS STREET,grotesk,Supplemental/Arial.ttf,1606,是,Arimo Regular,1588,13.6090984,3,1,0
+4,WILLCOCKS,grotesk,Supplemental/Arial.ttf,1016,被后续同名记录覆盖,Arimo Regular,1070,7.86486483,3,0,0
+5,Faculty of Forestry,grotesk,Supplemental/Arial.ttf,2107,是,Arimo Regular,2113,8.72580624,3,0,0
+6,University of Toronto,grotesk,Supplemental/Arial.ttf,2080,是,Arimo Regular,2155,9.70707512,3,18,0
+7,WILLCOCKS ST,grotesk,Supplemental/Arial.ttf,1339,是,Arimo Regular,1393,10.0085697,3,0,0
+8,St George St,grotesk,Supplemental/Arial.ttf,1830,是,Arimo Regular,1788,6.10405827,3,17,0
+9,Huron St,grotesk,Supplemental/Arial.ttf,648,是,Arimo Regular,690,5.2130599,2,8,8
+10,Robert St,grotesk,Supplemental/Arial.ttf,1243,是,Arimo Regular,1231,5.59036827,3,2,0
+11,Spadina Ave,grotesk,Supplemental/Arial.ttf,1151,是,Arimo Regular,1205,6.02581596,2,16,5
+12,Willcocks St,grotesk,Supplemental/Arial.ttf,1322,是,Arimo Regular,1358,7.25395775,3,16,0
+13,45 WILLCOCKS STREET,grotesk,Supplemental/Arial.ttf,1802,是,Arimo Regular,1829,15.4851704,3,1,0
+14,T O R O N T O,grotesk,Supplemental/Arial.ttf,789,是,Arimo Regular,771,8.90771198,3,0,0
+15,ELEVATOR,grotesk,Supplemental/Arial.ttf,551,是,Arimo Regular,524,7.07844496,3,0,0
+16,Faculty of Arts & Science,grotesk,Supplemental/Arial.ttf,2985,是,Arimo Regular,3021,11.7715921,3,0,0
+17,The Faculty Club,grotesk,Supplemental/Arial.ttf,1610,是,Arimo Regular,1640,7.98543167,3,0,0
+18,Willcocks Common,grotesk,Supplemental/Arial.ttf,1885,是,Arimo Regular,2008,11.3746691,3,5,0
+19,EMERGENCY,grotesk,Supplemental/Arial.ttf,812,是,Arimo Regular,761,8.58970928,3,6,0
+20,Accessible Entrance,grotesk,Supplemental/Arial.ttf,2515,是,Arimo Regular,2575,12.3979864,3,0,0
+21,West Entrance,grotesk,Supplemental/Arial.ttf,1713,是,Arimo Regular,1785,8.94026756,3,0,0
+22,40,wide,Supplemental/Arial Black.ttf,240,是,Archivo Black,250,1.71899736,3,5,0
+23,30,wide,Supplemental/Arial Black.ttf,466,是,Archivo Black,397,1.69920838,3,5,0
+24,WILSON,wide,Supplemental/Arial Black.ttf,500,是,Archivo Black,494,5.90501404,3,1,0
+25,HALL,wide,Supplemental/Arial Black.ttf,99,是,Archivo Black,102,3.97203255,3,1,0
+26,45,wide,Supplemental/Arial Black.ttf,232,是,Archivo Black,290,1.72163594,3,2,0
+27,25,wide,Supplemental/Arial Black.ttf,362,是,Archivo Black,377,1.71372032,3,1,0
+28,20,wide,Supplemental/Arial Black.ttf,370,是,Archivo Black,337,1.71108174,3,6,0
+29,33,wide,Supplemental/Arial Black.ttf,536,是,Archivo Black,494,1.6998682,3,1,0
+30,80,wide,Supplemental/Arial Black.ttf,515,是,Archivo Black,464,1.69129288,3,0,0
+31,41,wide,Supplemental/Arial Black.ttf,91,是,Archivo Black,146,1.56338024,3,0,0
+32,100,wide,Supplemental/Arial Black.ttf,445,是,Archivo Black,346,2.53759885,3,0,0
+33,510,wide,Supplemental/Arial Black.ttf,437,是,Archivo Black,386,2.60356212,3,18,12
+34,8134,wide,Supplemental/Arial Black.ttf,676,是,Archivo Black,707,3.52044868,3,1,0
+35,7358,wide,Supplemental/Arial Black.ttf,833,是,Archivo Black,803,3.48878622,3,1,0
+36,U of T,wide,Supplemental/Arial Black.ttf,411,是,Archivo Black,315,4.29004622,3,2,0
+37,P,wide,Supplemental/Arial Black.ttf,72,是,Archivo Black,90,0.848567486,2,16,11
+38,2,wide,Supplemental/Arial Black.ttf,172,是,Archivo Black,187,0.819584191,3,2,0
+39,1,wide,Supplemental/Arial Black.ttf,49,是,Archivo Black,46,0.563380301,3,2,0
+40,SPADINA,bold,Supplemental/Arial Bold.ttf,492,是,Arimo Bold,522,6.02175331,2,4,1
+41,WILSON HALL,bold,Supplemental/Arial Bold.ttf,608,是,Arimo Bold,878,9.32828045,3,0,0
+42,300 HURON ST,bold,Supplemental/Arial Bold.ttf,1413,是,Arimo Bold,1377,9.59920883,3,1,0
+43,300,bold,Supplemental/Arial Bold.ttf,592,是,Arimo Bold,565,2.16366076,3,2,0
+44,NEW COLLEGE,bold,Supplemental/Arial Bold.ttf,687,是,Arimo Bold,885,9.88918209,3,5,0
+45,WETMORE HALL,bold,Supplemental/Arial Bold.ttf,602,是,Arimo Bold,830,10.9854879,3,1,0
+46,WILLCOCKS,bold,Supplemental/Arial Bold.ttf,827,被后续同名记录覆盖,Arimo Bold,1070,8.10349369,3,0,0
+47,D. G. IVEY,bold,Supplemental/Arial Bold.ttf,448,是,Arimo Bold,421,6.50989437,3,1,0
+48,LIBRARY,bold,Supplemental/Arial Bold.ttf,683,是,Arimo Bold,494,6.10300159,3,1,0
+49,20 WILLCOCKS STREET,bold,Supplemental/Arial Bold.ttf,1715,是,Arimo Bold,1961,15.6901808,3,0,0
+50,FACULTY CLUB,bold,Supplemental/Arial Bold.ttf,965,是,Arimo Bold,884,10.2645121,3,0,0
+51,University,bold,Supplemental/Arial Bold.ttf,1004,是,Arimo Bold,1109,5.12546158,3,0,0
+52,Robert,bold,Supplemental/Arial Bold.ttf,836,是,Arimo Bold,842,4.31140947,3,0,0
+53,St. George,bold,Supplemental/Arial Bold.ttf,1355,是,Arimo Bold,1409,5.30697155,3,0,0
+54,HURON,bold,Supplemental/Arial Bold.ttf,543,是,Arimo Bold,489,4.74604225,3,1,0
+55,NO,bold,Supplemental/Arial Bold.ttf,190,是,Arimo Bold,244,1.87203169,3,2,1
+56,STOPPING,bold,Supplemental/Arial Bold.ttf,938,是,Arimo Bold,938,6.84574842,3,0,1
+57,STOP,bold,Supplemental/Arial Bold.ttf,581,是,Arimo Bold,608,3.56493092,3,4,0
+58,ONE WAY,bold,Supplemental/Arial Bold.ttf,319,是,Arimo Bold,544,6.39709759,3,0,0
+59,ONLY,bold,Supplemental/Arial Bold.ttf,231,是,Arimo Bold,285,3.69525051,3,4,0
+60,MAXIMUM,bold,Supplemental/Arial Bold.ttf,330,是,Arimo Bold,636,6.5197854,3,0,0
+61,ZONE,bold,Supplemental/Arial Bold.ttf,252,是,Arimo Bold,306,3.67084408,3,0,0
+62,SLOW,bold,Supplemental/Arial Bold.ttf,471,是,Arimo Bold,678,3.99934101,3,0,0
+63,CAUTION,bold,Supplemental/Arial Bold.ttf,545,是,Arimo Bold,617,5.98153019,3,0,0
+64,DANGER,bold,Supplemental/Arial Bold.ttf,612,是,Arimo Bold,540,5.74934053,3,15,0
+65,KEEP OUT,bold,Supplemental/Arial Bold.ttf,569,是,Arimo Bold,515,6.77704477,3,15,0
+66,GATE A,bold,Supplemental/Arial Bold.ttf,300,是,Arimo Bold,363,5.03364086,3,1,0
+67,GATE B,bold,Supplemental/Arial Bold.ttf,512,是,Arimo Bold,458,4.97229528,3,1,0
+68,GATE C,bold,Supplemental/Arial Bold.ttf,415,是,Arimo Bold,460,4.96965694,3,1,0
+69,Welcome,bold,Supplemental/Arial Bold.ttf,865,是,Arimo Bold,1000,5.97449684,3,4,0
+70,Arts & Science,bold,Supplemental/Arial Bold.ttf,1754,是,Arimo Bold,1973,9.40091515,3,1,0
+71,SID’S CAFÉ,bold,STHeiti Medium.ttc,866,是,Noto Sans CJK TC Regular,557,6.78091908,3,2,0
+72,100 ST GEORGE ST,bold,Supplemental/Arial Bold.ttf,1719,是,Arimo Bold,1719,12.6196451,3,0,0
+73,ACCESS,bold,Supplemental/Arial Bold.ttf,875,是,Arimo Bold,1037,5.56031609,3,0,0
+74,PAY HERE,bold,Supplemental/Arial Bold.ttf,478,是,Arimo Bold,397,6.97066879,3,0,0
+75,University of,bold,Supplemental/Arial Bold.ttf,1263,是,Arimo Bold,1341,6.40894985,3,3,0
+76,TORONTO,bold,Supplemental/Arial Bold.ttf,735,是,Arimo Bold,771,6.67084408,3,40,0
+77,DEPARTMENT OF CHEMISTRY,bold,Supplemental/Arial Bold.ttf,1623,是,Arimo Bold,1737,19.8543167,3,0,0
+78,15,bold,Supplemental/Arial Bold.ttf,185,是,Arimo Bold,194,1.37207747,3,0,0
+79,30 km/h,bold,Supplemental/Arial Bold.ttf,779,是,Arimo Bold,785,4.88918257,3,0,0
+80,3h,bold,Supplemental/Arial Bold.ttf,353,是,Arimo Bold,347,1.45290589,3,4,0
+81,NO EXIT,bold,Supplemental/Arial Bold.ttf,290,是,Arimo Bold,344,5.27638531,3,0,0
+82,NO PARKING,bold,Supplemental/Arial Bold.ttf,791,是,Arimo Bold,782,8.44920731,3,4,0
+83,SIDNEY SMITH HALL,bold,Supplemental/Arial Bold.ttf,973,是,Arimo Bold,1174,13.4858284,3,2,0
+84,Bike Share Toronto,bold,Supplemental/Arial Bold.ttf,2160,是,Arimo Bold,2160,12.3052092,3,4,0
+85,OPEN,bold,Supplemental/Arial Bold.ttf,365,是,Arimo Bold,374,3.66160965,3,0,19
+86,NO THROUGH ROAD,bold,Supplemental/Arial Bold.ttf,1473,是,Arimo Bold,1374,13.4162254,3,0,0
+87,AED,bold,Supplemental/Arial Bold.ttf,229,是,Arimo Bold,211,2.87994528,3,0,0
+88,Toronto,bold,Supplemental/Arial Bold.ttf,823,是,Arimo Bold,814,5.11208057,3,12,0
+89,SS,bold,Supplemental/Arial Bold.ttf,512,是,Arimo Bold,602,1.68622291,3,1,0
+90,101,bold,Supplemental/Arial Bold.ttf,260,是,Arimo Bold,233,1.95190382,3,0,0
+91,45A,bold,Supplemental/Arial Bold.ttf,220,是,Arimo Bold,310,2.47895789,3,0,0
+92,Willcocks,bold,Supplemental/Arial Bold.ttf,789,是,Arimo Bold,969,6.26912737,3,6,4
+93,M5S,bold,Supplemental/Arial Bold.ttf,438,是,Arimo Bold,603,2.61437058,3,0,0
+94,Spadina,bold,Supplemental/Arial Bold.ttf,1258,是,Arimo Bold,1429,4.128232,3,0,0
+95,73,bold,Supplemental/Arial Bold.ttf,290,是,Arimo Bold,308,1.40480971,3,2,0
+96,Sir Daniel Wilson,bold,Supplemental/Arial Bold.ttf,1667,是,Arimo Bold,1904,10.8872795,3,1,0
+97,Residence,bold,Supplemental/Arial Bold.ttf,1295,是,Arimo Bold,1337,6.72013426,3,3,0
+98,CLEARANCE  3.4m OR 11ft,condensed,Supplemental/Arial Narrow Bold.ttf,1732,是,Archivo (wght 600 wdth 75),2399,14.2730875,3,1,0
+99,FIRE DEPARTMENT,condensed,Supplemental/Arial Narrow Bold.ttf,930,是,Archivo (wght 600 wdth 75),1122,10.7721682,3,1,0
+100,CONNECTION,condensed,Supplemental/Arial Narrow Bold.ttf,752,是,Archivo (wght 600 wdth 75),1355,7.30474949,3,1,0
+101,798,condensed,Supplemental/Arial Narrow Bold.ttf,567,是,Archivo (wght 600 wdth 75),768,1.77369833,3,1,0
+102,FOREST,condensed,Supplemental/Arial Narrow Bold.ttf,652,是,Archivo (wght 600 wdth 75),916,4.38497019,3,1,0
+103,CONSERVATION,condensed,Supplemental/Arial Narrow Bold.ttf,1043,是,Archivo (wght 600 wdth 75),1775,8.77653122,3,1,0
+104,forestry.utoronto.ca,condensed,Supplemental/Arial Narrow Bold.ttf,2366,是,Archivo (wght 600 wdth 75),3443,8.2611866,3,1,0
+105,WILLCOCKS,condensed,Supplemental/Arial Narrow Bold.ttf,800,是,Archivo (wght 600 wdth 75),1439,6.64469337,3,4,0
+106,STREET,condensed,Supplemental/Arial Narrow Bold.ttf,527,是,Archivo (wght 600 wdth 75),686,4.30322981,3,2,0
+107,PRIVATE,condensed,Supplemental/Arial Narrow Bold.ttf,427,是,Archivo (wght 600 wdth 75),487,4.82401085,3,1,0
+108,NO DUMPING,condensed,Supplemental/Arial Narrow Bold.ttf,852,是,Archivo (wght 600 wdth 75),1341,7.05013227,3,1,0
+109,FIRE ROUTE,condensed,Supplemental/Arial Narrow Bold.ttf,759,是,Archivo (wght 600 wdth 75),738,6.57124043,3,0,0
+110,CONSTRUCTION,condensed,Supplemental/Arial Narrow Bold.ttf,1251,是,Archivo (wght 600 wdth 75),1908,8.77521324,3,15,0
+111,AUTHORIZED PERSONNEL ONLY,condensed,Supplemental/Arial Narrow Bold.ttf,1839,是,Archivo (wght 600 wdth 75),2547,17.8351994,3,0,0
+112,STREETCAR STOP,condensed,Supplemental/Arial Narrow Bold.ttf,1430,是,Archivo (wght 600 wdth 75),1976,9.99472618,3,0,0
+113,WILLCOCKS STREET ENTRANCE,condensed,Supplemental/Arial Narrow Bold.ttf,1831,是,Archivo (wght 600 wdth 75),2881,17.7738972,3,0,0
+114,ACCESSIBLE,condensed,Supplemental/Arial Narrow Bold.ttf,1126,是,Archivo (wght 600 wdth 75),1753,7.07844496,3,0,0
+115,NO ENTRY,condensed,Supplemental/Arial Narrow Bold.ttf,467,是,Archivo (wght 600 wdth 75),695,5.64182091,3,0,0
+116,CAMPUS SAFETY,condensed,Supplemental/Arial Narrow Bold.ttf,1092,是,Archivo (wght 600 wdth 75),1863,9.41859055,3,0,0
+117,NO SMOKING,condensed,Supplemental/Arial Narrow Bold.ttf,859,是,Archivo (wght 600 wdth 75),1708,7.10810804,3,2,0
+118,SMOKING,condensed,Supplemental/Arial Narrow Bold.ttf,678,是,Archivo (wght 600 wdth 75),1335,5.18193769,3,2,0
+119,510 SPADINA,condensed,Supplemental/Arial Narrow Bold.ttf,965,是,Archivo (wght 600 wdth 75),1592,7.08174038,3,4,8
+120,TO UNION STATION,condensed,Supplemental/Arial Narrow Bold.ttf,1024,是,Archivo (wght 600 wdth 75),1861,10.4667101,3,6,0
+121,SPADINA STATION,condensed,Supplemental/Arial Narrow Bold.ttf,1142,是,Archivo (wght 600 wdth 75),2021,10.0184574,3,6,0
+122,SCHEDULE,condensed,Supplemental/Arial Narrow Bold.ttf,790,是,Archivo (wght 600 wdth 75),1036,5.99208975,3,0,0
+123,Work Zone,condensed,Supplemental/Arial Narrow Bold.ttf,770,是,Archivo (wght 600 wdth 75),1232,5.77583885,3,0,0
+124,LASH MILLER,condensed,Supplemental/Arial Narrow Bold.ttf,611,是,Archivo (wght 600 wdth 75),1007,7.34937382,3,2,0
+125,DUE TO,condensed,Supplemental/Arial Narrow Bold.ttf,495,是,Archivo (wght 600 wdth 75),567,4.06068563,3,15,0
+126,PEDESTRIAN,condensed,Supplemental/Arial Narrow Bold.ttf,870,是,Archivo (wght 600 wdth 75),1158,6.96506262,3,0,0
+127,Pedestrian,condensed,Supplemental/Arial Narrow Bold.ttf,1380,是,Archivo (wght 600 wdth 75),2100,5.60536861,3,2,0
+128,Zone,condensed,Supplemental/Arial Narrow Bold.ttf,458,是,Archivo (wght 600 wdth 75),647,2.63624144,3,2,0
+129,GATE D,condensed,Supplemental/Arial Narrow Bold.ttf,429,是,Archivo (wght 600 wdth 75),561,4.07651711,3,0,0
+130,HARD HAT,condensed,Supplemental/Arial Narrow Bold.ttf,495,是,Archivo (wght 600 wdth 75),558,5.87107754,3,0,0
+131,SITE,condensed,Supplemental/Arial Narrow Bold.ttf,304,是,Archivo (wght 600 wdth 75),517,2.36585355,3,0,0
+132,10,condensed,Supplemental/Arial Narrow Bold.ttf,184,是,Archivo (wght 600 wdth 75),313,1.10420847,3,4,1
+133,AUTHORIZED,condensed,Supplemental/Arial Narrow Bold.ttf,777,是,Archivo (wght 600 wdth 75),861,7.20514536,3,4,0
+134,CONSTRUCTION ENTRANCE,condensed,Supplemental/Arial Narrow Bold.ttf,1755,是,Archivo (wght 600 wdth 75),2664,15.2636757,3,3,0
+135,NO ACCESS,condensed,Supplemental/Arial Narrow Bold.ttf,1020,是,Archivo (wght 600 wdth 75),1836,6.4436388,3,4,0
+136,RECYCLING,condensed,Supplemental/Arial Narrow Bold.ttf,764,是,Archivo (wght 600 wdth 75),1013,6.37401104,3,4,0
+137,LITTER,condensed,Supplemental/Arial Narrow Bold.ttf,281,是,Archivo (wght 600 wdth 75),227,3.91473389,3,28,0
+138,LANDFILL,condensed,Supplemental/Arial Narrow Bold.ttf,309,是,Archivo (wght 600 wdth 75),447,5.47544336,3,4,0
+139,RETURN,condensed,Supplemental/Arial Narrow Bold.ttf,562,是,Archivo (wght 600 wdth 75),523,4.51911449,3,4,0
+140,Bike Share,condensed,Supplemental/Arial Narrow Bold.ttf,1262,是,Archivo (wght 600 wdth 75),1892,5.59854937,3,0,0
+141,MATERIALS,condensed,Supplemental/Arial Narrow Bold.ttf,600,是,Archivo (wght 600 wdth 75),1062,6.32366514,3,0,0
+142,NOTICE,condensed,Supplemental/Arial Narrow Bold.ttf,395,是,Archivo (wght 600 wdth 75),653,4.04749346,3,7,2
+143,DETOUR,condensed,Supplemental/Arial Narrow Bold.ttf,672,是,Archivo (wght 600 wdth 75),690,4.59036922,3,0,0
+144,ENTRANCE,condensed,Supplemental/Arial Narrow Bold.ttf,504,是,Archivo (wght 600 wdth 75),756,6.01583099,3,0,0
+145,St. George St,condensed,Supplemental/Arial Narrow Bold.ttf,1654,是,Archivo (wght 600 wdth 75),2721,5.49271584,3,2,0
+146,510A,condensed,Supplemental/Arial Narrow Bold.ttf,362,是,Archivo (wght 600 wdth 75),647,2.62725449,3,0,0
+147,TO UNION,condensed,Supplemental/Arial Narrow Bold.ttf,518,是,Archivo (wght 600 wdth 75),884,5.30408907,3,0,0
+148,TTC,condensed,Supplemental/Arial Narrow Bold.ttf,144,是,Archivo (wght 600 wdth 75),189,2.07321882,2,14,7
+149,10 km/h,condensed,Supplemental/Arial Narrow Bold.ttf,524,是,Archivo (wght 600 wdth 75),761,3.96372008,3,0,0
+150,SCIENCE,condensed,Supplemental/Arial Narrow Bold.ttf,640,是,Archivo (wght 600 wdth 75),1072,4.8246541,3,0,0
+151,LABS,condensed,Supplemental/Arial Narrow Bold.ttf,514,是,Archivo (wght 600 wdth 75),796,2.87343454,3,0,0
+152,310,condensed,Supplemental/Arial Narrow Bold.ttf,416,是,Archivo (wght 600 wdth 75),638,1.77488315,3,2,0
+153,898882,condensed,Supplemental/Arial Narrow Bold.ttf,1560,是,Archivo (wght 600 wdth 75),1926,3.63885164,3,2,0
+154,Text to,condensed,Supplemental/Arial Narrow Bold.ttf,559,是,Archivo (wght 600 wdth 75),757,3.63020086,3,2,0
+155,Next vehicle,condensed,Supplemental/Arial Narrow Bold.ttf,888,是,Archivo (wght 600 wdth 75),1518,6.4503355,3,2,0
+156,astral,condensed,Supplemental/Arial Narrow Bold.ttf,646,是,Archivo (wght 600 wdth 75),1024,2.88993287,2,12,1
+157,Plan your trip,condensed,Supplemental/Arial Narrow Bold.ttf,1332,是,Archivo (wght 600 wdth 75),1779,5.60938263,3,2,0
+158,Union Station,condensed,Supplemental/Arial Narrow Bold.ttf,1550,是,Archivo (wght 600 wdth 75),2087,7.0415287,3,2,4
+159,Spadina Station,condensed,Supplemental/Arial Narrow Bold.ttf,2242,是,Archivo (wght 600 wdth 75),3358,6.60527658,3,2,4
+160,Sussex,condensed,Supplemental/Arial Narrow Bold.ttf,944,是,Archivo (wght 600 wdth 75),1775,3.82729053,3,2,4
+161,Harbord,condensed,Supplemental/Arial Narrow Bold.ttf,957,是,Archivo (wght 600 wdth 75),1350,4.22885895,3,2,4
+162,College,condensed,Supplemental/Arial Narrow Bold.ttf,885,是,Archivo (wght 600 wdth 75),1463,3.08012486,3,2,4
+163,Nassau,condensed,Supplemental/Arial Narrow Bold.ttf,1087,是,Archivo (wght 600 wdth 75),1948,3.84563732,3,2,0
+164,Dundas,condensed,Supplemental/Arial Narrow Bold.ttf,1041,是,Archivo (wght 600 wdth 75),1515,3.99798632,3,2,8
+165,Sullivan,condensed,Supplemental/Arial Narrow Bold.ttf,812,是,Archivo (wght 600 wdth 75),1244,4.13117981,3,2,0
+166,Queen,condensed,Supplemental/Arial Narrow Bold.ttf,740,是,Archivo (wght 600 wdth 75),1061,3.07753348,3,2,4
+167,King,condensed,Supplemental/Arial Narrow Bold.ttf,436,是,Archivo (wght 600 wdth 75),693,1.84449136,3,2,4
+168,Front,condensed,Supplemental/Arial Narrow Bold.ttf,487,是,Archivo (wght 600 wdth 75),604,2.78187895,3,2,0
+169,Bremner,condensed,Supplemental/Arial Narrow Bold.ttf,993,是,Archivo (wght 600 wdth 75),1350,4.56711388,3,2,0
+170,Queens Quay,condensed,Supplemental/Arial Narrow Bold.ttf,1619,是,Archivo (wght 600 wdth 75),2489,5.58168554,3,2,4
+171,Rees,condensed,Supplemental/Arial Narrow Bold.ttf,673,是,Archivo (wght 600 wdth 75),1081,2.55771804,3,2,0
+172,Harbourfront,condensed,Supplemental/Arial Narrow Bold.ttf,1466,是,Archivo (wght 600 wdth 75),1925,6.73861361,3,2,0
+173,Ferry Docks,condensed,Supplemental/Arial Narrow Bold.ttf,1108,是,Archivo (wght 600 wdth 75),1750,5.00948858,3,2,0
+174,You are here,condensed,Supplemental/Arial Narrow Bold.ttf,1277,是,Archivo (wght 600 wdth 75),1898,6.78523493,3,2,0
+175,Lake Ontario,condensed,Supplemental/Arial Narrow Bold.ttf,1363,是,Archivo (wght 600 wdth 75),1963,6.64775705,3,2,0
+176,Northbound,condensed,Supplemental/Arial Narrow Bold.ttf,1209,是,Archivo (wght 600 wdth 75),1674,6.29194641,3,1,6
+177,Southbound,condensed,Supplemental/Arial Narrow Bold.ttf,1461,是,Archivo (wght 600 wdth 75),2040,6.40738344,3,1,6
+178,Whitney Hall,condensed,Supplemental/Arial Narrow Bold.ttf,931,是,Archivo (wght 600 wdth 75),1519,5.24934101,3,1,0
+179,Ramsay Wright Zoological Laboratories,condensed,Supplemental/Arial Narrow Bold.ttf,4666,是,Archivo (wght 600 wdth 75),7322,16.6188717,3,1,0
+180,85,condensed,Supplemental/Arial Narrow Bold.ttf,444,是,Archivo (wght 600 wdth 75),561,1.16688919,3,1,0
+181,63,condensed,Supplemental/Arial Narrow Bold.ttf,442,是,Archivo (wght 600 wdth 75),670,1.1516366,3,1,0
+182,110,condensed,Supplemental/Arial Narrow Bold.ttf,224,是,Archivo (wght 600 wdth 75),368,1.72812295,3,1,0
+183,School of Graduate Studies,condensed,Supplemental/Arial Narrow Bold.ttf,3381,是,Archivo (wght 600 wdth 75),5184,14.4251833,3,1,0
+184,Student Services,condensed,Supplemental/Arial Narrow Bold.ttf,1977,是,Archivo (wght 600 wdth 75),3291,8.88991451,3,1,0
+185,Harbord St,condensed,Supplemental/Arial Narrow Bold.ttf,1292,是,Archivo (wght 600 wdth 75),1910,5.62425852,3,6,0
+186,Hoskin Ave,condensed,Supplemental/Arial Narrow Bold.ttf,778,是,Archivo (wght 600 wdth 75),1330,6.01140928,3,2,0
+187,HELEN GARDINER PHELAN,condensed,Supplemental/Arial Narrow Bold.ttf,1222,是,Archivo (wght 600 wdth 75),1564,14.6596289,3,1,0
+188,P L A Y H O U S E,condensed,Supplemental/Arial Narrow Bold.ttf,789,是,Archivo (wght 600 wdth 75),1149,9.21555805,3,1,0
+189,Willcocks St /,condensed,Supplemental/Arial Narrow Bold.ttf,1080,是,Archivo (wght 600 wdth 75),2022,7.13579416,3,2,0
+190,BIKE SHARE,condensed,Supplemental/Arial Narrow Bold.ttf,821,是,Archivo (wght 600 wdth 75),1049,6.69017744,3,0,0
+191,RETURN BIKE,condensed,Supplemental/Arial Narrow Bold.ttf,867,是,Archivo (wght 600 wdth 75),831,7.55600357,3,1,0
+192,Canada,condensed,Supplemental/Arial Narrow Bold.ttf,1238,是,Archivo (wght 600 wdth 75),1805,3.91094971,3,0,0
+193,POST,condensed,Supplemental/Arial Narrow Bold.ttf,545,是,Archivo (wght 600 wdth 75),854,2.9110086,3,1,0
+194,CANADA,condensed,Supplemental/Arial Narrow Bold.ttf,437,是,Archivo (wght 600 wdth 75),773,4.74010515,3,1,1
+195,COURRIER,condensed,Supplemental/Arial Narrow Bold.ttf,1000,是,Archivo (wght 600 wdth 75),991,5.84762526,3,0,0
+196,MAIL,condensed,Supplemental/Arial Narrow Bold.ttf,96,是,Archivo (wght 600 wdth 75),333,2.68349242,3,1,0
+197,PUSH,condensed,Supplemental/Arial Narrow Bold.ttf,528,是,Archivo (wght 600 wdth 75),714,2.90969014,3,0,4
+198,WILLCOCKS COMMON,condensed,Supplemental/Arial Narrow Bold.ttf,1356,是,Archivo (wght 600 wdth 75),2700,12.0843773,3,0,0
+199,Campus Map,condensed,Supplemental/Arial Narrow Bold.ttf,1553,是,Archivo (wght 600 wdth 75),2555,5.44010544,3,2,0
+200,YOU ARE HERE,condensed,Supplemental/Arial Narrow Bold.ttf,825,是,Archivo (wght 600 wdth 75),873,8.37730885,3,4,0
+201,LOCATION,condensed,Supplemental/Arial Narrow Bold.ttf,563,是,Archivo (wght 600 wdth 75),992,5.61147738,3,0,0
+202,AMPERE,condensed,Supplemental/Arial Narrow Bold.ttf,447,是,Archivo (wght 600 wdth 75),621,4.84311056,3,1,0
+203,DIESEL,condensed,Supplemental/Arial Narrow Bold.ttf,494,是,Archivo (wght 600 wdth 75),692,3.88464046,3,2,0
+204,TRANSFER,condensed,Supplemental/Arial Narrow Bold.ttf,737,是,Archivo (wght 600 wdth 75),995,5.99538565,3,2,0
+205,TANK,condensed,Supplemental/Arial Narrow Bold.ttf,117,是,Archivo (wght 600 wdth 75),270,3.15347886,3,2,0
+206,1202,condensed,Supplemental/Arial Narrow Bold.ttf,492,是,Archivo (wght 600 wdth 75),867,2.35070133,3,2,0
+207,WHMIS,condensed,Supplemental/Arial Narrow Bold.ttf,356,是,Archivo (wght 600 wdth 75),929,3.7547791,3,0,0
+208,SWING,condensed,Supplemental/Arial Narrow Bold.ttf,491,是,Archivo (wght 600 wdth 75),1061,3.64403439,3,0,0
+209,LOADING,condensed,Supplemental/Arial Narrow Bold.ttf,580,是,Archivo (wght 600 wdth 75),904,4.95514536,3,0,0
+210,EVERY DAY,condensed,Supplemental/Arial Narrow Bold.ttf,509,是,Archivo (wght 600 wdth 75),569,6.53615284,3,0,0
+211,EAST,condensed,Supplemental/Arial Narrow Bold.ttf,327,是,Archivo (wght 600 wdth 75),606,2.84772587,3,0,0
+212,WEST,condensed,Supplemental/Arial Narrow Bold.ttf,331,是,Archivo (wght 600 wdth 75),733,3.17139101,3,0,0
+213,HAR BORD,condensed,Supplemental/Arial Narrow Bold.ttf,963,是,Archivo (wght 600 wdth 75),1014,5.83113384,3,0,0
+214,75,condensed,Supplemental/Arial Narrow Bold.ttf,203,是,Archivo (wght 600 wdth 75),332,1.1869477,3,3,1
+215,WALK,condensed,Supplemental/Arial Narrow Bold.ttf,120,是,Archivo (wght 600 wdth 75),375,3.42905831,3,0,0
+216,WAIT,condensed,Supplemental/Arial Narrow Bold.ttf,102,是,Archivo (wght 600 wdth 75),357,2.89904499,3,0,0
+217,2h,condensed,Supplemental/Arial Narrow Bold.ttf,257,是,Archivo (wght 600 wdth 75),419,1.22622287,3,0,0
+218,Mon - Sat,condensed,Supplemental/Arial Narrow Bold.ttf,932,是,Archivo (wght 600 wdth 75),1544,4.88925505,3,6,0
+219,PAY PARKING,condensed,Supplemental/Arial Narrow Bold.ttf,782,是,Archivo (wght 600 wdth 75),1013,7.54419518,3,6,0
+220,Display Ticket,condensed,Supplemental/Arial Narrow Bold.ttf,1355,是,Archivo (wght 600 wdth 75),2120,5.87928295,3,0,0
+221,PAY BY PLATE,condensed,Supplemental/Arial Narrow Bold.ttf,679,是,Archivo (wght 600 wdth 75),802,8.19713497,3,7,0
+222,9AM - 9PM,condensed,Supplemental/Arial Narrow Bold.ttf,669,是,Archivo (wght 600 wdth 75),1338,5.55340481,3,6,0
+223,GREEN P,condensed,Supplemental/Arial Narrow Bold.ttf,583,是,Archivo (wght 600 wdth 75),688,4.88126612,3,0,0
+224,NO STANDING,condensed,Supplemental/Arial Narrow Bold.ttf,880,是,Archivo (wght 600 wdth 75),1591,7.59854889,3,0,0
+225,TOW AWAY,condensed,Supplemental/Arial Narrow Bold.ttf,340,是,Archivo (wght 600 wdth 75),958,6.25329781,3,4,0
+226,LOADING ZONE,condensed,Supplemental/Arial Narrow Bold.ttf,823,是,Archivo (wght 600 wdth 75),1339,8.35290241,3,4,0
+227,BUS STOP,condensed,Supplemental/Arial Narrow Bold.ttf,1134,是,Archivo (wght 600 wdth 75),1641,5.52735615,3,0,0
+228,ST GEORGE,condensed,Supplemental/Arial Narrow Bold.ttf,1014,是,Archivo (wght 600 wdth 75),1440,6.48780537,3,0,0
+229,SCHOOL,condensed,Supplemental/Arial Narrow Bold.ttf,742,是,Archivo (wght 600 wdth 75),1231,4.66183233,3,0,0
+230,9,condensed,Supplemental/Arial Narrow Bold.ttf,210,是,Archivo (wght 600 wdth 75),345,0.536048055,3,0,0
+231,NORTH,condensed,Supplemental/Arial Narrow Bold.ttf,414,是,Archivo (wght 600 wdth 75),552,3.77044845,3,0,0
+232,SOUTH,condensed,Supplemental/Arial Narrow Bold.ttf,571,是,Archivo (wght 600 wdth 75),871,3.74950576,3,0,0
+233,75 St George St,condensed,Supplemental/Arial Narrow Bold.ttf,1847,是,Archivo (wght 600 wdth 75),3043,6.45941734,3,0,0
+234,Morrison Hall,condensed,Supplemental/Arial Narrow Bold.ttf,1183,是,Archivo (wght 600 wdth 75),1924,7.0449667,3,2,0
+235,3406,condensed,Supplemental/Arial Narrow Bold.ttf,628,是,Archivo (wght 600 wdth 75),1073,2.41416168,3,8,0
+236,Park. Pay. Go.,condensed,Supplemental/Arial Narrow Bold.ttf,1366,是,Archivo (wght 600 wdth 75),1867,5.75442266,3,2,0
+237,LOCATION ID,condensed,Supplemental/Arial Narrow Bold.ttf,735,是,Archivo (wght 600 wdth 75),1149,7.06002617,3,2,0
+238,Payment Options,condensed,Supplemental/Arial Narrow Bold.ttf,1956,是,Archivo (wght 600 wdth 75),2904,7.08116531,3,2,0
+239,PARKING,condensed,Supplemental/Arial Narrow Bold.ttf,592,是,Archivo (wght 600 wdth 75),763,4.95910263,3,0,0
+240,TICKET,condensed,Supplemental/Arial Narrow Bold.ttf,270,是,Archivo (wght 600 wdth 75),336,3.9525063,3,0,0
+241,RECEIPT,condensed,Supplemental/Arial Narrow Bold.ttf,557,是,Archivo (wght 600 wdth 75),560,4.69591045,3,1,0
+242,Tap,condensed,Supplemental/Arial Narrow Bold.ttf,448,是,Archivo (wght 600 wdth 75),667,1.54438508,3,1,0
+243,PARK HERE,condensed,Supplemental/Arial Narrow Bold.ttf,655,是,Archivo (wght 600 wdth 75),604,6.60436487,3,0,0
+244,17,condensed,Supplemental/Arial Narrow Bold.ttf,98,是,Archivo (wght 600 wdth 75),152,1.12771738,3,0,0
+245,1983,condensed,Supplemental/Arial Narrow Bold.ttf,781,是,Archivo (wght 600 wdth 75),1051,2.35714269,3,8,0
+246,ALL-WAY,condensed,Supplemental/Arial Narrow Bold.ttf,170,是,Archivo (wght 600 wdth 75),494,5.28103638,3,4,0
+247,8AM - 9PM,condensed,Supplemental/Arial Narrow Bold.ttf,758,是,Archivo (wght 600 wdth 75),1319,5.54272366,3,0,0
+248,9AM - 6PM,condensed,Supplemental/Arial Narrow Bold.ttf,669,是,Archivo (wght 600 wdth 75),1338,5.55340481,3,4,0
+249,Mon - Fri,condensed,Supplemental/Arial Narrow Bold.ttf,457,是,Archivo (wght 600 wdth 75),733,4.60134172,3,4,0
+250,Sat,condensed,Supplemental/Arial Narrow Bold.ttf,602,是,Archivo (wght 600 wdth 75),962,1.66842437,3,0,0
+251,Except by Permit,condensed,Supplemental/Arial Narrow Bold.ttf,1522,是,Archivo (wght 600 wdth 75),2206,7.10753822,3,4,0
+252,12:01AM - 7AM,condensed,Supplemental/Arial Narrow Bold.ttf,606,是,Archivo (wght 600 wdth 75),1386,7.81028748,3,4,0
+253,DISMOUNT,condensed,Supplemental/Arial Narrow Bold.ttf,774,是,Archivo (wght 600 wdth 75),1317,5.8002634,3,0,0
+254,Private Road,condensed,Supplemental/Arial Narrow Bold.ttf,1541,是,Archivo (wght 600 wdth 75),2078,6.73691273,3,0,0
+255,No Exit,condensed,Supplemental/Arial Narrow Bold.ttf,375,是,Archivo (wght 600 wdth 75),540,3.78456354,3,0,0
+256,Authorized Vehicles Only,condensed,Supplemental/Arial Narrow Bold.ttf,2135,是,Archivo (wght 600 wdth 75),3380,10.522893,3,2,0
+257,M O R R I S O N   H A L L,condensed,Supplemental/Arial Narrow Bold.ttf,1072,是,Archivo (wght 600 wdth 75),1711,12.9288054,3,1,0
+258,St. George Street,condensed,Supplemental/Arial Narrow Bold.ttf,2124,是,Archivo (wght 600 wdth 75),3443,7.09521389,3,3,0
+259,Howard Ferguson Dining Hall,condensed,Supplemental/Arial Narrow Bold.ttf,2894,是,Archivo (wght 600 wdth 75),4464,12.2698984,3,2,0
+260,COFFEE,condensed,Supplemental/Arial Narrow Bold.ttf,425,是,Archivo (wght 600 wdth 75),596,4.38522434,3,1,0
+261,Café,condensed,Supplemental/Arial Narrow Bold.ttf,669,是,Archivo (wght 600 wdth 75),993,2.30408955,3,1,0
+262,79,condensed,Supplemental/Arial Narrow Bold.ttf,268,是,Archivo (wght 600 wdth 75),442,1.14753008,3,0,0
+263,65,condensed,Supplemental/Arial Narrow Bold.ttf,355,是,Archivo (wght 600 wdth 75),580,1.16566467,3,1,0
+264,Student Life,condensed,Supplemental/Arial Narrow Bold.ttf,1269,是,Archivo (wght 600 wdth 75),1842,6.31245947,3,0,0
+265,Food Services,condensed,Supplemental/Arial Narrow Bold.ttf,1508,是,Archivo (wght 600 wdth 75),2564,7.43375063,3,0,0
+266,Common Room,condensed,Supplemental/Arial Narrow Bold.ttf,1673,是,Archivo (wght 600 wdth 75),2153,8.12071228,3,0,0
+267,Please Recycle,condensed,Supplemental/Arial Narrow Bold.ttf,1731,是,Archivo (wght 600 wdth 75),2787,6.29994678,3,0,0
+268,Staff Only,condensed,Supplemental/Arial Narrow Bold.ttf,1165,是,Archivo (wght 600 wdth 75),1759,4.08064508,3,1,0
+269,Autodoor,condensed,Supplemental/Arial Narrow Bold.ttf,984,是,Archivo (wght 600 wdth 75),1353,5.08456373,3,0,0
+270,Information,condensed,Supplemental/Arial Narrow Bold.ttf,1329,是,Archivo (wght 600 wdth 75),1743,5.94587469,3,1,0
+271,Directory,condensed,Supplemental/Arial Narrow Bold.ttf,961,是,Archivo (wght 600 wdth 75),1369,3.80759025,3,1,0
+272,100 St. George Street,condensed,Supplemental/Arial Narrow Bold.ttf,2452,是,Archivo (wght 600 wdth 75),4014,8.75858593,3,1,0
+273,Office of the Dean,condensed,Supplemental/Arial Narrow Bold.ttf,1947,是,Archivo (wght 600 wdth 75),2775,9.35620117,3,0,0
+274,Events,condensed,Supplemental/Arial Narrow Bold.ttf,626,是,Archivo (wght 600 wdth 75),1064,3.55973125,3,1,0
+275,Welcome to Sidney Smith,condensed,Supplemental/Arial Narrow Bold.ttf,2515,是,Archivo (wght 600 wdth 75),4066,10.6207085,3,1,0
+276,Pull,condensed,Supplemental/Arial Narrow Bold.ttf,273,是,Archivo (wght 600 wdth 75),276,1.90805352,3,6,0
+277,EXIT,condensed,Supplemental/Arial Narrow Bold.ttf,100,是,Archivo (wght 600 wdth 75),106,2.43860841,3,1,0
+278,College St,condensed,Supplemental/Arial Narrow Bold.ttf,1220,是,Archivo (wght 600 wdth 75),2023,4.22008324,3,12,0
+279,Ursula Franklin St,condensed,Supplemental/Arial Narrow Bold.ttf,1818,是,Archivo (wght 600 wdth 75),2643,9.38101482,3,6,0
+280,Bancroft Ave,condensed,Supplemental/Arial Narrow Bold.ttf,1385,是,Archivo (wght 600 wdth 75),1988,6.77359676,3,2,0
+281,Galbraith Rd,condensed,Supplemental/Arial Narrow Bold.ttf,1534,是,Archivo (wght 600 wdth 75),2056,6.52440643,3,2,0
+282,Spadina Cres,condensed,Supplemental/Arial Narrow Bold.ttf,1816,是,Archivo (wght 600 wdth 75),2923,5.58944559,3,2,0
+283,Henry St,condensed,Supplemental/Arial Narrow Bold.ttf,801,是,Archivo (wght 600 wdth 75),1263,3.5176897,3,2,0
+284,Beverley St,condensed,Supplemental/Arial Narrow Bold.ttf,1202,是,Archivo (wght 600 wdth 75),1913,4.68522358,3,2,0
+285,Ross St,condensed,Supplemental/Arial Narrow Bold.ttf,1078,是,Archivo (wght 600 wdth 75),1801,4.02636766,3,2,0
+286,BAHEN CENTRE FOR INFORMATION TECHNOLOGY,condensed,Supplemental/Arial Narrow Bold.ttf,2627,是,Archivo (wght 600 wdth 75),3947,27.611475,3,1,0
+287,40 ST GEORGE ST,condensed,Supplemental/Arial Narrow Bold.ttf,1460,是,Archivo (wght 600 wdth 75),2316,9.80092239,3,0,0
+288,DANIELS,condensed,Supplemental/Arial Narrow Bold.ttf,521,是,Archivo (wght 600 wdth 75),872,4.72379732,3,1,0
+289,1 SPADINA CRESCENT,condensed,Supplemental/Arial Narrow Bold.ttf,1505,是,Archivo (wght 600 wdth 75),2306,12.18787,3,1,0
+290,214,condensed,Supplemental/Arial Narrow Bold.ttf,236,是,Archivo (wght 600 wdth 75),477,1.84850538,3,0,0
+291,COLLEGE,condensed,Supplemental/Arial Narrow Bold.ttf,579,是,Archivo (wght 600 wdth 75),831,5.24736214,3,0,0
+292,506 CARLTON,condensed,Supplemental/Arial Narrow Bold.ttf,1076,是,Archivo (wght 600 wdth 75),1685,7.43271828,3,4,0
+293,Huron,condensed,Supplemental/Arial Narrow Bold.ttf,517,是,Archivo (wght 600 wdth 75),634,3.15906,3,0,0
+294,BOOKS,condensed,Supplemental/Arial Narrow Bold.ttf,805,是,Archivo (wght 600 wdth 75),1231,3.92485166,3,0,0
+295,CAFE,condensed,Supplemental/Arial Narrow Bold.ttf,243,是,Archivo (wght 600 wdth 75),375,2.90699196,3,0,0
+296,FLOWERS,condensed,Supplemental/Arial Narrow Bold.ttf,683,是,Archivo (wght 600 wdth 75),1136,5.39881325,3,0,0
+297,BAKERY,condensed,Supplemental/Arial Narrow Bold.ttf,530,是,Archivo (wght 600 wdth 75),548,4.7530694,3,0,0
+298,MARKET,condensed,Supplemental/Arial Narrow Bold.ttf,337,是,Archivo (wght 600 wdth 75),520,4.79331493,3,0,0
+299,OPTICAL,condensed,Supplemental/Arial Narrow Bold.ttf,514,是,Archivo (wght 600 wdth 75),742,4.77902317,3,0,0
+300,PHARMACY,condensed,Supplemental/Arial Narrow Bold.ttf,619,是,Archivo (wght 600 wdth 75),928,6.31860113,3,0,0
+301,DENTAL,condensed,Supplemental/Arial Narrow Bold.ttf,295,是,Archivo (wght 600 wdth 75),433,4.52660322,3,0,0
+302,JEWELLERY,condensed,Supplemental/Arial Narrow Bold.ttf,464,是,Archivo (wght 600 wdth 75),617,6.86519098,3,0,0
+303,RESTAURANT,condensed,Supplemental/Arial Narrow Bold.ttf,888,是,Archivo (wght 600 wdth 75),1194,7.51878643,3,0,0
+304,NOODLES,condensed,Supplemental/Arial Narrow Bold.ttf,784,是,Archivo (wght 600 wdth 75),1279,5.33750868,3,0,0
+305,TEA,condensed,Supplemental/Arial Narrow Bold.ttf,89,是,Archivo (wght 600 wdth 75),155,2.26193714,3,0,22
+306,PIZZA,condensed,Supplemental/Arial Narrow Bold.ttf,231,是,Archivo (wght 600 wdth 75),288,3.22169161,3,0,0
+307,BICYCLES,condensed,Supplemental/Arial Narrow Bold.ttf,846,是,Archivo (wght 600 wdth 75),1197,5.46143723,3,0,0
+308,SHOP,condensed,Supplemental/Arial Narrow Bold.ttf,557,是,Archivo (wght 600 wdth 75),866,3.04614353,3,0,0
+309,KOFFLER STUDENT SERVICES CENTRE,condensed,Supplemental/Arial Narrow Bold.ttf,2441,是,Archivo (wght 600 wdth 75),3353,21.3862915,3,2,0
+310,214 COLLEGE STREET,condensed,Supplemental/Arial Narrow Bold.ttf,1342,是,Archivo (wght 600 wdth 75),1994,12.1298618,3,2,0
+311,Dundas St W,condensed,Supplemental/Arial Narrow Bold.ttf,1413,是,Archivo (wght 600 wdth 75),2301,6.74555063,3,0,20
+312,PHO,condensed,Supplemental/Arial Narrow Bold.ttf,319,是,Archivo (wght 600 wdth 75),415,2.2757256,3,0,0
+313,CHINATOWN,condensed,Supplemental/Arial Narrow Bold.ttf,493,是,Archivo (wght 600 wdth 75),1093,6.74934053,3,0,0
+314,BOOKSTORE,condensed,Supplemental/Arial Narrow Bold.ttf,1191,是,Archivo (wght 600 wdth 75),1668,6.99934101,3,0,0
+315,STUDENT COMMONS,condensed,Supplemental/Arial Narrow Bold.ttf,1424,是,Archivo (wght 600 wdth 75),2609,11.343441,3,1,0
+316,230,condensed,Supplemental/Arial Narrow Bold.ttf,530,是,Archivo (wght 600 wdth 75),860,1.78891122,3,1,0
+317,230 COLLEGE STREET,condensed,Supplemental/Arial Narrow Bold.ttf,1636,是,Archivo (wght 600 wdth 75),2377,12.1298618,3,1,0
+318,UTSU,condensed,Supplemental/Arial Narrow Bold.ttf,508,是,Archivo (wght 600 wdth 75),685,2.84574819,3,1,0
+319,THE,condensed,Supplemental/Arial Narrow Bold.ttf,90,是,Archivo (wght 600 wdth 75),90,2.20941329,3,0,0
+320,264,condensed,Supplemental/Arial Narrow Bold.ttf,406,是,Archivo (wght 600 wdth 75),767,1.8176353,3,1,0
+321,260,condensed,Supplemental/Arial Narrow Bold.ttf,508,是,Archivo (wght 600 wdth 75),880,1.78891122,3,0,0
+322,258A,condensed,Supplemental/Arial Narrow Bold.ttf,631,是,Archivo (wght 600 wdth 75),937,2.64753008,3,0,0
+323,256,condensed,Supplemental/Arial Narrow Bold.ttf,509,是,Archivo (wght 600 wdth 75),857,1.80427516,3,0,0
+324,254,condensed,Supplemental/Arial Narrow Bold.ttf,341,是,Archivo (wght 600 wdth 75),657,1.8176353,3,0,0
+325,455,condensed,Supplemental/Arial Narrow Bold.ttf,332,是,Archivo (wght 600 wdth 75),615,1.81696725,3,0,0
+326,455A,condensed,Supplemental/Arial Narrow Bold.ttf,365,是,Archivo (wght 600 wdth 75),714,2.65664673,3,0,0
+327,457,condensed,Supplemental/Arial Narrow Bold.ttf,245,是,Archivo (wght 600 wdth 75),477,1.80093515,3,0,0
+328,459,condensed,Supplemental/Arial Narrow Bold.ttf,397,是,Archivo (wght 600 wdth 75),725,1.79773021,3,0,0
+329,7,condensed,Supplemental/Arial Narrow Bold.ttf,58,是,Archivo (wght 600 wdth 75),97,0.544951618,3,3,0
+330,ELEVEN,condensed,Supplemental/Arial Narrow Bold.ttf,165,是,Archivo (wght 600 wdth 75),309,4.40791273,3,3,0
+331,Smoke's,condensed,Supplemental/Arial Narrow Bold.ttf,992,是,Archivo (wght 600 wdth 75),1688,4.41595173,3,1,0
+332,POUTINERIE,condensed,Supplemental/Arial Narrow Bold.ttf,724,是,Archivo (wght 600 wdth 75),835,6.63456535,3,1,0
+333,Steak King,condensed,Supplemental/Arial Narrow Bold.ttf,1219,是,Archivo (wght 600 wdth 75),1944,4.42820024,3,1,0
+334,Barbecue & Grill,condensed,Supplemental/Arial Narrow Bold.ttf,1855,是,Archivo (wght 600 wdth 75),2613,8.45193005,3,1,0
+335,HOW DO YOU,condensed,Supplemental/Arial Narrow Bold.ttf,841,是,Archivo (wght 600 wdth 75),1315,7.21635914,3,0,0
+336,LIKE YOUR,condensed,Supplemental/Arial Narrow Bold.ttf,573,是,Archivo (wght 600 wdth 75),609,5.93997383,3,0,0
+337,POUTINE?,condensed,Supplemental/Arial Narrow Bold.ttf,655,是,Archivo (wght 600 wdth 75),994,5.46965694,3,0,0
+338,COFFEE & DONUTS,condensed,Supplemental/Arial Narrow Bold.ttf,1424,是,Archivo (wght 600 wdth 75),2044,10.3884897,3,0,0
+339,WALK IN,condensed,Supplemental/Arial Narrow Bold.ttf,158,是,Archivo (wght 600 wdth 75),500,4.80422926,3,0,0
+340,24,condensed,Supplemental/Arial Narrow Bold.ttf,196,是,Archivo (wght 600 wdth 75),422,1.2139945,3,0,0
+341,HOURS,condensed,Supplemental/Arial Narrow Bold.ttf,726,是,Archivo (wght 600 wdth 75),972,3.86156845,3,0,0
+342,250,condensed,Supplemental/Arial Narrow Bold.ttf,443,是,Archivo (wght 600 wdth 75),770,1.78891122,3,1,0
+343,CAMH,condensed,Supplemental/Arial Narrow Bold.ttf,252,是,Archivo (wght 600 wdth 75),555,3.18403697,3,1,0
+344,Centre for Addiction and Mental Health,condensed,Supplemental/Arial Narrow Bold.ttf,3889,是,Archivo (wght 600 wdth 75),5716,20.3680725,3,1,0
+345,Centre de toxicomanie et de santé mentale,condensed,Supplemental/Arial Narrow Bold.ttf,4792,是,Archivo (wght 600 wdth 75),7177,22.3753281,3,1,0
+346,CIBC,condensed,Supplemental/Arial Narrow Bold.ttf,533,是,Archivo (wght 600 wdth 75),668,2.59762526,3,2,1
+347,255 HURON STREET,condensed,Supplemental/Arial Narrow Bold.ttf,1487,是,Archivo (wght 600 wdth 75),2069,10.8358603,3,0,0
+348,15 ST GEORGE STREET,condensed,Supplemental/Arial Narrow Bold.ttf,1726,是,Archivo (wght 600 wdth 75),2416,12.6855631,3,0,0
+349,7 BANCROFT AVENUE,condensed,Supplemental/Arial Narrow Bold.ttf,1146,是,Archivo (wght 600 wdth 75),1650,11.9584427,3,0,0
+350,BANCROFT AVENUE,condensed,Supplemental/Arial Narrow Bold.ttf,1088,是,Archivo (wght 600 wdth 75),1553,11.000659,3,2,0
+351,RECYCLE,condensed,Supplemental/Arial Narrow Bold.ttf,582,是,Archivo (wght 600 wdth 75),663,5.15567303,3,28,0
+352,MYHAL CENTRE,condensed,Supplemental/Arial Narrow Bold.ttf,588,是,Archivo (wght 600 wdth 75),927,8.6649065,3,3,0
+353,ENGINEERING,condensed,Supplemental/Arial Narrow Bold.ttf,739,是,Archivo (wght 600 wdth 75),1108,7.6062007,3,1,0
+354,Anthropology,condensed,Supplemental/Arial Narrow Bold.ttf,1434,是,Archivo (wght 600 wdth 75),2180,5.78755999,3,1,0
+355,BANCROFT BUILDING,condensed,Supplemental/Arial Narrow Bold.ttf,1571,是,Archivo (wght 600 wdth 75),1982,11.7262526,3,1,0
+356,North Borden Building,condensed,Supplemental/Arial Narrow Bold.ttf,2321,是,Archivo (wght 600 wdth 75),3181,9.36847591,3,1,0
+357,563 Spadina Crescent,condensed,Supplemental/Arial Narrow Bold.ttf,2898,是,Archivo (wght 600 wdth 75),4575,9.16042423,3,1,0
+358,184,condensed,Supplemental/Arial Narrow Bold.ttf,381,是,Archivo (wght 600 wdth 75),526,1.75567424,3,1,0
+359,WALLBERG,condensed,Supplemental/Arial Narrow Bold.ttf,718,是,Archivo (wght 600 wdth 75),1003,6.32783651,3,2,0
+360,MEMORIAL,condensed,Supplemental/Arial Narrow Bold.ttf,497,是,Archivo (wght 600 wdth 75),956,5.91820574,3,2,0
+361,BUILDING,condensed,Supplemental/Arial Narrow Bold.ttf,755,是,Archivo (wght 600 wdth 75),893,5.20514441,3,2,0
+362,CHEMICAL ENGINEERING,condensed,Supplemental/Arial Narrow Bold.ttf,1199,是,Archivo (wght 600 wdth 75),1937,13.7869377,3,1,0
+363,UNIVERSITY,condensed,Supplemental/Arial Narrow Bold.ttf,687,是,Archivo (wght 600 wdth 75),975,6.56427193,3,2,0
+364,Lassonde,condensed,Supplemental/Arial Narrow Bold.ttf,1285,是,Archivo (wght 600 wdth 75),2176,5.13087273,3,1,0
+365,Mining Building,condensed,Supplemental/Arial Narrow Bold.ttf,1528,是,Archivo (wght 600 wdth 75),2324,6.5202961,3,1,0
+366,170 College Street,condensed,Supplemental/Arial Narrow Bold.ttf,1932,是,Archivo (wght 600 wdth 75),3155,7.49583864,3,1,0
+367,TORONTO PUBLIC LIBRARY,condensed,Supplemental/Arial Narrow Bold.ttf,2030,是,Archivo (wght 600 wdth 75),2384,15.1761198,3,1,0
+368,LILLIAN H. SMITH BRANCH,condensed,Supplemental/Arial Narrow Bold.ttf,1161,是,Archivo (wght 600 wdth 75),1866,14.3408031,3,1,0
+369,239,condensed,Supplemental/Arial Narrow Bold.ttf,596,是,Archivo (wght 600 wdth 75),947,1.79038715,3,1,0
+370,Convocation Hall,condensed,Supplemental/Arial Narrow Bold.ttf,1736,是,Archivo (wght 600 wdth 75),2468,8.91952515,3,0,0
+371,King's College Circle,condensed,Supplemental/Arial Narrow Bold.ttf,2073,是,Archivo (wght 600 wdth 75),3463,8.60561943,3,1,0
+372,Hart House,condensed,Supplemental/Arial Narrow Bold.ttf,1143,是,Archivo (wght 600 wdth 75),1740,5.88456392,3,3,0
+373,Philosopher's Walk,condensed,Supplemental/Arial Narrow Bold.ttf,1845,是,Archivo (wght 600 wdth 75),3066,8.17486668,3,0,0
+374,Scace Walk,condensed,Supplemental/Arial Narrow Bold.ttf,1260,是,Archivo (wght 600 wdth 75),2262,6.04218817,3,0,0
+375,Hart House Circle,condensed,Supplemental/Arial Narrow Bold.ttf,1677,是,Archivo (wght 600 wdth 75),2583,9.17018509,3,0,0
+376,UTSU Welcome Path,condensed,Supplemental/Arial Narrow Bold.ttf,1933,是,Archivo (wght 600 wdth 75),2932,10.7336845,3,0,0
+377,ALUMNI PLAZA,condensed,Supplemental/Arial Narrow Bold.ttf,490,是,Archivo (wght 600 wdth 75),919,8.44064426,3,0,0
+378,Back Campus,condensed,Supplemental/Arial Narrow Bold.ttf,1748,是,Archivo (wght 600 wdth 75),2609,5.75408936,3,0,0
+379,Lash Miller,condensed,Supplemental/Arial Narrow Bold.ttf,891,是,Archivo (wght 600 wdth 75),1614,5.81677866,3,0,0
+380,Chemical Laboratories,condensed,Supplemental/Arial Narrow Bold.ttf,2684,是,Archivo (wght 600 wdth 75),4091,11.8377333,3,0,0
+381,McLennan,condensed,Supplemental/Arial Narrow Bold.ttf,960,是,Archivo (wght 600 wdth 75),1548,5.41812086,3,1,0
+382,Physical Laboratories,condensed,Supplemental/Arial Narrow Bold.ttf,2615,是,Archivo (wght 600 wdth 75),4100,9.09488869,3,0,0
+383,Tower Road,condensed,Supplemental/Arial Narrow Bold.ttf,1221,是,Archivo (wght 600 wdth 75),1800,6.3550334,3,0,0
+384,Robarts Library,condensed,Supplemental/Arial Narrow Bold.ttf,1866,是,Archivo (wght 600 wdth 75),2706,6.51186085,3,2,0
+385,Hoskin Avenue,condensed,Supplemental/Arial Narrow Bold.ttf,1167,是,Archivo (wght 600 wdth 75),1860,8.01543617,3,0,0
+386,Soldiers' Tower,condensed,Supplemental/Arial Narrow Bold.ttf,1489,是,Archivo (wght 600 wdth 75),2578,8.1740284,3,1,0
+387,Temerty Plaza,condensed,Supplemental/Arial Narrow Bold.ttf,1504,是,Archivo (wght 600 wdth 75),2140,5.9051137,3,1,0
+388,MACLEOD,condensed,Supplemental/Arial Narrow Bold.ttf,583,是,Archivo (wght 600 wdth 75),976,5.46569872,3,1,0
+389,Bennett Gates,condensed,Supplemental/Arial Narrow Bold.ttf,1848,是,Archivo (wght 600 wdth 75),2715,7.37664843,3,2,0
+390,QUEEN ALEXANDRA,condensed,Supplemental/Arial Narrow Bold.ttf,974,是,Archivo (wght 600 wdth 75),1337,10.3156281,3,1,0
+391,PHILOSOPHER'S WALK,condensed,Supplemental/Arial Narrow Bold.ttf,1487,是,Archivo (wght 600 wdth 75),2306,12.6031637,3,2,0
+392,BLOOR STREET,condensed,Supplemental/Arial Narrow Bold.ttf,1253,是,Archivo (wght 600 wdth 75),1571,8.56822777,3,1,0
+393,HOSKIN AVENUE,condensed,Supplemental/Arial Narrow Bold.ttf,769,是,Archivo (wght 600 wdth 75),1366,9.08833218,3,1,0
+394,1901,condensed,Supplemental/Arial Narrow Bold.ttf,434,是,Archivo (wght 600 wdth 75),713,2.22296405,3,1,0
+395,Trinity College,condensed,Supplemental/Arial Narrow Bold.ttf,1329,是,Archivo (wght 600 wdth 75),2048,6.01612854,3,1,0
+396,Knox College,condensed,Supplemental/Arial Narrow Bold.ttf,1236,是,Archivo (wght 600 wdth 75),1901,5.48387146,3,0,0
+397,UNIVERSITY COLLEGE,condensed,Supplemental/Arial Narrow Bold.ttf,1266,是,Archivo (wght 600 wdth 75),1806,12.1674356,3,0,0
+398,Bancroft Avenue,condensed,Supplemental/Arial Narrow Bold.ttf,1774,是,Archivo (wght 600 wdth 75),2518,8.74455357,3,0,0
+399,Huron Street,condensed,Supplemental/Arial Narrow Bold.ttf,1322,是,Archivo (wght 600 wdth 75),1916,6.60843706,3,0,0
+400,Bloor Street West,condensed,Supplemental/Arial Narrow Bold.ttf,1928,是,Archivo (wght 600 wdth 75),3107,9.19314384,3,0,0
+401,Queen's Park,condensed,Supplemental/Arial Narrow Bold.ttf,1470,是,Archivo (wght 600 wdth 75),2187,6.4584856,3,0,0
+402,St George,condensed,Supplemental/Arial Narrow Bold.ttf,1309,是,Archivo (wght 600 wdth 75),2151,4.10978127,3,0,0
+403,Medical Sciences,condensed,Supplemental/Arial Narrow Bold.ttf,1914,是,Archivo (wght 600 wdth 75),3432,9.03889275,3,0,0
+404,McMurrich,condensed,Supplemental/Arial Narrow Bold.ttf,736,是,Archivo (wght 600 wdth 75),1399,5.54295301,3,0,0
+405,Robarts Common,condensed,Supplemental/Arial Narrow Bold.ttf,2131,是,Archivo (wght 600 wdth 75),2974,9.13654327,3,1,0
+406,HART HOUSE,condensed,Supplemental/Arial Narrow Bold.ttf,849,是,Archivo (wght 600 wdth 75),1161,7.18127871,3,0,0
+407,F.I.E.L.D.,condensed,Supplemental/Arial Narrow Bold.ttf,300,是,Archivo (wght 600 wdth 75),285,4.73874426,3,0,0
+408,King's College Road,condensed,Supplemental/Arial Narrow Bold.ttf,2313,是,Archivo (wght 600 wdth 75),3610,8.34079075,3,0,0
+409,Erindale Walk,condensed,Supplemental/Arial Narrow Bold.ttf,1194,是,Archivo (wght 600 wdth 75),1881,7.29865789,3,0,0
+410,Gould Street,condensed,Supplemental/Arial Narrow Bold.ttf,1444,是,Archivo (wght 600 wdth 75),2149,6.57613659,3,0,0
+411,Leslie Dan Faculty of Pharmacy,condensed,Supplemental/Arial Narrow Bold.ttf,3345,是,Archivo (wght 600 wdth 75),4962,13.0790854,3,2,0
+412,McLENNAN PHYSICAL LABORATORIES,condensed,Supplemental/Arial Narrow Bold.ttf,2243,是,Archivo (wght 600 wdth 75),3641,21.0823994,3,1,0
+413,Chemistry,condensed,Supplemental/Arial Narrow Bold.ttf,1074,是,Archivo (wght 600 wdth 75),1722,4.21644115,3,1,0
+414,Physics,condensed,Supplemental/Arial Narrow Bold.ttf,874,是,Archivo (wght 600 wdth 75),1591,3.24037957,3,1,0
+415,Victoria College,condensed,Supplemental/Arial Narrow Bold.ttf,1679,是,Archivo (wght 600 wdth 75),2656,6.56971884,3,1,0
+416,Burwash Hall,condensed,Supplemental/Arial Narrow Bold.ttf,1357,是,Archivo (wght 600 wdth 75),2122,6.98120785,3,1,0
+417,St. Michael's College,condensed,Supplemental/Arial Narrow Bold.ttf,2162,是,Archivo (wght 600 wdth 75),3775,8.59157085,3,1,0
+418,Varsity Stadium,condensed,Supplemental/Arial Narrow Bold.ttf,1873,是,Archivo (wght 600 wdth 75),2947,6.54734659,3,1,0
+419,St. Basil's Church,condensed,Supplemental/Arial Narrow Bold.ttf,1973,是,Archivo (wght 600 wdth 75),3119,9.31443691,3,1,0
+420,Odette Hall,condensed,Supplemental/Arial Narrow Bold.ttf,1130,是,Archivo (wght 600 wdth 75),1685,5.72361422,3,1,0
+421,Brennan Hall,condensed,Supplemental/Arial Narrow Bold.ttf,1404,是,Archivo (wght 600 wdth 75),1872,6.7926178,3,1,0
+422,VARSITY BLUES,condensed,Supplemental/Arial Narrow Bold.ttf,1163,是,Archivo (wght 600 wdth 75),1646,8.80158234,3,1,0
+423,50,condensed,Supplemental/Arial Narrow Bold.ttf,289,是,Archivo (wght 600 wdth 75),493,1.14295268,3,4,0
+424,10 FOR 8.99,condensed,Supplemental/Arial Narrow Bold.ttf,878,是,Archivo (wght 600 wdth 75),1205,6.19973612,2,0,1
+425,15 UP,condensed,Supplemental/Arial Narrow Bold.ttf,318,是,Archivo (wght 600 wdth 75),375,2.97728777,2,0,7
+426,305,condensed,Supplemental/Arial Narrow Bold.ttf,356,是,Archivo (wght 600 wdth 75),563,1.79559112,2,0,1
+427,472 DUNDAS ST. W.,condensed,Supplemental/Arial Narrow Bold.ttf,967,是,Archivo (wght 600 wdth 75),1637,10.4825306,2,0,2
+428,476 DUNDAS ST.,condensed,Supplemental/Arial Narrow Bold.ttf,955,是,Archivo (wght 600 wdth 75),1502,8.82201672,2,0,2
+429,482,condensed,Supplemental/Arial Narrow Bold.ttf,348,是,Archivo (wght 600 wdth 75),517,1.79372501,2,0,1
+430,505,condensed,Supplemental/Arial Narrow Bold.ttf,302,是,Archivo (wght 600 wdth 75),500,1.78757513,2,0,3
+431,505 DUNDAS WEST,condensed,Supplemental/Arial Narrow Bold.ttf,1092,是,Archivo (wght 600 wdth 75),1782,10.3210287,2,0,0
+432,ACUPUNCTURE,condensed,Supplemental/Arial Narrow Bold.ttf,806,是,Archivo (wght 600 wdth 75),923,8.49538136,2,0,4
+433,APOLLO OPTICAL,condensed,Supplemental/Arial Narrow Bold.ttf,744,是,Archivo (wght 600 wdth 75),1083,9.75197887,2,0,1
+434,ATM,condensed,Supplemental/Arial Narrow Bold.ttf,92,是,Archivo (wght 600 wdth 75),254,2.39972711,2,0,2
+435,AYCE,condensed,Supplemental/Arial Narrow Bold.ttf,192,是,Archivo (wght 600 wdth 75),285,3.02176762,2,0,2
+436,Annie HAIR,condensed,Supplemental/Arial Narrow Bold.ttf,537,是,Archivo (wght 600 wdth 75),693,6.19194555,2,0,2
+437,B,condensed,Supplemental/Arial Narrow Bold.ttf,161,是,Archivo (wght 600 wdth 75),164,0.686903119,2,0,2
+438,BANK,condensed,Supplemental/Arial Narrow Bold.ttf,256,是,Archivo (wght 600 wdth 75),364,3.22169161,2,0,5
+439,BARBER,condensed,Supplemental/Arial Narrow Bold.ttf,647,是,Archivo (wght 600 wdth 75),626,4.80832148,2,0,0
+440,BBQ,condensed,Supplemental/Arial Narrow Bold.ttf,460,是,Archivo (wght 600 wdth 75),517,2.18925524,2,0,20
+441,BIG TROUBLE,condensed,Supplemental/Arial Narrow Bold.ttf,847,是,Archivo (wght 600 wdth 75),934,7.49538279,2,0,1
+442,BRIGHT EYES OPTICAL,condensed,Supplemental/Arial Narrow Bold.ttf,1112,是,Archivo (wght 600 wdth 75),1439,12.5557013,2,0,2
+443,BUFFET,condensed,Supplemental/Arial Narrow Bold.ttf,361,是,Archivo (wght 600 wdth 75),352,4.33601618,2,0,5
+444,Banking Centre,condensed,Supplemental/Arial Narrow Bold.ttf,1280,是,Archivo (wght 600 wdth 75),1795,6.35900068,2,0,1
+445,C,condensed,Supplemental/Arial Narrow Bold.ttf,100,是,Archivo (wght 600 wdth 75),145,0.690633237,2,0,4
+446,CAFE LAON,condensed,Supplemental/Arial Narrow Bold.ttf,374,是,Archivo (wght 600 wdth 75),641,6.31992102,2,0,1
+447,CANADA GIFTS,condensed,Supplemental/Arial Narrow Bold.ttf,685,是,Archivo (wght 600 wdth 75),1117,8.25510788,2,0,2
+448,CHAN SHEUNG KEE BOOK CO.,condensed,Supplemental/Arial Narrow Bold.ttf,1376,是,Archivo (wght 600 wdth 75),2039,16.598547,2,0,1
+449,CHAN SHEUNG KEE HERBS,condensed,Supplemental/Arial Narrow Bold.ttf,1283,是,Archivo (wght 600 wdth 75),1793,14.8965044,2,0,0
+450,CHINATOWN MART,condensed,Supplemental/Arial Narrow Bold.ttf,615,是,Archivo (wght 600 wdth 75),1152,10.3205805,2,0,1
+451,CIBC •,condensed,STHeiti Medium.ttc,363,是,Noto Sans CJK TC Regular,216,4.02213526,2,0,0
+452,CIBC • Banking Centre 銀行中心,condensed,STHeiti Medium.ttc,3245,是,Noto Sans CJK TC Regular,1561,16.0668068,2,0,0
+453,COMBO,condensed,Supplemental/Arial Narrow Bold.ttf,502,是,Archivo (wght 600 wdth 75),811,4.14907646,2,0,21
+454,CUT,condensed,Supplemental/Arial Narrow Bold.ttf,210,是,Archivo (wght 600 wdth 75),243,2.19986796,2,0,1
+455,Canadian Souvenirs,condensed,Supplemental/Arial Narrow Bold.ttf,1747,是,Archivo (wght 600 wdth 75),2653,10.5379047,2,0,2
+456,Customer,condensed,Supplemental/Arial Narrow Bold.ttf,807,是,Archivo (wght 600 wdth 75),1215,5.13126612,2,0,2
+457,D,condensed,Supplemental/Arial Narrow Bold.ttf,114,是,Archivo (wght 600 wdth 75),105,0.687585235,2,0,0
+458,DELIVERY,condensed,Supplemental/Arial Narrow Bold.ttf,381,是,Archivo (wght 600 wdth 75),378,5.64665699,2,0,1
+459,DIM SUM,condensed,Supplemental/Arial Narrow Bold.ttf,446,是,Archivo (wght 600 wdth 75),803,4.63810158,2,0,2
+460,DINE,condensed,Supplemental/Arial Narrow Bold.ttf,186,是,Archivo (wght 600 wdth 75),237,2.59686208,2,0,1
+461,DINE IN,condensed,Supplemental/Arial Narrow Bold.ttf,224,是,Archivo (wght 600 wdth 75),335,4.02660275,2,0,2
+462,DO NOT ENTER,condensed,Supplemental/Arial Narrow Bold.ttf,615,是,Archivo (wght 600 wdth 75),834,8.28364182,2,0,1
+463,"DR. PHONG VO, O.D.",condensed,Supplemental/Arial Narrow Bold.ttf,1031,是,Archivo (wght 600 wdth 75),1355,9.10945988,2,0,1
+464,DRUGSTORE,condensed,Supplemental/Arial Narrow Bold.ttf,902,是,Archivo (wght 600 wdth 75),1082,6.93737602,2,0,3
+465,David Jewellery & Watch Co.,condensed,Supplemental/Arial Narrow Bold.ttf,1874,是,Archivo (wght 600 wdth 75),2941,11.823102,2,0,1
+466,E,condensed,Supplemental/Arial Narrow Bold.ttf,34,是,Archivo (wght 600 wdth 75),34,0.62346518,2,0,0
+467,EYES,condensed,Supplemental/Arial Narrow Bold.ttf,253,是,Archivo (wght 600 wdth 75),400,2.81806207,2,0,1
+468,FANTASY,condensed,Supplemental/Arial Narrow Bold.ttf,329,是,Archivo (wght 600 wdth 75),626,5.14568281,2,0,2
+469,FISH,condensed,Supplemental/Arial Narrow Bold.ttf,232,是,Archivo (wght 600 wdth 75),376,2.35530639,2,0,0
+470,FOOD,condensed,Supplemental/Arial Narrow Bold.ttf,346,是,Archivo (wght 600 wdth 75),481,3.06398416,2,0,0
+471,FU SHUN STONE POT,condensed,Supplemental/Arial Narrow Bold.ttf,992,是,Archivo (wght 600 wdth 75),1514,11.5187864,2,0,3
+472,GIFTS,condensed,Supplemental/Arial Narrow Bold.ttf,344,是,Archivo (wght 600 wdth 75),545,3.15293336,2,0,0
+473,GOGO SHOES,condensed,Supplemental/Arial Narrow Bold.ttf,942,是,Archivo (wght 600 wdth 75),1560,7.52208281,2,0,2
+474,GOOD BROTHERS BBQ,condensed,Supplemental/Arial Narrow Bold.ttf,1673,是,Archivo (wght 600 wdth 75),2069,11.6697178,2,0,1
+475,H,condensed,Supplemental/Arial Narrow Bold.ttf,34,是,Archivo (wght 600 wdth 75),34,0.655525208,2,0,2
+476,HAIR,condensed,Supplemental/Arial Narrow Bold.ttf,206,是,Archivo (wght 600 wdth 75),215,2.70873117,2,0,2
+477,HAIR CULTURE,condensed,Supplemental/Arial Narrow Bold.ttf,683,是,Archivo (wght 600 wdth 75),677,8.1688652,2,0,3
+478,HAIR CUT,condensed,Supplemental/Arial Narrow Bold.ttf,416,是,Archivo (wght 600 wdth 75),458,5.18601561,2,0,1
+479,HERBS,condensed,Supplemental/Arial Narrow Bold.ttf,518,是,Archivo (wght 600 wdth 75),629,3.73829913,2,0,2
+480,HERBS & ACUPUNCTURE,condensed,Supplemental/Arial Narrow Bold.ttf,1512,是,Archivo (wght 600 wdth 75),1796,13.5892725,2,0,1
+481,HEY • NOODLES,condensed,STHeiti Medium.ttc,707,是,Noto Sans CJK TC Regular,452,9.76432323,2,0,1
+482,HONG KONG BISTRO CAFE,condensed,Supplemental/Arial Narrow Bold.ttf,1355,是,Archivo (wght 600 wdth 75),2006,14.6242571,2,0,2
+483,HOT POT,condensed,Supplemental/Arial Narrow Bold.ttf,378,是,Archivo (wght 600 wdth 75),516,4.81992054,2,0,0
+484,HOUSE OF GOURMET B.B.Q. NOODLE RESTAURANT,condensed,Supplemental/Arial Narrow Bold.ttf,2648,是,Archivo (wght 600 wdth 75),3584,26.2173405,2,0,2
+485,Hair Cut,condensed,Supplemental/Arial Narrow Bold.ttf,559,是,Archivo (wght 600 wdth 75),733,4.21240091,2,0,0
+486,Hanlin Graphics,condensed,Supplemental/Arial Narrow Bold.ttf,1219,是,Archivo (wght 600 wdth 75),1837,6.68970966,2,0,1
+487,Herbs,condensed,Supplemental/Arial Narrow Bold.ttf,447,是,Archivo (wght 600 wdth 75),756,3.05771804,2,0,2
+488,I,condensed,Supplemental/Arial Narrow Bold.ttf,10,是,Archivo (wght 600 wdth 75),10,0.165075019,2,0,2
+489,IDOL,condensed,Supplemental/Arial Narrow Bold.ttf,242,是,Archivo (wght 600 wdth 75),305,2.53693914,2,0,1
+490,IN,condensed,Supplemental/Arial Narrow Bold.ttf,38,是,Archivo (wght 600 wdth 75),98,0.976125479,2,0,1
+491,KIU SHUN HONG CO. LTD.,condensed,Supplemental/Arial Narrow Bold.ttf,1104,是,Archivo (wght 600 wdth 75),1581,13.8628874,2,0,0
+492,L,condensed,Supplemental/Arial Narrow Bold.ttf,16,是,Archivo (wght 600 wdth 75),16,0.581843138,2,0,0
+493,LATE,condensed,Supplemental/Arial Narrow Bold.ttf,105,是,Archivo (wght 600 wdth 75),150,2.84583879,2,0,1
+494,LION,condensed,Supplemental/Arial Narrow Bold.ttf,156,是,Archivo (wght 600 wdth 75),288,2.47361469,2,0,0
+495,LUNCH,condensed,Supplemental/Arial Narrow Bold.ttf,266,是,Archivo (wght 600 wdth 75),359,3.70514488,2,0,0
+496,MALATANG,condensed,Supplemental/Arial Narrow Bold.ttf,326,是,Archivo (wght 600 wdth 75),695,6.19063234,2,0,4
+497,MASSAGE,condensed,Supplemental/Arial Narrow Bold.ttf,581,是,Archivo (wght 600 wdth 75),1133,5.46341419,2,0,8
+498,MAX. CLEARANCE 2.0 m,condensed,Supplemental/Arial Narrow Bold.ttf,972,是,Archivo (wght 600 wdth 75),1554,13.0191278,2,0,1
+499,MENU,condensed,Supplemental/Arial Narrow Bold.ttf,187,是,Archivo (wght 600 wdth 75),352,3.14621043,2,0,22
+500,Magical Taste of China,condensed,Supplemental/Arial Narrow Bold.ttf,1871,是,Archivo (wght 600 wdth 75),2977,9.37721157,2,0,2
+501,N,condensed,Supplemental/Arial Narrow Bold.ttf,28,是,Archivo (wght 600 wdth 75),88,0.650750339,2,0,0
+502,N.B. HAIR SALON,condensed,Supplemental/Arial Narrow Bold.ttf,754,是,Archivo (wght 600 wdth 75),1147,9.23797035,2,0,1
+503,N.B. Hair Salon,condensed,Supplemental/Arial Narrow Bold.ttf,1053,是,Archivo (wght 600 wdth 75),1521,7.83981609,2,0,2
+504,NAM MY TRADING CO.,condensed,Supplemental/Arial Narrow Bold.ttf,832,是,Archivo (wght 600 wdth 75),1408,11.9637203,2,0,2
+505,NATIONAL,condensed,Supplemental/Arial Narrow Bold.ttf,272,是,Archivo (wght 600 wdth 75),554,5.60554075,2,0,5
+506,NEW HONG FATT BBQ RESTAURANT,condensed,Supplemental/Arial Narrow Bold.ttf,1630,是,Archivo (wght 600 wdth 75),2320,18.466423,2,0,2
+507,NO STOPPING,condensed,Supplemental/Arial Narrow Bold.ttf,768,是,Archivo (wght 600 wdth 75),1221,7.53988171,2,0,2
+508,NON-SPICY,condensed,Supplemental/Arial Narrow Bold.ttf,559,是,Archivo (wght 600 wdth 75),937,6.06855679,2,0,2
+509,NOODLE HOUSE,condensed,Supplemental/Arial Narrow Bold.ttf,814,是,Archivo (wght 600 wdth 75),1213,8.84245205,2,0,1
+510,Nature,condensed,Supplemental/Arial Narrow Bold.ttf,535,是,Archivo (wght 600 wdth 75),796,3.44093943,2,0,1
+511,O,condensed,Supplemental/Arial Narrow Bold.ttf,102,是,Archivo (wght 600 wdth 75),174,0.769129276,2,0,4
+512,ON CARE PHARMACY,condensed,Supplemental/Arial Narrow Bold.ttf,913,是,Archivo (wght 600 wdth 75),1312,11.7651711,2,0,1
+513,ONLY CUT,condensed,Supplemental/Arial Narrow Bold.ttf,381,是,Archivo (wght 600 wdth 75),549,5.58905029,2,0,7
+514,OPTOMETRIST,condensed,Supplemental/Arial Narrow Bold.ttf,736,是,Archivo (wght 600 wdth 75),1099,7.92419291,2,0,1
+515,P ENTRANCE,condensed,Supplemental/Arial Narrow Bold.ttf,504,是,Archivo (wght 600 wdth 75),672,7.06332397,2,0,1
+516,P ENTRANCE ↓,condensed,STHeiti Medium.ttc,469,是,Noto Sans CJK TC Regular,436,7.50219393,2,0,0
+517,PERM,condensed,Supplemental/Arial Narrow Bold.ttf,296,是,Archivo (wght 600 wdth 75),371,3.14461112,2,0,1
+518,PHOTO,condensed,Supplemental/Arial Narrow Bold.ttf,356,是,Archivo (wght 600 wdth 75),494,3.81464362,2,0,0
+519,PICKS,condensed,Supplemental/Arial Narrow Bold.ttf,400,是,Archivo (wght 600 wdth 75),583,3.24785757,2,0,1
+520,RBC,condensed,Supplemental/Arial Narrow Bold.ttf,390,是,Archivo (wght 600 wdth 75),402,2.26121354,2,0,6
+521,RBC 皇 家 銀 行,condensed,STHeiti Medium.ttc,2423,是,Noto Sans CJK TC Regular,872,7.45059776,2,0,0
+522,REFLEXOLOGY,condensed,Supplemental/Arial Narrow Bold.ttf,644,是,Archivo (wght 600 wdth 75),818,8.29155731,2,0,0
+523,RMT,condensed,Supplemental/Arial Narrow Bold.ttf,188,是,Archivo (wght 600 wdth 75),269,2.37312412,2,0,2
+524,ROSEWOOD,condensed,Supplemental/Arial Narrow Bold.ttf,780,是,Archivo (wght 600 wdth 75),1224,6.56822634,2,0,2
+525,Rexall,condensed,Supplemental/Arial Narrow Bold.ttf,468,是,Archivo (wght 600 wdth 75),603,3.16107345,2,0,3
+526,S,condensed,Supplemental/Arial Narrow Bold.ttf,160,是,Archivo (wght 600 wdth 75),304,0.644034266,2,0,0
+527,SACRED LEAF,condensed,Supplemental/Arial Narrow Bold.ttf,681,是,Archivo (wght 600 wdth 75),915,7.77851057,2,0,1
+528,SALE,condensed,Supplemental/Arial Narrow Bold.ttf,243,是,Archivo (wght 600 wdth 75),432,2.85695434,2,0,0
+529,SOUP BASE,condensed,Supplemental/Arial Narrow Bold.ttf,834,是,Archivo (wght 600 wdth 75),1224,6.4245224,2,0,2
+530,SOUTH CHINA HERBS MARKET INC.,condensed,Supplemental/Arial Narrow Bold.ttf,1566,是,Archivo (wght 600 wdth 75),2262,19.313776,2,0,1
+531,SPA,condensed,Supplemental/Arial Narrow Bold.ttf,289,是,Archivo (wght 600 wdth 75),472,2.2313776,2,0,3
+532,SPECIAL,condensed,Supplemental/Arial Narrow Bold.ttf,449,是,Archivo (wght 600 wdth 75),677,4.72313786,2,0,7
+533,STONE POT,condensed,Supplemental/Arial Narrow Bold.ttf,566,是,Archivo (wght 600 wdth 75),908,6.33421183,2,0,3
+534,Scotiabank,condensed,Supplemental/Arial Narrow Bold.ttf,1057,是,Archivo (wght 600 wdth 75),1582,5.85563564,2,0,3
+535,Service,condensed,Supplemental/Arial Narrow Bold.ttf,555,是,Archivo (wght 600 wdth 75),969,3.85563612,2,0,2
+536,TAI TAI IMPORT CO.,condensed,Supplemental/Arial Narrow Bold.ttf,738,是,Archivo (wght 600 wdth 75),1092,10.6708441,2,0,2
+537,TAKE OUT,condensed,Supplemental/Arial Narrow Bold.ttf,335,是,Archivo (wght 600 wdth 75),440,5.61411619,2,0,5
+538,TEN REN’S TEA,condensed,STHeiti Medium.ttc,504,是,Noto Sans CJK TC Regular,474,8.55359268,2,0,2
+539,TOP,condensed,Supplemental/Arial Narrow Bold.ttf,220,是,Archivo (wght 600 wdth 75),286,2.20316625,2,0,1
+540,The UPS Store,condensed,Supplemental/Arial Narrow Bold.ttf,1048,是,Archivo (wght 600 wdth 75),1558,7.62162161,2,0,1
+541,UP STAIRS,condensed,Supplemental/Arial Narrow Bold.ttf,698,是,Archivo (wght 600 wdth 75),977,5.7706008,2,0,1
+542,Y,condensed,Supplemental/Arial Narrow Bold.ttf,25,是,Archivo (wght 600 wdth 75),28,0.766712129,2,0,0
+543,Yue Lai Buffet,condensed,Supplemental/Arial Narrow Bold.ttf,1013,是,Archivo (wght 600 wdth 75),1301,7.43960381,2,0,2
+544,Yue Lai Buffet • A Y C E,condensed,STHeiti Medium.ttc,1134,是,Noto Sans CJK TC Regular,840,14.1001272,2,0,1
+545,ZHANGLIANG,condensed,Supplemental/Arial Narrow Bold.ttf,458,是,Archivo (wght 600 wdth 75),782,7.30408955,2,0,1
+546,makes every bite possible,condensed,Supplemental/Arial Narrow Bold.ttf,2000,是,Archivo (wght 600 wdth 75),3323,10.8856096,2,0,1
+547,royaltea,condensed,Supplemental/Arial Narrow Bold.ttf,784,是,Archivo (wght 600 wdth 75),1168,3.30679965,2,0,1
+548,royaltea 皇茶,condensed,STHeiti Medium.ttc,1782,是,Noto Sans CJK TC Regular,754,6.56540155,2,0,0
+549,so you can,condensed,Supplemental/Arial Narrow Bold.ttf,863,是,Archivo (wght 600 wdth 75),1361,5.68292665,2,0,1
+550,• NATIONAL BANK,condensed,STHeiti Medium.ttc,559,是,Noto Sans CJK TC Regular,535,10.9679079,2,0,0
+551,东,condensed,STHeiti Medium.ttc,495,是,Noto Sans CJK SC Regular,156,0.970684052,2,0,2
+552,东北烤串,condensed,STHeiti Medium.ttc,2069,是,Noto Sans CJK SC Regular,638,4.06044531,2,0,3
+553,中,condensed,STHeiti Medium.ttc,251,是,Noto Sans CJK TC Regular,74,0.820484638,2,0,1
+554,人,condensed,STHeiti Medium.ttc,238,是,Noto Sans CJK TC Regular,43,1.05484247,2,0,2
+555,仁,condensed,STHeiti Medium.ttc,231,是,Noto Sans CJK TC Regular,54,0.984749436,2,0,2
+556,信,condensed,STHeiti Medium.ttc,446,是,Noto Sans CJK TC Regular,116,0.976060987,2,0,2
+557,偉,condensed,STHeiti Medium.ttc,648,是,Noto Sans CJK TC Regular,183,1.00535333,2,0,2
+558,僑,condensed,STHeiti Medium.ttc,739,是,Noto Sans CJK TC Regular,247,1.03189063,2,0,2
+559,僑信國貨及草藥行,condensed,STHeiti Medium.ttc,4853,是,Noto Sans CJK TC Regular,1517,8.53671646,2,0,0
+560,光 明 眼 鏡,condensed,STHeiti Medium.ttc,2081,是,Noto Sans CJK TC Regular,788,5.07407379,2,0,2
+561,光明,condensed,STHeiti Medium.ttc,700,是,Noto Sans CJK TC Regular,265,2.00437641,2,0,1
+562,加拿大國家銀行,condensed,STHeiti Medium.ttc,3605,是,Noto Sans CJK TC Regular,1151,7.41227102,2,0,5
+563,助,condensed,STHeiti Medium.ttc,440,是,Noto Sans CJK TC Regular,166,0.936078012,2,0,2
+564,北,condensed,STHeiti Medium.ttc,368,是,Noto Sans CJK TC Regular,101,1.01860464,2,0,2
+565,南 美 參 茸 藥 行,condensed,STHeiti Medium.ttc,3876,是,Noto Sans CJK TC Regular,1267,7.53488445,2,0,2
+566,南美參茸藥行,condensed,STHeiti Medium.ttc,3876,是,Noto Sans CJK TC Regular,1267,6.21353054,2,0,2
+567,唐,condensed,STHeiti Medium.ttc,508,是,Noto Sans CJK TC Regular,187,0.977173924,2,0,2
+568,唐 人 街 百 貨 商 場,condensed,STHeiti Medium.ttc,3989,是,Noto Sans CJK TC Regular,1135,8.97756577,2,0,1
+569,商,condensed,STHeiti Medium.ttc,618,是,Noto Sans CJK TC Regular,213,0.898488104,2,0,2
+570,圖,condensed,STHeiti Medium.ttc,631,是,Noto Sans CJK TC Regular,132,0.927570105,2,0,2
+571,域,condensed,STHeiti Medium.ttc,760,是,Noto Sans CJK TC Regular,213,1.01452506,2,0,2
+572,場,condensed,STHeiti Medium.ttc,717,是,Noto Sans CJK TC Regular,223,1.00665927,2,0,2
+573,士 巴 丹 拿,condensed,STHeiti Medium.ttc,1478,是,Noto Sans CJK TC Regular,452,4.96133184,2,0,4
+574,大,condensed,STHeiti Medium.ttc,268,是,Noto Sans CJK TC Regular,67,0.997732401,2,0,2
+575,大 大 公 司,condensed,STHeiti Medium.ttc,1213,是,Noto Sans CJK TC Regular,319,5.05309772,2,0,2
+576,大偉珠寶鐘表行,condensed,STHeiti Medium.ttc,4423,是,Noto Sans CJK TC Regular,1338,7.3163476,2,0,1
+577,大樓,condensed,STHeiti Medium.ttc,1109,是,Noto Sans CJK TC Regular,407,2.07978153,2,0,1
+578,天,condensed,STHeiti Medium.ttc,250,是,Noto Sans CJK TC Regular,85,1.0622009,2,0,2
+579,天 仁 茗 茶,condensed,STHeiti Medium.ttc,1671,是,Noto Sans CJK TC Regular,509,5.04225349,2,0,2
+580,天仁茗茶,condensed,STHeiti Medium.ttc,1671,是,Noto Sans CJK TC Regular,509,4.22968578,2,0,0
+581,安康藥房,condensed,STHeiti Medium.ttc,2700,是,Noto Sans CJK TC Regular,975,4.14392328,2,0,1
+582,富貴龍門,condensed,STHeiti Medium.ttc,2100,是,Noto Sans CJK TC Regular,730,4.14410448,2,0,0
+583,寶,condensed,STHeiti Medium.ttc,956,是,Noto Sans CJK TC Regular,293,0.922909915,2,0,2
+584,小,condensed,STHeiti Medium.ttc,240,是,Noto Sans CJK TC Regular,72,1.01257145,2,0,1
+585,小鍋烙餅,condensed,STHeiti Medium.ttc,2206,是,Noto Sans CJK TC Regular,795,4.23995686,2,0,0
+586,店,condensed,STHeiti Medium.ttc,376,是,Noto Sans CJK TC Regular,109,0.940789461,2,0,4
+587,府,condensed,STHeiti Medium.ttc,469,是,Noto Sans CJK TC Regular,160,0.971584678,2,0,2
+588,庭,condensed,STHeiti Medium.ttc,660,是,Noto Sans CJK TC Regular,246,0.979143858,2,0,2
+589,张,condensed,STHeiti Medium.ttc,582,是,Noto Sans CJK SC Regular,183,0.976846755,2,0,1
+590,张亮麻辣烫 ZHANGLIANG,condensed,STHeiti Medium.ttc,4100,是,Noto Sans CJK SC Regular,1436,12.562232,2,0,1
+591,快,condensed,STHeiti Medium.ttc,498,是,Noto Sans CJK TC Regular,145,0.995633185,2,0,2
+592,悦,condensed,STHeiti Medium.ttc,538,是,Noto Sans CJK SC Regular,177,1.01766002,2,0,2
+593,悦 来 自 助 快 餐,condensed,STHeiti Medium.ttc,3031,是,Noto Sans CJK SC Regular,1052,7.67521429,2,0,1
+594,悦来,condensed,STHeiti Medium.ttc,1024,是,Noto Sans CJK SC Regular,303,2.06709957,2,0,3
+595,悦来自助快餐,condensed,STHeiti Medium.ttc,3031,是,Noto Sans CJK SC Regular,1052,6.33974314,2,0,2
+596,新品推荐,condensed,STHeiti Medium.ttc,2354,是,Noto Sans CJK SC Regular,767,4.26506042,2,0,2
+597,新香港餐廳,condensed,STHeiti Medium.ttc,4017,是,Noto Sans CJK TC Regular,1357,5.2532053,2,0,2
+598,新鴻發美食軒,condensed,STHeiti Medium.ttc,3890,是,Noto Sans CJK TC Regular,1354,6.40411711,2,0,3
+599,書,condensed,STHeiti Medium.ttc,604,是,Noto Sans CJK TC Regular,184,0.979234993,2,0,2
+600,来,condensed,STHeiti Medium.ttc,486,是,Noto Sans CJK SC Regular,126,0.971861482,2,0,2
+601,浪 漫 • HAIR,condensed,STHeiti Medium.ttc,1323,是,Noto Sans CJK TC Regular,567,5.80736828,2,0,0
+602,浪 髮廊,condensed,STHeiti Medium.ttc,1938,是,Noto Sans CJK TC Regular,732,3.29789472,2,0,7
+603,浪 髮廊 Annie Hair,condensed,STHeiti Medium.ttc,2555,是,Noto Sans CJK TC Regular,1160,8.8115797,2,0,1
+604,港式西餐 冷熱飲品 精美小炒 宵夜,condensed,STHeiti Medium.ttc,8029,是,Noto Sans CJK TC Regular,2741,15.4305239,2,0,1
+605,湘,condensed,STHeiti Medium.ttc,501,是,Noto Sans CJK TC Regular,182,0.946488321,2,0,2
+606,满 庭 芳 鲜 烧 腊 粉 面,condensed,STHeiti Medium.ttc,5114,是,Noto Sans CJK SC Regular,1769,10.2210426,2,0,2
+607,滿,condensed,STHeiti Medium.ttc,683,是,Noto Sans CJK TC Regular,296,0.961165071,2,0,2
+608,滿庭芳,condensed,STHeiti Medium.ttc,1762,是,Noto Sans CJK TC Regular,719,3.06730795,2,0,0
+609,烙,condensed,STHeiti Medium.ttc,622,是,Noto Sans CJK TC Regular,221,1.02305162,2,0,1
+610,烤,condensed,STHeiti Medium.ttc,744,是,Noto Sans CJK SC Regular,249,0.969116092,2,0,2
+611,烧,condensed,STHeiti Medium.ttc,916,是,Noto Sans CJK SC Regular,266,0.982814193,2,0,2
+612,珠,condensed,STHeiti Medium.ttc,569,是,Noto Sans CJK TC Regular,179,0.983695626,2,0,2
+613,登 打 士 西 街,condensed,STHeiti Medium.ttc,2560,是,Noto Sans CJK TC Regular,749,6.47702408,2,0,12
+614,發,condensed,STHeiti Medium.ttc,855,是,Noto Sans CJK TC Regular,360,1.06320536,2,0,2
+615,百,condensed,STHeiti Medium.ttc,293,是,Noto Sans CJK TC Regular,80,1.00710905,2,0,2
+616,皇茶,condensed,STHeiti Medium.ttc,1238,是,Noto Sans CJK TC Regular,291,2.04633617,2,0,1
+617,眼鏡,condensed,STHeiti Medium.ttc,1381,是,Noto Sans CJK TC Regular,523,2.0729847,2,0,1
+618,福 顺 小 馆,condensed,STHeiti Medium.ttc,1898,是,Noto Sans CJK SC Regular,605,5.03373241,2,0,3
+619,福顺小馆,condensed,STHeiti Medium.ttc,1898,是,Noto Sans CJK SC Regular,605,4.217628,2,0,2
+620,福顺小馆 STONE POT,condensed,STHeiti Medium.ttc,2476,是,Noto Sans CJK SC Regular,961,10.1978273,2,0,1
+621,翰林,condensed,STHeiti Medium.ttc,1311,是,Noto Sans CJK TC Regular,465,2.07367301,2,0,1
+622,老 字 號 DUMPLINGS,condensed,STHeiti Medium.ttc,2284,是,Noto Sans CJK TC Regular,1064,10.0053473,2,0,0
+623,自,condensed,STHeiti Medium.ttc,208,是,Noto Sans CJK TC Regular,82,0.724700809,2,0,2
+624,芳,condensed,STHeiti Medium.ttc,419,是,Noto Sans CJK TC Regular,177,0.940331519,2,0,2
+625,茗,condensed,STHeiti Medium.ttc,471,是,Noto Sans CJK TC Regular,193,0.974585593,2,0,2
+626,茶,condensed,STHeiti Medium.ttc,719,是,Noto Sans CJK TC Regular,177,1.01320136,2,0,2
+627,華南,condensed,STHeiti Medium.ttc,1054,是,Noto Sans CJK TC Regular,371,2.05032825,2,0,1
+628,華南藥材行,condensed,STHeiti Medium.ttc,3073,是,Noto Sans CJK TC Regular,1024,5.35229778,2,0,1
+629,藥,condensed,STHeiti Medium.ttc,1163,是,Noto Sans CJK TC Regular,392,0.97152245,2,0,2
+630,藥 店 PHARMACY,condensed,STHeiti Medium.ttc,1972,是,Noto Sans CJK TC Regular,904,8.72258186,2,0,0
+631,藥材,condensed,STHeiti Medium.ttc,1598,是,Noto Sans CJK TC Regular,541,2.08214688,2,0,1
+632,行,condensed,STHeiti Medium.ttc,421,是,Noto Sans CJK TC Regular,112,1.00332963,2,0,2
+633,街,condensed,STHeiti Medium.ttc,963,是,Noto Sans CJK TC Regular,207,1.0054704,2,0,2
+634,西,condensed,STHeiti Medium.ttc,407,是,Noto Sans CJK TC Regular,147,1.02884614,2,0,2
+635,西 域 食 府,condensed,STHeiti Medium.ttc,2058,是,Noto Sans CJK TC Regular,691,5.01845789,2,0,0
+636,西域食府,condensed,STHeiti Medium.ttc,2058,是,Noto Sans CJK TC Regular,691,4.20412588,2,0,2
+637,記,condensed,STHeiti Medium.ttc,539,是,Noto Sans CJK TC Regular,149,1.04328012,2,0,2
+638,貨,condensed,STHeiti Medium.ttc,652,是,Noto Sans CJK TC Regular,182,0.986899555,2,0,2
+639,金 龍 珠 寶 金 行,condensed,STHeiti Medium.ttc,3725,是,Noto Sans CJK TC Regular,1175,7.6577549,2,0,1
+640,金牛 越南粉,condensed,STHeiti Medium.ttc,2789,是,Noto Sans CJK TC Regular,900,5.5208106,2,0,1
+641,針灸,condensed,STHeiti Medium.ttc,1004,是,Noto Sans CJK TC Regular,323,2.05268812,2,0,1
+642,銀行中心,condensed,STHeiti Medium.ttc,1725,是,Noto Sans CJK TC Regular,531,4.2910285,2,0,1
+643,鍋,condensed,STHeiti Medium.ttc,743,是,Noto Sans CJK TC Regular,257,0.978142142,2,0,1
+644,陳,condensed,STHeiti Medium.ttc,622,是,Noto Sans CJK TC Regular,235,0.980110466,2,0,2
+645,陳 順 記 國 藥 公 司,condensed,STHeiti Medium.ttc,4389,是,Noto Sans CJK TC Regular,1312,9.08515358,2,0,0
+646,陳湘記圖書公司,condensed,STHeiti Medium.ttc,3574,是,Noto Sans CJK TC Regular,1067,7.4152174,2,0,1
+647,食,condensed,STHeiti Medium.ttc,422,是,Noto Sans CJK TC Regular,171,1.01194346,2,0,2
+648,飯,condensed,STHeiti Medium.ttc,684,是,Noto Sans CJK TC Regular,251,1.03977907,2,0,2
+649,餅,condensed,STHeiti Medium.ttc,601,是,Noto Sans CJK TC Regular,245,1.01315796,2,0,1
+650,餐,condensed,STHeiti Medium.ttc,861,是,Noto Sans CJK TC Regular,362,1.01068377,2,0,2
+651,鴻,condensed,STHeiti Medium.ttc,783,是,Noto Sans CJK TC Regular,271,0.998892605,2,0,2
+652,비,condensed,AppleSDGothicNeo.ttc,46,是,Noto Sans CJK KR Regular,46,0.767734587,2,0,2
+653,비 원 • KOREAN RESTAURANT,condensed,AppleSDGothicNeo.ttc,867,是,Noto Sans CJK KR Regular,923,14.9061794,2,0,1
+654,원,condensed,AppleSDGothicNeo.ttc,123,是,Noto Sans CJK KR Regular,117,0.874560416,2,0,2
+655,EARTH SCIENCES CENTRE,serif,Supplemental/Times New Roman.ttf,3997,是,Tinos Regular,2131,17.9111443,3,0,0
+656,UNIVERSITY OF TORONTO,serif,Supplemental/Times New Roman.ttf,3352,是,Tinos Regular,1855,18.0570831,3,1,0
+657,FACULTY OF FORESTRY,serif,Supplemental/Times New Roman.ttf,3330,是,Tinos Regular,1740,16.5560265,3,0,0
+658,Department of Ecology,serif,Supplemental/Times New Roman.ttf,4173,是,Tinos Regular,2586,10.2870178,3,0,0
+659,WILSON HALL • NEW COLLEGE,serif,STHeiti Medium.ttc,1323,是,Noto Sans CJK TC Regular,1056,18.5198975,3,0,0
+660,LASH MILLER CHEMICAL LABORATORIES,serif,Supplemental/Times New Roman.ttf,5803,是,Tinos Regular,2929,28.6586742,3,0,0
+661,NEW COLLEGE RESIDENCE,serif,Supplemental/Times New Roman.ttf,3889,是,Tinos Regular,1942,18.5183372,3,0,0
+662,Lash Miller Chemical Laboratories,serif,Supplemental/Times New Roman.ttf,6260,是,Tinos Regular,3635,19.7660046,3,0,0
+663,FACULTY OF ARTS & SCIENCE,serif,Supplemental/Times New Roman.ttf,4308,是,Tinos Regular,2448,20.7131786,3,0,0
+664,Sidney Smith Hall,serif,Supplemental/Times New Roman.ttf,3554,是,Tinos Regular,2039,8.02736092,3,1,0
+665,University College,serif,Supplemental/Times New Roman.ttf,3352,是,Tinos Regular,2146,8.29345512,3,0,0
+666,U,classic,Supplemental/Georgia Bold.ttf,244,是,Gelasio Bold,340,1.1289438,3,1,0
+667,T,classic,Supplemental/Georgia Bold.ttf,130,是,Gelasio Bold,238,0.968992233,2,0,2
+668,UofT,classic,Supplemental/Georgia Bold.ttf,942,是,Gelasio Bold,1194,3.23992419,3,4,0
+669,Earth Sciences Centre,classic,Supplemental/Georgia Bold.ttf,5085,是,Gelasio Bold,6660,14.5233307,3,3,0
+670,Faculty Club,classic,Supplemental/Georgia Bold.ttf,2709,是,Gelasio Bold,3564,6.52459812,3,0,0
+671,New College,classic,Supplemental/Georgia Bold.ttf,2533,是,Gelasio Bold,2941,6.43122482,3,1,0
+672,Sidney Smith,classic,Supplemental/Georgia Bold.ttf,3260,是,Gelasio Bold,4616,6.98142576,3,0,0
+673,Wilson Hall,classic,Supplemental/Georgia Bold.ttf,2616,是,Gelasio Bold,3224,7.91656113,3,0,0
+674,Wetmore Hall,classic,Supplemental/Georgia Bold.ttf,3034,是,Gelasio Bold,3540,9.45126534,3,0,0
+675,William G. Davis,classic,Supplemental/Georgia Bold.ttf,3818,是,Gelasio Bold,4601,11.133584,3,0,0
+676,Front Campus,classic,Supplemental/Georgia Bold.ttf,3326,是,Gelasio Bold,4367,7.83955812,3,0,0
+677,45 Willcocks Residence,classic,Supplemental/Georgia Bold.ttf,4866,是,Gelasio Bold,6274,12.8075132,3,0,0
+678,The University of Toronto,classic,Supplemental/Georgia Bold.ttf,5436,是,Gelasio Bold,6765,13.6106348,3,0,0
+679,Tim Hortons,brush,Supplemental/Brush Script.ttf,3500,是,Damion Regular,4165,5.78447723,3,1,2

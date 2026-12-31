@@ -1,3 +1,10 @@
+import {aroundPit} from '../downtown/lumb-level.js';
+import {aroundGallery} from '../../campus/downtown/streets/shafts.js';
+import {eastDundasInfill} from '../downtown/beverley-relief.js';
+import {inlays} from '../../campus/streets/inlays.js';
+import {packedTop} from '../../spadina/court-boundaries.js';
+import { laneMouth, laneRise } from '../../../simulation/chinatown/service.js';
+import {dundasApron} from './dundas-apron.js';
 import { junction } from './spadina-rail.js';
 import {
   RandomStream,
@@ -160,11 +167,14 @@ export function asphaltHeight(x, y) {
 
 export const drains = [15.6, 39.1, 66.8, 90.5, 114.79, 141.86];
 
-export function lane(r, side) {
+export function lane(r, side, stains=drips()) {
   let edge = edgeFor(side),
     span = side > 0 ? 3.27 : 3.24;
   let from = 10;
   let road = tile('road');
+  function paint(a,b,c,finish) {
+    if(packedTop(a,b,c,originX,originY))triangle(a,b,c,duplicate(finish));
+  }
   let depths = [
     0,
     0.03,
@@ -225,11 +235,9 @@ export function lane(r, side) {
         if (opening && i >= 2 && i <= 9) {
           continue;
         }
-        if (side > 0) {
-          quad(a[i].clone(), b[i].clone(), b[i - 1].clone(), a[i - 1].clone(), duplicate(road));
-        } else {
-          quad(a[i - 1].clone(), b[i - 1].clone(), b[i].clone(), a[i].clone(), duplicate(road));
-        }
+        const j=side>0?i:i-1,k=side>0?i-1:i;
+        stains.tile([a[j],b[j],b[k]],road,paint);
+        stains.tile([a[j],b[k],a[k]],road,paint);
       }
       [a, b] = [b, a];
     }
@@ -347,8 +355,8 @@ export function rails() {
       let pos = (x, t) => {
         return new V(x, y + t.offset * sign, t.z);
       };
-      for (let l = -166; l < 367; ) {
-        let h = l < 7 ? 7 : l > 149 ? 367 : Math.min(367, l + r.range(2.3, 4.17));
+      for (let l = -253.5; l < 218; ) {
+        let h = l < 7 ? 7 : l > 149 ? 218 : Math.min(218, l + r.range(2.3, 4.17));
         let oxide = r.pick([0x675349, 0x57463a, 0x60524b, 0x775b47]);
         for (let i = 0; i + 1 < rim.length; i++) {
           let a = rim[i],
@@ -409,9 +417,10 @@ export function rails() {
   }
 }
 
-// The vehicle lane shows intermittent dark drops in the strip between
-// the tires. Each stain is embedded in the deformed road surface.
+// The drops are a change of asphalt finish, with no second layer.
+// Cut the same irregular silhouettes into each actual rut triangle.
 export function drips() {
+  const stain=inlays();
   let r = new Random((scene.currentCity.detail.seed + 3891) >>> 0);
   for (let k = 0; k < 146; k++) {
     let side = k % 3 ? 1 : -1;
@@ -436,23 +445,22 @@ export function drips() {
       ) {
         continue;
       }
-      center.z = asphaltHeight(center.x, center.y) + 0.00051;
-      let a = new V(),
-        first = new V();
-      let sides = j ? 5 : 9;
-      for (let i = 0; i <= sides; i++) {
-        let theta = (2 * PI * (i + r.range(-0.23, 0.23))) / sides;
-        let b = center.add(new V(Math.cos(theta), 0.746 * Math.sin(theta), 0).scale(d * r.range(0.74, 1.26)));
-        b.z = asphaltHeight(b.x, b.y) - 0.00014;
-        if (i == 0) {
-          first = b;
-        } else {
-          triangle(center.clone(), a.clone(), (i == sides ? first : b).clone(), duplicate(dark));
-        }
-        a = b;
+      const ring=[],sides=j?5:9;
+      // Keep the last pair of draws used to close the old fan.
+      for(let i=0;i<=sides;i++){
+        const theta=(2*PI*(i+r.range(-.23,.23)))/sides;
+        const radius=d*r.range(.74,1.26);
+        if(i<sides)ring.push(center.add(new V(Math.cos(theta),.746*Math.sin(theta)).scale(radius)));
       }
+      const convex=ring.every((a,i)=>{
+        const b=ring[(i+1)%sides],c=ring[(i+2)%sides];
+        return (b.x-a.x)*(c.y-a.y)>(b.y-a.y)*(c.x-a.x);
+      });
+      if(convex)stain.add(ring,dark);
+      else for(let i=0;i<sides;i++)stain.add([center,ring[i],ring[(i+1)%sides]],dark);
     }
   }
+  return stain;
 }
 
 // The seal alongside the rail bed is squeezed into shallow scallops in
@@ -599,35 +607,61 @@ export function strip(r, x, y, length, width, yellowLine) {
   }
 }
 
+import {belowWell} from '../../spadina/corridor-lots.js';
+import {pavingMasks} from '../../spadina/paving.js';
+import {trim} from '../../spadina/road-ribbons.js';
+import {southRoads} from '../../../simulation/spadina.js';
+import {east as originX,north as originY} from '../../../simulation/spadina-origin.js';
+import {splitHuron} from '../../../simulation/chinatown/huron-levels.js';
 export function streetBase() {
+  dundasApron();
   group('01 Paving / asphalt and track bed');
-  _face(new V(-650, -440, -0.028), X.scale(1700), _Y.scale(880), tile('road', 4));
+  const base=tile('road',4);
+  const fill=(x,y,r,t)=>belowWell(x,y,r,t,-.028,base,originX,originY)||
+    _face(new V(x,y,-.028),X.scale(r-x),_Y.scale(t-y),base);
+  splitHuron(-650,-440,1007.83,440,aroundGallery(scene.currentCity.joined,originX,originY,aroundPit(fill)));
   let road = tile('road', 3.3);
+  // Dundas and the later north-south survey overlap across a 20 m strip.
+  // Keep the exposed Dundas asphalt, including the filmed Huron leg,
+  // but remove it under the neighbouring ribbons and their kerb returns.
+  const masks=pavingMasks(southRoads,-95,-75);
+  function join(l,r) {
+    trim([new V(l,-95,0),new V(r,-95,0),new V(r,-75,0),new V(l,-75,0)],
+      masks, ([a,b,c,d])=>{
+        // A clipped fan may collapse only after translation into Campus.
+        if(c!==d||packedTop(a,b,c,originX,originY))quad(a,b,c,d,duplicate(road));
+      });
+  }
   _face(new V(-500, -95, 0), X.scale(388), _Y.scale(180), duplicate(road));
-  _face(new V(280, -95, 0), X.scale(320), _Y.scale(180), duplicate(road));
+  const edgePoint=([x,y])=>new V(x,y,0);
+  eastDundasInfill((...corners)=>quad(...corners.map(edgePoint),duplicate(road)));
   for (let [x, w] of [
     [-112, 122],
     [149, 131],
   ]) {
-    _face(new V(x, -95, 0), X.scale(w), _Y.scale(86.24), duplicate(road));
-    _face(new V(x, -2.25, 0), X.scale(w), _Y.scale(87.25), duplicate(road));
+    join(x,x+w);
+    aroundPit((l,b,r,t)=>_face(new V(l,b,0),X.scale(r-l),_Y.scale(t-b),duplicate(road)))(x,-75,x+w,-8.76);
+    splitHuron(x,-2.25,x+w,85,(l,b,r,t)=>_face(new V(l,b,0),X.scale(r-l),_Y.scale(t-b),duplicate(road)));
   }
   for (let edge of [-8.76, -2.25]) {
     _face(new V(-112, edge, -0.029), X.scale(122.5), Z.scale(0.042), new _M(0x504943));
     _face(new V(147, edge, -0.029), X.scale(133), Z.scale(0.042), new _M(0x504943));
     _face(new V(10.5, edge, -0.029), X.scale(136.5), Z.scale(0.0368), new _M(0x504943));
   }
-  _face(new V(10, -95, 0), X.scale(139), _Y.scale(83), duplicate(road));
-  _face(new V(10, 1.02, 0), X.scale(139), _Y.scale(83.98), duplicate(road));
+  join(10,149);
+  _face(new V(10,-75,0),X.scale(139),_Y.scale(63),duplicate(road));
+  belowWell(10,1.02,149,85,0,duplicate(road),originX,originY)||
+    _face(new V(10, 1.02, 0), X.scale(139), _Y.scale(83.98),duplicate(road));
   let r = new Random((scene.currentCity.detail.seed + 11073) >>> 0);
+  const stains=drips();
   for (let s of [-1, 1]) {
-    lane(r, s);
+    lane(r, s, stains);
   }
-  drips();
   rails();
   for (let i = -32; i < 80; i++) {
     let x = i * 3.5;
-    bed(x, choose([0xf4edeb, 0xe4dbda, 0xf1edeb]));
+    const tint=choose([0xf4edeb, 0xe4dbda, 0xf1edeb]);
+    if(x<218)bed(x,tint);
     if (i > 3 && i < 41) {
       strip(r, x, -5.5, 3.48, 0.093, true);
     }
@@ -2227,6 +2261,7 @@ export function fittings() {
     serviceCover(r, p.x, p.y, p.z, p.x > 100);
   }
   for (let x of valves) {
+    const first=scene.v.length;
     let y = 2.9 + r.range(-0.021, 0.033);
     _pole(x, y, 0.136, 0.147, 0.169, tile('sidewalk', 2.1, 0xe2d9d1), 28);
     _pole(x, y, 0.147, 0.148, 0.079, new _M(0x54453a), 22);
@@ -2238,6 +2273,14 @@ export function fittings() {
           p = new V(x + i * 0.022, y - 0.049, 0.1502);
         }
         _face(p.clone(), j ? _Y.scale(0.098) : X.scale(0.098), j ? X.scale(0.007) : _Y.scale(0.007), new _M(0x94867a));
+      }
+    }
+    // The north service-lane valve sits flush in the graded concrete.
+    if(x>laneMouth[0]+.8 && x<laneMouth[1]-.8) {
+      for(let i=first;i<scene.v.length;i++) {
+        const q=scene.v.at(i), p=q.p, n=q.n;
+        q.p=new V(p.x,p.y,p.z+laneRise(p.x,p.y)-.145);
+        q.n=new V(n.x,n.y-.145/3.63*n.z,n.z).unit();
       }
     }
   }

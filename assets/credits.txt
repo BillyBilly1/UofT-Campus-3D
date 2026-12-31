@@ -6,10 +6,16 @@ Third-party code, fonts, models and geographic data retain their own licenses.
 See the accompanying notices and the source repository for details.
 https://github.com/BillyBilly1/UofT-Campus-3D
 
-College + Willcocks + Dundas
+College + Willcocks + Dundas + Spadina–Yonge / College–Queen West
 Contains information licensed under the Open Government Licence – Toronto.
 https://open.toronto.ca/open-data-licence/
 Toronto Centreline, 3D Massing and municipal address points
+Building outlines, road and sidewalk edges, parking areas, poles, railway,
+treed areas, fire hydrants, street trees, cycle facilities, signals and furniture
+https://open.toronto.ca/dataset/topographic-mapping-building-outlines/
+https://open.toronto.ca/dataset/topographic-mapping-edge-of-road/
+https://open.toronto.ca/dataset/street-tree-data/
+https://open.toronto.ca/dataset/fire-hydrants/
 https://open.toronto.ca/dataset/toronto-centreline-tcl/
 https://open.toronto.ca/dataset/3d-massing/
 https://open.toronto.ca/dataset/address-points-municipal-toronto-one-address-repository/
@@ -36,7 +42,14 @@ https://www.classfind.com/toronto/room/AP120
 https://www.eqbuilding.com/484-spadina/
 https://locations.cibc.com/on/toronto/00402
 https://tpl.ca/locations/LS/
-Pedestrian paths and campus grounds © OpenStreetMap contributors.
+CanElevation LiDAR and High Resolution Digital Elevation Model
+Natural Resources Canada / TRCA GTA 2023, roof and elevation studies
+Contains information licensed under the Open Government Licence – Canada.
+https://open.canada.ca/en/open-government-licence-canada
+Contains information licensed under the Open Government Licence – Ontario.
+https://www.ontario.ca/page/open-government-licence-ontario
+
+Downtown buildings, streets, pedestrian paths and campus grounds © OpenStreetMap contributors.
 https://www.openstreetmap.org/copyright
 Walk inventory derived from the OpenStreetMap database, available under ODbL 1.0.
 https://opendatacommons.org/licenses/odbl/1-0/

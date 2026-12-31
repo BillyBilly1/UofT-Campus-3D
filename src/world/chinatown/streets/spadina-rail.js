@@ -8,6 +8,8 @@ import { V } from '../../../engine/geometry/math.js';
 import { face, quad, rod, pole, ring } from '../core/geometry.js';
 import { X, Y, Z } from '../../../simulation/chinatown/coordinates.js';
 import { centres } from '../../../simulation/chinatown/spadina-stop.js';
+import { bounds } from '../../spadina/road-ribbons.js';
+import { flatCuts } from './surface-cuts.js';
 import { streetcarStops } from './platforms.js';
 
 const steel = new M(0x9b9692, 0.58),
@@ -126,50 +128,68 @@ function redBed() {
       }
   }
 }
-function crossing() {
-  // The north and south crossings are not symmetric about local Y=0.
-  // Follow ways 680230375 and 1466927746. End at the raised corner walks.
-  for (const base of [-18.09, 4.94]) {
-    for (let i = 0; i < 21; i++) {
-      const x = -20.83 + 1.553 * i,
-        w = 0.679;
-      // Original white paint remains on asphalt, patchy in the rail bed.
-      const wear = x > -11.83 && x < 0;
-      panel(x, base, x + w, base + 3.14, 0.0115, wear ? damaged : offwhite);
-      for (let j = 0; j < 6; j++) {
-        const u = x + 0.004 + j * 0.112;
-        panel(
-          u,
-          base + 0.012,
-          u + 0.108,
-          base + 3.128,
-          0.0121,
-          new M(wear ? (j % 2 ? 0xcfc6b7 : 0xd9d3c8) : j % 2 ? 0xe6e4dc : 0xdfdbcf, 0.16),
-        );
-        const n = i * 317 + j * 37;
-        for (let k = 0; k < (wear ? 11 : 4); k++) {
-          const id = n + k;
-          patch(
-            u + 0.049 * spot(id),
-            base + 0.03 + spot(id * 4.22) * 2.88,
-            0.024 + 0.052 * spot(id * 8.67),
-            0.038 + 0.182 * spot(id * 1.72),
-            0.0135,
-            wear ? greys[j % 4] : damaged,
-          );
+// Use the actual running and turnout profiles as exclusion polygons.
+// Allow 0.2 mm at the steel/concrete shoe for centred and translated
+// Float32 packing. This does not move or widen the rails themselves.
+export function railFootprints(cuts, source, gauge, n) {
+  for (let j=0; j<n; j++) for (const s of [-1,1]) {
+    const edge = (i,k) => {
+      const d = profile.at(k)[0] + (k===0 ? -.0002 : .0002);
+      const p = source(i/n,s*(gauge+d),0);
+      return [p.x,p.y];
+    };
+    const ring = [edge(j,0),edge(j+1,0),edge(j+1,-1),edge(j,-1)];
+    cuts.push(bounds(s>0 ? ring : ring.reverse()));
+  }
+}
+function crossing(gauge) {
+  // The 505 flange slots lie between the two pedestrian crossings.
+  const cuts = [];
+  runs((source,n)=>railFootprints(cuts,source,gauge,n));
+  const z = .0121;
+  const stripe = (x,y,u,t) => [new V(x,y,z),new V(u,y,z),new V(u,t,z),new V(x,t,z)];
+  // Ways 680230375 and 1466927746. The edge bars end 11 mm short of
+  // both raised curb faces. Reserve their area before the worn stripes.
+  for (const base of [-18.09,4.94]) {
+    const rail = cuts.filter(q=>q.t>base-2.21 && q.b<base+5.567);
+    const {draw:bar,finish} = flatCuts(z,rail);
+    const edges = [];
+    for (const y of [base,base+3.062]) {
+      const band = stripe(-20.989,y,11.789,y+.078);
+      bar(band,offwhite);
+      edges.push(bounds(band.map(p=>[p.x,p.y])));
+    }
+    for (let i=0; i<21; i++) {
+      const x=-20.83+1.553*i, w=.679;
+      const wear=x> -11.83 && x<0;
+      const {draw,finish}=flatCuts(z,[...edges,...rail.filter(q=>q.l<x+w+.02 && q.r>x)]);
+      // Keep the old deterministic chips and colour variation. Each
+      // material owns only the area still visible at the same elevation.
+      for (let j=0; j<6; j++) {
+        const u=x+.004+j*.112;
+        for(let k=0; k<(wear?11:4); k++){
+          const id=i*317+j*37+k;
+          const l=u+.049*spot(id), b=base+.03+spot(id*4.22)*2.88;
+          const d=.024+.052*spot(id*8.67), h=.038+.182*spot(id*1.72);
+          draw([
+            new V(l,b,z),new V(l+d,b-.15*h,z),
+            new V(l+.91*d,b+.61*h,z),new V(l+.09*d,b+h,z),
+          ],wear?greys[j%4]:damaged);
         }
       }
+      for (let j=0; j<6; j++) {
+        const u=x+.004+j*.112;
+        const tone=wear?(j%2?0xcfc6b7:0xd9d3c8):(j%2?0xe6e4dc:0xdfdbcf);
+        draw(stripe(x+j*.112,base+.078,u,base+3.062),wear?damaged:offwhite,false);
+        draw(stripe(u,base+.078,x+(j+1)*.112,base+3.062),new M(tone,.16),false);
+      }
+      draw(stripe(x+6*.112,base+.078,x+w,base+3.062),wear?damaged:offwhite,false);
+      finish();
     }
-    for (const y of [base, base + 3.062]) panel(-20.989, y, 11.813, y + 0.078, 0.0141, offwhite);
-    const s = base < 0 ? -1 : 1;
-    for (const [l, r] of [
-      [-20.981, -10.98],
-      [0.62, 11.799],
-    ]) {
-      if (l < 0 !== s > 0) continue;
-      const a = base + (s < 0 ? -2.21 : 5.35);
-      panel(l, a, r, a + 0.217, 0.012, offwhite);
-    }
+    const y=base+(base<0?-2.21:5.35);
+    if(base<0)bar(stripe(.62,y,11.799,y+.217),offwhite);
+    else bar(stripe(-20.981,y,-10.98,y+.217),offwhite);
+    finish();
   }
 }
 function hatch(x, y, w, h) {
@@ -254,7 +274,11 @@ const profile = [
   [0.094, 0.0155, rubber],
   [0.196, 0.015, concrete],
 ];
-function rail(frog, source, gauge, n, layer) {
+function runs(visit) {
+  for (const x of centres) visit((t,r,z) => new V(x-r,-106+t*218,z),1,0);
+  for (const [i,c] of curves.entries()) visit(c,43,i+1);
+}
+export function rail(frog, source, gauge, n, layer) {
   const z = layer * 0.00078;
   for (let j = 0; j < n; j++) {
     const t = j / n,
@@ -320,11 +344,10 @@ function overhead() {
 export function junction(frog, gauge) {
   group('Dundas × Spadina / two ramps, rail slab and worn crossings');
   redBed();
-  crossing();
+  crossing(gauge);
   switches();
   group('Dundas × Spadina / five turnouts and double track');
-  for (const x of centres) rail(frog, (t, r, z) => new V(x - r, -106 + t * 218, z), gauge, 1, 0);
-  for (const [i, c] of curves.entries()) rail(frog, c, gauge, 43, i + 1);
+  runs((source,n,i) => rail(frog,source,gauge,n,i));
   overhead();
   streetcarStops();
 }

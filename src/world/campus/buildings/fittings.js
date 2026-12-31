@@ -5,7 +5,6 @@ import { place, Dice } from './design.js';
 import { B, pole, PI, quad, rod, iron2, face } from '../core/geometry.js';
 import { Z, X, Y } from '../../../simulation/campus/coordinates.js';
 import { edge } from '../../../simulation/campus/paths.js';
-import { southStrip } from './campus.js';
 import { ribbon } from '../core/runoff.js';
 import { offcut } from './debris.js';
 
@@ -163,8 +162,11 @@ export function southDrain(p, dir) {
   });
 }
 
-export function asphalt(a, u, n, len, r, kind) {
+// First pass partitions the surveyed road. The furniture pass keeps the
+// same local random sequence but emits only the drains and surface detail.
+export function asphalt(a, u, n, len, r, kind, inlay) {
   let rng = new Dice(((Math.abs(Math.trunc(a.x * 4282 + a.y * 12087)) >>> 0) | 1) >>> 0);
+  const chip=inlay ? ()=>{} : face;
   let at = (q, t, z = 0.0216) => {
     return a.add(u.scale(q)).add(n.scale(t)).add(Z.scale(z));
   };
@@ -181,14 +183,19 @@ export function asphalt(a, u, n, len, r, kind) {
       if (edge(b.x, b.y, kind) < 0.05) {
         continue;
       }
-      southStrip(p.clone(), b.clone(), 0.441, new M(rng.pick([0x8b867e, 0x837e77, 0x857f7a, 0x89847e]), 0.0214));
-      southStrip(p.sub(n.scale(s * 0.221)), b.sub(n.scale(s * 0.221)), 0.031, new M(0x524c47));
+      const gutter = new M(rng.pick([0x8b867e, 0x837e77, 0x857f7a, 0x89847e]), .0214);
+      if (inlay) {
+        // Keep the surveyed outer line. Meet the 31 mm seal edge to edge.
+        const shift=n.scale(s*.0075), inner=n.scale(s*.221);
+        inlay.strip(p.sub(inner),b.sub(inner),.031,new M(0x524c47),0);
+        inlay.strip(p.add(shift),b.add(shift),.426,gutter,1);
+      }
       for (let i = 0; i < 9; i++) {
         let f = p
           .add(u.scale(rng.sample(0.0, Math.min(2.77, len - q))))
           .add(n.scale(s * rng.sample(0.092, 0.213)))
           .add(Z.scale(0.0007));
-        face(
+        chip(
           f.clone(),
           u.scale(rng.sample(0.014, 0.114)),
           n.scale(rng.sample(0.012, 0.026)),
@@ -201,8 +208,8 @@ export function asphalt(a, u, n, len, r, kind) {
       if (edge(p.x, p.y, kind) < 4.374) {
         continue;
       }
-      southDrain(p.clone(), u.clone());
-      if (kind < 2) {
+      if(!inlay)southDrain(p.clone(), u.clone());
+      if (!inlay && kind < 2) {
         let low = p.sub(n.scale(0.16 * s)).add(Z.scale(0.0042));
         ribbon(low.sub(u.scale(Math.min(q, 4.81))), low.sub(u.scale(0.32)), 0.272, (q * 23) >>> 0, 0.018);
         if (len - q > 1) {
@@ -214,7 +221,8 @@ export function asphalt(a, u, n, len, r, kind) {
           .add(u.scale(rng.sample(-0.499, 0.657)))
           .add(n.scale(s * rng.sample(0.12, 0.245)))
           .add(Z.scale(0.009));
-        offcut(d.clone(), rng.next() % 16028);
+        const seed=rng.next()%16028;
+        if(!inlay)offcut(d.clone(),seed);
       }
     }
     for (let q = rng.sample(3, 9); q < len - 4; q += rng.sample(5, 17)) {
@@ -226,21 +234,22 @@ export function asphalt(a, u, n, len, r, kind) {
       if (rng.sample() < 0.34) {
         let w = rng.sample(0.413, 1.36),
           l = rng.sample(1.11, 4.481);
-        southStrip(p.clone(), p.add(u.scale(l)), w + 0.06, new M(0x444345));
-        southStrip(
-          p.add(u.scale(0.031)).add(Z.scale(0.0003)),
-          p.add(u.scale(l - 0.029)).add(Z.scale(0.0003)),
-          w,
-          new M(rng.pick([0x56575b, 0x666262, 0x59585b]), 0.0213),
-        );
+        const fill=new M(rng.pick([0x56575b, 0x666262, 0x59585b]), .0213);
+        if(inlay){
+          // The tar perimeter is the difference of two rectangles. Its
+          // centre belongs to the repair, not to a hidden second plane.
+          inlay.strip(p.add(u.scale(.031)),p.add(u.scale(l-.029)),w,fill,3);
+          inlay.strip(p,p.add(u.scale(l)),w+.06,new M(0x444345,.0213),4);
+        }
       } else {
-        let tail = p.add(Z.scale(0.0003));
+        let tail = p;
         let cnt = Math.trunc(rng.sample(6, 18));
         for (let i = 0; i < cnt; i++) {
           let tip = tail.add(u.scale(rng.sample(0.058, 0.247))).add(n.scale(rng.sample(-0.097, 0.104)));
-          southStrip(tail.clone(), tip.clone(), rng.sample(0.009, 0.024), new M(0x474446));
+          const width=rng.sample(.009,.024);
+          if(inlay)inlay.strip(tail,tip,width,new M(0x474446,.0213),2);
           if (i == 4 || i == 9) {
-            southStrip(tail.clone(), tail.add(u.scale(0.069)).add(n.scale(s * 0.093)), 0.01, new M(0x494848));
+            if(inlay)inlay.strip(tail,tail.add(u.scale(.069)).add(n.scale(s*.093)),.01,new M(0x494848,.0213),2);
           }
           tail = tip;
         }

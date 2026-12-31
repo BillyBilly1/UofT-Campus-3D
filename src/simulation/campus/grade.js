@@ -1,3 +1,30 @@
+import {collegeFloor} from '../../world/campus/downtown/streets/college-profile.js';
+import { cityFloor, closeToDistrict } from './downtown/streets.js';
+import {cumberlandHeight} from './cumberland-link.js';
+import {bayJunctionZ} from './bay-junctions.js';
+import {harbordApproach,harbordTop} from './harbord-junction.js';
+import {beverleyLaneZ} from '../spadina-beverley.js';
+import {serviceHeight} from './station-service.js';
+import { bayApproachZ } from './college-bay.js';
+import { fireLevel } from './fire-apron.js';
+import { belowAwning } from './college-awning.js';
+import {yardWalk} from './college-service.js';
+import { sussexLanding } from './sussex-west.js';
+import { oslerLanding } from './huron-455.js';
+import { robertLanding } from './robert-village.js';
+import { collegeReturnLanding } from './college-returns.js';
+import { rossSouthLanding } from './ross-south.js';
+import { gageLanding } from './gage.js';
+import { oldAdminLanding } from './old-admin.js';
+import { stewartSurface } from './college-south.js';
+import { galbraithSurface, arcadeGrade } from './galbraith.js';
+import {jccSurface} from './jcc.js';
+import {crossingLip,raisedCrossing} from './crescent-crossing.js';
+import {stoop} from './crescent-houses.js';
+import {crescentRoadHeight} from './arc.js';
+import {sussexHeight} from './sussex.js';
+import {southernStreet,linkFloor} from '../spadina-corridor.js';
+import { annexZone, northGrade } from '../spadina.js';
 import { parkLevel } from './quad-park.js';
 import { eastLevel } from './quad-east.js';
 import { northSideLevel } from './north-side29.js';
@@ -8,7 +35,9 @@ import { bloorRecess } from './bloor-recesses.js';
 import { bloorStair } from './bloor-stairs.js';
 import { sushiLanding } from './sushi-entry.js';
 import {inYonge,yongeSurface} from './yonge.js';
+import { turnHeight } from './bathurst-turn.js';
 import { curbAt, bookshop, bookshopLevel, mezcalero, mezcaleroLevel } from './bloor-road.js';
+import {richmondGrade} from './richmond.js';
 import { inExtension, axisSurface } from './axis.js';
 import { nearTrinity, trinityLevel } from './trinity.js';
 import { civicLevel } from './civic-stairs.js';
@@ -22,7 +51,8 @@ import { stationLevel } from './museum.js';
 import { circleLevel } from './circle.js';
 import { bloorSteps } from './bloor.js';
 import { legislativeSteps } from './legislature.js';
-import { danielsApron } from './heritage-levels.js';
+import { danielsApron,danielsWalk } from './heritage-levels.js';
+import { irwinGrade } from './irwin.js';
 import { hockey } from './site-levels.js';
 import { standLevel } from './grandstand.js';
 import { courtLevel } from './court-grade.js';
@@ -34,9 +64,10 @@ import { bridgeSurface } from './bridge.js';
 import { collegeSteps } from './college-steps.js';
 import { robert, spadina, huron, george, axis } from './plan.js';
 import { clamp } from '../../engine/geometry/math.js';
+import { kofflerApron } from './koffler-apron.js';
 import { northLevel } from './north-walk.js';
 import { stairHeight } from './stair-height.js';
-import { seatPaving, plazaTop, vestibule, entrance, north, siteAxis, crown, garden } from './site-levels.js';
+import { seatPaving, plazaTop, vestibule, entrance, north, siteAxis, crown, bloorApproachGrade, garden } from './site-levels.js';
 import { ground, top, authored, terrace, R } from './trail-grade.js';
 import { accessible, grade } from './paths.js';
 import { onBahenStair } from './bahen.js';
@@ -196,7 +227,16 @@ export function swale(x, d, side, b) {
   return z;
 }
 
+// Measured endpoints of the Harbord plate. Model the change of grade
+// along the approach rather than a 177 mm wall at the stop line.
+export const harbordStart=180,harbordEnd=194.19;
+export function harbordGrade(y,z){
+  const f=unit((y-harbordStart)/(harbordEnd-harbordStart));
+  return z+f*(.179-roadEdge);
+}
 export function crossing(x, y) {
+  if(y>=harbordStart&&y<harbordEnd)
+    return harbordGrade(y,Math.abs(x-spadina)<3?.012:roadEdge);
   let u = x - spadina,
     a = Math.abs(u);
   if (a < 3) {
@@ -486,6 +526,99 @@ export function wcGrade(x, y) {
 // During wall extraction the dense terrain already includes new paving.
 // Supply its current cell directly, before the final bands are serialized.
 export function surface(x, y, previous, cell) {
+  if (belowAwning(x,y)) return .115;
+  if(x>=1493&&x<=1509&&y>=-205.368&&y<=-195.31){
+    const z=fireLevel(x,y);
+    if(z!=null)return z;
+  }
+  if (y> -393.04 && y< -382.6 && x>1320.99 && x<1353.01) {
+    const bay=bayApproachZ(x,y);
+    if (bay!=null) return bay;
+  }
+  const landing=stewartSurface(x,y)??galbraithSurface(x,y)??oldAdminLanding(x,y)??gageLanding(x,y)??rossSouthLanding(x,y)??collegeReturnLanding(x,y)??robertLanding(x,y)??oslerLanding(x,y)??sussexLanding(x,y)??jccSurface(x,y)??stoop(x,y);
+  if(landing>=0)return landing;
+  // Use the street section for foot contact. The inherited trail grid
+  // supplies the survey clearance used for static wall extraction.
+  const approach=harbordApproach(x,y);
+  if(approach!==undefined)return approach;
+  if(cell===undefined && y>=-88 && y<194.19 && Math.abs(x-spadina)<13.75)
+    return crossing(x,y);
+  if(y>=194.19 && y<215.896 && x>126.7 && x<164.09)return harbordTop(x,y);
+  if(y>=215.896 && y<382.66 && x>131.81 && x<161.68)
+    return sussexHeight(x,y)??.149;
+  if((x>=161.68&&x<=165.4&&y>=274.18&&y<381.19)||
+     (x>=121.89&&x<=189.34&&y>=378.95&&y<=438.38)){
+    const h=sussexHeight(x,y);
+    if(h!==undefined)return h;
+  }
+  if(x>192&&x<208&&y> -100&&y< -96){
+    const h=kofflerApron(x,y);
+    if(h!==undefined)return h;
+  }
+  if(x>=286.5&&x<=314.75&&Math.abs(y+99.637-.00505*(x-203.1))<3.2)return .0234;
+  if(x>=162&&x<=213&&y>=-360.09&&y<=-295.74){
+    const h=serviceHeight(x,y);
+    if(h!==undefined)return h;
+  }
+  const raised=raisedCrossing(x,y);
+  if(raised!==undefined)return raised;
+  if(y>=-285.216&&y<=-284.8&&x>=131.1342&&x<=144.711&&
+     y>=-285.216+(x-131.1342)*.416/(144.711-131.1342))return .161;
+  if(y< -88&&y> -285&&x>66&&x<221){
+    if(x>=210&&x<=220&&y>=-203&&y<=-181){
+      const lip=crossingLip(x,y);
+      if(lip!==undefined)return lip;
+    }
+    const apron=danielsApron(x,y);
+    if(apron!==null)return apron;
+    if(y> -164 && y< -124 && Math.abs(x-spadina)>32){
+      const z=danielsWalk(x,y);
+      if(z>=0)return z;
+    }
+    const h=crescentRoadHeight(x,y);
+    if(h!==undefined)return h;
+  }
+  if(y>=340&&y<624&&x>77.4&&x<165.4){
+    const h=sussexHeight(x,y);
+    if(h!==undefined)return h;
+  }
+  // The Madison stair spans the 745.76 m Annex edge. Apply the same
+  // tread profile on both sides before selecting the district pavement.
+  if(y>673&&y<765&&x> -297&&x<211){
+    const level=bloorStair(x,y);
+    if(level!==null&&level>=0)return level;
+  }
+  if (annexZone(x,y)) return northGrade(x,y);
+  // Southbound shelter extension abuts the original island. Between
+  // its nose and College the road is level, outside the boarding curb.
+  if(y>=-433.84 && y<=-403.02 && x>=140.858 && x<=142.758)return .189;
+  if(y>=-370.28 && y<=-339.46 && x>=149.874 && x<=151.774)return .189;
+  if(y>=-439 && y<=-401.46 && x>140 && x<144){
+    if(y<=-433.84){
+      const z=linkFloor(x,y);
+      return z===.145?.021:z;
+    }
+    return x<142.96?.021:.026;
+  }
+  if(x>=166.22&&x<=216.194&&y<=-406.683&&y>=-449.216){
+    for(const [l,b,r,t,z] of yardWalk)if(x>=l&&x<=r&&y>=b&&y<=t)return z;
+  }
+  // At the east mouth the last surveyed lane triangles slope from
+  // +.116 to +.011. Interpolate only this panel, before the district
+  // samples its generic lane height or the old map takes over.
+  if(x>=468&&x<=491.811&&y>=-915.801&&y<=-907.062){
+    const lane=beverleyLaneZ(x,y);
+    if(lane!==undefined)return lane;
+  }
+  if(y>=-456&&y< -321.8&&x>658.98&&x<1451.761&&!(previous<-.24 || previous>1.22)){
+    const h=collegeFloor(x,y);
+    if(h!==undefined)return h;
+  }
+  if(closeToDistrict(x,y)){
+    const level=cityFloor(x,y,previous);
+    if(level!==undefined)return level;
+  }
+  if(southernStreet(x,y))return linkFloor(x,y);
   if(y>659&&y<679&&x> -195&&x< -166){
     const z=northSideLevel(x,y);
     if(z!==null&&z>=0)return z;
@@ -504,22 +637,34 @@ export function surface(x, y, previous, cell) {
     const entry=bloorRecess(x,y);
     if(entry!==null&&entry>=0)return entry;
   }
-  if(y>673&&y<765&&x> -297&&x<211){
-    const level=bloorStair(x,y);
-    if(level!==null&&level>=0)return level;
-  }
   if (x > -357 && x < -352 && y > 639 && y < 644) {
     const passage = sushiLanding(x,y);
     if (passage !== null) return passage;
   }
   const eastLanding = eastLevel(x,y);
   if(eastLanding !== null) return eastLanding;
+  if (x > 1407 && x < 1481 && y > 166 && y < 297) {
+    const irwin = irwinGrade(x,y);
+    if (irwin != null) return irwin;
+  }
+  if(x>=1283&&x<=1395.85&&y>=-393.031&&y<=613.12){
+    const h=bayJunctionZ(x,y);
+    if(h!=null)return h;
+  }
   if(inYonge(x,y)) return yongeSurface(x,y);
   if(y>619.21&&y<=bookshop.front-mezcalero.edge&&
       Math.abs(bookshop.origin-x-mezcalero.axis)<.56)return mezcaleroLevel(y);
   if (x < -266 && y>bookshop.front && y<bookshop.lip) {
     const u=bookshop.origin-x;
     if(u>=bookshop.start && u<=bookshop.end) return bookshopLevel(u);
+  }
+  if(y < -1540){
+    const road=richmondGrade(x,y);
+    if(road!==undefined)return road;
+  }
+  if(y>=717.94&&y<=740.402&&x>=1035.31&&x<=1233.95){
+    const here=cumberlandHeight(x,y);
+    if(here!==undefined)return here;
   }
   if ((y>=673 || y<=-458) && inExtension(x,y)) return axisSurface(x,y);
   if (nearTrinity(x,y)) {
@@ -604,13 +749,20 @@ export function surface(x, y, previous, cell) {
   if (x >= 533.31 && x <= 535.676 && y >= -146.125 && y <= -141.44) {
     return 0.17 + 0.16 * clamp((-141.44 - y) / 0.298 + 0.5, 0, 8);
   }
+  if (x >= 525.34 && x <= 529.82 && y >= -230.395 && y <= -225.9) {
+    return arcadeGrade(x,y);
+  }
+  if (x>=531.99 && x<=535.55 && y>=-226.944+.01745*(x-532) && y<=-221.17+.0433*(x-532)) {
+    const west=532+.00124*(y+225);
+    return .021+.108*clamp((x-west)/(535.55-west),0,1);
+  }
   const college = collegeSteps(x, y);
   if (college !== null) return college;
   if (seatPaving(x, y)) {
     return plazaTop;
   }
   if (
-    (Math.abs(x - 527.58) < 1.767 && y > -255.84 && y < -225.92)
+    (Math.abs(x - 527.58) < 1.767 && y > -255.84 && y < -230.395)
   ) {
     return 0.176;
   }
@@ -621,9 +773,16 @@ export function surface(x, y, previous, cell) {
     let f = clamp((y - entrance.y + 0.35) * 1.7, 0, 1);
     return 0.163 + f * 0.026;
   }
-  if (y > 617.1 && y < 640 && x > 928.86 && x < 946.47) return .187;
+  if (y > 610 && y < 650) {
+    const approach = bloorApproachGrade(x,y);
+    if (approach != null) return approach;
+  }
   if (north(x, y)) {
     let d = y - siteAxis(x);
+    if(x>-540&&x< -450&&Math.abs(d)<6.06){
+      const z=turnHeight(x,d>0?1:-1,Math.abs(d));
+      if(z!==undefined)return z;
+    }
     if (Math.abs(d) < curbAt(x) - 2.08) return crown(d);
     const measured = cell ?? ground(x, y);
     if (measured && measured !== authored) return top(measured,x,y);

@@ -1,6 +1,7 @@
+import {ShapeUtils,Vector2} from 'three';
 import { V, duplicate } from '../../../engine/geometry/math.js';
 import {
-  pavement,
+  pavement, laneSection as section,
   courtSteps,stairRun,
   wilsonDoors,
   wilsonPaths,
@@ -14,6 +15,7 @@ import {
   legacy,
   serviceSteps,
 } from '../../../simulation/campus/north-walk.js';
+import { mask as roadMask, outside as outsideRoads } from '../streets/axis/joins.js';
 import { quad } from '../core/geometry.js';
 import { M, group, block } from '../../../engine/geometry/context.js';
 import { Z } from '../../../simulation/campus/coordinates.js';
@@ -81,13 +83,16 @@ export function outside(p, mask, result) {
   }
 }
 
+// A yard can climb above a sloping lane even when it sits below the
+// crown. Cut its turf and banks to the same mitred sections as the lane.
+export const serviceLanes = _paths.filter(s => s.kind === road).map(s => roadMask([
+  section(s, 0, -s.radius), section(s, 1, -s.radius),
+  section(s, 1, s.radius), section(s, 0, s.radius),
+]));
+
 export function lay(s, laid, rng) {
   let width = s.radius * 2;
-  let pos = (step, across) => {
-    let a = new V(s.x + s.ax * across, s.y + s.ay * across),
-      b = new V(s.u + s.bx * across, s.v + s.by * across);
-    return a.add(b.sub(a).scale(step));
-  };
+  let pos = (step, across) => section(s, step, across);
   let patch = (u, v, a, b) => {
     return [pos(u, a), pos(v, a), pos(v, b), pos(u, b)];
   };
@@ -189,7 +194,8 @@ export function lay(s, laid, rng) {
     let a = col < 0 ? -s.radius : -s.radius + kerb + stride * col;
     let b = col == cols ? s.radius : a + (border ? kerb : stride);
     let pitch = border ? 1.185 : s.kind == brick ? 0.405 : s.kind == slab ? 1.59 : s.kind == buff ? 0.611 : 0.704;
-    let count = Math.max(1, Math.trunc(Math.round(length / pitch)));
+    // Retain the original five curb joints on the shortened Classic apron.
+    let count = s.x===158.461 ? 5 : Math.max(1, Math.trunc(Math.round(length / pitch)));
     let alternate = !border && s.kind != slab && col % 2 != 0 && count > 1;
     let gap = s.kind == brick ? 0.0042 : 0.0038;
     for (let j = 0; j < count + Math.trunc(alternate); j++) {
@@ -237,7 +243,7 @@ export function yard(x0, y0, x1, y1, za, zb, color) {
     b = new V(x1, y0, zb),
     c = new V(x1, y1, zb),
     d = new V(x0, y1, za);
-  quad(a.clone(), b.clone(), c.clone(), d.clone(), duplicate(leaf));
+  outsideRoads([a, b, c, d], duplicate(leaf), serviceLanes);
   for (let p of [
     [a, b],
     [b, c],
@@ -249,8 +255,39 @@ export function yard(x0, y0, x1, y1, za, zb, color) {
       lo = l.clone(),
       hi = r.clone();
     lo.z = hi.z = Math.min(-0.17, Math.min(za, zb) - 0.073);
-    quad(l.clone(), lo.clone(), hi.clone(), r.clone(), new M(0x504737, 0.0216));
+    outsideRoads([l, lo, hi, r], new M(0x504737, 0.0216), serviceLanes);
   }
+}
+
+// Erindale Walk runs between the Ferguson forecourt and the south gate.
+// Follow the surveyed beds and the 2025 Toronto leaf-on image at the gate.
+// Clip to the rendered mitres, not the straight street axis.
+function erindaleEdges() {
+  // End exactly at the first landing, short of the brick path on the east.
+  yard(542.065, 78.04, 544.069, 89.941, .141, .141, 0x536632);
+  const cuts = _paths.filter(s => Math.min(s.x,s.u)<558 && Math.max(s.x,s.u)>532 &&
+      Math.min(s.y,s.v)<11 && Math.max(s.y,s.v)>-21)
+    .map(s => roadMask([section(s,0,-s.radius),section(s,1,-s.radius),
+      section(s,1,s.radius),section(s,0,s.radius)]));
+  const edge=(p,z,m)=>{
+    const xyz=p.map(([x,y])=>new V(x,y,z));
+    for(const [i,j,k]of ShapeUtils.triangulateShape(p.map(([x,y])=>new Vector2(x,y)),[]))
+      outsideRoads([xyz[i],xyz[j],xyz[k],xyz[k]],m,cuts);
+  };
+  const garden=new M(0x536937,.0217),pavers=new M(0x968e82,.0216);
+  // The south elevation continues 14.698 m east of the last Daniel
+  // courtyard slab. Turn the bed along it up to the brick foundation.
+  // The slanted south edge is cut by the actual Erindale walk above.
+  edge([[529.41,-4.4],[555.07,-4.4],[555.07,-.6415],[554.86,1.2],
+    [554.86,10.067],[544.108,10.067],[544.108,-2.014],[529.41,-2.014]],.13,garden);
+  // The low planter and the south wall at 549.006 are existing boundaries.
+  edge([[533.72,-15.814],[542.316,-16.2516],[542.187,-8.12],[533.72,-8.12]],.132,garden);
+  edge([[542.316,-16.2516],[544.2864,-16.2483],[548.6143,-14.3982],
+    [548.6143,-7.975],[542.187,-8.12]],.147,pavers);
+  edge([[548.6143,-14.3982],[549.0063,-14.3886],[555.07,-14.3886],
+    [555.07,-7.975],[548.6143,-7.975]],.147,pavers);
+  edge([[549.0124,-18.0608],[554.92,-18.06],[555.07,-17.85],
+    [555.07,-14.3886],[549.0063,-14.3886]],.147,pavers);
 }
 
 export function lawns() {
@@ -262,8 +299,7 @@ export function lawns() {
   }
   yard(539.1, 10.067, 548.1, 78.04, 0.614, 0.134, 0x576a36);
   yard(548.1, 10.067, 554.17, 78.04, 0.134, 0.134, 0x536836);
-  yard(542.29, 77.981, 546.11, 89.73, 0.141, 0.141, 0x536632);
-  yard(544.14, -2.272, 554.12, 10.04, 0.13, 0.13, 0x536937);
+  erindaleEdges();
   yard(179.71, 26.942, 260.78, 76.523, 0.127, 0.127, 0x526437);
   yard(260.78, 32.46, 295.19, 81.523, 0.127, 0.127, 0x546638);
   yard(199.13, 76.523, 260.78, 81.523, 0.127, 0.127, 0x526437);

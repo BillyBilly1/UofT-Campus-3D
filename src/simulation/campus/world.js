@@ -1,7 +1,10 @@
+import {World as Market} from '../chinatown/world.js';
+import {east,north} from '../spadina-origin.js';
 import { duplicate, resize } from '../../engine/geometry/math.js';
 import {
   Traffic,
   firstWalker,
+  firstMarket,
   jointsPerPerson,
   firstDoor,
   firstWheel,
@@ -36,6 +39,7 @@ export class Matrix {
 
 export class World {
   constructor(traffic = new Traffic(), boxes = [], fixed = 0, matrices = []) {
+    this.market = new Market();
     this.traffic = traffic;
     this.boxes = boxes;
     this.fixed = fixed;
@@ -44,11 +48,28 @@ export class World {
   update(dt, eye) {
     this.traffic.frame(dt, duplicate(eye));
     this.traffic.colliders(this.boxes, this.fixed);
+    // One collision list for physical walking. The Dundas simulator and
+    // vehicle meshes retain their own local axles and signal cycle.
+    const market = this.market;
+    const active = Math.abs(eye.y - north) < 580 && Math.abs(eye.x - east) < 760;
+    if(active || !market.matrices.length) {
+      market.update(dt, {...eye,x:eye.x-east,y:eye.y-north});
+      for (const b of market.boxes) this.boxes.push({
+        left:b.left+east,right:b.right+east,bottom:b.bottom+north,top:b.top+north,
+      });
+    }
     let train = new Consist(this.traffic.railDistance());
     let west = westbound(this.traffic.carltonX);
     resize(this.matrices, this.traffic.transforms.length, () => new Matrix());
     let i = 0;
     for (let pose of this.traffic.transforms) {
+      if(i>=firstMarket && i<firstWalker){
+        const src=market.matrices[i-firstMarket+1];
+        const m=this.matrices[i++]=new Matrix(...src.columns);
+        m.columns[3].x+=east;
+        m.columns[3].y+=north;
+        continue;
+      }
       let { c: c, s: s, t: t } = duplicate(pose);
       let h = 1,
         w = 1;

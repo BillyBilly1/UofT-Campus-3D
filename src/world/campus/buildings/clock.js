@@ -110,6 +110,9 @@ export function college() {
   // Bissell House and the former dining room now belong to quad-west.
   // The stone Leonard Library on Tower Road is part of Wycliffe
   // College (138593). Its survey wall and roof now live in park-west.
-  B(683.202, 91.98, -0.478, 713.724, 229.004, 0.133, new M(0x44582a, -0.693));
+  // This is the backing below the surveyed turf (.095), paths and
+  // Tower Road service returns (.129). Keep the wall foundation, not a
+  // raised rectangular top intruding into all three approaches.
+  B(683.202,91.98,-.478,713.724,229.004,.094,new M(0x44582a,-.693));
   B(554.263, 205.24, -0.569, 685.234, 228.197, 0.113, new M(0x394729, -0.693));
 }

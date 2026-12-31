@@ -12,7 +12,7 @@ const warm = new M(0xb9aa96, 0.0214),
   edge = new M(0xb99b57, 0.0214);
 export function lawTrees(g) {
   // Devonshire: edge trees leave the middle of the reflecting pool clear.
-  for (const [x, y, r] of [
+  for (const [x, y, r, z=.165, yaw=(x%1)*6.284] of [
     [600.504, 268.822, 0.798],
     [604.242, 273.157, 0.673],
     [613.319, 269.266, 0.864],
@@ -22,10 +22,12 @@ export function lawTrees(g) {
     [612.777, 310.435, 0.829],
     [624.244, 311.028, 0.712],
     [632.644, 310.992, 0.581],
-    [571.417, 383.649, 0.729],
+    // Tree beside the 44 Devonshire portico. Keep its orientation
+    // and scale in the grass between the carriage loop and street.
+    [578.736, 381.61, 0.729, .089, (571.417%1)*6.284],
     [575.154, 399.748, 0.612],
   ])
-    g.placements.push(new Tree(Linden, v(x, y, 0.165), (x % 1) * 6.284, r, r, 52));
+    g.placements.push(new Tree(Linden, v(x, y, z), yaw, r, r, 52));
   for (const [x, y, r] of [
     [566.781, 387.996, 0.461],
     [566.813, 398.211, 0.534],
@@ -33,7 +35,7 @@ export function lawTrees(g) {
     g.placements.push(new Tree(BlueSpruce, v(x, y, 0.17), (x % 1) * 6.261, r, r, 54));
   // The York Club and station garden are beyond the old planting layer.
   // Keep the driveway and the sightline between both TTC doors clear.
-  for (const [x, y, r] of [
+  for (const [x, y, r, z=.129, solid=false] of [
     [477.338, 665.428, 1.069],
     [478.063, 680.628, 0.921],
     [474.942, 653.218, 0.853],
@@ -43,12 +45,14 @@ export function lawTrees(g) {
     [523.117, 656.61, 0.854],
     [521.591, 669.003, 0.503],
     [483.148, 695.794, 0.806],
-    [500.763, 695.762, 0.767],
+    // York Club, 2025 city ortho. Place the trunk under the crown
+    // north of OSM aisle 158614894, clear of the east TTC service lane.
+    [497.763, 697.762, .767, .125, true],
     [508.902, 701.113, 0.757],
     [538.481, 650.183, 0.776],
     [453.128, 710.24, 0.711],
   ]) {
-    g.placements.push(new Tree(Linden, v(x, y, 0.129), (y % 1) * 5.761, r, r, 48));
+    g.placements.push(new Tree(Linden, v(x, y, z), (y % 1) * 5.761, r, r, 48, solid));
   }
   // Single retained canopy in RDHA's academic court, off the east walk.
   g.placements.push(new Tree(Linden, v(641.215, 395.068, 0.174), 2.176, 0.827, 0.856, 54));

@@ -258,8 +258,8 @@ export function hospital(f,id,i,z,h,seed){
 export function clinicSite(){
   group('33 Ursula Franklin / north stairs and garden');
   stair(0,true);
-  B(285.31,-248.95,0.036,298.95,-244.12,0.164,stone);
-  for(let x=286;x<298;x+=1.74)B(x,-248.95,0.163,x+0.021,-244.12,0.169,mortar);
+  B(285.31,-248.95,0.036,296.05,-244.12,0.164,stone);
+  for(let x=286;x<296.05;x+=1.74)B(x,-248.95,0.163,x+0.021,-244.12,0.169,mortar);
   B(284.17,-249.82,0,286.01,-243.85,0.179,stone);
   const north=wall(230,-210.12,278,-210.12);
   north.ledge(19.65,20.44,0.42,1.563,6.17,6.26,chalk);
@@ -391,6 +391,10 @@ export function serviceCourt(){
 
 function station(f,i,z,h){
   const w=f.width,green=new M(0x233a34,0.36);
+  if(w>1.3){
+    f.ledge(.017,w-.017,h-.206,h-.087,-.158,.126,cement);
+    f.ledge(.016,w-.016,h-.103,h-.051,-.114,.155,zinc);
+  }
   if(i===2){
     f.ledge(0,w,z,h,-0.352,-0.242,clinker);
     grille(f,0.53,w-0.59,1.157,2.879,-0.138,zinc,0.145);
@@ -408,6 +412,17 @@ function station(f,i,z,h){
     f.ledge(x-1.587,x+1.587,3.362,h,-0.574,0.07,clinker);
     f.panel(x-1.588,x+1.588,z,3.362,-0.563,frame);
     f.ledge(x-1.498,x+1.498,0.464,3.306,-0.56,-0.382,green);
+    for(const q of [x-1.443,x+1.443]){
+      for(const h of [.766,1.806,2.997]){
+        f.ledge(q-.054,q+.054,h,q===x-1.443?h+.163:h+.136,-.387,-.332,steel);
+        rod(f.at(q,h-.021,-.319),f.at(q,h+.19,-.319),.023,zinc,6);
+      }
+    }
+    const u=x+1.768;
+    if(u+.146<w){
+      rod(f.at(u,z+.163,.133),f.at(u,h-.129,.133),.057,zinc,7);
+      for(const p of [.496,1.837,3.127])f.ledge(u-.089,u+.089,p,p+.063,.046,.198,frame);
+    }
     for(const dx of [-0.893,0.893]){
       f.ledge(x+dx-0.027,x+dx+0.027,0.46,3.3,-0.39,-0.352,frame);
       f.ledge(x+dx-0.178,x+dx+0.178,3.263,3.363,-0.264,-0.105,new M(0xffe6aa,1.53));
@@ -443,13 +458,13 @@ export function westYards(){
   }
   // Concrete aprons and yard connections behind the tower.
   const asphalt=new M(0x736f69,0.0213);
-  B(192.17,-312.18,0.071,212.77,-295.74,0.126,asphalt);
+  // The north drive is a single surveyed contour in layer 12. The
+  // masonry thresholds meet it along y=-312.18. South of the tree
+  // strip the College service lane has its own dropped kerbs.
+  B(192.17,-312.18,0.071,212.77,-303.29,0.126,asphalt);
+  B(192.17,-303.29,0.071,199.63,-295.74,0.126,asphalt);
+  B(204.79,-303.29,0.071,212.77,-295.74,0.126,asphalt);
   B(199.63,-303.29,0.058,204.79,-284.93,0.153,cement);
-  B(192.02,-315.04,0.036,211.44,-312.04,0.131,asphalt);
-  B(167.31,-336.08,0.034,216.99,-322.76,0.137,asphalt);
-  B(188.58,-351.11,0.028,211.72,-330.94,0.133,asphalt);
-  for(let j=0;j<7;j++)B(187.16+2.61*j,-349.96,0.131,187.24+2.61*j,-344.39,0.142,chalk);
-  B(198.41,-325.04,0.019,208.37,-314.73,0.134,asphalt);
   B(217.64,-291.24,0.045,284.19,-287.54,0.132,stone);
   for(let j=0;j<20;j++)B(218+j*3.26,-291.24,0.129,218.024+j*3.26,-287.54,0.137,gravel);
   const p=wall(167.11,-327.85,167.11,-302.38);

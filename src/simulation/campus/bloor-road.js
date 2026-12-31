@@ -33,7 +33,7 @@ export function axisAt(x) {
 export const junctions = [
   [-598.26,'Markham St','Markham St',3.12,false,119,82],
   [-495.7,'Bathurst St','Bathurst St',7.05,true,251,244],
-  [-444.44,'Loretto Lane','',1.91,false,150],
+  [-444.44,'Loretto Lane','',1.91,false,145.85],
   [-392.97,'Lippincott St','Albany Ave',3.42,false,124,124],
   [-337.06,'Croft St','',1.85,false,40.7],
   [-280.68,'Borden St','Howland Ave',3.29,false,123,119],
@@ -49,12 +49,13 @@ export const junctions = [
   [586.93,'Devonshire Pl','',3.9],
   [664.19,'','Bedford Rd',4.37,true,94],
   [937.64,'Queens Park','Avenue Rd',8.8,true,99],
-  [1202.06,'St Thomas St','',3.36],
-  [1237.07,'','Bellair St',3.12,false,97],
+  [1202,'St Thomas St','',4.57], // Charles survey at y=621.36
+  [1237.07,'','Bellair St',3.12,false,94.47],
   [1330.34,'Bay St','Bay St',7.25,true,88],
   [1451.89,'Balmuto St','',3.56],
   [1503.64,'','Mayfair Mews',1.78],
   [1555.91,'Yonge St','Yonge St',6.05,true,100],
+  [-699.92,'Palmerston Blvd','Palmerston Ave',3.61,false,140.46,100],
 ].map(([x,south,north,r,lights=false,length=63,southLength=length])=>({x,y:axisAt(x),south,north,r,lights,length,southLength}));
 
 export function curbAt(x) {
@@ -94,8 +95,14 @@ export function bookshopLevel(u) {
 // Walmer swings to the west, unlike Robert on the opposite side.
 // Keep the first bend clear of the east end of the 362 commercial block.
 export const walmer=[
-  [-3.95,629.90],[-6.17,635.96],[-7.29,638.74],[-13.25,670.5],
-  [-20.54,678.70],[-22.38,692.15],[-22.65,704.47],[-21.67,712.51],
+  [-3.95,629.90],[-6.17,635.96],[-7.29,638.74],
+  // TCL 10759044 and EOR 7483 diverge inside the historic 362 model.
+  // Keep the sidewalk clear of the wall at x=-18.90 through y=670.76,
+  // then ease back to the projected tangent before the service bays.
+  [-8.99,644.06],[-10.56,649.24],[-11.69,654.37],[-12.27,659.4],
+  [-12.48,664.46],[-12.60,668.65],[-12.88,670.72],[-13.39,672.21],
+  [-14.15,673.63],[-16.3,676.19],[-18.34,678.65],[-19.64,680.53],
+  [-20.72,682.76],[-21.62,686.37],[-22.38,692.15],[-22.65,704.47],[-21.67,712.51],
   [-20.12,722.37],[-17.69,731.65],[-14.12,741.36],[-13.89,741.90],
 ];
 export function armX(j,s,y){
@@ -105,3 +112,32 @@ export function armX(j,s,y){
   const [x0,y0]=walmer[i-1],[x1,y1]=walmer[i];
   return x0+(y-y0)*(x1-x0)/(y1-y0);
 }
+
+// The edge of the parking bay is also the clearance limit for the
+// modelled vehicles and their colliders beside the protected cycle lane.
+export const trackAt = x => curbAt(x) - 1.58 - .25 * Math.min(1, Math.max(0, (x - 102) / 23));
+export const bayAt = x => trackAt(x) - .382;
+
+// The municipal deck takes over on the south normal at t=18. The
+// endpoints below come from the campus polygons and the Bay Street
+// survey in Charles. Keep the importer, mesh and player on this profile.
+export const southNormals = [
+  [318.36,313.6972,322.1345,.129,1.10], // Huron
+  [460.03,453.8212,465.8221,.129,1.10], // St George
+  [586.93,583.5548,590.7959,.129,1.10], // Devonshire
+  [1330.34,1321.26,1340.6,.109,3.10],  // Bay
+].map(([x,left,right,z,walk])=>{
+  const {y,r}=junctions.find(j=>j.x===x);
+  const end=y-18;
+  return {x,left,right,z,walk,end,r,
+    at(u,f){
+      return x+u+f*((left+right)/2-x+u*((right-left)/(2*r)-1));
+    }};
+});
+
+// Dalton's docking station is in the eastern parking lane. The two
+// returns are clear of both Bloor and the driveway behind the block.
+export const daltonDock = {
+  left:-111.55,right:-109.29,start:643.02,flat:644.31,stop:656.42,end:657.71,
+  stations:[[643.02,0],[644.31,2.26],[656.42,2.26],[657.71,0]],
+};

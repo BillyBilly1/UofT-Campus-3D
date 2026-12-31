@@ -1,0 +1,634 @@
+﻿sector,id,x,y,label,kind,info,closest,distance
+C1,n773000486,474.18,608.0,University of Toronto - St. George Campus,information, | ,O10336057,2.44
+C1,n860764215,503.38,601.32,L'Espresso Bar Mercurio,cafe,321 Bloor Street West | ,O10336057,0.0
+C1,n2852911788,802.85,597.77,Queen Alexandra Gateway,information, | ,,
+C1,n214312074,850.32,593.24,Michael Lee-Chin Crystal,museum, | ,O4942687,0.0
+C1,n9180055310,845.08,582.08,ROM Boutique,gift, | 0,O4942687,0.0
+C1,w813660516,469.0575077833126,580.835,St. George St / Bloor St W,bicycle_rental, | ,O10336057,7.5
+C1,n9180132920,854.86,569.46,ROM Tickets,ticket, | 0,O4942687,0.0
+C1,n5101124687,763.05,561.27,Mazzoleni Concert Hall,theatre, | ,O20251223,0.0
+C1,n3584692560,774.98,561.15,b espresso bar,cafe, | ,O20251223,0.0
+C1,n5101101760,749.59,560.68,Koerner Hall,theatre, | ,O20251223,0.0
+C1,w1504222043,514.9194032354017,551.55,Woodsworth College,college, | ,O27750952,0.0
+C1,n11051301574,821.65,539.87,Druxy's ROM Cafe,fast_food, | -1,O4942687,0.0
+C1,w4942687,867.0268592603409,538.72,Royal Ontario Museum,museum,100 Queen's Park | ,O4942687,0.0
+C1,w6147259,652.6730508985474,525.55,Varsity Stadium,stadium,299 Bloor Street West | ,,
+C1,w8095834,732.9723855437998,497.28999999999996,Varsity Arena,ice_rink, | ,O8095834,0.0
+C1,n333553652,494.61,490.09,Second Cup,cafe, | ,O27750952,0.0
+C1,n306721057,515.85,466.71,St George Lot,parking_entrance, | ,O20898043 | O27750952,1.05
+C1,n13465075328,836.83,445.44,Music Library,library, | ,O12000624,0.0
+C1,n5052350790,837.84,427.6,MacMillan Theatre,theatre,80 Queen's Park | ,O12000624,0.0
+C2,n306721257,483.19,406.48,Rotman Commerce Career Centre,government, | ,O20898043 | O12000960,0.0
+C2,n5052350791,839.3,401.97,Walter Hall,theatre,80 Queen's Park | ,O12000624,0.0
+C2,w27291427,618.3235304247992,390.83,George Ignatieff Theatre,theatre, | ,O27291427 | O23113405 | O1545519650,0.0
+C2,n333553042,614.82,369.81,The Buttery,community_centre, | ,O23113405 | O27291427,0.0
+C2,w1502657605,646.3801835907096,347.09,Trinity College,university, | ,O23113405 | O242420149,8.31
+C2,n595418845,513.75,347.07,Second Cup,cafe, | ,O12000960 | O22201203,0.0
+C2,n1153342892,487.6,341.24,Milt Harris Library,library, | ,O12000960 | O22201203,0.0
+C2,n14403372411,867.75,325.34,University of Toronto Bookstore,books,78 Queen's Park | ,O676618964 | O12000627,0.0
+C2,w12000627,832.2282441846197,324.325,Bora Laskin Law Library,library,78 Queen's Park | ,O12000627,0.0
+C2,n11384840089,878.11,314.75,Terima Coffee + Pantry Bar,cafe, | ,O676618964,0.0
+C2,w1540356416,558.1094284828583,311.585,Massey College,college, | ,R4323-20898047,5.4
+C2,w1217925388,647.9267605633802,291.32,John W. Graham Library,library,3 Devonshire Place | 3,O10334994,0.0
+C2,n2191590606,486.77,289.93,Exchange Cafe,fast_food, | ,O22201203,0.0
+C2,w28516661,523.9425007589557,264.195,St. Thomas Aquinas Church,place_of_worship, | ,O28516661 | R4323-20898047,0.0
+C2,n8555481471,678.22,258.53,Trinity College Chapel,place_of_worship, | ,R2687-10334992,0.0
+C2,n6856254751,839.42,248.82,Queen's Park Cres W / Hoskin Ave,bicycle_rental, | ,,
+C2,n238753600,482.05,243.07,St George Street,shelter, | ,O22201015,10.25
+C3,n773000504,478.21,219.49,University of Toronto - St. George Campus,information, | ,O12874392,0.33
+C3,w682965960,467.77750000000003,208.785,St. George St / Hoskin Ave,bicycle_rental, | ,O12874392,10.95
+C3,n3779624796,718.69,205.23,Acacia Cafe,cafe, | ,R47346-12001167,0.0
+C3,w1504227412,762.5649889988999,197.45,Wycliffe College,college, | ,R47346-12001167,0.0
+C3,w27944824,712.4711446469248,174.11,Crux Discount Theological Books,books, | ,O27944824 | R47346-12001167,0.0
+C3,n11543893453,709.91,149.92,CIUT 89.5FM,studio,7 Hart House Circle | 3,R1989-7948422,0.0
+C3,n5543958814,750.16,146.04,Hart House Gym,fitness_centre,7 Hart House Circle | ,R1989-7948422,0.0
+C3,n14346487401,526.15,140.2,Helen Gardiner Phelan Playhouse,theatre, | ,O22775068 | O12874392,0.0
+C3,w469550708,936.6170422212899,138.41,Equestrian Statue of Edward VII,artwork, | ,,
+C3,n10879354442,481.89,113.1,Café Reznikoff,cafe,75 St George Street | ,O12874330,0.0
+C3,n13271156531,715.01,108.01,Justina M. Barnicke Gallery,gallery,7 Hart House Circle | 0,R1989-7948422,0.0
+C3,w1504220927,570.7824408813035,100.3,University College,college, | ,O8032167,5.22
+C3,n391066911,766.76,99.76,Hart House Theatre,theatre,7 Hart House Circle | ,R1989-7948422,0.0
+C3,n333553044,751.52,99.71,The Arbor Room,restaurant, | ,R1989-7948422,0.0
+C3,n2143434330,729.33,99.29,Hart House Library,library,7 Hart House Circle | 1,R1989-7948422,0.0
+C3,n364861014,653.94,83.9,University of Toronto Art Centre,museum, | ,O8032167,0.0
+C3,n938000027,583.46,82.29,Diabolos Coffee Bar,cafe, | ,O8032167,0.0
+C3,n4638550976,782.61,56.79,Sun Dial,artwork, | ,,
+C4,n4638550975,783.07,51.5,Sun Dial,artwork, | ,,
+C4,n4638550974,783.13,46.75,Sun Dial,artwork, | ,,
+C4,n12078841198,468.02,41.06,St. George St / Willcocks St,bicycle_rental,73-75 St George Street | ,O8027962,11.5
+C4,n783499556,758.8,39.29,Cannon,artwork, | ,O1370724361,8.93
+C4,n14183595176,754.88,20.14,Ziibiing Indigenous Landscape,garden, | ,O1370724361,5.26
+C4,n14183966763,715.01,18.31,Grandchildren's Garden,garden, | ,,
+C4,n13765064554,640.84,17.8,The Owlery Café,cafe, | ,O8032167,0.0
+C4,w813661038,920.575,10.73,Wellesley St W / Queen's Park Cres,bicycle_rental, | ,,
+C4,n344352917,679.35,10.67,University College Library,library, | ,O8032167,0.0
+C4,n937247427,551.68,9.21,Sir Daniel Wilson,information, | ,O8027962,7.36
+C4,n730314299,671.15,7.49,University College Registrar's Office,registrars_office, | ,O8032167,0.0
+C4,n768159758,480.6,-12.13,University of Toronto - St. George Campus,information, | ,O22597592 | O8027962,0.7
+C4,n12773124067,937.27,-23.58,Legislative Assembly of Ontario,government, | ,O15089986,0.0
+C4,n11769479996,690.87,-33.93,NE,parking_entrance, | ,,
+C4,n784790083,812.44,-34.25,Canadian Volunteer Monument,artwork, | ,,
+C4,n11769426483,705.02,-34.55,Wellesley Street underpass,parking_entrance, | ,,
+C4,n11769479997,584.93,-46.32,NW,parking_entrance, | ,,
+C4,n11184405611,855.88,-58.59,The Mackenzie-Papineu Battalion,memorial, | ,,
+C4,n13736277877,534.34,-63.8,Caven Library,library, | ,R2032-8033824,0.0
+C4,n2205713182,853.45,-70.4,William Lyon Mackenzie,artwork, | ,,
+C4,n2205713178,860.37,-73.93,Jesus Christ,artwork, | ,,
+C4,w1504227411,512.7873065101829,-77.995,Knox College,college, | ,R2032-8033824,10.05
+C4,n333553048,744.22,-82.36,Understudy Cafe,vacant, | -1,R14756874-12874564,0.0
+C4,w1267177405,645.7882618662352,-89.325,Landmark Garage,parking, | ,,
+C4,w1558376199,642.523023128934,-91.74000000000001,Front Campus,park, | ,,
+C4,n13438037377,541.57,-113.33,Knox College Chapel,place_of_worship,59 St George Street | 2,R2032-8033824,0.0
+C4,n11769479999,584.21,-125.61,SW,parking_entrance, | ,,
+C4,n11364357742,906.08,-127.41,Queen Elizabeth II,artwork, | ,O15089986,10.99
+C4,n9877506551,488.08,-151.19,School of Cities,university, | 7,O403302492 | T139733,0.0
+C4,n2121669828,919.75,-151.93,Cannon from the Siege of Sevastopol,memorial, | ,O960958887,10.03
+C5,n11769479998,695.31,-157.12,SE,parking_entrance, | 0,O1422926278,0.0
+C5,n1721865834,885.99,-159.14,Sir Oliver Mowat,artwork, | ,,
+C5,n11161387291,716.75,-168.84,Helix of Life,artwork, | 0,,
+C5,n11618878435,512.42,-172.62,Second Cup,cafe,55 St George Street | 1,O403302492,0.0
+C5,n2797903534,669.39,-177.75,Charles William Jefferys,information, | ,O23433615,5.82
+C5,n2020836809,925.09,-179.87,George Brown,artwork, | ,,
+C5,n12786079875,663.33,-186.48,Practical Sciences Building,information, | ,O23433615,2.36
+C5,n13794265797,728.92,-189.63,CHICHA San Chen,cafe,1 King's College Circle | ,O23433615,0.0
+C5,n2020836818,904.25,-204.8,Ontario Veterans Memorial,memorial, | ,,
+C5,n746936560,627.62,-212.07,Toronto Time,artwork, | ,,
+C5,n989458613,735.19,-215.45,RBC,atm, | 1,O23433615,0.0
+C5,n854322027,852.08,-226.36,Maud Leonora Menten,information, | ,,
+C5,n11071939013,833.91,-228.31,Dr. Norman Bethune,artwork, | 0,O23433615,11.71
+C5,n6532307284,581.63,-229.13,Gailbraith Rd / King's College Rd,bicycle_rental, | ,O13403180,3.08
+C5,n937998489,774.23,-231.5,The Discovery of Insulin,information, | ,O23433615 | T138703,0.0
+C5,n14169865054,739.56,-247.53,Faculty of Medicine,university,1 King's College Circle | ,O23433615,0.0
+C5,n784790105,858.93,-247.61,50th Anniversary of the Sunday School,artwork, | ,,
+C5,n14169872845,783.37,-260.29,MedStore,medical_supply,1 King's College Circle | -1,O23433615 | O30265307,0.0
+C5,n938166471,607.81,-263.82,Engineering & Computer Science Library,library,10 King's College Road | 1,O13403180,0.0
+C5,n333553039,769.16,-265.04,Medical Sciences Cafeteria,food_court, | ,O23433615 | O30265307,0.0
+C5,n2480737247,819.68,-268.49,Food court seating,food_court, | 1,O23433615,0.0
+C5,n2684503408,577.64,-275.34,Veda,fast_food, | -1,O13403180,0.0
+C5,n11775420973,580.21,-275.34,Hard Hat Cafe,fast_food,10 King's College Road | ,O13403180,0.0
+C5,n1721865314,941.99,-295.49,Sir John A. Macdonald,artwork, | ,,
+C5,n13796382017,909.26,-336.25,Notre Place,monument, | ,,
+C5,n11999820066,927.26,-350.47,Queens Park Cres / College St,bicycle_rental, | ,,
+C5,n845505194,855.73,-353.81,18feet,cafe, | ,O12873582,0.0
+C5,n7682932473,756.49,-364.25,Spirit of Discovery,artwork, | ,O12873543,8.44
+C5,n13149570906,856.86,-366.63,Discovery Pharmacy,pharmacy,144 College Street | ,O12873582,0.0
+C5,n6848160269,611.57,-386.58,University of Toronto - St. George Campus,information, | ,O1464898602,8.51
+E1,n5031386552,1478.66,617.86,Bloor St W / Balmuto St,bicycle_rental, | ,O90303141 | O758562476,2.55
+E1,n308696746,1413.57,611.87,BMO,bank, | ,O85613576,0.0
+E1,n9579423547,1430.9,610.9,LCBO,alcohol, | 1,O85613576,0.0
+E1,n7084246550,1384.21,610.43,Eataly Toronto,grocery,55 Bloor Street West | 1,O85613576,0.0
+E1,n4544996851,1385.36,603.87,Cineplex Cinemas Varsity and VIP,cinema,55 Bloor Street West | ,O85613576,0.0
+E1,n828418092,1394.11,600.6,independent City market,supermarket,55 Bloor Street West | ,O85613576,0.0
+E1,n538343115,1360.44,599.19,Maison Birks,jewelry,55 Bloor Street West | 1,O85613576,0.0
+E1,w204494331,1501.7491216216217,596.55,Fabricland,fabric,15 Bloor Street West | ,O204494331 | O1384489351 | O90303141,0.0
+E1,n1142656727,1395.44,594.86,André Pierre,hairdresser,55 Bloor Street West | ,O85613576,0.0
+E1,n11961139909,1339.98,594.21,Bay St / Bloor St W (East Side),bicycle_rental, | ,O85613576,8.16
+E1,n1128475953,1389.01,592.68,Bonny,department_store, | ,O85613576,0.0
+E1,n1134240938,1412.69,586.28,nirVana Home Collection,vacant, | ,O85613576,0.0
+E1,n1145429433,1361.02,583.9,Hallmark,gift, | ,O85613576,0.0
+E1,n1126761163,1399.62,580.58,GRATiAE,cosmetics, | ,O85613576,0.0
+E1,n1126761605,1379.87,579.37,BMO,atm, | ,O85613576,0.0
+E1,n1137828125,1393.04,573.24,Eitelbach,gift, | ,O85613576,0.0
+E1,n1128478654,1400.88,566.1,GNC,nutrition_supplements, | ,O85613576,0.0
+E1,n14499279702,1444.96,561.43,La Piazza,restaurant,55 Bloor Street West | ,O85613576,4.17
+E1,n14499252293,1434.11,558.79,Dark Horse Espresso Bar,cafe,55 Bloor Street West | ,O85613576,0.0
+E1,n1134580647,1395.88,557.84,De Catarina,department_store, | ,O85613576,0.0
+E1,n1137828949,1402.15,557.75,BMO,bank, | ,O85613576,0.0
+E1,w85613576,1395.7644963672224,557.61,Manulife Centre,mall, | ,O85613576,0.0
+E1,n14499252288,1423.27,556.14,Birroteca by Indie Alehouse,pub,55 Bloor Street West | ,O85613576,0.0
+E1,n14499279707,1412.43,553.5,Pilot Coffee Roasters,cafe,55 Bloor Street West | ,O85613576,0.0
+E1,n12791171019,1542.11,552.22,Fido,mobile_phone,764 Yonge Street | ,O249222443 | O1384489351,0.0
+E1,n577450056,1540.33,550.91,Rogers,mobile_phone,764 Yonge Street | ,O249222443 | O1384489351,0.0
+E1,n14499279716,1401.58,550.86,Trattoria Milano,restaurant,55 Bloor Street West | ,O85613576,0.0
+E1,n1134241988,1395.68,549.33,Gobelins Fine Linens,furniture, | ,O85613576,0.0
+E1,n12742143851,1395.03,544.62,Mar’aa Yorkville,restaurant,55 Bloor Street West | 51,O85613576,0.0
+E1,n577450057,1542.92,542.87,Oklahoma Burgers,fast_food,762 Yonge Street | ,O249222443,0.0
+E1,n13226942007,1538.55,540.94,jouvence Esthetics Institute,beauty,760 Yonge Street | 1,O249222443,0.0
+E1,n13628991100,1366.83,540.84,Public Piano,piano, | ,O85613576,0.0
+E1,n577450054,1541.96,540.1,Mogouyan Hand Pulled Noodle,restaurant,760 Yonge Street | ,O249222443,0.0
+E1,n7726551152,1541.57,535.3,Rolltation,restaurant,758 Yonge Street | ,O249222443,0.0
+E1,n938018327,1365.88,535.02,Indigo,books,55 Bloor Street West | ,O85613576,0.0
+E1,n7726551154,1540.53,532.83,Hype Tattoo Studio,tattoo,758 Yonge Street | 1,O249222443,0.0
+E1,n1126762049,1393.74,529.31,LCBO,alcohol,55 Bloor Street West | ,O85613576,0.0
+E1,n2124216114,1465.41,526.94,Kareshmah Beauty,beauty,21 Balmuto Street | ,O90305164,0.0
+E1,n956093006,1369.59,521.38,Starbucks,cafe,47 Charles Street West | ,O85613576,0.0
+E1,n12791057236,1354.74,521.24,Earls,restaurant,55 Bloor Street West | ,O85613576,0.0
+E1,n577450046,1541.56,520.65,Jongro Korean BBQ & Buffet,restaurant,754 Yonge Street | ,O249222443,0.0
+E1,n13185151736,1540.46,518.3,Pamper Valley,massage,754 Yonge Street | 1,O249222443,0.0
+E1,n13185151738,1534.86,514.4,Flow Tatto,tattoo, | 2,O249222443,0.0
+E1,n13185151737,1537.19,513.64,nc salon+,hairdresser,750 Yonge Street | ,O249222443,0.0
+E1,n1126762633,1381.99,510.56,Scaccia Simply Italian,fast_food, | ,O85613576,0.0
+E1,n1126762872,1363.17,508.89,Parkers,dry_cleaning, | ,O85613576,0.0
+E1,n1684180961,1540.84,508.61,BSW,hairdresser_supply,750 Yonge Street | ,O249222443,0.0
+E1,n1134244337,1350.62,508.31,David W. White,florist, | ,O85613576,0.0
+E1,n7726551155,1542.5,496.42,Dollarama,variety_store, | ,O45412457 | O249222443,2.68
+E1,n563650443,1354.92,495.55,Bay Bloor Radio,hifi, | ,O85613576,0.0
+E1,n308696835,1419.37,493.87,Citymarket,supermarket,55 Bloor Street West | ,O85613576,0.0
+E1,n1128482644,1390.05,490.65,Ron White,shoes, | ,O85613576 | O204486949,0.0
+E1,n1134557276,1373.65,482.9,Stitch It,tailor, | ,O85613576 | O204486949,0.0
+E1,n1145605534,1433.9,480.71,Haartek Salon,hairdresser, | ,O85613576,0.0
+E1,n577450042,1527.25,480.63,Captain PrintWorks,printing, | ,O45412457,0.0
+E1,n577450050,1540.78,479.71,Bingz,fast_food,730 Yonge Street | ,O45412457,0.0
+E1,n577450043,1527.2,477.2,Game Centre Video Games,video_games, | ,O45412457,0.0
+E1,n583013824,1505.25,475.86,Dollarama,variety_store,730 Yonge Street | ,O45412457,0.0
+E1,n577450067,1518.12,471.97,Photo 1-2-3,photo, | ,O45412457,0.0
+E1,n577450044,1524.44,469.83,Access International English Language Centre,language_school, | ,O45412457,0.0
+E1,n577450045,1530.33,468.44,Discount,car_rental, | ,O45412457,0.0
+E1,n12780093392,1531.53,465.81,Pearl Yorkville Chinese Cuisine,restaurant,730 Yonge Street | ,O45412457,0.0
+E1,n9241342724,1488.39,463.55,Special Handcare Cleaners,dry_cleaning, | ,O45412457,0.0
+E1,n595496858,1397.47,462.32,Manulife Centre parking,parking, | ,,
+E2,w1321422959,1464.2849719991548,443.375,Charles St W / Balmuto St - SMART,bicycle_rental, | ,,
+E2,n308697096,1347.24,442.33,Starbucks,cafe,47 Charles Street West | ,O991682201 | O55896930,0.51
+E2,n2952864788,1368.63,442.02,Suzanna‘s Clearners,laundry,43 Charles Street West | ,O991682201 | O55896930,0.0
+E2,n2701283277,1508.0,440.8,7 West,restaurant,7 Charles Street West | ,O151633613 | O97333667,0.0
+E2,n9579432245,1521.88,440.56,The Health Clinic/The Beauty Clinic,clinic, | ,O97333667 | O151633613 | O204494363,0.0
+E2,n1139614201,1517.29,438.89,Outsource Computronic,computer, | ,O97333667 | O151633613 | O204494363,0.0
+E2,n280495838,1542.58,435.72,Shoppers Drug Mart,pharmacy,728 Yonge Street | ,O97333667 | O204494363,0.0
+E2,n14499252300,1494.91,432.43,JouMak,restaurant,11 Charles Street West | ,O151633613 | O97333670,0.0
+E2,n534020592,1424.81,427.21,Rabba,supermarket,37 Charles Street West | ,O991682203,0.0
+E2,n1050342333,1400.04,426.19,Suzanna Dry Cleaners,dry_cleaning, | ,O991682203 | T139801,0.0
+E2,n1050423551,1405.28,425.49,The Health Shoppe,health_food, | ,O991682203 | T139801,0.0
+E2,n12785211082,1410.22,423.6,Sushi Umi,restaurant,41 Charles Street West | ,O991682203,0.0
+E2,n1133857439,1416.06,421.73,Sushi Umi,restaurant,41 Charles Street West | ,O991682203,0.0
+E2,n1050342974,1448.18,417.6,Blue Claw Lobster Shack,restaurant,25 Charles Street West | ,O991682203,0.0
+E2,n2461723494,1490.33,415.44,Blyth Academy - Yorkville Campus,school, | ,O97333670 | O151633612,0.0
+E2,n1134174295,1456.36,411.56,Okonomi House,restaurant,23 Charles Street West | ,O991682203 | T139803,0.0
+E2,n12791151980,1352.62,402.48,Sunny Dental Clinic,dentist,1107 Bay Street | ,O55896933,0.0
+E2,n1050334266,1350.53,392.95,Reflex Copy & Digital Printing,copyshop,1109 Bay Street | ,O55896933,0.0
+E2,n583013822,1351.72,386.1,Sushi on bay,fast_food,1105 Bay Street | ,O55896933,0.0
+E2,n754100629,1369.66,378.66,ASP Security Services,security, | ,O55896933,0.0
+E2,n2485335092,1345.32,378.21,"24 Hours, Yellow Box",vending_machine, | ,O55896933,2.47
+E2,n13739082679,1418.97,358.72,25 St. Mary St,bicycle_rental, | ,,
+E2,n754100623,1376.12,357.33,SP+,parking, | ,O34122101,2.86
+E2,n691067786,1354.84,355.22,New Wave Travel,travel_agency,1075 Bay Street | ,O34122101,1.32
+E2,n13832488094,1493.29,347.63,Cabano's Cheeseburgers,fast_food,75 St Nicholas Street | ,O151632530,0.0
+E2,n577453640,1545.53,330.22,H&R Block,tax_advisor,694 Yonge Street | ,O103954373 | O55034729,0.0
+E2,n577453641,1545.6,326.41,Monga Fried Chicken,restaurant,692 Yonge Street | ,O103954373,0.0
+E2,n577454542,1545.68,321.52,Cheese Bakery,bakery,690 | ,O103954373 | O103954348,0.0
+E2,n13185151743,1545.78,317.88,Bez Bazaar,convenience,688 Yonge Street | ,O103954373 | O103954348,0.0
+E2,n577454544,1545.87,314.8,Liberty Tax,tax_advisor,686 | ,O103954373 | O103954348,0.0
+E2,n13185151744,1545.59,309.73,Blue Shark Coffee,vacant,684 Yonge Street | ,O103954348 | O103954373 | O103954376,0.0
+E2,n580005377,1356.67,305.39,The Foxes Den,pub, | ,O34122101,0.0
+E2,n577454546,1545.64,305.16,IAM Yoga Pilates,fitness_centre,680 Yonge Street | ,O103954348 | O103954376 | O103954373,0.0
+E2,n12785220126,1495.29,303.7,Bruno Malfara Hair Studio,hairdresser,63 St Nicholas Street | ,O103954380 | O103954375 | O151632530,0.0
+E2,n11967417521,1353.43,302.82,Firkin on Bay Street,pub,1075 Bay Street | ,O34122101,0.0
+E2,n577454548,1545.81,298.26,The Diner's Corner,fast_food,678 Yonge Street | ,O103954376 | O103954348 | O103954366,0.0
+E2,n577454538,1545.21,289.54,Hey I Am Yogost,fast_food,674 Yonge Street | ,O103954366 | O103954376 | O103954345,0.0
+E2,n2747770554,1425.68,282.01,St. Nicholas Housing Co-operative,social_facility,7 Inkerman Street | ,O34121864,0.0
+E2,n1157754554,1356.2,281.06,Binns Kitchen + Bath Design,kitchen,1055 Bay Street | ,O48617524,0.0
+E2,n13185151745,1545.39,280.47,Hero Tea,cafe,670 Yonge Street | ,O103954345 | O103954366 | O103954360,0.0
+E2,n11037673540,1495.1,272.59,Avelo,restaurant,51 St Nicholas Street | ,O103954359 | O103954343 | O103954364,0.0
+E2,n577454507,1545.38,271.64,Nail's Attraction,beauty,666 Yonge Street | ,O103954360 | O103954345 | O103954350,0.0
+E2,n577454513,1545.19,266.43,A BBQ House,restaurant,664 Yonge Street | ,O103954360 | O103954350 | O103954345,0.0
+E2,n12785211235,1494.89,266.33,Koshy Law Professional Corporation,lawyer,49 St Nicholas Street | ,O103954359 | O103954364 | O103954343,0.0
+E2,n577454515,1546.04,260.03,ABC Books,books,662 Yonge Street | ,O103954350 | O103954369 | O103954360,0.0
+E2,n2485335089,1350.75,257.49,Yellow Box,vending_machine, | ,,
+E2,n13185151747,1544.82,256.2,Flash 24,photo_booth,660 Yonge Street | 1,O103954369 | O103954350 | O103954372,0.0
+E2,n13185151746,1546.04,254.44,Gogo Pets,pet,660 Yonge Street | ,O103954369 | O103954372 | O103954350,0.0
+E2,n577454516,1544.93,248.8,Kokii and ...,cosmetics,658 Yonge Street | ,O103954372 | O103954369 | O103954350,0.0
+E2,n577454519,1545.34,244.36,Pidapipo Gelato & Sweets,ice_cream,656 Yonge Street | ,O103954372 | O103954369,0.0
+E2,n13187015972,1544.31,243.15,Fangyuan,toys,656A Yonge Street | 1,O103954372 | O103954369,0.0
+E2,n577454523,1544.99,240.45,Vape Magic,e-cigarette,654 | ,O103954372,0.0
+E2,n12785172741,1490.83,236.58,Rapunzel Hair,hairdresser,14 Irwin Avenue | ,O103954351,0.0
+E2,n577454524,1544.83,236.16,M-Square Cake,bakery,652 Yonge Street | ,O103954372,0.0
+E2,n12785205628,1492.96,234.85,Coaté nails,beauty,12 Irwin Avenue | 1,O103954351,0.0
+E2,n1157763177,1382.21,234.74,Petit Potato,restaurant, | ,O204319252,0.0
+E2,n577454525,1545.23,231.89,Sansotei Ramen,restaurant,650 Yonge Street | ,O103954372,0.0
+E2,n577454526,1545.13,228.11,CoCo Fresh Tea & Juice,cafe,648 Yonge Street | ,O103954372,0.0
+E2,n7600231103,1533.97,226.26,Caphelia Cafe,cafe,2 Irwin Avenue | ,O103954372,0.0
+E2,n3590016806,1523.39,226.13,Ethiopian House Restaurant,restaurant,4 Irwin Avenue | ,O103954372 | O103954351,0.0
+E2,n13195760337,1496.66,225.68,Tailspin Dog Spa,pet_grooming,12 Irwin Avenue | -1,O103954351,0.0
+E2,n13195760338,1490.8,225.6,The Cutting Room,hairdresser,14 Irwin Avenue | -1,O103954351,0.0
+E2,n577454528,1545.77,223.25,Shamshiri Restaurant,fast_food,646 Yonge Street | ,O103954372,0.0
+E3,n6027203066,1391.4,207.88,Bay Street Clinic of Electrolysis And Skincare,beauty,1033 Bay Street | ,O204319252,0.0
+E3,n12780105054,1378.06,206.19,Petit Potato,restaurant,1033 Bay Street | ,O204319252,0.0
+E3,n280494741,1547.82,203.89,Cash Money,money_lender,644 Yonge Street | ,O103954458,0.0
+E3,n13187015979,1539.99,202.31,Nui Vision,optician,3 Irwin Avenue | 1,O103954458,0.0
+E3,n2143160791,1530.66,202.13,Equinoxe Hair,hairdresser,5 Irwin Avenue | ,O103954458 | O103954460,0.0
+E3,n12785225450,1510.37,201.67,Eleven,hairdresser,11 Irwin Avenue | ,O103954460,0.0
+E3,n12785225116,1494.08,200.92,Maison Akari,beauty,19 Irwin Avenue | ,O103954460,0.0
+E3,n13374495154,1547.58,198.73,Nail’s Attraction,beauty, | ,O103954458,0.0
+E3,n7835399684,1547.99,196.67,The Green Merchant,cannabis,640 Yonge Street | ,O103954458,0.0
+E3,n5465065828,1548.0,192.48,Hockridge China,antiques,638 Yonge Street | ,O103954458,0.0
+E3,n4572093568,1360.0,190.21,Hair District,hairdresser,1033 Bay Street | ,O204319252,0.0
+E3,n7835399681,1548.31,184.43,Fat Bastard Burrito,fast_food,634 Yonge Street | ,O103954458,0.0
+E3,n14139738645,1353.75,183.66,St. Joseph St / Bay St - SMART,bicycle_rental, | ,O204319252,0.72
+E3,n391085661,1360.12,182.53,7-Eleven,convenience,1033 Bay Street | ,O204319252,0.0
+E3,n391085746,1378.03,181.44,Sol Pizza,restaurant, | ,O204319252,0.34
+E3,n1213563357,1401.58,174.45,Canpark,parking, | ,,
+E3,n7835399682,1547.95,172.84,Gyou Ramen,fast_food,630 yonge | ,O103954458,0.0
+E3,n7835399677,1548.03,169.99,Super Chicken,fast_food,628 Yonge Street | ,O103954458,0.0
+E3,n7835399683,1547.89,165.46,Chatime,cafe,626 Yonge Street | ,O103954458,0.0
+E3,n13187015982,1547.19,165.09,Bake Code,bakery,626 Yonge Street | ,O103954458,0.0
+E3,n7835399680,1548.21,161.62,D&M Footwear,shoes,624 Yonge Street | ,O103954458,0.0
+E3,n12785181682,1516.3,159.25,Nabulu Coffee,cafe,6 St. Joseph Street | ,O103954459 | O103954458,0.0
+E3,n7685018597,1548.4,157.29,Pay2Day,money_lender,622 Yonge Street | ,O103954458,0.0
+E3,n2143157500,1493.85,156.49,Robert Gage Hair Salon,hairdresser,14 St. Joseph Street | ,O103954459,0.0
+E3,n7685018596,1547.1,154.69,Vava Designer Cakes & Gelato,bakery,620 Yonge Street | ,O103954458,0.0
+E3,n2143157499,1527.73,154.44,Zazo Hair Studio,hairdresser,4 St. Joseph Street | ,O103954458 | O103954459,0.0
+E3,n13187015984,1536.77,153.09,Beach Hill Smokehouse,fast_food,620 Yonge Street | ,O103954458,0.0
+E3,n1213562699,1390.04,143.9,Hasty Market,convenience, | ,O33822423,0.0
+E3,n12785231427,1402.13,142.62,Holychoco Toronto,restaurant,35 St. Joseph Street | ,O33822423 | O991600816,0.0
+E3,n1213562722,1381.27,141.47,Tokyo Sushi,restaurant,33 St. Joseph Street | ,O33822423,0.33
+E3,n1213563381,1383.52,136.76,Pets,pet, | ,O33822423,0.0
+E3,n1213563173,1408.42,136.61,Suzuki Shiatsu,massage, | ,O33822423 | O991600816,0.0
+E3,n876406339,1401.4,136.19,Telus,mobile_phone, | ,O33822423 | O991600816,0.0
+E3,n1213562905,1402.86,134.52,HM Dry Cleaner,dry_cleaning, | ,O33822423 | O991600816,0.0
+E3,n2552749866,1349.16,133.0,Bay St / St. Joseph St,bicycle_rental, | ,O991600815,6.7
+E3,n391082940,1375.17,129.28,Pizza Nova,fast_food,997 Bay Street | ,O33822423 | O991600815,0.0
+E3,n12785228838,1479.2,128.91,Togo cafe,cafe,29c St. Joseph Street | ,O150431692 | O103953729,0.0
+E3,n7685020700,1546.09,128.88,The Peachy,cafe,618 Yonge Street | ,O204338143,0.0
+E3,n12785217594,1501.27,122.99,Lao Lao Bar,restaurant,5 St. Joseph Street | ,O103953729,0.0
+E3,n10220380351,1373.65,121.89,Super Chicken,fast_food, | ,O33822423 | O991600815,0.0
+E3,n876406338,1504.85,117.7,Five Condominiums,condos,St. Joseph Street | ,O103953729,0.0
+E3,n391083118,1370.97,115.53,RE/MAX,estate_agent, | ,O33822423 | O991600815,0.0
+E3,n1128681711,1368.34,113.06,Flowers on Bay,florist,991 Bay Street | ,O33822423 | O991600815,0.0
+E3,n2393229038,1493.06,99.66,Bar Volo,bar, | ,O103953729 | O33822602,0.0
+E3,n7835427950,1549.07,96.36,Molly Tea,cafe,604 Yonge Street | ,O103953733 | O103953732 | O103953725,0.0
+E3,n13187015989,1545.25,94.69,Yonge Street Tattos,tattoo,602 Yonge Street | 2,O103953733 | O103953725 | O103953732,0.0
+E3,n7835427949,1549.15,93.09,Pick Vapes,yes,602 Yonge Street | ,O103953733 | O103953725 | O103953732,0.0
+E3,n13187015991,1548.84,85.98,Quickfix Yonge,electronics_repair,598 Yonge Street | ,O103953725 | O103953741 | O103953733,0.0
+E3,n13187015992,1548.11,84.93,Life Med,clinic, | ,O103953725 | O103953741 | O103953733,0.0
+E3,n12550219252,1548.95,80.34,Bloom Cafe,cafe,596 Yonge Street | ,O103953741 | O103953725 | O103953743,0.0
+E3,n13187015995,1548.09,76.65,Winnie Spa,massage,594 Yonge Street | 1,O103953741 | O103953743 | O103953725,0.0
+E3,n13187015994,1549.23,75.16,K9 Couture,pet,594 Yonge Street | ,O103953741 | O103953743 | O103953725,0.0
+E3,n12785193563,1449.75,70.78,ramen RAIJIN,restaurant,24 Wellesley Street West | ,O991600833 | O33822424,0.0
+E3,n13189705541,1549.29,69.83,Bao House,restaurant,592 Yonge Street | ,O103953743 | O103953741 | O103953720,0.0
+E3,n2860500295,1548.97,65.96,Souliouse,restaurant,590 Yonge Street | ,O103953743 | O103953720 | O103953741,0.0
+E3,n10220344612,1364.91,64.83,Y. Liu Law Firm,lawyer, | ,O33822425,0.0
+E3,n13189705543,1547.16,60.05,Cash 4 You,money_lender,588 Yonge Street | ,O103953720 | O103953743 | O103953740,0.0
+E3,n13195760342,1464.86,58.66,Lu Dream Spa,beauty,24 Wellesley Street West | ,O991600833 | O33822424,0.0
+E3,n7835431886,1549.21,48.44,Kung Fu Tea,cafe,584 Yonge Street | ,O103953738 | O103953740 | O103953742,0.0
+E3,n13189705547,1548.98,45.55,Chungchun,fast_food, | ,O103953738 | O103953742 | O103953740,0.0
+E3,n7835431885,1548.3,38.92,Mabu Generation,restaurant,578 Yonge Street | ,O103953742 | O103952540 | O103953738,0.0
+E3,n7573435136,1372.61,33.54,Shoppers Drug Mart,pharmacy,951 Bay Street | ,O33822425,0.0
+E3,n13189705546,1549.2,32.72,ChaHalo,cafe,576 Yonge Street | ,O103952540 | O103953742 | O103953738,0.0
+E3,n13189705545,1546.87,29.25,Kawaii Spa,massage,574 Yonge Street | 1,O103952540 | O103953742,0.0
+E3,n1144124196,1549.14,28.5,Coach House Tavern Restaurant,vacant,574 Yonge Street | ,O103952540 | O103953742,0.0
+E3,n595986647,1409.0,24.98,City Bakery & Cafe,cafe,24 Wellesley Street West | ,O33822425 | T139855 | O60782170,0.0
+E3,n1128856500,1397.01,24.2,Ali Baba's,fast_food,24 Wellesley Street West | ,O33822425,0.0
+E3,n1128857435,1423.92,22.61,Platis Cleaners,dry_cleaning, | ,O60782170 | O33822425 | T139855,0.0
+E3,n5473719021,1543.31,22.37,Henri's Optical,optician,2 Wellesley Street West | ,O103952540,0.0
+E3,n595986645,1463.59,21.83,Rabba,convenience,24 Wellesley Street West | ,O33822424 | O60782170,0.0
+E3,n1128857211,1444.05,20.78,My Touch Beauty Spa & Salon,hairdresser,24 Wellesley Street West | ,O60782170 | O33822424,0.0
+E3,n5473653524,1529.75,19.97,Exposures Photography,photo,4 Wellesley Street West | ,O103952540 | O1374840671,0.0
+E3,n13195760353,1540.73,19.91,Super Vape,e-cigarette,2 Wellesley Street West | ,O103952540,0.0
+E3,n1128861081,1538.13,19.5,Slay Fruits,fast_food,2 | ,O103952540,0.03
+E3,n1128859537,1533.8,19.49,Van-Thi Barber & Hair Stylist;Van Barber & Hair Stylists,hairdresser,4 Wellesley Street West | ,O103952540 | O1374840671,0.0
+E4,n13195760348,1535.61,0.98,Shu Cake,bakery,3 Wellesley Street West | ,O103954920,0.0
+E4,n13195760350,1527.7,-0.1,Fish Buy Buy,restaurant,3 Wellesley Street West | ,O103954920,0.0
+E4,n280493840,1551.01,-1.06,Ultra Convenience,convenience,568 Yonge Street | ,O103954920 | O204497156,0.0
+E4,n13195760349,1523.27,-1.68,Uming,photographer,7 Wellesley Street West | ,O103954920 | O204497156,0.0
+E4,n13189705549,1548.46,-2.04,Olive Branch Pottery,pottery,570 Yonge Street | 2,O103954920 | O204497156,0.0
+E4,n1131595292,1522.99,-11.12,Sushi Garden,restaurant, | ,O103954920 | O204497156,0.0
+E4,n9899361672,1480.37,-15.23,LOCO SPACE,household_linen,15 Wellesley Street West | ,O1081236397,0.0
+E4,n13189705553,1547.81,-15.96,United Perfumes & Cellular,mobile_phone, | ,O204497156 | O103954920,0.0
+E4,n12785202434,1549.48,-18.94,Invictus Game Station 网娱网家,amusement_arcade,558 Yonge Street | ,O204497156 | O103954920 | O204497157,0.0
+E4,n5954609385,1549.46,-25.32,Galleria Supermarket Express,supermarket,588 Yonge Street | ,O204497156 | O204497157,0.0
+E4,n580001854,1375.12,-26.22,Rogers,mobile_phone, | ,O33822364,0.0
+E4,n4022845423,1550.09,-32.64,Lamoure,cosmetics,556 Yonge Street | ,O204497157 | O204497156,0.0
+E4,n1128719707,1372.59,-37.75,Subway,fast_food,917 Bay Street | ,O33822364 | O61592387,0.0
+E4,n280493849,1550.49,-41.42,McDonald's,fast_food,552 Yonge Street | ,O204497157,0.0
+E4,n13189705557,1549.98,-48.73,Woojoo Bunsik,fast_food,550 Yonge Street | ,O204497157,0.0
+E4,n1128722799,1371.23,-48.8,Signs & Prints,printing,915 Bay Street | ,O61592387 | O33822364 | O33822365,0.0
+E4,n13189705558,1546.85,-49.5,Chakra Healing Zone,psychic,550 Yonge Street | 2,O204497157,0.0
+E4,n13189705559,1550.27,-54.08,Mr Tonkasu,fast_food,548 Yonge Street | ,O204497157,0.0
+E4,n12785242442,1468.23,-56.82,Cha Payom,tea,21 Wellesley Street West | 0,O1081236397,0.0
+E4,n1290829382,1550.36,-59.5,Charlies Tea,cafe,546 Yonge Street | ,O204497157,0.0
+E4,n3778083414,1550.09,-65.09,Taqueria El Pastorictio,fast_food,544 Yonge Street | ,O204497157,0.0
+E4,n13189705564,1547.69,-65.94,La Para,beauty,544 Yonge Street | 1,O204497157,0.0
+E4,w1358500541,1417.0623605008786,-66.02,Breadalbane Park,park,30 Breadalbane Street | ,,
+E4,n1128724043,1370.23,-67.6,Venus Nails & Esthetics,hairdresser,913 Bay Street | ,O33822365 | O61592387,0.0
+E4,n9602283569,1520.42,-67.97,E-Blue Esport Stadium,video_games,530 Yonge Street | ,O204497157,0.0
+E4,n3778083415,1550.06,-70.42,Havana Shisha Lounge,hookah_lounge,642 Yonge Street | ,O204497157,0.0
+E4,n3778083413,1550.61,-73.99,Adult Mart,erotic,538 Yonge Street | ,O204497157,0.0
+E4,n1370510387,1371.57,-85.0,Footcare on Bay,doctors,905 Bay Street | ,O33822365,0.0
+E4,n12785240537,1544.74,-93.43,BOKU (Yonge St.),restaurant,530 Yonge Street | ,O204497157,0.0
+E4,n14441978801,1551.7,-93.99,Banana games,games,530 Yonge Street | ,O204497157,0.0
+E4,n9602281429,1546.88,-119.12,The Fry,restaurant,528 Yonge Street | ,O156529595 | O156529565,0.0
+E4,n3778077741,1550.65,-123.41,Kream,bakery,526 Yonge Street | ,O156529595 | O156529565 | O156529589,0.0
+E4,n580001851,1374.24,-124.58,Remedy'sRx,pharmacy,901 Bay Street | ,O33822368 | T139962,0.0
+E4,n7685034193,1549.97,-131.56,Bone Soup Malatang,restaurant,522 Yonge Street | ,O156529565 | O156529589 | O156529595,0.0
+E4,n1370520710,1375.36,-133.64,Queen's Park Health,doctors,899 Bay Street | ,O33822368 | T139962 | T139951,0.0
+E4,w156560164,1437.42,-134.3,Opera Place,park,25 Breadalbane Street | ,,
+E4,n1370519176,1375.1,-138.31,Sweetpepper,fast_food,895 Bay Street | ,O33822368 | T139951 | T139962,0.0
+E4,n3778077742,1548.2,-139.07,Telomere Fitness,fitness_centre,518 Yonge Street | 1,O156529589 | O156529565 | O156529592,0.0
+E4,n13191728470,1550.5,-141.22,Effi Bike,bicycle,518 Yonge Street | 0,O156529589 | O156529592 | O156529565,0.0
+E4,n1370522611,1376.11,-148.43,L3 Digital Print & Copy,copyshop,893 Bay Street | ,O33822368 | T139951,0.0
+E4,n3778077744,1550.59,-150.9,Taning Lemon Tea,fast_food,514 Yonge Street | ,O156529592 | O156529587 | O156529589,0.0
+E4,n3786150786,1551.18,-155.35,Diyijia,restaurant,512 Yonge Street | ,O156529587 | O156529592 | O156529597,0.0
+E4,n3786150785,1550.79,-159.29,Mars Village Eatery,fast_food,510 Yonge Street | ,O156529587 | O156529597 | O156529592,0.0
+E4,n7685069099,1551.12,-164.93,Darvish Persian Cuisine,restaurant,508 Yonge Street | ,O156529597 | O156529587 | O156529570,0.0
+E4,n1157768225,1374.24,-171.14,Excelsior Cleaners,dry_cleaning,883 Bay Street | ,O33822368 | T139952 | T139955,0.0
+E4,w216566919,1499.428704012506,-172.425,Toronto Fire Station 314,fire_station,12 Grosvenor Street | ,O216566919 | O32773277,0.0
+E4,w32773277,1455.4395406579629,-172.62,Metro Central YMCA,sports_centre,20 Grosvenor Street | ,O32773277,0.0
+E4,n2823216789,1362.15,-173.02,"Toronto Star, Metro",vending_machine, | ,T139952 | T139955 | O33822368,6.11
+E4,n3786150784,1551.27,-173.62,Milano Nails & Spa,beauty,504 Yonge Street | ,O156529570 | O156529597 | O156529582,0.0
+E4,n1157767050,1371.36,-181.06,Dentistry on Bay,dentist,881 Bay Street | ,O33822368 | T139952 | T139955,0.0
+E4,n13191728473,1552.33,-182.9,Love Shop,erotic,500 Yonge Street | ,O156529582 | O156529570 | O156529579,0.0
+E4,n13191728474,1549.3,-183.2,White Cross Drugs,pharmacy,500 Yonge Street | ,O156529582 | O156529570 | O156529579,0.0
+E4,n3778077745,1550.48,-185.14,Intrepid Health,doctors,500 Yonge Street | ,O156529582 | O156529579 | O156529570,0.0
+E4,n3786150787,1548.11,-185.25,EnerHealth Medical & Wellness Centre,clinic,500 Yonge Street | 2,O156529582 | O156529579 | O156529570,0.0
+E4,n1370527806,1372.43,-185.77,T.O. Condos,estate_agent, | ,O33822368 | T139952,0.0
+E4,n13191728475,1549.6,-192.14,Hi Hoi Tod,restaurant,496 Yonge Street | ,O156529579 | O156529582,0.0
+E4,n10220395206,1373.27,-192.99,Au Pain Doré,bakery, | ,O33822368 | T139952,0.0
+E4,n13374499846,1549.66,-194.98,Thai Mart,convenience, | ,O156529579 | O156529582,0.0
+E4,n580001850,1386.15,-195.12,Sign-O-Rama,signs,873 Bay Street | ,O33822368,0.0
+E4,n13191728476,1549.07,-195.35,Kati,cafe,496 Yonge Street | ,O156529579 | O156529582,0.0
+E4,n13191728477,1543.56,-195.98,The Gluay,fast_food,496 Yonge Street | ,O156529579 | O156529582,0.0
+E4,n1157114350,1537.7,-199.08,555 Boat Noodles,restaurant,2 Grosvenor Street | ,O156529579 | O156529582,0.0
+E5,n580005388,1468.94,-237.51,Coroners Court,courthouse,15 Grosvenor Street | ,O32773278,0.0
+E5,n11543421020,1365.75,-253.79,Hakim Optical,optician,863 Bay Street | ,O277876183 | O61760237,0.0
+E5,n5250471364,1366.28,-262.35,Sleep Country,bed,851 Bay Street | ,O277876183,0.0
+E5,n2823219072,1365.88,-271.3,Platis Cleaners,dry_cleaning, | ,O277876183 | O150507540,0.0
+E5,n7685078032,1550.0,-276.86,Domino's,fast_food,478 Yonge Street | ,O61760236 | O1103318221 | T137682,0.0
+E5,n2823219071,1365.88,-278.75,N15 Hair Salon,hairdresser,831 Bay Street | ,O277876183 | O150507540,0.0
+E5,n5711438721,1550.31,-282.44,Souper Hot Pot & Tea,restaurant,476 Yonge Street | ,O61760236,0.0
+E5,n7685078031,1550.95,-289.64,Four Four South Village,restaurant,474 Yonge Street | ,O61760236,0.0
+E5,n7685078030,1551.08,-295.11,Flaming Kitchen,restaurant,472 Yonge Street | ,O61760236,0.0
+E5,n2485319574,1363.57,-296.14,Running Room,sports, | ,O150507540 | T139901 | T139915,0.0
+E5,n12748023031,1473.27,-299.16,Rapport Credit Union,bank,18 Grenville Street | 0,O305364571,0.0
+E5,n280492358,1553.4,-302.66,McDonald's,fast_food,470 Yonge Street | ,O61760236,0.0
+E5,n13046756301,1527.99,-310.47,Grenville St / Yonge St,bicycle_rental, | ,O61760236,3.58
+E5,n2485317652,1352.49,-323.58,Little Glenn,artwork, | ,O22913989,5.65
+E5,n12748023030,1531.8,-326.85,T Dot Dental,dentist,5 Grenville Street | 0,O990220834,0.0
+E5,n7685073591,1550.33,-339.96,Meridian Credit Union,bank, | 0,O990220834,0.0
+E5,w22913989,1412.534480903471,-353.26,Toronto Police Headquarters,police,40 College Street | ,O22913989,0.0
+E5,n9758613004,1548.04,-353.34,Hoops Sports Bar & Grill,restaurant,456 Yonge Street | ,O990220834,0.0
+E5,n11055808935,1352.27,-362.78,Need and Neat Cleaners,dry_cleaning, | 0,O991389382 | O55033252 | O22913989,0.0
+E5,n7685034526,1549.77,-372.94,Edo Japan,fast_food, | ,O61760101 | O990220834,0.0
+E5,n13289118167,1508.09,-380.64,Maple Leaf Pharmacy,pharmacy,14 College Street | ,O150507907 | O201841968 | O61760101,0.0
+E5,n14502660301,1540.37,-380.89,Gold24 Canada,pawnbroker,College Street | ,O61760101,0.0
+E5,n2806808902,1398.87,-381.96,Police Museum & Discovery Centre,museum, | ,O22913989,0.0
+E5,n748721417,1468.79,-382.37,Centre Francophone,community_centre, | ,O150507905 | O150507906,0.0
+E5,n246694072,1554.34,-382.8,Tokyo Smoke,cannabis, | ,O61760101,0.0
+E5,n748721422,1461.31,-383.66,Native Child & Family Centre of Toronto,social_facility,30 College Street | ,O150507905 | O150507906,0.0
+E5,n769475983,1521.6,-384.28,W Burger Bar,restaurant,10 College Street | ,O61760101 | O150507907,0.0
+E5,n769477000,1492.32,-384.92,Fran's Restaurant,restaurant,20 College Street | ,O201841968 | O150507906 | T139559,0.0
+E5,n769475975,1528.71,-385.5,Economy Optical,optician,4 College Street | ,O61760101,0.0
+E5,n769477447,1371.56,-385.92,Topcuts,hairdresser,801 College Street | ,O55033252 | O22913989,0.0
+E5,n13416882118,1526.44,-385.99,Yonge & College Optometry,optician,6 College Street | 0,O61760101,0.0
+E5,n13289118182,1378.0,-386.19,Gentle Touch Nails & Spa,beauty,108 College Street | ,O55033252 | O22913989,0.11
+E5,n11159958495,1384.54,-386.77,Early Policing In Toronto,memorial, | ,O22913989 | O55033252,0.0
+P1,n2457605965,1185.21,616.59,Ontario College of Teachers,union, | ,O43806216,0.0
+P1,n7659205047,1213.26,616.47,moomoo Trade,financial_advisor, | ,O106470223 | O106470222 | O43809901,0.0
+P1,n2495291179,1146.13,614.73,Dolce & Gabbana,clothes, | ,O204487086 | O43806216,0.0
+P1,n2473979575,1240.31,614.36,Natural Blossom Bloor,beauty,89 Bloor Street West | ,O106470226 | O106470224 | O43809901,0.0
+P1,n1150211290,1187.44,613.46,Rolex,watches,101 Bloor Street West | ,O43806216,0.0
+P1,n1150210912,1170.24,613.09,Royal de Versailles,jewelry, | ,O43806216,0.0
+P1,n2481907634,1240.15,612.86,Lilliane's Fine Jewellery,jewelry, | 1,O106470226 | O106470224 | O43809901,0.0
+P1,n1601696873,1260.96,612.44,COS,clothes, | ,O106470227 | O106470225 | O106470224,0.0
+P1,n9579438567,1248.31,611.53,Apm Monaco,clothes,89 Bloor Street West | ,O106470224 | O106470226 | O106470227,0.0
+P1,n4595506450,1040.1,610.59,Bvlgari,fashion_accessories, | ,O43805966 | O992457515,0.0
+P1,n308696704,1314.55,610.49,TD,bank,77 Bloor Street West | ,O43805112,0.0
+P1,n1150212285,1274.04,610.44,Guess,vacant, | ,O106470225 | O43805112 | O106470227,0.0
+P1,n4595506452,1015.95,610.41,Bonpoint,clothes, | ,O992457515,0.0
+P1,n4595506451,1022.4,610.11,Max Mara,clothes, | ,O992457515 | O43805966,0.0
+P1,n1150206033,1008.46,609.4,Mont Blanc,jewelry, | ,O992457515,0.0
+P1,n2398841892,1283.69,608.48,Sephora,cosmetics,77 Bloor Street West | ,O43805112 | O106470225,0.0
+P1,n10832127190,1299.27,598.02,Brazilian General Consulate in Toronto,diplomatic,77 Bloor Street West | ,O43805112,0.0
+P1,n938008305,1023.99,594.53,Dynasty Chinese Cuisine,restaurant,131 Bloor Street West | ,O992457515 | O43805966,0.0
+P1,n1123647044,1188.21,594.47,Rimowa,bag, | ,O43806216 | O43806214,0.0
+P1,n1150209257,1107.31,591.59,Lacoste,clothes, | ,O43805966,0.0
+P1,n1150209608,1115.36,591.43,Coach,bag, | ,O43805966,0.0
+P1,n6616076708,1081.73,591.09,Hestyreps Inc,company,131 Bloor Street West | ,O43805966,0.0
+P1,n828418105,1087.54,590.79,Cartier,jewelry, | ,O43805966,0.0
+P1,n1150210042,1125.9,590.49,Chanel,clothes, | ,O43805966,0.0
+P1,n1150208608,1095.92,590.47,Prada,clothes, | ,O43805966,0.0
+P1,n12301643201,1061.28,588.41,Amal (Toronto),restaurant,131 Bloor Street West | 2,O43805966,0.0
+P1,n7578203377,965.1,575.66,Centre for Medieval Studies,research_institute, | ,O20252184,0.0
+P1,n11986409418,1321.45,575.26,Bay St / Bloor St W (West Side),bicycle_rental, | ,O43805112,3.97
+P1,n2495309252,1120.95,573.65,Colonnade Self serve Car Wash,car_wash, | ,O43805966,0.0
+P1,n5056826321,1171.4,569.39,Windsor Arms Hotel,hotel,18 St Thomas Street | ,O43806214,0.0
+P1,n13131844257,1282.01,568.36,Passport Health Yorkville Travel Clinic,clinic,77 Bloor Street West | ,O43805112 | O106470225,0.0
+P1,n2457605415,1217.91,567.18,UGG,shoes, | ,O43805117 | T139356,0.0
+P1,n14499252296,1216.76,565.1,Enigma Yorkville,restaurant,23 St Thomas Street | ,O43805117 | T139356,0.0
+P1,w813660906,949.4925000000001,562.045,Queen's Park / Bloor St W,bicycle_rental, | ,O20252184,7.37
+P1,n332338882,1314.57,554.58,Tim Hortons,cafe,1170 Bay Street | ,O139497401 | O43805112 | O43811574,0.0
+P1,w20252183,1003.9057714402793,545.6700000000001,Gardiner Museum,museum,111 Queen's Park | ,O20252183,0.0
+P1,n12097570046,958.5,544.11,Cracked Wheat,artwork, | ,O20252184,8.53
+P1,n862551705,994.39,541.88,Gardiner Shop,gift, | 0,O20252183 | O241962543 | O20252184,0.0
+P1,n9588924247,982.49,536.95,Clay,restaurant,111 Queen's Park | ,O20252183 | O241962543 | O23436623,0.0
+P1,n956081469,1311.81,534.98,Bay Street Video,video,1172 Bay Street | ,O43811574 | O139497401,0.2
+P1,n12791116598,1309.64,531.19,Duke Barber Shop and nail&spa,hairdresser,1168 Bay Street | ,O43811574,0.0
+P1,n2481906389,967.78,529.61,Untitled,artwork, | ,O20252183,4.91
+P1,n14499252295,1251.63,526.07,Dessert Lady Cafe & Bakery,cafe,1 Sultan Street | ,O43804633,0.0
+P1,n992380783,1311.12,524.34,Cristall Opticians,optician,1168A Bay Street | ,O43811574,0.0
+P1,n12791136603,1309.92,518.48,Bay Dry Cleaners Ltd,laundry,1140 Bay Street | ,O43811574,0.0
+P1,n992380778,1311.35,514.56,Marlin Travel,vacant,1168 Bay Street | ,O43811574,0.0
+P1,w30265255,1133.1051028268794,513.6700000000001,McKinsey & Company,consulting,110 Charles Street West | ,O30265255,0.0
+P1,n992379685,1311.91,504.96,New Yorker Deli,fast_food,1140 Bay Street | ,O43811574 | O90305160,0.42
+P1,n992379669,1314.02,493.26,Bay Dry Cleaners,dry_cleaning,1140 Bay Street | ,O90305160 | O43811574,0.0
+P1,n4816874223,996.49,484.19,Annesley Hall,information, | ,O23436623,3.0
+P1,n2887824195,1030.06,483.31,Ned's Cafe,fast_food, | -1,O23436616,0.0
+P1,n12791131325,1316.21,474.41,INS Market,convenience,1140 Bay Street | ,O90305160,0.0
+P1,n4816874222,997.13,474.14,Annesley Hall,information, | ,O23436623,7.47
+P1,n1314259201,1302.99,451.27,Bay St / Charles St W - SMART,bicycle_rental, | ,,
+P2,n4649853233,1121.14,448.98,Victoria College Campus Map,information, | ,O12873850 | O15401956,3.28
+P2,w909027199,969.3166560846561,448.615,Korean Pagoda Garden.,garden, | ,O12874002,9.07
+P2,n2887790415,945.78,439.87,Gateway Newsstands,convenience, | -1,,
+P2,w1502658805,1065.5677233857937,435.855,Victoria University,university, | ,O15401956,0.0
+P2,n2481906590,950.59,432.07,Public Message Centre,information, | ,O12874002,11.37
+P2,n583013820,1311.78,429.19,Aroma Espresso Bar,cafe,1110 Bay Street | ,O60782171,0.0
+P2,n10220358777,1311.27,425.61,imPerfect Fresh Eats,fast_food,1108 Bay Street | ,O60782171 | O108249736,0.0
+P2,n992374119,1311.91,421.17,Dollar/Thrifty,car_rental,1108 Bay Street | ,O60782171 | O108249736,0.0
+P2,n992376026,1310.57,418.36,Shoe Therapy Quality Shoe Repair,shoe_repair,1108 Bay Street | ,O60782171 | O108249736,0.0
+P2,n11543893452,1043.8,403.21,Caffiends,cafe, | ,O204323029,0.0
+P2,n10220358778,1310.73,401.05,Ralph’s Barber Shop,hairdresser,1108 Bay Street | ,O108249736 | T139278 | O60782171,0.0
+P2,n10220358776,1309.7,393.68,Shoe Therapy Quality Shoe Repair,shoe_repair, | ,O108249736 | T139278 | O108249738,0.0
+P2,n308696960,1310.39,387.67,Subway,fast_food,1102 Bay Street | ,O108249736 | T139278,0.0
+P2,n2495291758,1196.07,374.44,May peace prevail on earth / Puisse la paix régner dans le monde,artwork, | ,O23436644,9.31
+P2,n2143284305,982.86,368.91,Emmanuel College Library - Victoria University,library,75 Queen's Park Crescent East | ,O204323317,0.0
+P2,n10979540428,988.05,343.81,Anadyomene,artwork, | ,,
+P2,n13892239967,1091.33,326.77,Friends of Victoria University Book Shop,books, | 0,O8111900,0.0
+P2,n2823207619,1052.69,326.67,Victoria University Map,information, | ,,
+P2,w242419902,1108.6525174609696,312.315,Lester B. Pearson Garden for Peace and Understanding,garden, | ,O8111900,8.19
+P2,w8111900,1083.8604022912825,310.67,E. J. Pratt Library,library,71 Queen's Park Crescent East | ,O8111900,0.0
+P2,w469550716,940.5016047953777,295.605,48th Highlanders Regimental Memorial,artwork, | ,,
+P2,w15401924,1261.443632918626,265.1,St. Basil's Church,place_of_worship,50 St. Joseph Street | ,O15401924,0.0
+P2,w1502659706,1213.8076097717017,246.74,University of St. Michael's College,university, | ,O15401952 | O15401954,0.54
+P2,n2498967897,1175.05,242.31,St. Michael's College map,information, | ,,
+P2,n2823210181,1068.41,236.08,Pontificum Institutum Studiorum Mediae Aetatis,information, | ,O23434831,5.53
+P3,w469550715,1011.3296504667208,214.005,Al Purdy,artwork, | ,,
+P3,w248495003,1307.1094313186813,195.185,Clover Hill Park,park, | ,,
+P3,n819813836,1306.37,181.22,St. Michael's College,information, | ,,
+P3,n13095101366,1318.41,168.52,Clover Hill Park - SMART,bicycle_rental, | ,,
+P3,n2457631903,1163.16,164.98,Marshall McLulan,information, | ,O15401943,6.6
+P3,n7078198352,1321.47,142.63,Second Cup,cafe,1000 Bay Street | ,O34117654,0.0
+P3,n391058969,1101.54,137.14,University of Toronto - St. George Campus,information, | ,O23436128 | O8932810,0.79
+P3,n391086244,1189.91,123.54,Kelly's Cafe,cafe, | ,O8027952,0.0
+P3,w8027952,1176.4935767898046,120.57499999999999,John M. Kelly Library - St. Michael’s College,library,113 St. Joseph Street | ,O8027952,0.0
+P3,n7078198353,1323.24,116.45,City Dental,dentist,1002 Bay Street | ,O34117654,0.0
+P3,n7078198354,1323.52,91.84,SanoMed Compounding Pharmacy and Medical Clinic,pharmacy,1000 Bay Street | 0,O34117654,0.0
+P3,n391084869,1323.2,57.65,Rolltation,fast_food,960 Bay Street | ,O43805331,0.0
+P3,w760401745,1215.0634560906515,49.44499999999999,St. Joseph's College School,school,74 Wellesley Street West | ,O23436560,0.0
+P3,n391090202,1325.34,43.32,Tim Hortons,cafe,56 Wellesley Street West | ,O43805331,0.0
+P3,w1504227413,1088.8448527146709,36.4,Regis College,college, | ,O60303738,0.0
+P3,n760747792,1097.94,26.04,Regis College Library,library, | ,O60303738 | O1034955286,0.0
+P3,n5467750521,1327.24,24.42,Freshii,restaurant,56 Wellesley Street West | ,O43805331,0.0
+P3,n13403189221,1117.53,24.28,Homeless Jesus,artwork, | ,O1034955286 | R2582658-15402766 | O60303738,0.34
+P3,n2823205192,1292.54,22.78,John Tory Headquarters,campaign_office,60 Wellesley Street West | ,O248490516 | O43805331,0.0
+P4,n387460257,1329.31,-64.4,Bay St / Wellesley St W,bicycle_rental, | ,,
+P4,n2485319573,1327.19,-84.95,Queen's Park Information,information, | ,,
+P4,n2684501548,1309.83,-97.24,Second Cup,cafe, | ,O13405217,0.0
+P4,n1721865899,971.09,-130.14,John S. Macdonald First Prime Minister of Ontario,artwork, | ,,
+P4,n1228179140,1233.26,-140.55,Queen's Park Child Care Centre,childcare, | ,R8393-23436399,0.0
+P4,n1721792781,1074.73,-142.21,Ontario Police Memorial,memorial, | ,,
+P4,n2121669833,957.4,-150.71,Cannon from the Siege of Sevastopol,memorial, | ,O960958887,8.19
+P4,n1721865904,985.95,-150.97,Queen Victoria,artwork, | ,,
+P4,n2121669836,1115.92,-178.19,Sheela Basrur,memorial, | ,,
+P4,n2020836812,955.12,-179.09,James Whitney,artwork, | ,,
+P4,n1721865826,1038.22,-210.77,Northwest Rebellion Memorial,memorial, | ,,
+P5,w712085021,1232.6178546702652,-264.225,Women's College Hospital,hospital,76 Grenville Street | ,O61760233,0.0
+P5,n2020836815,966.03,-264.65,John Graves Simcoe,artwork, | ,,
+P5,n10235891423,1232.66,-274.02,Thaï Express,fast_food,76 Grenville Street | ,O61760233,0.0
+P5,n13854373360,1277.41,-290.87,Sutherland-Chan Massage Therapy Clinic Bay and College,massage,76 Grenville Street | ,O61760233,0.0
+P5,n2485317649,1278.27,-297.14,Tim Hortons,cafe, | ,O61760233 | T139919,0.0
+P5,n2457631323,1322.73,-297.15,Nando's,restaurant,832 Bay Street | ,O61760234,0.0
+P5,n2717181935,1325.54,-304.21,McLaughlin Car Showroom,memorial, | ,O61760234,0.55
+P5,n2485326387,1275.45,-307.09,Women's College Hospital parking,parking, | ,T139919 | O61760233,0.0
+P5,n13194522885,1177.81,-327.67,Surrey Pl / Dr. Emily Stowe Way - SMART,bicycle_rental, | ,O204343564 | O22914040,8.74
+P5,n11056788282,1321.33,-328.86,INS Market,convenience, | ,O61760169,0.0
+P5,n1194708165,1299.26,-329.3,Hair 'n Mirror Studio,hairdresser,57 Grenville Street | ,O61760169,0.0
+P5,w204343564,1165.3919393047054,-334.62,The Soundpost,musical_instrument, | ,O204343564 | O22914040,0.0
+P5,n1194709234,1220.44,-341.61,The Sandwich Delight,fast_food, | ,O61760168,0.0
+P5,n769480519,1320.35,-346.87,Tosto,restaurant,800 Bay Street | ,O61760169,0.0
+P5,n12195637649,1315.94,-350.51,University of Toronto TCard Office,educational_institution,800 Bay Street | ,O61760169,0.0
+P5,n391175913,1004.96,-358.76,Ontario Fire Fighters Memorial,memorial, | ,,
+P5,n14169827159,1047.49,-375.8,Kibo Cafe,cafe,108 College Street | 0,O1461363247,0.0
+P5,n246694247,1318.5,-380.71,Alterna Savings,bank,800 Bay Street | ,O61760169,0.0
+W1,n7576041058,290.2,620.79,Bloor St W / Huron St,bicycle_rental, | ,O10334996,7.7
+W1,n13988997837,143.75,617.93,After The Spadina Expressway,memorial, | ,,
+W1,n13988997838,145.22,617.91,"""Stop Spadina Save Our City""",memorial, | ,,
+W1,n944736182,146.84,617.8,Spadina Expressway,memorial, | ,,
+W1,n13988933675,362.68,614.65,David A. Croll,memorial, | ,O27765374,4.74
+W1,n10300812666,334.21,611.66,The Unknown Student,artwork, | ,,
+W1,n339576646,144.63,609.09,Dominoes,artwork, | ,,
+W1,w22372216,427.09607963814426,608.62,Bata Shoe Museum,museum,327 Bloor Street West | ,O22372216,0.0
+W1,n1199479866,371.13,606.75,St. George 1hr. Cleaner,dry_cleaning, | ,O27765374,0.0
+W1,n1199478672,379.66,606.29,Chatime,cafe,337 Bloor Street West | ,O27765374,0.0
+W1,n307368387,385.38,606.2,Gyubee Japanese Grill,restaurant,335 Bloor Street West | ,O27765374,0.0
+W1,n13117181662,401.61,603.44,Alternity,cafe,333 Bloor Street West | ,O27765374 | O22372216,0.0
+W1,n1199481886,394.17,601.02,T&T Copy Center,stationery, | ,O27765374 | O22372216,0.0
+W1,n214312005,345.61,591.85,Galleria The Kitchen Express,supermarket,351 Bloor Street West | 0,O27765374,0.0
+W1,w27765437,156.5646196693819,574.9649999999999,Matt Cohen Park,park,725 Spadina Avenue | ,O10334996,9.57
+W1,w1227003245,237.3648925699361,571.745,University of Toronto Schools,school, | ,O10334996,0.0
+W1,w126742253,382.445,517.73,Coach House Books,bookbinder,80 bpNichol Lane | ,O126742253 | O126742251 | O126742249,0.0
+W1,w14632720,288.3225053893829,510.73,Huron & Washington Parkette,park,420 Huron Street | ,,
+W1,w22372211,430.6649385964912,499.53,Lambda Chi Alpha,fraternity,152 St George Street | ,O22372211 | O22372209,0.0
+W1,w43804428,351.56776436781615,479.15,Saint Thomas's Anglican Church,place_of_worship,383 Huron Street | ,O43804428 | O1318933933,0.0
+W1,w1504222290,458.01124745847864,442.18,Innis College,college, | ,,
+W1,n2785652247,440.17,412.41,Harold Adams Innis,information, | ,O22372215,0.6
+W1,n2785652246,440.23,411.5,Butt Stop,recycling, | ,O22372215,0.65
+W1,n8870077124,294.81,400.68,Chelsea Shop,books, | ,O204342862 | O98271996,0.0
+W2,n12004082802,422.26,382.74,Sussex Ave / St George St,bicycle_rental, | ,O10334995,9.49
+W2,n2809328001,409.56,376.85,Nancy Park,bench, | ,O10334995,5.27
+W2,n1403928431,168.3,375.41,Bhoj Indian Cuisine,restaurant,673 Spadina Avenue | ,O127479224 | O280289231,0.0
+W2,n144339301,284.28,372.91,University of Toronto St. George Campus Safety,police,21 Sussex Avenue | ,O23434099 | O1433587475,0.0
+W2,w127479510,293.8246308851162,335.53,Campus Coop,childcare,370 Huron Street | ,O127479510 | O127479511 | T137808,0.0
+W2,n469055072,373.75,325.26,Mexican Tortillas Burritos,fast_food, | ,O7991747,0.0
+W2,n333553032,380.19,317.65,Robarts Library Cafeteria,food_court, | ,O7991747,0.0
+W2,n468417887,368.27,317.5,Starbucks,cafe,130 St George Street | ,O7991747,0.0
+W2,n304899820,377.25,312.75,TD Canada Trust,atm, | ,O7991747,0.0
+W2,n12787101005,299.52,309.76,Guksu,fast_food, | ,O127479283 | O859052083,0.0
+W2,n12787101003,300.51,309.75,The Gables,fast_food, | ,O127479283 | O859052083,0.0
+W2,n12787101006,298.41,309.74,Burger Lab,fast_food, | ,O127479283 | O859052083,0.0
+W2,n282129337,302.68,309.56,Bibimbap,fast_food, | ,O127479283 | O859052083,0.0
+W2,n12787101004,303.76,309.38,Toroast,fast_food, | ,O127479283 | O859052083,0.0
+W2,n3733276159,398.67,307.28,Map & Data Library,library, | ,O7991747,0.0
+W2,w7991747,385.9917026037429,294.46000000000004,Robarts Library,library,130 St George Street | ,O7991747,0.0
+W2,n13143153970,414.09,292.2,Cheng Yu Tung East Asian Library,library,130 St George Street | 7,O7991747,0.0
+W2,n989785029,366.06,288.05,Library Book Room,books, | ,O7991747,0.0
+W2,w437323840,289.27500769662373,284.89,Huron-Sussex Community Garden,garden,360 Huron Street | ,O127479476 | O1433589636,8.43
+W2,n60735863,205.19,281.57,Grad House Underground Parking,parking, | ,R73341-8106021,0.0
+W2,n305024937,171.43,278.42,Booster Juice,fast_food,651 Spadina Avenue | ,R73341-8106021,0.0
+W2,w23434161,243.78580532704348,274.025,Early Learning Centre (Glen Morris),childcare,7 Glen Morris Street | ,O23434161,0.0
+W2,w22199519,290.7869639694711,254.59000000000003,Sigma Chi Toronto,fraternity,350 Huron Street | ,O22199519 | O127479475,0.0
+W2,w9916090,418.9902184179457,242.76999999999998,Thomas Fisher Rare Book Library,library,120 St George Street | ,O9916090,0.0
+W2,n12877306525,168.58,229.93,Grad Room,restaurant, | ,R73341-8106021,0.0
+W2,n304899767,180.12,227.64,Second Cup,cafe, | ,R73341-8106021 | T138811,0.0
+W2,n13161155704,323.95,226.73,Huron St / Harbord St,bicycle_rental, | ,,
+W3,w680723655,162.42501001001,181.94,Spadina Ave / Harbord St - SMART,bicycle_rental, | ,T138818,10.75
+W3,n253818647,209.08,179.39,Cafe AC,cafe, | ,O8106022 | T138821,0.0
+W3,n13765070345,195.5,166.09,Athletic Centre,fitness_centre, | ,O8106022,0.0
+W3,n12547497331,459.3,125.29,Dining Car,fast_food,75 St George Street | ,,
+W3,n10900941547,455.71,95.22,Ideal Catering (Brown Food Truck),fast_food,St George Street | ,O7948423,11.1
+W3,n333553034,188.84,80.85,New College Cafeteria,restaurant, | ,O10336058 | O7685383,0.0
+W3,n333553037,385.6,76.77,Second Cup,cafe,100 St George Street | ,O7948423,0.0
+W3,n730314298,289.25,74.82,New College Registrar's Office,university,300 Huron Street | 0,O7685383,0.0
+W3,n13731204700,417.1,66.87,Arts and Science Student Union,university,100 St George Street | 0,O7948423,0.0
+W3,w1504225085,240.31444994483024,55.065,New College,college, | ,,
+W3,n4635759005,453.93,29.43,Mama's Best,fast_food, | ,,
+W3,w682965959,163.485,28.355000000000004,Spadina Ave / Willcocks St,bicycle_rental, | ,O10336058,11.19
+W3,n12644412103,264.7,25.82,Urban Stickers for New College,artwork, | ,O10336058,0.0
+W3,n766976287,256.39,25.55,New College Library (Ivey),library,20 Willcocks Street | 2,O10336058,0.0
+W3,n774054383,327.54,14.0,University of Toronto - St. George Campus,information, | ,,
+W3,n12547644243,411.27,10.63,Ramen Ya,restaurant,100 St George Street | ,O7948423,6.83
+W3,w682466791,444.4475069444444,6.015,Willcocks St / St. George St,bicycle_rental, | ,O1466900017,11.2
+W4,n13767367041,412.65,-53.53,A. D. Allen Chemistry Library,library,80 St George Street | 3,O1466900017,0.0
+W4,n12563315630,187.19,-65.74,Second Cup,cafe, | ,O8068859 | O20319809,0.0
+W4,n391064315,214.85,-72.29,Harvest Noon Cafe,restaurant,4 Bancroft Avenue | ,O34116297 | O20319805,0.0
+W4,n391064977,213.5,-86.13,G.S.U. Pub,pub,4 Bancroft Avenue | ,O34116297 | O20319805,0.0
+W4,n1480794704,194.25,-89.42,VEDA,fast_food, | ,O20319814 | O8068859,0.0
+W4,n1432352422,372.18,-126.25,P.O.D. Provisions on Demand,convenience, | ,O1428103037 | T138750,0.0
+W4,n12800818250,253.92,-126.7,Earth Sciences Library (Noranda),library,5 Bancroft Avenue | 1,R2152-8099753,0.0
+W4,n773046136,311.38,-139.87,Rock samples,artwork, | ,R2152-8099753,3.7
+W4,n12544901402,154.71,-177.48,Cafe 059,cafe, | ,O8101762,0.0
+W4,n13335223727,233.69,-177.87,U of T Free Store,freeshop,487 Spadina Crescent | ,O14748575,0.0
+W4,n12078835441,373.32,-184.54,Ursula Franklin St / Huron St - SMART,bicycle_rental, | ,O1428103037,9.87
+W4,w1323304607,437.5500494402985,-194.495,Ursula Franklin St / St. George St - SMART,bicycle_rental, | ,O141691917,10.13
+W4,n11161062711,325.07,-199.86,Cedars,artwork, | ,O20343239,0.95
+W5,n13403045090,402.89,-267.88,Mathematical Sciences Library,library,40 St George Street | ,O141691917,0.0
+W5,w712078933,229.84344822109273,-290.78499999999997,Centre For Addiction and Mental Health - College Street Site,hospital,250 College Street | ,O12872384 | T138875,7.32
+W5,n738966309,428.77,-299.98,Career Centre/Student Life Centre,student_services, | ,O8099717,0.0
+W5,n152659386,208.21,-300.55,CAMH underground parking,parking, | ,O12872384,8.65
+W5,n333553179,429.76,-317.24,Second Cup,cafe, | ,O8099717,0.0
+W5,n914191009,422.93,-326.98,Family Services,social_facility, | ,O8099717,0.0
+W5,n749952030,439.28,-333.75,Counselling & Psychological Services,student_services, | ,O8099717,0.0
+W5,n5937095372,314.17,-341.97,Bikechain,bicycle,230 College Street | ,O12872719,0.0
+W5,n9799617753,433.77,-345.1,Penguin Pickup,parcel_locker, | ,O8099717,0.0
+W5,n2968169072,170.25,-347.33,Smoke's Poutinerie,fast_food, | 0,O15401968,0.0
+W5,n4625687052,170.24,-352.96,Jerk King,restaurant,455A Spadina Avenue | 0,O15401968,0.0
+W5,n253818479,412.9,-362.82,University of Toronto Bookstore,books,214 College Street | ,O8099717,0.0
+W5,n176544089,186.91,-373.35,Tim Hortons,cafe, | ,O15401968,0.0
+W5,n2968169071,180.95,-374.3,Scotiabank,atm, | ,O15401968,0.0

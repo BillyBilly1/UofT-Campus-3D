@@ -1,3 +1,4 @@
+import { offLane } from '../streets/survey-cuts.js';
 import { group, M, scene } from '../../../engine/geometry/context.js';
 import {
   planting,
@@ -41,13 +42,14 @@ export function parcels() {
         d = new V(l, side * 54.5, 0.133);
       let lawn = new M(0x47582b, -0.693);
       if (side > 0) {
-        quad(a.clone(), b.clone(), c.clone(), d.clone(), duplicate(lawn));
+        offLane([a,b,c,d],duplicate(lawn),true);
       } else {
-        quad(d.clone(), c.clone(), b.clone(), a.clone(), duplicate(lawn));
+        offLane([d,c,b,a],duplicate(lawn),true);
       }
     }
   }
-  face(new V(-51, -54, 0.133), X.scale(43.22), Y.scale(108), new M(0x49592f, -0.693));
+  offLane([new V(-51,-54,.133),new V(-7.78,-54,.133),new V(-7.78,54,.133),new V(-51,54,.133)],
+    new M(0x49592f,-.693));
 }
 
 export const Portland = 0;

@@ -942,13 +942,18 @@ export function contact(j, side) {
   return new V(spadina + side * 1.65 + stagger, stations[j], runZ + wireR);
 }
 
+// North of Harbord the east curb follows the streetcar portal out
+// to 161.68. The guy span, insulator and collider follow the same pole.
+export function shaftOffset(side,y) {
+  return side>0 && y>=215.896 ? 162.50-spadina : support;
+}
 export function bridge(x, y) {
-  let u = (x - spadina) / support;
+  let u = (x - spadina) / shaftOffset(x-spadina,y);
   return new V(x, y, 6.027 + 0.737 * u * u + 0.025 * u);
 }
 
 export function shaft(side, y, near) {
-  let x = spadina + side * support;
+  let x = spadina + side * shaftOffset(side,y);
   let h = bridge(x, y).z;
   let groundZ = wcGrade(x, y);
   let ring = (z, height, r, m, tip = -1) => {
@@ -1014,8 +1019,9 @@ export function span(j) {
   }
   let n = near ? 28 : 12;
   for (let k = 0; k < n; k++) {
-    let a = spadina - support + (2 * support * k) / n,
-      b = a + (2 * support) / n;
+    const left = shaftOffset(-1,y), right=shaftOffset(1,y);
+    const a = spadina - left + (left+right)*k/n,
+      b = spadina - left + (left+right)*(k+1)/n;
     rod(bridge(a, y), bridge(b, y), 0.0096, duplicate(steelSpan), 5);
   }
   for (let s of [-1, 1]) {
@@ -1025,7 +1031,7 @@ export function span(j) {
     insulator(head.clone(), X.clone(), near);
     insulator(end.clone(), X.clone(), near);
     if (near) {
-      insulator(bridge(spadina + s * (support - 1.043), y), X.clone(), near);
+      insulator(bridge(spadina + s * (shaftOffset(s,y) - 1.043), y), X.clone(), near);
     }
     rod(head.sub(Z.scale(0.128)), head.clone(), 0.011, duplicate(bronze), 6);
     rod(head.sub(Z.scale(0.129)), head.sub(Z.scale(0.095)), 0.032, duplicate(jointMetal), 6);

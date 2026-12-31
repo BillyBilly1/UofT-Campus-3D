@@ -1,3 +1,10 @@
+import {collegeCourts} from '../streets/college-courts.js';
+import { southNormals } from '../../../simulation/campus/bloor-road.js';
+import { buriedLots, westReturnRoof } from './survey/sussex-west.js';
+import { southReplacement, replacedSouthRoof } from './survey/college-south-mask.js';
+import { supersededMcCaulRoof } from './survey/college-labs.js';
+import {linkClaims,linkRings} from '../spadina-link/plan.js';
+import {inside} from '../../../simulation/campus/axis.js';
 import { bloorTrees } from '../streets/bloor-furniture.js';
 import { streetTrees } from './charles/streets.js';
 import { planting as trinityPlanting } from './trinity/grounds.js';
@@ -27,6 +34,7 @@ import { tri, repairInstances } from './botany.js';
 import { quad, face, rod } from '../core/geometry.js';
 import { Z } from '../../../simulation/campus/coordinates.js';
 import { southStrip } from './campus.js';
+import {returnGrade} from '../streets/returns.js';
 import { customSteps } from '../landscape/garden-law.js';
 import { plazaEdge } from './trail-plaza.js';
 import { streetDetails } from '../streets/streetscape.js';
@@ -42,6 +50,9 @@ import { furniture } from './trail-furniture.js';
 // Steps in the survey are schematic strips. Each listed flight now has
 // modelled treads and a corresponding walking grade on the same alignment.
 const rebuiltFlights = [
+  // Galbraith and the Physical Geography entrances include their own landings.
+  [486.2,-259.1], [475.86,-259.16], [479.62,-272.75], [487.52,-274.42], [487.2,-256.01],
+  [502,-218.57], [479.69,-201.4], [479.78,-211.54], [479.75,-207.77],
   [432.06, 331.74], [398.58, 243.12], [434.83, 256.38], // Bissell and Fisher
   [737.62, -102.82], [834.64, -124.65], [721.89, -172.17],
   [897.5,457.62], // ROM south passage, lowered to the surveyed service lane
@@ -107,6 +118,7 @@ function hoskinBacking(point) {
 
 export function trailsBuild() {
   _group('UTSG / public path network, court joints and planted verges');
+  collegeCourts();
   const namedWalls = [];
   objects.length = 0;
   trailsPanels.length = 0;
@@ -123,7 +135,9 @@ export function trailsBuild() {
     }
     if (k == 1) {
       let num = inValue.i32(),
-        surface = inValue.i32();
+        encoded = inValue.i32(),
+        surface = encoded & 0xff,
+        coordinate = encoded & 0x100 ? .0001 : .01;
       let z = inValue.f32();
       let paint = trailsPigment(surface);
       if (num < 0 || num > 500000) {
@@ -131,9 +145,9 @@ export function trailsBuild() {
       }
       let points = Array.from({ length: num }, () => new V());
       for (let p of points) {
-        p.x = inValue.i32() * 0.01;
-        p.y = inValue.i32() * 0.01;
-        p.z = surface == 13 ? terrace(p.x, p.y) : z;
+        p.x = inValue.i32() * coordinate;
+        p.y = inValue.i32() * coordinate;
+        p.z = surface == 13 ? terrace(p.x, p.y) : surface===0 ? returnGrade(p.x,p.y,z) : z;
         if (surface === 9 && (Math.abs(z - 12.16) < 0.001 || Math.abs(z - 10.7) < 0.001)) hoskinBacking(p);
       }
       for (let i = 0; i < count; i++) {
@@ -147,8 +161,13 @@ export function trailsBuild() {
         if (Math.trunc(area < 0) != Math.trunc(surface == 14)) {
           [b, c] = [c, b];
         }
+        // The former south edge still carries secondary-walk roofs.
+        if(surface===9 && a.y< -379 && a.x<335 && a.x> -22 &&
+          linkRings.some(r=>inside((a.x+b.x+c.x)/3,(a.y+b.y+c.y)/3,r))) continue;
+        // Pre-Oak House roofs across the current glazed lobby and tower.
+        if(surface===9 && z<10.6 && z>6.7 && [a,b,c].every(p=>p.x>=92 && p.x<=127.2 && p.y>=397.32 && p.y<=438.71))continue;
         if (surface === 9 && (
-          civicRoof(a, b, c, z) || robartsRoof(a, b, c, z) || libraryRoof(a, b, c, z) || northRoof(a, b, c, z) || circleWestRoof(a, b, c, z)
+          westReturnRoof(a,b,c,z) || replacedSouthRoof(a,b,c,z) || supersededMcCaulRoof(a,b,c,z) || civicRoof(a, b, c, z) || robartsRoof(a, b, c, z) || libraryRoof(a, b, c, z) || northRoof(a, b, c, z) || circleWestRoof(a, b, c, z)
         )) continue;
         if(surface===9&&myhalRoof(a,b,c,z,paint))continue;
         if (surface === 11 && z <= -0.16) {
@@ -203,6 +222,10 @@ export function trailsBuild() {
               b = l;
             }
           }
+          if(k===4){
+            a.z=returnGrade(a.x,a.y,.129)+.0014;
+            b.z=returnGrade(b.x,b.y,.129)+.0014;
+          }
           if (k == 2) {
             quad(a.clone(), b.clone(), b.sub(Z.scale(0.303)), a.sub(Z.scale(0.303)), new M(0x807569));
           } else {
@@ -215,6 +238,16 @@ export function trailsBuild() {
             let r = inValue.floats(3);
             let u = new V(Math.cos(r[2]), Math.sin(r[2]), 0),
               n = Z.cross(u);
+            // The Spadina approach and all four Harbord crossings are
+            // surveyed independently of this original flat road layer.
+            if((r[0]>=126.7&&r[0]<=164.09&&r[1]>=194.19&&r[1]<=215.896)||
+               (r[0]>=158.461&&r[0]<161.81&&r[1]>=111.86&&r[1]<194.19)||
+               (r[0]>=126.38&&r[0]<=189.34&&r[1]>=379.9&&r[1]<=395.88)||
+               (r[0]>=114.85&&r[0]<=138.51&&r[1]>=613.76&&r[1]<=622.5))continue;
+            // Bloor owns the entire sloped crossing, not only the main
+            // road. Do not retain a second flat zebra across the ramp.
+            if (southNormals.some(j=>r[1]>=j.end&&r[1]<=j.end+18&&
+                r[0]>=j.left-j.walk&&r[0]<=j.right+j.walk)) continue;
             if (rebuilt(new V(r[0], r[1]))) {
               continue;
             }
@@ -275,7 +308,7 @@ export function trailsBuild() {
               const frontage = frontageIndex(walls);
               for (const r of walls) {
                 // 138541 is the elevated screen over Massey's open gate.
-                if (r[8] === 138541 || robartsLot(r[8]) || yorkvilleLot(r[8])) continue;
+                if (buriedLots.has(r[8]) || southReplacement(r[8]) || linkClaims.has(r[8]) || r[8] === 138541 || robartsLot(r[8]) || yorkvilleLot(r[8])) continue;
                 if (selectProject(r)) {
                   namedWalls.push(r);
                   continue;

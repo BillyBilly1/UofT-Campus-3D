@@ -78,17 +78,25 @@ export function rotunda(p){
     // next facet. Close it from inside, including at oblique angles.
     const h=i<3||i>=13?18.238:Z;
     quad(c,at(i+1,h),at(i,h),at(i,h),i<3||i>=13?dark:roof);
-    if(i===2||i===12)quad(c,at(i===2?3:13,Z),at(i===2?3:13,18.238),c,red);
+    // The two brick cheeks face each other across the recess.
+    if(i===2)quad(c,at(3,Z),at(3,18.238),c,red);
+    if(i===12)quad(c,at(13,18.238),at(13,Z),c,red);
   }
   // North chord of the lower recess seen on the 2025 city orthophoto.
   B(275.26,-129.35,19.281,279.045,-121.856,20.122,dark);
   for(const s of [-1,1]){
     const A=(x,y)=>new V(277.153+s*x,y,21.539-x*0.343);
-    quad(A(0,-129.35),A(1.93,-129.35),new V(277.153+1.93*s,-129.35,19.331),new V(277.153,-129.35,19.331),dark);
-    quad(A(1.93,-129.35),A(1.93,-121.856),new V(277.153+1.93*s,-121.856,19.335),new V(277.153+1.93*s,-129.35,19.335),dark);
+    // Mirroring the geometry also reverses the face winding. Keep
+    // both eaves, both gable ends and both glass slopes facing out.
+    const panel=(a,b,c,d,m)=>s<0?quad(a,b,c,d,m):quad(d,c,b,a,m);
+    const low=(x,y)=>new V(277.153+s*x,y,18.222);
+    const near=-129.35,far=-121.856;
+    panel(A(0,near),A(1.93,near),low(1.93,near),low(0,near),dark);
+    panel(A(1.93,far),A(0,far),low(0,far),low(1.93,far),dark);
+    panel(A(1.93,near),A(1.93,far),low(1.93,far),low(1.93,near),dark);
     if(s>0)rod(A(0,-129.35),A(0,-121.856),0.177,steel,5);
     rod(A(0.188,-129.35),A(0.188,-121.856),0.087,dark,4);
-    quad(A(0,-129.35),A(0,-121.856),A(1.93,-121.856),A(1.93,-129.35),glass);
+    panel(A(0,-129.35),A(0,-121.856),A(1.93,-121.856),A(1.93,-129.35),glass);
     for(let i=0;i<=8;i++)rod(A(0,-129.35+0.936*i),A(1.93,-129.35+0.936*i),0.045,steel,5);
     rod(A(1.93,-129.35),A(1.93,-121.856),0.08,steel,5);
   }

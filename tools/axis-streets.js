@@ -1,6 +1,7 @@
 // The place HUD and the map use the same curves as the paving.
-import { stations, branches, junctions, profile, crossY } from '../src/simulation/campus/axis-profile.js';
+import { cumberlandRows, stations, branches, junctions, profile, crossY } from '../src/simulation/campus/axis-profile.js';
 const names = {
+  'LANE N DAVENPORT W AVENUE':'达文波特路北侧后巷 · Lane north of Davenport, west of Avenue Road',
   'DAVENPORT RD': '达文波特路 · Davenport Road',
   'BERNARD AVE': '伯纳德大道 · Bernard Avenue',
   'WEBSTER AVE': '韦伯斯特大道 · Webster Avenue',
@@ -33,7 +34,9 @@ export function axisStreets() {
     if (!name) continue;
     const c = profile(y)[0],
       points = [];
-    for (let d = -l; d < r - (j[9] || 0); d += 4) points.push([c + d, +crossY(j, d).toFixed(2)]);
+    if(name==='CUMBERLAND ST'){
+      points.push([c,y],...cumberlandRows.map(([x,lo,,hi])=>[Math.min(x,c+r),(lo+hi)/2]));
+    } else for (let d = -l; d < r - (j[9] || 0); d += 4) points.push([c + d, +crossY(j, d).toFixed(2)]);
     rows.push([names[name], w + 3.5, points]);
   }
   for (const [name, s, r] of [
@@ -41,5 +44,7 @@ export function axisStreets() {
     ['UNIVERSITY AVE', -1, 26],
   ])
     rows.push([names[name], r, stations.filter(([y]) => s * y > 0).map(([y, x]) => [x, y])]);
+  for (const [name,,points] of rows) if (!name || points.length<2)
+    throw Error('Missing street label or street alignment near '+points[0]);
   return rows;
 }

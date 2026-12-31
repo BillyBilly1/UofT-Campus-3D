@@ -1,5 +1,6 @@
+import {returnSection} from '../../../../simulation/campus/axis-profile.js';
 import {
-  B,
+  B, quad,
   M,
   X,
   Y,
@@ -19,7 +20,7 @@ import {
   glazing,
   charcoal,
 } from '../../buildings/bloor/detail.js';
-import { crossY, stopsTTC, subway } from '../../../../simulation/campus/axis-profile.js';
+import { profile, crossY, stopsTTC, subway } from '../../../../simulation/campus/axis-profile.js';
 const white = new M(0xf1eeea, 0.12),
   iron = new M(0x283335, 0.36),
   blue = new M(0x254166, 0.33),
@@ -30,7 +31,7 @@ const white = new M(0xf1eeea, 0.12),
   off = new M(0x252726, 0.43),
   glass = glazing(-8);
 const post = (x, y, z, h, r, m, n = 8, t = -1) => rod(v(x, y, z), v(x, y, z + h), r, m, n, t);
-function mast(x, y, dir, s, name, open) {
+export function mast(x, y, dir, s, name, open, phase = null) {
   place(v(x, y, 0.15), dir, () => {
     post(0, 0, 0, 7.47, 0.112, zinc, 10, 0.068);
     for (const z of [0.07, 0.22, 0.66, 3.01, 6.27]) post(0, 0, z, 0.088, 0.135, iron);
@@ -42,7 +43,9 @@ function mast(x, y, dir, s, name, open) {
       B(a - 0.174, -0.143, 5.212, a + 0.174, -0.116, 6.419, off);
       for (let i = 0; i < 3; i++) {
         const z = 6.206 - i * 0.38;
-        rod(v(a, -0.183, z), v(a, -0.142, z), 0.138, i === (open ? 2 : 0) ? (open ? go : live) : iron, 12);
+        const lens = phase === null ? (i === (open ? 2 : 0) ? (open ? go : live) : iron)
+          : new M([0xf44525, 0xffb022, 0x43de92][i], i - 4 - phase);
+        rod(v(a, -0.183, z), v(a, -0.142, z), 0.138, lens, 12);
         for (let k = -3; k < 3; k++) {
           const p = (t) => v(a + 0.154 * Math.sin(t * 0.43), -0.29, z + 0.154 * Math.cos(t * 0.43));
           rod(p(k), p(k + 1), 0.017, iron, 4);
@@ -63,21 +66,37 @@ function mast(x, y, dir, s, name, open) {
     }
   });
 }
-export function crossing(j, c, k) {
+import {outside} from './joins.js';
+export function crossing(j, c, k, cuts=[]) {
   const [, name, l, r, w] = j;
   for (const s of pair) {
     const d = s * (k + 1.36),
       x = c + d,
       y = crossY(j, d);
-    mast(x, y + s * (w + 1.65), X.scale(s), -1, name, true);
-    if (name) mast(x, y - s * (w + 1.78), Y.scale(s), 1, y < 0 ? 'UNIVERSITY AVE' : 'AVENUE RD', false);
+    if(!j[8])mast(x, y + s * (w + 1.65), X.scale(s), -1, name, true);
+    if (name && !j[8]) mast(x, y - s * (w + 1.78), Y.scale(s), 1, y < 0 ? 'UNIVERSITY AVE' : 'AVENUE RD', false);
     for (let u = -k + 0.13; u < k - 0.18; u += 0.89) {
-      const a = c + u,
-        b = crossY(j, u) + s * (w + 1.75);
-      B(a, b - 1.26, 0.117, a + 0.379, b + 1.26, 0.144, white);
+      // Bars belong to one deck each. Follow the skew, keeping the
+      // same paint clearance as the lane lines along both approaches.
+      // Fit each end to its own profile. A fixed width across a
+      // flaring intersection put the outside bars on the pavement.
+      const bar=(a,d)=>{
+        const y=crossY(j,a)+s*(w+1.75)+d;
+        const [cx,r]=profile(y);
+        return v(cx+a*r/k,y,.111);
+      };
+      const t=Math.min(u+.379,k-.04);
+      outside([bar(u,-1.26),bar(t,-1.26),bar(t,1.26),bar(u,1.26)],white,cuts);
     }
     if (s > 0 ? r : l)
-      for (let b = -w + 0.16; b < w; b += 0.88) B(x - 1.32, y + b, 0.114, x + 1.31, y + b + 0.37, 0.148, white);
+      for (let b = -w + .16; b < w-.20; b += .88) {
+        const bar=(a,t)=>{
+          const q=j[8]&&returnSection(j,x+a);
+          return v(x+a,q ? q.lo+(q.hi-q.lo)*(t+w)/(2*w) : crossY(j,d+a)+t,.118);
+        };
+        const top=Math.min(b+.37,w-.16);
+        outside([bar(-1.32,b),bar(1.31,b),bar(1.31,top),bar(-1.32,top)],white,cuts);
+      }
   }
 }
 export function lampPost(x, y, s, north) {

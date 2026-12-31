@@ -281,7 +281,9 @@ export function morrisonApproach(side) {
 // are seen in the vanishing point, beyond the last street-tree bed.
 export function northernAvenue() {
   group('St George / distant lanes and grass strips');
-  let end = 221;
+  // Harbord and the surveyed St George deck own this section from
+  // the south curb return. Do not run the tree verge across either lane.
+  let end = 193;
   pavingLevel(george - georgeHalf, eastKerb, 127, end, roadEdge, tile('road', 3.4));
   pavingLevel(george - 0.054, george + 0.054, 127, end, 0.0035, new M(0xd89c35));
   for (let s of [-1, 1]) {
@@ -966,7 +968,8 @@ export function wilson() {
   campusLawn(472.59, 479.69, gateHigh, 87.31, 0.224);
   gatePier(r, -50.59, 0.94);
   B(479.69, -36.211, 0.03, 479.698, -10.81, 0.201, new M(0x485f2e, -0.693));
-  _walk(r, ironLine, 484.12, -54.15, -50.91, 1.86, false);
+  // The two south approaches at 63 St George belong to Macdonald-Mowat
+  // House. The old spur ran through its hedge and both north tree pits.
   B(ironLine, -159.28, -0.848, 488.3, -54.15, 0.104, new M(0x4a642e, -0.693));
   B(ironLine - 0.009, -127, 0.097, ironLine, -36, 0.144, tile('sidewalk', 2.1, 0xb7aba0));
 }

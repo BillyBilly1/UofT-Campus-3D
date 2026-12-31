@@ -1,0 +1,12 @@
+import { prepare } from '../tools/source.js';
+import { lighting } from '../tools/light-field.js';
+import { gzipSync } from 'node:zlib';
+import { writeFileSync } from 'node:fs';
+const zone = process.argv[2] ?? 'Chinatown';
+prepare(zone);
+const { generateCity } = await import('../src/world/' + zone.toLowerCase() + '/core/district.js');
+const mesh = generateCity();
+const meta = { lights: mesh.lights.map((l) => [l.bulb.x, l.bulb.y, l.bulb.z, l.radius, l.power, l.color, l.kind]) };
+const bytes = lighting(mesh, meta, zone);
+console.log(bytes.byteLength, gzipSync(bytes, { level: 4 }).length);
+if (process.argv[3]) writeFileSync(process.argv[3], JSON.stringify(meta, null, 2));

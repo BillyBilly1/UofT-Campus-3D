@@ -1,16 +1,17 @@
+import {wellesley22} from './wellesley22.js';
 // Assess primary streets separately from each return. The horizontal clear
 // glass bands on 696, suspended mesh on TeaHouse and stacked window boxes
 // of Carlton Tower have different substructures.
 import {M,B,v,X,Y,Z,face,quad,rod,panel,pair,iron,glazing,ivory,brass,bronze,snow,sand,
   smoke,ash,pale,stone,black,lead,zinc,walls,cream,lights,plate,perimeter,crown,
   rect,group,label,enamel,condenser,slate,ribbon,curtain,door,span,vitrine} from './finishes.js';
-import {corners} from './plan.js';
+import {corners,eight} from './plan.js';
 const shadow=new M(0x29363f,.37916),teal=new M(0x629698,-7),ice=new M(0x7693a6,-7),
   grey=new M(0x64727a,-8),pearl=new M(0xcad0cf,.344),brassScreen=new M(0x936450,.41),
   celadon=new M(0x293f33,.39),whiteGlass=new M(0xbacbca,-8),dusk=new M(0x46535c,.37926);
 const styles=['international','grid','tea','bank','hotel','carlton','yc','lcbo','eight','clover','promenade'];
 export function modern(f){return styles.includes(f.style)}
-function band(w,z,h,n,bays,mat,mullion,rise,div,inset=.24) {
+function band(w,z,h,n,bays,mat,mullion,rise,div,inset=.24,shared=false) {
   const pitch=(h-z)/n,dx=w/bays;
   for(let j=0;j<n;j++){
     const b=z+j*pitch;
@@ -22,12 +23,12 @@ function band(w,z,h,n,bays,mat,mullion,rise,div,inset=.24) {
       if((i+j*3)%5===1)panel(a+.16,a+dx-.16,inset+.24,b+pitch-.642,b+pitch-.061,pale);
     }
   }
-  for(let i=0;i<=bays;i++){
+  for(let i=shared?1:0;i<=bays;i++){
     const x=i*dx;
     B(x-.1,-.06,z,x+.1,.321,h,mat);
   }
 }
-function screen(w,z,h,n,style) {
+function screen(w,z,h,n,style,shared=false) {
   const mesh=style==='tea',lines=Math.ceil(w/(mesh?1.42:1.58)),pitch=(h-z)/n;
   const posts=mesh?iron:zinc;
   for(let i=0;i<n;i++){
@@ -45,9 +46,9 @@ function screen(w,z,h,n,style) {
   }
   for(let j=0;j<=lines;j++) {
     const x=w*j/lines;
-    B(x-.036,-.084,z,x+.036,.148,h,posts);
+    if(j||!shared)B(x-.036,-.084,z,x+.036,.148,h,posts);
     if(mesh) {
-      B(x-.06,-.299,z,x+.06,-.082,h,brassScreen);
+      if(j||!shared)B(x-.06,-.299,z,x+.06,-.082,h,brassScreen);
       for(let k=1;k<=6&&j<lines;k++){
         const u=x+(w/lines)*k/7;
         panel(u-.016,u+.016,-.286,z,h,brassScreen);
@@ -80,7 +81,7 @@ function carlton(w,z,h,side){
   }
 }
 const rubyRed=enamel.red;
-export function podium(f,w,z,side=false) {
+export function podium(f,w,z,side=false,shared=false) {
   const {h,style}=f,m=walls[f.wall],n=Number(f.openings);
   switch(style) {
     case 'international':
@@ -93,7 +94,7 @@ export function podium(f,w,z,side=false) {
       ribbon(w,z,h,n,Math.round(w/3.53),3,stone,iron,1.17,.376,.29);
       break;
     case 'tea': case 'yc': case 'clover': case 'lcbo':
-      screen(w,z,h,n,style);
+      screen(w,z,h,n,style,shared);
       if(style==='yc'||style==='clover'){
         for(let a=.41;a<w;a+=4.04)B(a-.101,-.551,z,a+.091,.112,h,style==='yc'?pearl:bronze);
         B(.01,-1.16,z-.11,w,.21,z+.085,zinc);
@@ -104,8 +105,8 @@ export function podium(f,w,z,side=false) {
       break;
     case 'bank':{
       const bays=Math.max(2,Math.round(w/5.09)),dx=w/bays;
-      band(w,z,h,n,bays,m,iron,1.74,4,.41);
-      for(let i=0;i<=bays;i++){
+      band(w,z,h,n,bays,m,iron,1.74,4,.41,shared);
+      for(let i=shared?1:0;i<=bays;i++){
         const a=i*dx;
         B(a-.198,-.188,z,a+.198,.31,h+.55,m);
         B(a-.198,-.156,.17,a+.198,.31,z-1.17,m);
@@ -124,7 +125,7 @@ export function podium(f,w,z,side=false) {
     }
     case 'eight':{
       const bays=Math.max(2,Math.round(w/3.99));
-      ribbon(w,z,h,n,bays,2,m,zinc,1.13,.58,.37);
+      ribbon(w,z,h,n,bays,2,m,zinc,1.13,.58,.37,shared);
       for(let j=0;j<bays;j++)for(let k=0;k<n;k++) {
         const x=(j+.5)*w/bays,b=z+k*(h-z)/n;
         panel(x-.62,x+.62,-.013,b+.05,b+1.096,k%3===1?zinc:stone);
@@ -135,7 +136,7 @@ export function podium(f,w,z,side=false) {
       B(0,-1.02,z-.37,w,.45,h,sand);B(0,-1.11,z-.46,w,.441,z-.363,zinc);
       break;
     case 'promenade':
-      band(w,z,h,8,Math.ceil(w/4.12),m,bronze,1.42,3,.46);
+      band(w,z,h,8,Math.ceil(w/4.12),m,bronze,1.42,3,.46,shared);
       for(let x=.327;x<w;x+=4.66) {
         B(x-.192,-.192,.17,x+.192,.21,h,m);
         B(x-.24,-.249,.176,x+.24,.24,.537,stone);
@@ -256,14 +257,11 @@ export function skyline(){
     if(i===0){
       // Clip 25 @ 1100–1106. Restored houses in front of an inset lobby.
       B(0,.012,.12,w,.4,7.91,walls.russet);
-      for(let j=0;j<4;j++){
-        const x=3.1+j*5.42;
-        orielBlock(x);
-      }
-      curtain(w-8.9,w,-.122,.21,7.91,4,2,[2]);
+      for(const x of eight.bays)orielBlock(x);
+      curtain(w-eight.lobby,w,-eight.face,.21,7.91,4,2,[2]);
       B(w-9.52,-.272,6.43,w,.21,6.58,iron);
       label('8 WELLESLEY',w-4.45,-.283,5.45,5.08,.49,snow);
-    }else ribbon(w,.15,7.91,2,Math.round(w/4),3,smoke,iron,.88,.847,.28);
+    }else ribbon(w,.15,7.91,2,Math.round(w/4),3,smoke,iron,.88,eight.pier,eight.inset);
   });
   tower(corners.eight,7.9,31.97,7,'eight');
   stepBack([1495.35,21.54,1524.01,53.56],31.97,180.81,47,'eight');
@@ -301,7 +299,7 @@ export function skyline(){
   }
   stepBack([1499.8,-387.87,1512.86,-359.32],15.83,20.05,1,'office');
   group('韦尔斯利东街 · Station approach');
-  tower(corners.wellesleyEast,.147,66,21,'clover');
+  wellesley22();
   // Clip 25 @ 1218, 1241. The white corner rails wrap onto the
   // west return beyond a recessed three-floor glazed bay.
   perimeter(corners.wellesleySouth,(w,i)=>{
@@ -331,7 +329,7 @@ function orielBlock(x){
     B(x+d-.594,-.091,2.86,x+d+.567,.052,3.03,cream);
   }
   for(const h of [.47,3.42]){
-    B(x-1.32,-.866,h,x+1.32,.087,h+.198,lead);
+    B(x-eight.half,-eight.depth,h,x+eight.half,.087,h+.198,lead);
     for(const u of [-1,1])B(x+u*1.17-.135,-.79,h+.178,x+u*1.17+.142,0,h+2.921,walls.russet);
     B(x-1.14,-.77,h+.194,x+1.14,-.646,h+2.94,iron);
     for(const u of [-1,0,1])panel(x+u*.678-.308,x+u*.678+.308,-.785,h+.34,h+2.76,glazing(-7));

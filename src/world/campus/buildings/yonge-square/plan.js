@@ -83,31 +83,97 @@ export const citytv = [
   [1695, -1045],
   [1692, -1046],
 ];
+// The podium lines do not include the projecting piers and glazing at
+// the Shuter corners. Keep the recessed bays between the actual feet open.
+function projectingBases(){
+  const list=[];
+  for(const [id,top,b,x] of shops){
+    if(id===235){
+      // redStore() on Yonge and Shuter, including the limestone plinth.
+      for(let i=0;i<8;i++){
+        const y=top-(top-b)*i/8;
+        list.push(rect(x-.185,y-.35,x+.73,y+.31));
+      }
+      for(let i=0;i<7;i++){
+        const u=x+(1630-x)*i/7;
+        list.push(rect(u-.31,b-.295,u+.35,b+.62));
+      }
+    }
+    if(id===221){
+      // North glazing, curtain() at elevation(1630, top+.19, 2).
+      list.push(rect(1614,top,1630,top+.15));
+      for(let j=0;j<=8;j++){
+        const u=1630-2*j;
+        list.push(rect(u-.054,top,u+.054,top+.266));
+      }
+    }
+    if(id===189){
+      // Elgin ticket entrance. Keep the eight central leaves clear.
+      for(const y of [top-.713,b+.713]){
+        list.push(rect(x-.38,y-.72,x+.14,y+.72));
+        for(const u of [y-.53,y+.53])list.push(rect(x-.504,u-.167,x,u+.167));
+      }
+    }
+  }
+  // 2 Queen East has two independent colonnades at street level.
+  for(const off of [.36,.83]){
+    for(let i=0;i<6;i++){
+      const x=1596+i*33.28/6+off;
+      list.push(rect(x-.27,-1434.35,x+.29,-1433.60));
+    }
+    for(let i=0;i<3;i++){
+      const y=-1415.61-i*18.38/3-off;
+      list.push(rect(1595.65,y-.29,1596.4,y+.27));
+    }
+  }
+  return list;
+}
 export const rings = [
+  ...projectingBases(),
   rect(1691, -1015.4, 1726, -986.4),
   rect(1693, -986.35, 1724, -938),
   citytv,
   rect(1462, -980, 1566.4, -920),
   rect(1566.4, -977.1, 1568.27, -948.4),
   tenor,
+  // Lower tower frontage, clear of the public cross-aisle.
   [
-    [1464, -1007.6],
-    [1557, -1007.6],
-    [1564.8, -1013],
-    [1564.8, -1052],
-    [1568.45, -1055],
-    [1568.45, -1163.5],
+    [1528.85, -1177],
     [1572.15, -1177],
-    [1572.15, -1225],
-    [1574.47, -1361],
-    [1575.6, -1403],
+    [1572.15, -1191.77],
+    [1570.749, -1191.77],
+    [1570.749, -1211.46],
+    [1572.15, -1211.46],
+    [1572.15, -1224.89],
+    [1573.06, -1240.96],
+    // Shuter vehicle portal. Give the legacy elevation a true reveal:
+    // gate arms, reader and sills are handled by east/tower-steps.
+    [1573.08453,-1242.65142],
+    [1557.09621,-1242.88328],
+    [1557.26717,-1254.67205],
+    [1573.25549,-1254.44018],
+    [1573.28, -1256.13],
+    [1573.69, -1290.32],
+    [1573.813, -1296.61],
+    [1533.08, -1296.61],
+    [1533.08, -1237.4],
+    [1528.85, -1237.4],
+  ],
+  [
+    [1533.08, -1308.31],
+    [1574.072, -1308.31],
+    [1574.12, -1310.56],
+    [1574.84, -1360.89],
+    [1575.6, -1403.01],
     [1575.6, -1430],
     [1571.6, -1434],
-    [1464, -1434],
+    [1533.08, -1434],
   ],
   rect(1596, -1434, 1673, -1384),
   rect(1597, -1518, 1656, -1453.8),
-  rect(1478, -1520, 1577, -1453.7),
+  rect(1478, -1520, 1577, -1466.2),
+  rect(1478, -1466.2, 1514.8, -1453.7),
+  rect(1520.3, -1466.2, 1577, -1453.7),
   ...shops.map(([, top, b, x]) => rect(x, b, 1630, top)),
   rect(1630, -1167, 1673, -1111),
   rect(1630, -1384, 1675, -1324),
@@ -115,8 +181,6 @@ export const rings = [
   rect(1636, -1085, 1673, -1067),
   rect(1636, -1198, 1671, -1173),
   rect(1637, -1242, 1674, -1207),
-  rect(1356, -1406, 1442, -1320),
-  rect(1380.8, -1407.7, 1392, -1406),
   rect(1401, -1519, 1478, -1454),
   rect(1610.5, -1008, 1628, -998.64),
   // South-facing stairwell. The first flight is open down to the turn.

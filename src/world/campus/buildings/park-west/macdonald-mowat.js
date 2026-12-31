@@ -142,6 +142,12 @@ function elevation(f, j, h) {
     street = j === 15 || j === 17,
     feature = j === 15;
   const count = j === 17 ? 2 : Math.max(1, Math.round(w / 2.96));
+  if (j === 6 || j === 7) {
+    // Party wall facing the addition, exposed only above its lower roof.
+    f.panel(0,w,6.19,h,0,buff);
+    cornice(f,h,false);
+    return;
+  }
   if (j === 13) {
     entry(f);
     return;
@@ -305,17 +311,109 @@ function rooftop(p) {
         new M(0x52687b, -7),
       );
 }
+// The blue and gold marker is on the lawn south of the stairs in
+// Alan L Brown’s street photograph. The rounded crest is modelled in relief.
+// The position and proportions are estimates from the 2004 and 2011 photos.
+function marker() {
+  const x = 477.12, y = -58.61;
+  const blue = new M(0x264565, 0.285), gilt = new M(0xe7c987, 0.414);
+  pole(x, y, 0.054, 0.174, 0.148, stone);
+  pole(x, y, 0.167, 1.254, 0.049, blue);
+  pole(x, y, 0.169, 0.298, 0.068, blue);
+  for (const z of [1.171, 1.244]) pole(x, y, z, z + 0.041, 0.073, brass);
+  B(x - 0.047, y - 0.539, 1.262, x + 0.047, y + 0.539, 1.996, brass);
+  for (const s of [-1, 1]) {
+    // Right to left as seen from each side.
+    const f = segment([x, y + s * 0.539], [x, y - s * 0.539]);
+    f.ledge(0.021, 1.057, 1.285, 1.977, 0.046, 0.055, blue);
+    const line = (text, u, z, width, height) =>
+      letters(f, text, u, z, width, height, 0.06, gilt);
+    line('THE MACDONALD', 0.768, 1.875, 0.499, 0.043);
+    f.ledge(0.483, 0.51, 1.891, 1.896, 0.054, 0.061, gilt);
+    line('MOWAT HOUSE', 0.266, 1.875, 0.421, 0.043);
+    line('1872', 0.539, 1.809, 0.175, 0.048);
+    // The fine inscription is represented by low raised runs.
+    const ends = [0.048, 0.079, 0.059, 0.066, 0.073, 0.049, 0.056, 0.062, 0.088, 0.054, 0.329];
+    for (let i = 0; i < ends.length; i++) {
+      const z = 1.763 - i * 0.039;
+      for (let u = ends[i], j = i; u < 0.993; j++) {
+        const right = Math.min(1.021, u + 0.051 + ((j * 17 + i) % 7) * 0.014);
+        f.panel(u, right, z, z + 0.011, 0.057, gilt);
+        u = right + 0.018;
+      }
+    }
+    f.panel(0.238, 0.84, 1.312, 1.321, 0.057, gilt);
+    for (const dir of [-1, 1]) {
+      const u = 0.539, q = (t,z,d) => f.at(u + dir * t,z,d);
+      // Curving shoulders up to the cast medallion.
+      const edge = [[0.093, 2.103], [0.137, 2.051], [0.185, 2.016], [0.257, 1.996]];
+      for (let i = 1; i < edge.length; ++i) {
+        const [a,h] = edge[i - 1], [b,k] = edge[i];
+        const face = dir < 0 ? (a,b,c,d,m) => quad(a,b,c,d,m) : (a,b,c,d,m) => quad(d,c,b,a,m);
+        face(q(a,1.996,0.047),q(b,1.996,0.047),q(b,k,0.047),q(a,h,0.047),brass);
+        face(q(a,1.977,0.055),q(b,1.977,0.055),q(b,k-0.019,0.055),q(a,h-0.019,0.055),blue);
+        face(q(a,h,0.047),q(b,k,0.047),q(b,k,0),q(a,h,0),brass);
+      }
+    }
+    rod(f.at(0.539,2.082,0.055), f.at(0.539,2.082,0.063), 0.119, blue, 24);
+    f.ledge(0.501, 0.577, 2.036, 2.119, 0.062, 0.068, gilt);
+    f.panel(0.509, 0.569, 2.059, 2.108, 0.069, blue);
+    f.panel(0.535, 0.543, 2.059, 2.108, 0.07, gilt);
+    f.panel(0.51, 0.568, 2.081, 2.089, 0.071, gilt);
+    for (const u of [0.477, 0.601]) {
+      const du = u < 0.539 ? -0.018 : 0.018;
+      rod(f.at(u,2.029,0.069),f.at(u+du,2.075,0.069),0.009,gilt,5);
+      rod(f.at(u+du,2.075,0.069),f.at(u,2.13,0.069),0.009,gilt,5);
+      rod(f.at(u+du,2.081,0.068),f.at(0.539,2.063,0.068),0.006,gilt,5);
+    }
+  }
+  rod(v(x - 0.056,y,2.082), v(x + 0.056,y,2.082), 0.137, brass, 24);
+  block(x - 0.071,y - 0.539,x + 0.071,y + 0.539);
+}
+
 function garden() {
   B(472.275, -60, 0.024, 507.744, -36, 0.124, new M(0x556738, -0.693));
-  B(472.268, -55.182, 0.043, 486.802, -52.901, 0.161, stone);
-  for (let i = 0; i < 9; i++) B(472.37 + i * 1.599, -55.151, 0.147, 473.94 + i * 1.599, -52.929, 0.175, trim);
+  // Two flags and their substrate return around the surveyed trunk.
+  const l = 474.476, r = 475.817, notch = -53.574;
+  B(472.268, -55.182, 0.043, l, -52.901, 0.161, stone);
+  B(l, -55.182, 0.043, r, notch, 0.161, stone);
+  B(r, -55.182, 0.043, 486.802, -52.901, 0.161, stone);
+  for (let i = 0; i < 9; i++) {
+    const x = 472.37 + i * 1.599, u = x + 1.57;
+    const cut = i === 1 || i === 2;
+    B(x, -55.151, 0.147, u, cut ? notch - 0.028 : -52.929, 0.175, trim);
+    if (i === 1) B(x, notch - 0.028, 0.147, l - 0.026, -52.929, 0.175, trim);
+    if (i === 2) B(r + 0.026, notch - 0.028, 0.147, u, -52.929, 0.175, trim);
+  }
+  // The northern surveyed tree already owns a collision and a leaf skirt.
+  // The other two trees were formerly unblocked context placements.
+  const bark = [0x54412e, 0x614a35, 0x584431, 0x594534].map((c) => new M(c, 0.0217));
+  for (const [x, y, radius] of [
+    [475.145, -52.899, 0.607],
+    [478.419, -51.566, 0.739],
+    [481.433, -58.65, 0.811],
+  ]) {
+    const centre = v(x, y, 0.139);
+    const rim = (i, outside) => {
+      const a = (i * Math.PI) / 12;
+      const r = radius - 0.039 + 0.029 * Math.cos(5 * a + x) + (outside ? 0.065 : 0);
+      return v(x + r * Math.cos(a), y + r * Math.sin(a), outside ? 0.119 : 0.139);
+    };
+    for (let i = 0; i < 24; i++) {
+      const a = rim(i, false), b = rim(i + 1, false);
+      quad(centre, a, b, b, bark[2]);
+      quad(a, rim(i, true), rim(i + 1, true), b, bark[(i * 3) % 4]);
+    }
+  }
+  block(478.229, -51.756, 478.609, -51.376);
+  block(481.223, -58.86, 481.643, -58.44);
   B(472.268, -57.005, 0.086, 503.134, -55.198, 0.152, stone);
   for (const [a, b] of [
-    [473.26, 475.922],
+    [473.26, 474.312],
     [479.137, 481.762],
     [483.223, 485.62],
   ])
-    shrubs(a, b, -52.259, 0.118, 0.69);
+    shrubs(a, b, -52.136, 0.118, 0.69);
   shrubs(483.865, 485.228, -44.813, 0.116, 1.07);
   shrubs(484.916, 486.23, -38.43, 0.121, 1.322);
   const sign = segment([475.222, -50.24], [475.222, -48.763]);
@@ -330,16 +428,8 @@ function garden() {
     ['63 ST GEORGE', 0.538, 0.893, 0.083],
   ])
     letters(sign, word, 0.735, z, w, h, 0.057, iron);
-  // Heritage plaque beside the approach.
-  const f = segment([479.026, -55.666], [479.026, -54.48]);
-  pole(479.055, -55.083, 0.136, 2.189, 0.051, lead, 7);
-  f.ledge(0, f.width, 1.28, 2.211, -0.063, 0.094, brass);
-  f.ledge(0.039, f.width - 0.039, 1.318, 2.172, 0.064, 0.117, new M(0x304660, 0.24));
-  letters(f, 'MACDONALD', 0.782, 1.932, 0.568, 0.081, 0.12, cream);
-  f.ledge(0.438, 0.479, 1.967, 1.978, 0.118, 0.129, cream);
-  letters(f, 'MOWAT', 0.266, 1.932, 0.312, 0.081, 0.12, cream);
-  for (let i = 0; i < 8; i++)
-    f.ledge(0.125, i === 7 ? 0.76 : 1.054, 1.839 - 0.056 * i, 1.85 - 0.056 * i, 0.115, 0.123, trim);
+  block(475.156, -50.248, 475.269, -48.763);
+  marker();
 }
 export function macdonaldMowat() {
   group('63 St George / Macdonald-Mowat House');
@@ -347,7 +437,112 @@ export function macdonaldMowat() {
   const p = site.find((t) => t.id === 138616).p.map((q) => [q.x, q.y]);
   p.forEach((a, j) => elevation(segment(a, p[(j + 1) % p.length]), j, eave));
   rooftop(p);
+  eastOffices();
   garden();
   block(486.511, -52.733, 502.62, -37.303);
   block(492.633, -54.944, 502.62, -52.733);
+}
+
+// 2015 SGS planning report, figs 1.1 and 2.5–6. The east extension has
+// different floor datums from the villa. Its meeting room stops at level
+// two. A sheet-metal stair wraps its outer corner, not the street entrance.
+function eastOffices() {
+  const ring = id => site.find(p => p.id === id).p.map(p => [p.x,p.y]);
+  const p = ring(138618), apron = ring(138617);
+  const brick = new M(0x995d49,.0215), russet = new M(0x854c3c,.0215);
+  const zinc = new M(0x787b7a,.37), glassBlue = new M(0x465b69,-7);
+  const lower = 6.19, upper = 9.06;
+  const corner = [502.775,-45.16], elbow = [515.84,-44.52];
+  function offices(a,b,levels,lights,blind=false) {
+    const f=segment(a,b), w=f.width;
+    const h=levels===3?upper:lower;
+    if (!blind) {
+      f.ledge(0,w,-.16,.485,-.17,.042,band);
+      f.ledge(0,w,.471,.578,-.17,.099,stone);
+    }
+    for(let i=blind?2:0;i<levels;i++) {
+      const z=[.577,3.355,lower][i], t=[3.355,lower,upper][i];
+      let edge=0;
+      for(const [index,[u,r]] of lights.entries()){
+        const x=u*w,l=x-r,b=x+r,lo=z+.59,hi=t-.447;
+        f.panel(edge,l,z,t,0,brick);
+        f.panel(l,b,z,lo,0,brick);
+        f.panel(l,b,hi,t,0,brick);
+        reveal(f,l,b,lo,hi,{plane:-.129,depth:1.58,frame:paint,divisions:r>.57?2:1,
+          transom:.68,tint:i===2?0x50483f:0x4b5356,glass:glassBlue});
+        for(const u of [l,b]) f.ledge(u-.036,u+.036,lo,hi,-.164,-.039,paint);
+        f.ledge(l-.076,b+.076,lo-.092,lo+.023,-.133,.123,cream);
+        f.ledge(l-.056,b+.056,hi,hi+.194,-.063,.035,russet);
+        for(let j=l+.06;j<b+.036;j+=.096)f.panel(j-.005,j,hi,hi+.19,.039,band);
+        if((index+i)%3===0) {
+          f.ledge(l+.021,b-.021,hi-.43,hi-.019,-.367,-.349,trim);
+          f.ledge(l+.006,b-.007,hi-.461,hi-.431,-.373,-.315,oak);
+        }
+        f.ledge(l+.084,b-.069,lo+.021,lo+.097,-1.54,-.61,wood);
+        for(let j=0;j<3+(i+index)%4;j++){
+          const u=l+.097+j*.083;
+          f.ledge(u,u+.073,lo+.097,lo+.31+(j%3)*.046,-1.36,-1.14,[iron,stone,lead][j%3]);
+        }
+        edge=b;
+      }
+      f.panel(edge,w,z,t,0,brick);
+    }
+    f.ledge(-.025,w+.025,h-.336,h+.087,-.197,.083,russet);
+    f.ledge(-.062,w+.062,h+.081,h+.17,-.234,.125,trim);
+    f.ledge(-.095,w+.095,h+.17,h+.213,-.26,.166,lead);
+    if(w>4.6&&!blind) {
+      const x=.236;
+      rod(f.at(x,.28,.128),f.at(x,h+.14,.128),.061,zinc,8);
+      for(let z=.91;z<h;z+=1.98) f.ledge(x-.083,x+.084,z,z+.035,.017,.199,iron);
+    }
+  }
+  offices(p[0],p[1],3,[]);
+  offices(p[1],p[2],3,[]);
+  offices(p[2],p[3],3,[[.15,.54],[.275,.42],[.67,.61],[.779,.43]]);
+  offices(p[3],p[4],3,[[.25,.57],[.518,.48],[.778,.47]]);
+  offices(p[4],p[5],3,[]);
+  offices(p[5],elbow,3,[]);
+  offices(elbow,p[6],2,[]);
+  offices(p[6],p[7],2,[]);
+  offices(p[7],p[8],2,[]);
+  // T138617 meets the south edge from ground to cornice.
+  offices(elbow,corner,3,[[.235,.46],[.338,.44],[.852,.468]],true);
+  plate([p[0],...p.slice(1,6),elbow,corner],upper,roof);
+  plate([corner,elbow,...p.slice(6)],lower,roof);
+  // Flashing at the return of the penthouse, and the light above the hall.
+  for(let x=503.2;x<515.78;x+=1.13) {
+    B(x,-44.51,upper,x+.024,-35.966,upper+.026,lead);
+    B(x,-49.58,lower,x+.024,-45.24,lower+.024,lead);
+  }
+  B(503.39,-47.886,lower,506.462,-45.561,lower+.29,band);
+  for(let j=0;j<4;j++) {
+    const x=503.437+j*.745;
+    B(x,-47.812,lower+.289,x+.707,-45.63,lower+.34,glassBlue);
+    B(x-.024,-47.863,lower+.287,x+.011,-45.57,lower+.363,zinc);
+  }
+  // South bay below the setback shown in fig. 2.6.
+  const face=segment(apron[2],apron[3]);
+  for(let i=0;i<2;i++) {
+    const z=i*3.095;
+    face.ledge(0,face.width,z,z+.774,-.08,.026,band);
+    for(let k=0;k<8;k++){
+      const a=k*face.width/8,b=(k+1)*face.width/8;
+      reveal(face,a,b,z+.776,z+3.093,{depth:.67,frame:paint,plane:-.119,transom:.77,glass:glassBlue});
+      face.ledge(a-.031,a+.031,z+.742,z+3.11,-.15,.072,paint);
+    }
+  }
+  for(const [a,b] of [[1,2],[3,0]]) {
+    const f=segment(apron[a],apron[b]); f.panel(0,f.width,0,6.39,0,zinc);
+  }
+  face.ledge(-.075,face.width+.062,6.19,6.416,-.11,.152,cream);
+  plate(apron,6.39,lead);
+  B(515.81,-49.79,.035,515.93,-44.96,lower+.131,zinc);
+  // The fire escape hugs the east wall, leaving the room to its west open.
+  for(let k=0;k<18;k++){
+    const y=-49.72+k*.259;
+    B(515.89,y,.105,515.992,y+.033,lower+.164,iron);
+  }
+  for(const z of [.31,3.22,lower])B(515.82,-49.83,z,516.074,-44.91,z+.106,lead);
+  block(503.01,-51.79,512.551,-35.8);
+  block(512.48,-49.62,515.32,-35.8);
 }

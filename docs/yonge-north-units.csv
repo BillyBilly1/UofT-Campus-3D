@@ -1,0 +1,223 @@
+CityOID,Side,Address,SouthY,NorthY,Width,WallX,Height,Label,Use,StoreysFinish,GroundBays,DoorIndex,BIA_AddressMatches,OSM_Candidates,DineSafe_Candidates,NearbyFilm,Evidence,BIA_Links
+359483,W,820,678.5,691,12.5,1542.8,9.03,,empty,slab,5,1,,,,52 @1435–1670,unmarked,
+359483,W,820,691,705,14,1542.8,9.03,,empty,slab,7,3,,,,52 @1435–1670,unmarked,
+359483,W,820,705,723.2,18.2,1542.8,9.03,CUMBERLAND TERRACE,desk,slab,9,4,,Orchards Marketplace,,52 @1435–1670,visual clue,
+175534,E,765,710.96,721.52,10.56,1565.24,7.41,,empty,loft,6,3,,Shake Shack,,52 @1435–1670,unmarked,
+175534,E,767,721.52,726.61,5.09,1565.24,7.41,,empty,rose,3,1,,,,52 @1435–1670,unmarked,
+175534,E,769,726.61,731.87,5.26,1565.24,7.41,,empty,rust,3,2,,,,52 @1435–1670,unmarked,
+175534,E,771,731.87,735.7,3.83,1565.24,7.41,,empty,arch,3,0,,,,52 @1435–1670,unmarked,
+360373,W,826,734.8,743.6,8.8,1544.6,11.08,,empty,sand,4,2,,,,52 @1435–1670,unmarked,
+175534,E,775,735.7,739.38,3.68,1565.24,7.41,,empty,rose,2,0,,,,52 @1435–1670,unmarked,
+360373,W,828,743.6,749.1,5.5,1544.6,11.08,,empty,ashlar,3,0,,,,52 @1435–1670,unmarked,
+360373,W,830,749.1,754.5,5.4,1544.6,11.08,,empty,honey,3,1,,,,52 @1435–1670,unmarked,
+360373,W,832,754.5,760,5.5,1544.6,11.08,,empty,sand,3,2,,,,52 @1435–1670,unmarked,
+360373,W,834,760,765.32,5.32,1544.6,11.08,,empty,ashlar,4,1,,,,52 @1435–1670,unmarked,
+359448,W,836,765.39,771.5,6.11,1544.2,12.33,,empty,pair,3,0,,,,52 @1435–1670,unmarked,
+359448,W,838,771.5,777.5,6.0,1544.2,12.33,1 YORKVILLE DENTAL,care,rose,4,3,,1 Yorkville Dental - Dr. Marjan Heshmati,,"52 @1518,1530",visual clue,
+359448,W,840,777.5,783.7,6.2,1544.2,12.33,QB HOUSE,care,rose,3,0,,,,"52 @1518,1530",visual clue,
+359448,W,842,783.7,790,6.3,1544.2,12.33,,empty,pair,3,2,,,,"52 @1518,1530",unmarked,
+359448,W,844,790,795.2,5.2,1544.2,12.33,,empty,arch,4,0,,,,"52 @1518,1530",unmarked,
+359448,W,846,795.2,799.6,4.4,1544.2,12.33,,empty,rose,3,0,,,,"52 @1518,1530",unmarked,
+359448,W,848,799.6,803.55,3.95,1544.2,12.33,,empty,arch,2,1,,,,"52 @1518,1530",unmarked,
+359448,W,850,803.55,808.5,4.95,1544.2,12.33,THE ONE CAVIAR BAR,diner,pair,4,3,,,,"52 @1518,1530",visual clue,https://jazzintoronto.ca/music-directory/listing/the-one-caviar-bar/
+359448,W,852,808.5,814.5,6.0,1544.2,12.33,INFINITY MART,market,honey,4,1,,Infinity Mart | Greenhouse,Infinity Mart 2026-04-10,"52 @1518,1530",directory clue,
+360618,W,18 Yorkville,835.04,845.9,10.86,1540.55,17.2,TIM HORTONS,coffee,slab,7,4,,Yorkville Crepes | Tim Hortons,,52 @1435–1670,directory clue,
+360618,W,18 Yorkville,845.9,855.3,9.4,1540.55,17.2,MARKIE'S,care,slab,5,2,,Markie’s Procare Compounding Pharmacy,,52 @1435–1670,directory clue,
+175813,E,807,854.48,859.03,4.55,1564.04,7.15,MAMMA'S PIZZA,diner,milk,3,2,,Kiro Sushi | Mamma's Pizza,Mamma's Pizza 2025-11-24,52 @1569–1577,visual clue,
+360618,W,860,855.3,868.1,12.8,1540.55,17.2,SOLO BACE,care,slab,6,1,,Solo Bace,,52 @1435–1670,directory clue,
+175813,E,809,859.03,863.06,4.03,1564.04,7.15,WEEDJAR,market,slate,3,1,,Topcuts | Weedjar | CIMT College,,52 @1581,visual clue,
+175813,E,811,863.06,866.18,3.12,1564.04,7.15,BURRITO BOYZ,diner,milk,2,0,,Burrito Boyz,BURRITO BOYZ 2026-04-28,52 @1435–1670,directory clue,
+175813,E,813,866.18,871.79,5.61,1564.04,7.15,LEE CHEN ASIAN BISTRO,diner,slate,4,0,,Lee Chen Asian Bistro,LEE CHEN ASIAN BISTRO 2025-02-10,52 @1587,visual clue,
+360618,W,862,868.1,887.43,19.33,1540.55,17.2,,empty,slab,10,7,,,,52 @1435–1670,unmarked,
+177493,E,817,872.02,893.41,21.39,1564.19,13.3,TORONTO ISLAMIC CENTRE,desk,slab,11,5,,Toronto Islamic Centre (TIC) & Community Services,,52 @1591–1596,visual clue,
+359443,W,874,887.72,892.4,4.68,1543.96,11.16,POPPADUM,diner,ink,3,0,,Fat Lamb Kouzina Homemade Greek Food | Poppadum,POPPADUM 2026-04-28,52 @1435–1670,directory clue,
+359441,W,876,892.47,897.82,5.35,1543.61,12.95,RANDY'S ROTI,diner,cream,4,2,,,RANDY'S ROTI  & DOUBLES 2026-03-16,52 @1435–1670,directory clue,
+176385,E,819,893.55,902.54,8.99,1570.21,4.71,DOWNTOWN DENTAL,care,slab,5,3,,Downtown Dental Clinic,,52 @1435–1670,directory clue,
+359440,W,878,897.91,903.24,5.33,1543.56,8.58,CAFE ROSARIUM,coffee,gable,3,1,,Big Bee | Randy’s Roti & Doubles | The Vaper Store | Café Rosarium,Cafe Rosarium 2026-04-10,52 @1435–1670,directory clue,
+176385,E,821,902.54,905.9,3.36,1570.21,4.71,,empty,slab,2,1,,,,52 @1435–1670,unmarked,
+176385,E,823,905.9,909.33,3.43,1570.21,4.71,BEAUTE D'AMOUR,care,slab,2,0,,Beauté d’Amour Nails Studio,,52 @1435–1670,directory clue,
+359134,W,890,982.06,989.6,7.54,1538.13,46.58,IN STYLE HOME,art,slab,5,1,,Mille Luce Designs Inc. | Crown & Dragon Restaurant | BiBab Express Sushi & Rolls | Quinn Dressel Associates,CROWN & DRAGON PUB 2026-03-26,53 @0–325,visual clue,
+359134,W,890,989.6,995.7,6.1,1538.13,46.58,COSMETIC SURGERY CLINIC,care,slab,4,3,,Mille Luce Designs Inc. | Crown & Dragon Restaurant | Quinn Dressel Associates,CROWN & DRAGON PUB 2026-03-26,53 @0–325,visual clue,
+359134,W,890,995.7,1001.8,6.1,1538.13,46.58,LENSR OPTICAL,care,slab,4,2,,Mille Luce Designs Inc. | Crown & Dragon Restaurant | Quinn Dressel Associates,CROWN & DRAGON PUB 2026-03-26,53 @0–325,visual clue,
+359134,W,890,1001.8,1007.6,5.8,1538.13,46.58,890,desk,slab,4,1,,Mille Luce Designs Inc. | Crown & Dragon Restaurant | Quinn Dressel Associates,CROWN & DRAGON PUB 2026-03-26,53 @0–325,address only,
+359134,W,890,1007.6,1013.4,5.8,1538.13,46.58,ROSEDALE DENTAL,care,slab,4,3,,Mille Luce Designs Inc. | Crown & Dragon Restaurant | Quinn Dressel Associates,CROWN & DRAGON PUB 2026-03-26,53 @0–325,visual clue,
+359134,W,900,1013.4,1018.9,5.5,1538.13,46.58,900,desk,slab,3,1,,,,53 @0–325,address only,
+359134,W,890,1018.9,1028.72,9.82,1538.13,46.58,CROWN & DRAGON,diner,slab,6,2,,Mille Luce Designs Inc. | Crown & Dragon Restaurant | Quinn Dressel Associates,CROWN & DRAGON PUB 2026-03-26,53 @0–325,visual clue,
+359128,W,906,1032.95,1047.94,14.99,1542.45,12.15,RIDPATH'S,heritage,ashlar,3,1,,The Dalton School (closed 2023-24),,53 @13.2–17.1,visual clue,https://www.toronto.ca/legdocs/mmis/2023/pb/bgrd/backgroundfile-237348.pdf#page=10
+359133,W,908,1049.22,1056.45,7.23,1541.33,20.38,,poster,slab,1,-1,,,,53 @13.2–42.1,unmarked,https://www.oxfordedu.ca/locations/toronto/
+359133,W,912,1056.45,1064.4,7.95,1541.33,20.38,,college,slab,1,0,,Christine's (older POI),,53 @13.2–42.1,unmarked,https://www.oxfordedu.ca/locations/toronto/
+176380,E,869,1057.48,1061.35,3.87,1566.58,13.28,,empty,slab,3,0,,,,53 @36–43,unmarked,
+176380,E,871,1061.35,1067.93,6.58,1566.58,13.28,,empty,slab,4,1,,,,53 @36–43,unmarked,
+359133,W,914,1064.4,1072,7.6,1541.33,20.38,,college,slab,4,-1,,,,53 @13.2–42.1,unmarked,https://www.oxfordedu.ca/locations/toronto/
+176380,E,873,1067.93,1074.94,7.01,1566.58,13.28,,empty,slab,5,3,,,,53 @36–43,unmarked,
+359133,W,920,1072,1081.24,9.24,1541.33,20.38,OXFORD COLLEGE,college,slab,4,-1,,Oxford College,,53 @13.2–42.1,visual clue,https://www.oxfordedu.ca/locations/toronto/
+176380,E,877,1074.94,1088.72,13.78,1566.58,13.28,JACKMAN PERFORMANCE CENTRE,desk,slab,7,2,,Nancy & Ed Jackman Performance Centre Nightwood Theatre | Tapestry Opera,,53 @56–61,visual clue,
+359133,W,926,1081.27,1091.7,10.43,1529.05,20.37,,scaffold,slab,5,-1,,,,53 @47.5–64,unmarked,
+176380,E,879,1088.72,1093.06,4.34,1566.58,13.28,,empty,slab,3,2,,,,53 @56–61,unmarked,
+359133,W,920,1091.7,1102.7,11.0,1529.05,20.37,COFFEE LUNAR,coffee,slab,5,1,,Every Defence - Criminal Lawyers STANFORD BORNFREUND,COFFEE LUNAR 2026-04-24,53 @47.5–64,visual clue,https://coffeelunar.com/home
+176380,E,881,1093.06,1102.2,9.14,1566.58,13.28,HAPPY BURGER,diner,slab,6,3,,Happy Burger,HAPPY BURGER 2026-02-09,53 @56–61,visual clue,
+176376,E,885,1102.51,1107.69,5.18,1562.34,8.93,TIRE BITER,care,ink,3,0,,Tire Biter,,53 @56–61,visual clue,
+359133,W,930,1102.7,1111.34,8.64,1529.05,20.37,,empty,slab,4,0,,Coffee Lunar,,53 @47.5–64,unmarked,
+176376,E,887,1107.69,1114.29,6.6,1562.34,8.93,CIVELLO,care,slate,4,2,,Civello,,53 @0–325,directory clue,
+359102,W,932,1112.01,1120.45,8.44,1541.95,10.96,SUBWAY,diner,cream,5,1,,Subway,SUBWAY 2026-03-30,53 @61–94,visual clue,
+176376,E,889,1114.29,1119.7,5.41,1562.34,8.93,889 YOGA,desk,ink,3,2,,889 Yoga,,53 @0–325,directory clue,
+176376,E,891,1119.7,1125.3,5.6,1562.34,8.93,GENTLE BEAU CLEANERS,care,cream,3,0,,Gentle Beau Cleaners,,53 @0–325,directory clue,
+359102,W,934,1120.45,1125.75,5.3,1541.95,10.96,TAO TEA LEAF,market,ashlar,3,2,,Tao Tea Leaf,Tea Tea Leaf 2026-04-24,53 @61–94,visual clue,
+176376,E,893,1125.3,1132.68,7.38,1562.34,8.93,CONTAX,desk,loft,4,1,,Contax | Run the Flex Dance Studio,,53 @0–325,directory clue,
+359102,W,936,1125.75,1131.23,5.48,1541.95,10.96,EXPEDIA CRUISES,desk,sand,3,1,,Expedia Cruises,,53 @61–94,visual clue,
+359102,W,938,1131.23,1135.52,4.29,1541.95,10.96,,empty,milk,3,2,,,,53 @61–94,unmarked,
+176376,E,895,1132.68,1139.45,6.77,1562.34,8.93,ROBOT BOIL HOUSE,diner,honey,4,3,,Robot Boil House,ROBOT BOIL HOUSE 2026-05-21,53 @98,visual clue,
+359102,W,944,1135.52,1141.11,5.59,1541.95,10.96,DAVID MITCHELL,care,cream,4,1,,Farideh Spa,,53 @61–94,visual clue,https://opengovca.com/toronto-business/B56-5200360
+176376,E,901,1139.45,1144.74,5.29,1562.34,8.93,MONKEY SUSHI,diner,arch,3,1,,Monkey Sushi | Way Young Tech Aesthetics | uTea,MONKEY SUSHI 2026-03-13 | U TEA 2026-04-30,53 @98,visual clue,
+359102,W,946,1141.11,1147.1,5.99,1541.95,10.96,ROLLSTAR SUSHI,diner,rust,3,0,,Rollstar Sushi,ROLLSTAR SUSHI 2026-02-25,53 @61–94,visual clue,
+176376,E,901,1144.74,1148.61,3.87,1562.34,8.93,U TEA,coffee,sand,3,2,,Way Young Tech Aesthetics | uTea,MONKEY SUSHI 2026-03-13 | U TEA 2026-04-30,53 @0–325,directory clue,
+359102,W,948,1147.1,1152.44,5.34,1541.95,10.96,INS MARKET,market,cream,3,2,,In Style Home & Rugs | INS Market,,53 @61–94,visual clue,
+176376,E,901,1148.61,1151.98,3.37,1562.34,8.93,JDED,care,milk,2,0,,JDED Barber Shop | Way Young Tech Aesthetics | uTea,MONKEY SUSHI 2026-03-13 | U TEA 2026-04-30,53 @0–325,directory clue,
+176376,E,901,1151.98,1155.79,3.81,1562.34,8.93,WAY YOUNG,care,cream,2,1,,Way Young Tech Aesthetics | uTea,MONKEY SUSHI 2026-03-13 | U TEA 2026-04-30,53 @0–325,directory clue,
+175542,E,909,1156.07,1171.85,15.78,1563.54,12.8,EL TENEDOR,diner,ashlar,8,6,,El Tenedor Restaurant Bar,EL TENEDOR 2026-02-25 | WEYONGE 2025-08-27,53 @120–126,visual clue,https://images1.showcase.com/d2/GqrSHz_X446yCMRfta1rzZYWJskFPPjkDXNHjGYPWnM/document.pdf#page=1
+359094,W,950,1168.42,1190.49,22.07,1541.3,33.85,EFFORT TRUST,desk,slab,10,4,,Effort Trust,,53 @0–325,directory clue,
+175542,E,913,1171.85,1178.03,6.18,1563.54,12.8,SILVER4U,jewel,cream,4,2,,Buna Love Cafe,,53 @126.75–127.15,实拍金字为 913，OSM 列 911,https://www.loc8nearme.com/ontario/toronto/silver-4u/6864488/
+175542,E,917,1178.03,1182.77,4.74,1563.54,12.8,SPARK SHOP & COFFEE,coffee,ashlar,3,1,,,SPARK SHOP AND COFFEE 2025-10-31,53 @128–130,visual clue,
+175542,E,919,1182.77,1188.18,5.41,1563.54,12.8,ROSEDALE COMPUTERS,desk,sand,4,1,,Rosedale Computers,,53 @0–325,directory clue,
+175542,E,921,1188.18,1194.06,5.88,1563.54,12.8,POWER INSTITUTE,desk,ashlar,4,2,,Power Institute - Personal Training | Pearl Alteration,,53 @138,visual clue,
+359096,W,950,1190.54,1202.12,11.58,1541.11,15.79,,desk,slab,5,3,,Effort Trust,,53 @0–325,unmarked,
+175542,E,925,1194.06,1196.51,2.45,1563.54,12.8,THE AUTOMATED GROUP,desk,sand,2,1,,,,53 @141.2,店方地址与影片相符,https://taggroup.ca/contact-us
+175542,E,925,1196.51,1200.89,4.38,1563.54,12.8,PEARL ALTERATION,fashion,cream,3,1,,,,53 @142–146,visual clue,https://www.yellowpages.ca/bus/Ontario/Toronto/Pearl-Alterations-Dry-Cleaning/6780549.html
+175542,E,927,1200.89,1209.79,8.9,1563.54,12.8,CHRISTIAN SCIENCE READING ROOM,market,ashlar,6,4,,Christian Science Reading Room,,53 @147.3–151.2,visual clue,
+359091,W,980,1202.16,1216.72,14.56,1540.46,28.22,,desk,slab,8,3,,Kerhoulas Dental Rosedale,,53 @0–325,unmarked,
+359091,W,980,1216.72,1226.66,9.94,1540.46,28.22,KERHOULAS DENTAL,care,slab,6,1,,Kerhoulas Dental Rosedale,,53 @0–325,directory clue,
+176371,E,931,1218.56,1240.73,22.17,1567.68,28.45,SPRING CAFE,coffee,slab,10,5,,,SPRING CAFE BISTRO 2026-02-25,53 @0–325,directory clue,
+359091,W,980,1226.66,1236.19,9.53,1540.46,28.22,,desk,slab,5,0,,Kerhoulas Dental Rosedale,,53 @0–325,unmarked,
+358056,W,1000,1253.2,1277.43,24.23,1540.38,19.44,,desk,slab,11,5,,,,53 @0–325,unmarked,
+177329,S,2 Crescent Rd,1415.47,1424.16,5.58,1559.65,10.09,PARIS GROCERY,market,gable,4,0,PARIS GROCERY,PARIS GROCERY,,53 @292,visual clue,https://www.parisgrocery.com/storeinfo.html
+177329,S,4 Crescent Rd,1415.47,1424.16,3.91,1565.23,10.09,BLACK CAMEL,diner,gable,3,0,BLACK CAMEL,BLACK CAMEL,,53 @292,directory clue,https://rosedalemainstreet.ca/business-directory/food-and-libations/
+358955,W,1044,1420.12,1424.77,4.65,1539.04,12.96,,empty,sage,3,1,,,,53 @0–325,unmarked,
+177329,E,1007,1424.16,1435.39,11.23,1559.65,3.66,DOGFATHER & CO,care,pearl,6,2,Dogfather & Co.,Dogfather & Co,,,directory clue,http://www.dogfatherandco.com/
+358955,W,1046,1424.77,1430.07,5.3,1539.04,12.96,PAL INSURANCE,insurance office,ashlar,3,2,Pal Insurance,,,,directory clue,http://www.palltd.com/
+358954,W,1052,1434.87,1438.16,3.29,1539.17,12.96,,empty,milk,2,0,,Clementine's,,,unmarked,
+176332,E,1009,1435.87,1441.1,5.23,1559.61,4,LATHER & STEEL,care,ink,3,0,Lather & Steel Barber Shop,Lather & Steel | Lather & Steele,,,directory clue,https://latherandsteel.ca/
+358954,W,1054,1438.16,1442.55,4.39,1539.17,12.96,CLEMENTINES,fashion,ashlar,3,2,Clementines,,,,directory clue,www.clementinesluxury.com
+176332,E,1011,1441.1,1445.67,4.57,1559.61,4,DRY CLEANERS PLUS,care,rose,3,2,,Dry Cleaners Plus,,,directory clue,
+358954,W,1056,1442.55,1445.57,3.02,1539.17,12.96,,empty,sand,2,0,,,,,unmarked,
+176332,E,1013,1445.67,1450.02,4.35,1559.61,4,COLOUR LAB,care,sage,3,0,Colour Lab Salon,colour lab,,,directory clue,http://416-922-7676/
+176332,E,1017,1450.02,1456.8,6.78,1559.61,4,HOUSE OF TEA,market,pearl,4,1,House Of Tea,,,,directory clue,http://www.houseoftea.ca/
+176701,E,1027,1476.065,1485.925,9.86,1559.42,23.17,SHOPPERS DRUG MART,market,curtain,5,0,Mineral | Owl Hearing Clinic | Sandler Gordon | Shoppers Drug Mart,Owl Hearing,MINERAL CAFE 2025-11-11,,正面照片与租户资料,https://www.mineralto.com/ | https://owlhearing.com/ | http://www.sandlergordon.com/ | http://shoppersdrugmart.ca | https://cbmetcom.com/wp-content/uploads/2025/07/CBMC_-_1027YONGE_BROCHURE.pdf#page=2
+358953,W,1058,1462.58,1467.27,4.69,1539.5,9.13,PAUL HAHN & CO,art,rose,3,2,Paul Hahn & Co,Paul Hahn & Co.,,,directory clue,http://www.paulhahn.com/
+358953,W,1060,1467.27,1470.53,3.26,1539.5,9.13,LE TIGRE,upstairs bar,rose,2,0,,,LE TIGRE 2025-10-01,,directory clue,
+358953,W,1062,1470.53,1476.07,5.54,1539.5,9.13,VERT,fashion,loft,3,0,VERT,Shopnyla,,,directory clue,https://www.shopvert.ca/
+358953,W,1064,1476.07,1482,5.93,1539.5,9.13,COCO MARKET,market,sage,4,2,Coco Market,Coco Market,COCO MARKET 2024-07-25,,directory clue,https://shopcoco.ca/
+176701,E,1027,1465.83,1476.065,10.235,1559.42,23.17,OWL HEARING,care,curtain,5,4,Mineral | Owl Hearing Clinic | Sandler Gordon | Shoppers Drug Mart,Owl Hearing,MINERAL CAFE 2025-11-11,,正面照片与租户资料,https://www.mineralto.com/ | https://owlhearing.com/ | http://www.sandlergordon.com/ | http://shoppersdrugmart.ca | https://cbmetcom.com/wp-content/uploads/2025/07/CBMC_-_1027YONGE_BROCHURE.pdf#page=2
+358953,W,1066,1482,1488.7,6.7,1539.5,9.13,,empty,rust,4,1,,The Alaska,,,unmarked,
+176701,E,1027,1485.925,1498.21,12.285,1559.42,23.17,MINERAL,diner,curtain,6,1,Mineral | Owl Hearing Clinic | Sandler Gordon | Shoppers Drug Mart,Shoppers Drug Mart | Mineral | Owl Hearing,MINERAL CAFE 2025-11-11,,正面照片与租户资料,https://www.mineralto.com/ | https://owlhearing.com/ | http://www.sandlergordon.com/ | http://shoppersdrugmart.ca | https://cbmetcom.com/wp-content/uploads/2025/07/CBMC_-_1027YONGE_BROCHURE.pdf#page=2
+358952,W,1068,1488.98,1493.55,4.57,1538.62,7.66,THE REBEL HOUSE,diner,pearl,3,0,The Rebel House,The Rebel House,THE REBEL HOUSE 2026-02-26,,directory clue,http://www.rebelhouse.ca/
+356818,W,1070,1493.84,1499.77,5.93,1538.51,7.95,JAMES PERSE,fashion,ink,4,3,James Perse Rosedale House.,James Perse,,,directory clue,https://www.jamesperse.com/
+358948,W,1080,1500.03,1509.5,9.47,1538.41,7.9,,empty,slate,5,2,,,,,unmarked,
+358948,W,1082,1509.5,1519.98,10.48,1538.41,7.9,CHAMPION TAEKWONDO,desk,loft,6,1,Champion Taekwondo,,,,directory clue,https://www.bestprosintown.com/on/toronto/champion-taekwondo-/
+358949,W,1084,1520.13,1525.04,4.91,1525.05,4.12,,empty,cream,3,1,,,,,unmarked,
+175536,E,2 Roxborough E,1520.55,1559.32,38.77,1564.45,21.64,TOTUM,desk,slab,16,5,,Totem Life Science,,,directory clue,
+358949,W,1086,1525.04,1530.66,5.62,1525.05,4.12,PIZZA HUT,diner,brick,4,0,Pizza Hut,,,,directory clue,http://www.pizzahut.ca/
+358949,W,1088,1530.66,1538.55,7.89,1525.05,4.12,,empty,milk,4,2,,,,,unmarked,
+175533,E,1055,1559.71,1570.41,10.7,1561.18,9.58,LANGUAGE STUDIES INTERNATIONAL,desk,slate,5,2,Eisner Murray Developments | Language Studies International | Moa Pilates Studio | Rosalind Kindler | Springboard Clinic | The Quail and Firkin | Vinifera,The Quail | Language Studies International | Totum Pilates,QUAIL & FIRKIN 2025-02-18,,directory clue,http://www.eisnermurray.com/ | http://www.lsi.edu/ | www.moabyadel.com | http://www.rosalindkindler.com/ | http://www.springboardclinic.com/ | http://www.firkinpubs.com/ | http://www.vinifera.com/
+358945,W,1094,1559.77,1564.66,4.89,1538.06,9.12,PANTRY,market,ashlar,3,2,Pantry,Pantry,PANTRY 2026-02-27,,directory clue,http://fdpantry.com/
+358945,W,1096,1564.66,1571.84,7.18,1538.06,9.12,ELLIE MAE,fashion,rose,4,1,Ellie Mae Studios,Ellie May,,,directory clue,https://www.elliemaestudios.com/
+175533,E,1055,1570.41,1577.92,7.51,1561.18,9.58,,empty,loft,4,1,Eisner Murray Developments | Language Studies International | Moa Pilates Studio | Rosalind Kindler | Springboard Clinic | The Quail and Firkin | Vinifera,The Quail | Language Studies International | Totum Pilates,QUAIL & FIRKIN 2025-02-18,,unmarked,http://www.eisnermurray.com/ | http://www.lsi.edu/ | www.moabyadel.com | http://www.rosalindkindler.com/ | http://www.springboardclinic.com/ | http://www.firkinpubs.com/ | http://www.vinifera.com/
+358945,W,1098,1571.84,1578.37,6.53,1538.06,9.12,MITFAR,coffee,pair,3,1,MITFAR Boutique Café,Mit Far Art Cafe Gallery,MITFAR ART CAFE GALLERY 2026-03-20,,directory clue,https://www.mitfarartcafegallery.com/
+175533,E,1055,1577.92,1590.18,12.26,1561.18,9.58,THE QUAIL & FIRKIN,diner,gable,6,4,Eisner Murray Developments | Language Studies International | Moa Pilates Studio | Rosalind Kindler | Springboard Clinic | The Quail and Firkin | Vinifera,The Quail | Language Studies International | Totum Pilates,QUAIL & FIRKIN 2025-02-18,,directory clue,http://www.eisnermurray.com/ | http://www.lsi.edu/ | www.moabyadel.com | http://www.rosalindkindler.com/ | http://www.springboardclinic.com/ | http://www.firkinpubs.com/ | http://www.vinifera.com/
+358945,W,1100,1578.37,1583.59,5.22,1538.06,9.12,NEW WAY CLEANERS,care,ink,4,0,New Way Cleaners,,,,directory clue,http://www.newwaycleaners.ca/
+358945,W,1102,1583.59,1589.75,6.16,1538.06,9.12,,empty,cream,4,3,,,,,unmarked,
+358945,W,1104,1589.75,1595.5,5.75,1538.06,9.12,PUTTI,jewel,pearl,3,1,Putti,Putti Fine Furnishings,,,directory clue,http://www.putti.ca/
+358945,W,1106,1595.5,1601.43,5.93,1538.06,9.12,,empty,sage,3,2,,,,,unmarked,
+176718,E,1067,1597.61,1609.71,12.1,1571.05,8.65,VAUGHAN BUILD,desk,rose,6,2,Tricon Capital Group Inc.,Vaughan Build Ltd.,,,directory clue,http://www.triconcapital.com/
+358945,W,1108,1601.43,1607.6,6.17,1538.06,9.12,AVANT GOUT,diner,arch,4,1,Avant Gout,Avant Goût,AVANT GOUT 2026-04-09,,directory clue,http://www.avantgouttoronto.ca/
+358945,W,1110,1607.6,1614.68,7.08,1538.06,9.12,THE LATEST SCOOP,fashion,loft,5,1,Ann Welsh Communications Inc. | The Latest Scoop,The Latest Scoop,,,directory clue,http://www.annwelsh.com/ | https://thelatestscoop.ca/
+358945,W,1112,1614.68,1621.69,7.01,1538.06,9.12,QUANTO BASTA,diner,ink,4,0,Quanto Basta,Quanto Basta,QUANTO BASTA  ENOTECA. 2025-12-14,,directory clue,http://www.quantobasta.ca/
+175821,E,1071,1615.15,1619.35,4.2,1558.24,14,,empty,ink,3,0,,,,,unmarked,
+175821,E,1073,1619.35,1625.92,6.57,1558.24,14,JUNO VETERINARY,care,pearl,4,1,BELLOSOUND | Juno Veterinary Summerhill | Moda Yoga,Juno Veterinary | LSDR | BelloSound,,,directory clue,https://bellosound.com/ | https://junovet.com/ | https://modoyoga.com/uptown/
+358945,W,1114,1621.69,1627.39,5.7,1538.06,9.12,PARTERRE FLOWERS,market,sage,3,2,,Parterre Flowers,,,directory clue,
+175784,E,1075,1626.12,1631.94,5.82,1559.25,9.85,RAINY DAYS,fashion,sage,3,2,Rosedale Health,Rosedale General Store | Rainy Days,BOMOU 2026-02-12,,directory clue,https://rosedalehealth.ca/
+358945,W,1116,1627.39,1633.88,6.49,1538.06,9.12,SMYTHE,fashion,pearl,4,1,Smythe Toronto,Aesop,,,directory clue,https://shopsmythe.com/
+175784,E,1075,1631.94,1639.73,7.79,1559.25,9.85,ROSEDALE GENERAL STORE,market,rose,4,2,Rosedale Health,,BOMOU 2026-02-12,,directory clue,https://rosedalehealth.ca/
+358945,W,1118,1633.88,1640.07,6.19,1538.06,9.12,CAREN'S,diner,slate,3,1,Caren’s Rosedale,Carens Rosedale,CARENS 2026-04-01,,directory clue,http://www.carensrosedale.com/
+358945,W,1120,1640.07,1646.76,6.69,1538.06,9.12,THE LOBBY,art,rose,4,0,The Lobby by Heaps Estrin,The Lobby | Greenhouse Juice Co.,,,directory clue,https://heapsestrin.com/
+175819,E,1075,1640.08,1650.23,10.15,1558.32,7.99,BOMOU,coffee,milk,5,0,Rosedale Health,Bomou Artisinal Bakery,BOMOU 2026-02-12,,directory clue,https://rosedalehealth.ca/
+358918,W,1128,1664.38,1671.43,7.05,1537.3,15.3,ROGERS,desk,ashlar,4,2,Farrow & Ball | Rogers Communications | The Narwhal Boutique,Rogers | Farrow & Ball,,,directory clue,http://www.farrow-ball.com/ | https://www.rogers.com/stores/toronto/yonge-macpherson | http://www.narwhalboutique.com/
+358918,W,1128,1671.43,1678.21,6.78,1537.3,15.3,NARWHAL,fashion,sand,4,0,Farrow & Ball | Rogers Communications | The Narwhal Boutique,Narwhal | Farrow & Ball,,,directory clue,http://www.farrow-ball.com/ | https://www.rogers.com/stores/toronto/yonge-macpherson | http://www.narwhalboutique.com/
+358918,W,1128,1678.21,1686.98,8.77,1537.3,15.3,FARROW & BALL,paint,ashlar,5,3,Farrow & Ball | Rogers Communications | The Narwhal Boutique,Farrow & Ball,,,directory clue,http://www.farrow-ball.com/ | https://www.rogers.com/stores/toronto/yonge-macpherson | http://www.narwhalboutique.com/
+358911,W,1130,1687.19,1691.63,4.44,1537.62,9.87,THURSDAY'S,fashion,ink,3,2,Thursday’s,Thursdays,,,directory clue,https://shopthursdays.com/
+358911,W,1132,1691.63,1696.19,4.56,1537.62,9.87,1132 CONSIGNMENT,fashion,sage,3,0,1132 Consignment,Designer Consignment,,,directory clue,https://thefashionedit.com/
+175070,E,1077,1694.14,1703.26,9.12,1561.4,4.75,SHELL SELECT,market,cream,6,1,,Shell | Shell Select,,,directory clue,
+358911,W,1134,1696.19,1700.97,4.78,1537.62,9.87,WOLF & MOON,market,rose,3,1,Flowers by Wolf & Moon,Urban Island,,,directory clue,https://flowershopbywolfandmoon.com/
+358912,W,1140,1701.16,1716.1,14.94,1538.27,11.22,,empty,honey,3,-1,,,,,unmarked,https://www.toronto.ca/legdocs/mmis/2021/pb/bgrd/backgroundfile-170216.pdf#page=26
+176335,E,1087,1704.1,1716.93,12.83,1561.32,6.25,RUNNING ROOM,fashion,loft,6,3,Running Room Canada Inc.,,,,directory clue,http://www.runningroom.com/
+358914,W,1140,1716.2,1737.83,21.63,1537.04,7.31,,empty,loft,7,4,,,,,unmarked,https://www.toronto.ca/legdocs/mmis/2021/pb/bgrd/backgroundfile-170216.pdf#page=28
+176335,E,1091,1716.93,1730.57,13.64,1561.32,6.25,SLEEP COUNTRY,art,milk,7,2,Sleep Country,,,,directory clue,http://www.sleepcountry.ca/
+175818,E,1095,1750.48,1755.31,4.83,1557.11,12.63,TERRONI,diner,twin,3,2,Terroni Bar Centrale,Bar Centrale | Terroni,TERRONI 2026-02-12,,directory clue,http://www.terronicentrale.com/
+175818,E,1097,1755.31,1760,4.69,1557.11,12.63,PISCES GOURMET,market,twin,3,1,,Pisces Gourmet,PISCES GOURMET 2026-04-27,,directory clue,
+355287,W,1148,1756.15,1768.79,12.64,1536.69,8.2,TD,desk,slate,6,1,TD Bank Group,TD,,,directory clue,http://www.td.com/
+175818,E,1097A,1760,1764.67,4.67,1557.11,12.63,OLLIFFE,market,twin,3,2,Olliffe Gourmet Butchers,,OLLIFFE 2025-07-03,,directory clue,http://www.olliffe.ca/
+175818,E,1099,1764.67,1769.34,4.67,1557.11,12.63,NADEGE,coffee,twin,3,1,Nadege Patisserie,Nadege Patisserie | The Shops of Summerhill (The Six Theives),NADEGE 2025-07-09,,directory clue,http://www.nadege-patisserie.com/
+355401,W,1150,1769.05,1773.01,3.96,1536.86,8.86,SQUINT EYEWEAR,jewel,pair,3,1,Rosehill Massage Therapy,Squint Eyewear,,,directory clue,https://www.rosehillmassagetherapy.ca/
+175818,E,1101,1769.34,1773.54,4.2,1557.11,12.63,,empty,hip,3,0,,,,,unmarked,
+355401,W,1152,1773.01,1776.82,3.81,1536.86,8.86,,empty,sand,2,1,,Empire Building,,,unmarked,
+175818,E,1103,1773.54,1786.29,12.75,1557.11,12.63,HARVEST WAGON,market,hip,7,4,Harvest Wagon,Harvest Wagon,THE HARVEST WAGON 2026-01-20,,directory clue,http://www.harvestwagon.com/
+358907,W,1154,1777.11,1783.46,6.35,1537,8.25,CADOGAN,art,milk,4,3,,Cadogan,,,directory clue,
+358908,W,1156,1783.53,1789.1,5.57,1536.86,9.25,A COTE,diner,arch,3,0,,18 Carat,A COTE SORREL WINE BAR 2025-11-04,,directory clue,
+358908,W,1158,1789.1,1794.23,5.13,1536.86,9.25,SORREL,diner,ink,4,1,Sorrel Restaurant,Sorrel,SORREL RESTAURANT 2026-02-26,,directory clue,http://www.sorrelrestaurant.ca/
+358908,W,1160,1794.23,1797.5,3.27,1536.86,9.25,,empty,sage,2,0,,,,,unmarked,
+358908,W,1162,1797.5,1800.62,3.12,1536.86,9.25,PETITE THUET,coffee,pearl,2,1,Petite Thuet,Petite Thuet,PETITE THUET 2025-11-03,,directory clue,http://www.petitethuet.com/
+358909,W,1164,1800.72,1806.6,5.88,1536.43,9.2,MANITA,diner,rose,4,1,,Manita,MANITA ROSEDALE 2026-05-25,,directory clue,
+358909,W,1166,1806.6,1809.03,2.43,1536.43,9.2,HUNNY POT,market,ink,2,1,Hunny Pot Cannabis Dispensary,Bernice Whelan Realty Inc.,,,directory clue,https://thehunnypot.com/1166-yonge-street-cannabis-menu/?
+356480,W,1170,1809.16,1819.69,10.53,1536.4,11.91,THE DETOX MARKET,care,honey,6,4,The Detox Market,Artifacts,,,directory clue,https://www.thedetoxmarket.ca/
+356479,W,1172,1819.83,1828.99,9.16,1535.46,13.13,WALKING ON A CLOUD,fashion,pair,5,1,Walking On A Cloud,Walking on a Cloud,,,directory clue,https://www.walkingonacloud.ca/stores/canada/ontario/toronto
+356479,W,1174,1828.99,1833.89,4.9,1535.46,13.13,,empty,loft,3,2,,,,,unmarked,
+356492,W,1176,1834.01,1843.45,9.44,1536.33,10.3,SUMMERHILL MD,care,sage,5,1,Summerhill MD | Aesthetic + Wellness,,,,directory clue,www.summerhill.md
+355540,W,1190,1852.36,1862.32,9.96,1531.17,3.9,,empty,slab,4,1,,,,,unmarked,
+355200,W,1196,1933.11,1939.1,5.99,1535.39,14.07,,empty,ashlar,3,1,,Debonair Dogs,,,unmarked,
+355200,W,1198,1939.1,1945.5,6.4,1535.39,14.07,DEBONAIR DOGS,care,ashlar,4,0,Debonair Dogs Day Care & Grooming,Vert,,,directory clue,https://www.debonairdogsdaycareandgrooming.com/
+355200,W,1202,1945.5,1950.62,5.12,1535.39,14.07,JOSEPH'S,care,ashlar,3,1,,Josephs Hairstyling,,,directory clue,
+176344,E,1133,1947.79,1959.35,11.56,1562.19,20.79,SASH,diner,slab,6,2,Mastermind Toys | Sash Restaurant,Sash,SASH 2025-06-13,,directory clue,https://www.mastermindtoys.com/?utm_source=GMB&utm_medium=organic | https://www.sash.ca/
+355200,W,1204,1950.62,1955.9,5.28,1535.39,14.07,GV & CO,art,ashlar,3,2,,GV & Co.,,,directory clue,
+355435,W,1206,1955.94,1959.22,3.28,1535.32,9.69,,empty,sage,2,0,,,,,unmarked,
+355435,W,1208,1959.22,1964.51,5.29,1535.32,9.69,BOXCAR SOCIAL,coffee,pearl,3,2,Boxcar Social & Bottle Shop,Boxcar Social,BOXCAR SOCIAL 2026-04-01,,directory clue,https://boxcarsocial.ca/pages/summerhill
+176344,E,1133,1959.35,1974.49,15.14,1562.19,20.79,SILK & SNOW,art,slab,8,4,Mastermind Toys | Sash Restaurant,Silk & Snow,SASH 2025-06-13,,directory clue,https://www.mastermindtoys.com/?utm_source=GMB&utm_medium=organic | https://www.sash.ca/
+355435,W,1210,1964.51,1968.08,3.57,1535.32,9.69,THE SOBER MARKET,market,milk,2,1,,The Sober Market,,,directory clue,
+355206,W,1212,1968.31,1973.19,4.88,1535.56,10.98,,empty,slate,3,0,,,,,unmarked,
+355206,W,1214,1973.19,1978.35,5.16,1535.56,10.98,THIRTY SIX KNOTS,art,loft,3,1,,Ultimate Athletics | Thirty Six Knots,,,directory clue,
+355206,W,1216,1978.35,1983.18,4.83,1535.56,10.98,ULTIMATE ATHLETICS,desk,loft,3,0,The Summerhill Group | Ultimate Athletics,,,,directory clue,http://www.summerhillgroup.ca/ | https://www.ultimateathletics.com
+355205,W,1220,1983.27,1999.09,15.82,1535.14,12.37,SPINCO,desk,slab,6,2,Gould Leasing | Ivest Properties | S.A. Murray Consulting Inc. | Spinco | The Cardy Group,Spinco,,,directory clue,http://www.gouldleasing.com/ | http://www.ivestprops.com/ | http://www.samci.com/ | www.spinco.ca | http://www.thecardygroup.com/
+174914,E,1155,1995.71,2021.71,26.0,1562.26,19.95,ARCHDIOCESE OF TORONTO,desk,slab,11,5,Archdiocese of Toronto – Catholic Pastoral Centre,Archdiocese of Toronto,,,directory clue,http://www.archtoronto.org/
+358631,W,1222,2011.31,2018.21,6.9,1535.33,7,IMPACT KITCHEN,diner,loft,4,0,,Impact Kitchen,IMPACT 2026-02-10,,directory clue,
+358631,W,1224,2018.21,2023.64,5.43,1535.33,7,,empty,cream,3,2,,,,,unmarked,
+358631,W,1224A,2023.64,2030.05,6.41,1535.33,7,LEMONWOOD,fashion,sage,4,1,Lemonwood,Lemonwood,,,directory clue,https://lemonwood.ca/
+358631,W,1226,2030.05,2035.83,5.78,1535.33,7,SEAHORSE,diner,ink,3,0,Summerhill Health Centre | Tuck Shop,Tuck Shop Trading Co.,SEAHORSE RESTAURANT 2026-05-13,,directory clue,www.summerhillhealth.com | http://www.tuckshopco.com
+176365,E,1177,2030.69,2035.35,4.66,1559.65,20.36,OXLEY,desk,ashlar,3,1,Forma Fine Framing Inc. | Gerry Weber | Kearns & Co. | Mephisto Shoes | Oxley Real Estate,Kearns & Co Hair | Luni Tuni Convenience | Oxley Real Estate,,,directory clue,http://www.formafineframing.com/ | http://www.gerrywebertoronto.com/ | http://www.kearnsandco.co/ | http://www.mephisto-toronto.com/ | https://www.oxleyrealestate.com/
+176365,E,1177,2035.35,2039.91,4.56,1559.65,20.36,FORMA,art,sage,3,0,Forma Fine Framing Inc. | Gerry Weber | Kearns & Co. | Mephisto Shoes | Oxley Real Estate,Kearns & Co Hair | Luni Tuni Convenience | Forma Fine Framing,,,directory clue,http://www.formafineframing.com/ | http://www.gerrywebertoronto.com/ | http://www.kearnsandco.co/ | http://www.mephisto-toronto.com/ | https://www.oxleyrealestate.com/
+358635,W,1228,2036.72,2043.57,6.85,1534.73,6.84,STUDIO3,desk,milk,4,1,Studio3 | The Apothocary Inc.,Alexia Von Beck | Studio3 Pilates,,,directory clue,http://studiopower3.ca/ | https://thetorontoapothecary.com/
+176365,E,1177,2039.91,2045.33,5.42,1559.65,20.36,LUNI TUNI,market,honey,3,2,Forma Fine Framing Inc. | Gerry Weber | Kearns & Co. | Mephisto Shoes | Oxley Real Estate,Kearns & Co Hair | Luni Tuni Convenience,,,directory clue,http://www.formafineframing.com/ | http://www.gerrywebertoronto.com/ | http://www.kearnsandco.co/ | http://www.mephisto-toronto.com/ | https://www.oxleyrealestate.com/
+358635,W,1230,2043.57,2051.8,8.23,1534.73,6.84,MUSE GALLERY,art,loft,5,4,Birkenstock-The First Step | Muse Gallery,Muse Gallery,,,directory clue,http://www.birkenstocktoronto.com/ | http://www.musegallery.ca/
+176365,E,1177,2045.33,2053.58,8.25,1559.65,20.36,MEPHISTO,fashion,sand,4,1,Forma Fine Framing Inc. | Gerry Weber | Kearns & Co. | Mephisto Shoes | Oxley Real Estate,Kearns & Co Hair | Mephisto | Luni Tuni Convenience,,,directory clue,http://www.formafineframing.com/ | http://www.gerrywebertoronto.com/ | http://www.kearnsandco.co/ | http://www.mephisto-toronto.com/ | https://www.oxleyrealestate.com/
+358635,W,1232,2051.8,2059.1,7.3,1534.73,6.84,SPARLING LANDSCAPE ARCHITECTS,suite 3,pearl,4,0,Sparling Landscape Architects,,,,directory clue,http://www.sparlingla.ca/
+176365,E,1177,2053.58,2062.89,9.31,1559.65,20.36,MANIPEDI,care,ashlar,5,3,Forma Fine Framing Inc. | Gerry Weber | Kearns & Co. | Mephisto Shoes | Oxley Real Estate,Kearns & Co Hair | Manipedi Spa | Luni Tuni Convenience,,,directory clue,http://www.formafineframing.com/ | http://www.gerrywebertoronto.com/ | http://www.kearnsandco.co/ | http://www.mephisto-toronto.com/ | https://www.oxleyrealestate.com/
+358635,W,1234,2059.1,2062.11,3.01,1534.73,6.84,NEW BALANCE,fashion,ink,2,1,New Balance Toronto,New Balance,WYLIE'S 2026-04-20,,directory clue,https://newbalanceontario.locally.com/store/25731/new-balance-summerhill-free-shipping-curbside-pickup
+358636,W,1234A,2062.18,2067.19,5.01,1534.76,4.98,WYLIE'S,diner,slate,3,0,,Wylie's,,,directory clue,https://wyliespub.ca/
+176365,E,1177,2062.89,2069.01,6.12,1559.65,20.36,,empty,cream,4,2,Forma Fine Framing Inc. | Gerry Weber | Kearns & Co. | Mephisto Shoes | Oxley Real Estate,Kearns & Co Hair | Luni Tuni Convenience,,,unmarked,http://www.formafineframing.com/ | http://www.gerrywebertoronto.com/ | http://www.kearnsandco.co/ | http://www.mephisto-toronto.com/ | https://www.oxleyrealestate.com/
+355224,W,1236,2067.3,2072.44,5.14,1534.75,5.08,ABSOLUTELY NORTH,art,cream,3,2,Absolutely North,Ab so lute ly,,,directory clue,http://www.absolutelyinc.com/
+176365,E,1177,2069.01,2083.24,14.23,1559.65,20.36,GERRY WEBER,fashion,ashlar,7,5,Forma Fine Framing Inc. | Gerry Weber | Kearns & Co. | Mephisto Shoes | Oxley Real Estate,Kearns & Co Hair | Gerry Weber | Luni Tuni Convenience,,,directory clue,http://www.formafineframing.com/ | http://www.gerrywebertoronto.com/ | http://www.kearnsandco.co/ | http://www.mephisto-toronto.com/ | https://www.oxleyrealestate.com/
+355224,W,1238,2072.44,2077.43,4.99,1534.75,5.08,FORMULA FIG,care,sage,3,1,,Kibo Sushi | Formula Fig | Ultima Shoe Repair,,,directory clue,
+176365,E,1177,2083.24,2092.54,9.3,1559.65,20.36,KEARNS & CO,care,sage,5,1,Forma Fine Framing Inc. | Gerry Weber | Kearns & Co. | Mephisto Shoes | Oxley Real Estate,Kearns & Co Hair | Luni Tuni Convenience,,,directory clue,http://www.formafineframing.com/ | http://www.gerrywebertoronto.com/ | http://www.kearnsandco.co/ | http://www.mephisto-toronto.com/ | https://www.oxleyrealestate.com/
+176365,E,1199,2092.54,2104.04,11.5,1559.65,20.36,D & E LAKE,art,honey,6,3,D & E Lake Ltd.,"D & E Lake Ltd., Fine Arts",,,directory clue,http://www.delake.com/
+358678,W,1240,2096.4,2103.2,6.8,1534.38,13.84,NUTBAR,coffee,milk,4,1,Nutbar,,NUTBAR 2025-02-12,,directory clue,https://nutbar.co/
+358678,W,1242,2103.2,2107.31,4.11,1534.38,13.84,,empty,pearl,3,0,,Waxon Waxbar,,,unmarked,
+358677,W,1244A,2107.4,2112.64,5.24,1532.06,14.88,LUCIE ME,care,ashlar,3,0,Lucie Mé Medical Spa,Lucié Me,,,directory clue,http://www.lucieme.com/
+358677,W,1246,2112.64,2118.94,6.3,1532.06,14.88,WAXON,care,sage,4,3,Dr. Ronald M. Clavier | Summerhill Gardens Dental | The Optimum Health Centre | Toronto Physiotherapy | Waxon Waxbar | World Federation of Chiropractic,Galloro Dentist,UMAMI POKE 2025-03-24,,directory clue,http://www.ronclavier.com/ | http://www.summerhillgardensdental.com/ | http://www.ohealthc.com/ | http://www.torontophysiotherapy.ca/ | http://www.waxon.ca/ | http://www.wfc.org/
+358677,W,1248,2118.94,2123.44,4.5,1532.06,14.88,AMANI,aesthetics,ashlar,3,1,Amani Skin Care & Permanent Make-up,Carlson Wagonlit,,,directory clue,https://www.amani-permanentmakeup.com/
+358668,W,1250,2123.55,2129.44,5.89,1534.01,11.22,STRETCH WELL,desk,slate,4,2,Stretch Well,,,,directory clue,https://stretchwell.ca/rosedale-studio/
+176367,E,1219,2125.04,2130.37,5.33,1555.42,15.05,FRAN & CO,care,slab,4,2,Fran & Co. Salon and Spa,Fran & Co. Salon + Spa,,,directory clue,http://francosalon-and-spa.business.site/
+358668,W,1252,2129.44,2135.5,6.06,1534.01,11.22,UMAMI POKE,diner,rose,3,1,Umami Poke,Umami Poke,,,directory clue,http://umamipoke.com/
+176367,E,1221,2130.37,2134.99,4.62,1555.42,15.05,DENTAL LAND,care,slab,3,0,Dental Land Summerhill,Dental Land Summerhill,,,directory clue,https://dentalland.ca/
+176367,E,1223,2134.99,2140.29,5.3,1555.42,15.05,FUSION,desk,slab,3,1,Fusion Personal Health Studios,Fusion Personal Health Studios,,,directory clue,http://www.fusionhealthstudio.com/
+358668,W,1256,2135.5,2144.58,9.08,1534.01,11.22,POST CITY MAGAZINES,main floor office,ashlar,5,3,Corpus Sanus | Seta Wellness and Skin Clinic | Vigorate Digital Solutions,Post City Magazines,,,directory clue,http://www.corpus-sanus.com/ | http://www.setawellnessandskinclinic.ca/ | http://www.vigoratedigital.com/
+176367,E,1225,2140.29,2147.84,7.55,1555.42,15.05,MATHNASIUM,desk,slab,5,2,,Mathnasium,,,directory clue,
+358668,W,1258,2144.58,2149.43,4.85,1534.01,11.22,ALCORN HAIR,care,ink,3,0,Alcorn Hair,Alcorn Hair,,,directory clue,http://www.thealcorn.com/
+176367,E,1227,2147.84,2153.56,5.72,1555.42,15.05,,empty,slab,3,0,,,,,unmarked,
+176367,E,1231,2153.56,2162.22,8.66,1555.42,15.05,,empty,slab,5,3,,,,,unmarked,

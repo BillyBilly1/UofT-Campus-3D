@@ -1,6 +1,7 @@
 // Sproatt & Rolph, Hart House. Plate references are to the original plans
 // and quadrangle photos in The Architectural Forum, January 1924, pp. 12–16,
 // plates 1–5. The 2024 ortho supersedes those plates for landscape and roofs.
+import { hartBeds } from './hart-garden.js';
 import { studyBay, orielBay, westArch } from './hart-quad.js';
 import { southScreen, stairLamps, westCourt } from './hart-carving.js';
 import {
@@ -787,19 +788,11 @@ function court() {
     }
     for (let a = x + 0.116; a < u; a += 1.47) B(a, 113.43, 0.178, a + 0.014, 134.54, 0.184, joints);
   }
-  for (const [x, u] of [
-    [734.209, 750.203],
-    [752.766, 767.904],
-  ]) {
-    for (const [y, t] of [
-      [113.569, 123.431],
-      [126.107, 134.452],
-    ]) {
-      B(x, y, 0.085, u, t, 0.166, new M(0x577341, 0.0217));
-      B(x, y, 0.118, u, y + 0.118, 0.211, path);
-      B(x, t - 0.115, 0.119, u, t, 0.211, path);
-      for (const a of [x, u]) B(a - 0.049, y, 0.109, a + 0.049, t, 0.213, path);
-    }
+  for (const [x, y, u, t] of hartBeds) {
+    B(x, y, 0.085, u, t, 0.166, new M(0x577341, 0.0217));
+    B(x, y, 0.118, u, y + 0.118, 0.211, path);
+    B(x, t - 0.115, 0.119, u, t, 0.211, path);
+    for (const a of [x, u]) B(a - 0.049, y, 0.109, a + 0.049, t, 0.213, path);
   }
   // Low stone retaining edges leave the established cross routes open.
   for (const x of [734.183, 768.319])

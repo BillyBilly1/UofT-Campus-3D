@@ -148,6 +148,36 @@ for (const { name, top, tag, x0, y0, step, w } of samples) {
       checked++;
     }
     console.log(name,checked,'carriageway samples');
+  } else if (name === 'M141 north') {
+    // Check the whole previous sample window. Its northern 2.46 m are
+    // the actual road. A flat plinth here would hide the road again.
+    assert.equal(grass, 0, name + ' exposed grass');
+    let road = 0, ramp = 0;
+    for (let i=0; i<top.length; ++i) {
+      const x=x0+(i%w)*step, y=y0+Math.floor(i/w)*step, z=top[i];
+      const lip=-228.3945-(x-527.58)*.00125;
+      const at = name + ' ' + [x,y,z,tag[i]];
+      if (y < -230.395) {
+        // The worn stone skirting along the outer 77 mm rises above
+        // the central slabs. It stops at the heel of the ramp.
+        if (Math.abs(x-527.58)>2.162 && Math.abs(tag[i]-.0216)<.00001)
+          assert(Math.abs(z-.314)<.001,at);
+        else assert(z>.16 && z<.245,at);
+      } else if (y >= lip) {
+        assert(z>=.0205 && z<.026, at);
+        ++road;
+      } else {
+        const u=Math.min(1,(y+230.395)/(lip+230.395));
+        const wing=Math.max(0,(Math.abs(x-527.58)-1.31)/.93);
+        const plane=.176-.155*u+.145*Math.max(0,wing+u-1);
+        // The 5 cm returns of the side plinths overlap only the outer edge.
+        if (Math.abs(x-527.58)>2.185 && y < -228.95) assert(z>.17 && z<.245, at);
+        else assert(Math.abs(z-plane)<.001,at+' expected '+plane);
+        ++ramp;
+      }
+    }
+    assert(road>3000 && ramp>2400);
+    console.log(name,road,'asphalt',ramp,'ramp',top.length-road-ramp,'landing');
   } else if (name.startsWith('M91')) {
     const open = top.filter((z) => Math.abs(z + 0.041) < 0.001).length;
     assert(open / top.length > 0.56 && open / top.length < 0.84, name + ' grate covered or missing');

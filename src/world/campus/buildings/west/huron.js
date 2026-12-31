@@ -1,3 +1,4 @@
+import { scene } from '../../../../engine/geometry/context.js';
 import { M, V, B, quad, rod, pole, frame, black, steel, chalk, zinc, stone, mortar, navy, gravel,
   wall, sub, sign, postSign, reveal, shop, rail, grille, parapet, block, group, glazing, shopPane } from './details.js';
 import { emitter } from '../design.js';
@@ -237,6 +238,10 @@ function commonsRoof(){
       pole(x+1.13+2.198*i,y+1.326,h+1.241,h+1.276,0.281,steel,8);
     }
   }
+  // These inclined PV sheets sit just above an already covered roof.
+  // Export their upward faces into the same indexed surface as the roof
+  // for the distant view, shadows and flight. Leave the row gaps open.
+  const first=scene.v.length;
   for(let j=0;j<5;j++){
     const y=-377.217+j*2.743;
     B(332.96,y,19.521,342.44,y+2.162,19.849,steel);
@@ -245,6 +250,7 @@ function commonsRoof(){
       quad(new V(x,y,19.862),new V(x+1.133,y,19.862),new V(x+1.133,y+2.105,20.167),new V(x,y+2.105,20.167),new M(0x38465a,0.43));
     }
   }
+  if(scene.currentCity)(scene.currentCity.roofRuns??=[]).push([first,scene.v.length]);
 }
 
 export function huronSite(){

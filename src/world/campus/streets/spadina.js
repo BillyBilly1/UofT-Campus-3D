@@ -15,7 +15,7 @@ import { tile, PI, quad, face, B } from '../core/geometry.js';
 import { M, scene, group } from '../../../engine/geometry/context.js';
 import {
   unit,
-  roadEdge,
+  roadEdge,harbordGrade,harbordStart,harbordEnd,
   pulse,
   spadinaHalf,
   west as _west,
@@ -216,7 +216,8 @@ export function crescentRoad(side) {
     if ((Math.trunc((j - 1) / cuts) + 1) % 4 < 2) {
       strip(split(width) - 0.056, split(width) + 0.056, 0.0037, 0.0037, new M(0xe1ddd7), split(end) - split(width));
     }
-    if (side < 0 || Math.abs(a.p.y + 191.61) > 4.03) {
+    const open = side<0 ? Math.abs((a.p.y+b.p.y)*.5+187.69)<3.91 : Math.abs((a.p.y+a.n.y*width+b.p.y+b.n.y*end)*.5+192)<=4.3;
+    if (!open) {
       strip(width, width, roadEdge, 0.145, duplicate(edging), end - width);
       strip(width, width + 2.15, 0.145, 0.145, duplicate(pavers), end - width);
       strip(width + 2.15, width + 2.15, 0.145, -0.015, duplicate(edging), end - width);
@@ -436,7 +437,9 @@ export function tracks() {
     zone(a, b, 8, false);
     zone(b, b + redLength, 4, true);
     zone(b + redLength, 55, 14, false);
-    zone(55, 244, 46, false);
+    zone(55,harbordStart,46,false);
+    pavingCap(new V(lo,harbordStart,.012),new V(hi,harbordStart,.012),
+      new V(hi,harbordEnd,.179),new V(lo,harbordEnd,.179),tile('bed',4,0xe0d3c6));
   };
   let start = spadina - 3;
   for (let centre of [spadina - trackCentre, spadina + trackCentre]) {
@@ -445,14 +448,15 @@ export function tracks() {
       deck(start, x - (side < 0 ? 0.09 : 0.082), start > spadina - 2.99, true);
       start = x + (side < 0 ? 0.082 : 0.09);
       let p = (a, y) => {
-        return new V(x + side * a.u, y, a.z);
+        return new V(x + side * a.u, y, harbordGrade(y,a.z));
       };
-      for (let i = -4; i < 13; i++) {
-        let y = i * 20 - 8;
+      for (let i = -4; i < 10; i++) {
+        const y=i===9?harbordStart:i*20-8;
+        const end=i===9?harbordEnd:Math.min(y+20,harbordStart);
         for (let j = 1; j < profile.length; j++) {
           let a = profile[j - 1],
             b = profile[j];
-          pavingCap(p(a, y), p(b, y), p(b, Math.min(y + 20, 244)), p(a, Math.min(y + 20, 244)), duplicate(b.material));
+          pavingCap(p(a, y), p(b, y), p(b,end), p(a,end), duplicate(b.material));
         }
       }
       for (let i = 0; i < 791; i++) {
@@ -477,7 +481,7 @@ export function tracks() {
   }
   deck(start, spadina + 3, true, false);
   for (let side of [-1, 1]) {
-    face(new V(spadina + side * 3, -88, 0.001), Y.scale(332), Z.scale(0.011), new M(0x4b4643));
+    face(new V(spadina + side * 3, -88, 0.001), Y.scale(harbordStart+88), Z.scale(0.011), new M(0x4b4643));
   }
   for (let y of [-7, 10.1]) {
     let paint = (x0, x1, t0, t1) => {
@@ -931,7 +935,7 @@ export function platform(side) {
   }
   for (let sign of [-1, 1]) {
     let y1 = sign < 0 ? -88 : 12.6,
-      y2 = sign < 0 ? -9.5 : 244;
+      y2 = sign < 0 ? -9.5 : harbordStart;
     if (side < 0 && sign > 0) {
       y1 = 50.8;
     }
@@ -1052,7 +1056,7 @@ export function spadinaWalk(r, dir) {
   }
   for (let side of [-1, 1]) {
     let start = _axis(edge) + side * limit,
-      end = side > 0 ? 244 : -88;
+      end = side > 0 ? harbordEnd : -88;
     let wells = [];
     if (dir > 0) {
       for (let site of sites()) {
@@ -1077,6 +1081,14 @@ export function spadinaWalk(r, dir) {
       for (let i = 0; i < n; i++) {
         let y = a + ((b - a) * i) / n,
           w = a + ((b - a) * (i + 1)) / n;
+        // Classic Ave has a dropped opening on the east walk. Clamp the
+        // bordering panels at the two measured edges. Keep RNG consumption
+        // identical outside this bay, including at a skipped pair of slabs.
+        if(dir>0 && side>0 && w>103.27 && y<107.59){
+          if(y<103.27)w=103.27;
+          else if(w>107.59)y=107.59;
+          else {r.choose([0,1,2]);r.choose([0,1,2]);continue;}
+        }
         let point = (d, t) => {
           let x = edge + dir * d;
           if (t == end && side < 0) {
@@ -1085,7 +1097,7 @@ export function spadinaWalk(r, dir) {
           if (t == start) {
             t += _axis(x) - _axis(edge);
           }
-          return new V(x, t, 0.145);
+          return new V(x,t,t>harbordStart ? .145+.054*(t-harbordStart)/(harbordEnd-harbordStart):.145);
         };
         let curb = tile('curb', 2.24, 0xc6bbb1);
         let p = point(0, y),
@@ -1138,7 +1150,15 @@ export function spadinaWalk(r, dir) {
     panel(last, end);
     let p = new V(aside, start + _axis(aside) - _axis(edge), 0.145);
     let q = new V(side < 0 ? aside - 0.1 * dir : aside, end, 0.145);
-    quad(p.sub(Z.scale(0.339)), q.sub(Z.scale(0.339)), q.clone(), p.clone(), tile('curb', 2.1, 0x938579));
+    const back=(a,b)=>quad(a.sub(Z.scale(.339)),b.sub(Z.scale(.339)),b.clone(),a.clone(),tile('curb',2.1,0x938579));
+    if(dir>0&&side>0){
+      back(p,new V(aside,103.27,.145));
+      back(new V(aside,107.59,.145),q);
+      for(const y of [103.27,107.59]){
+        const a=new V(edge,y,.145),b=new V(aside,y,.145);
+        back(y>105?a:b,y>105?b:a);
+      }
+    }else back(p,q);
   }
 }
 
@@ -1318,9 +1338,16 @@ export function spadinaRoad(r, side) {
   span(3, spadinaHalf - 0.746, -88, Math.min(y0, y1));
   span(3, repairLeft, Math.min(y0, y1), Math.max(y0, y1));
   span(repairRight, spadinaHalf - 0.746, Math.min(y0, y1), Math.max(y0, y1));
-  span(3, spadinaHalf - 0.746, Math.max(y0, y1), 244);
+  span(3,spadinaHalf-.746,Math.max(y0,y1),harbordStart);
+  const transition=(d,e,m)=>{
+    const a=spadina+side*d,b=spadina+side*e;
+    pavingCap(new V(a,harbordStart,roadEdge),new V(b,harbordStart,roadEdge),
+      new V(b,harbordEnd,.179),new V(a,harbordEnd,.179),duplicate(m));
+  };
+  transition(3,spadinaHalf-.746,road);
+  transition(spadinaHalf-.746,spadinaHalf,gutter);
   spadinaWear(r, side);
-  pavingLevel(lip, edge, -88, 244, roadEdge, duplicate(gutter));
+  pavingLevel(lip, edge, -88, harbordStart, roadEdge, duplicate(gutter));
   let last = -88;
   for (let y of [-10.102, 13.442]) {
     pavingLevel(outer, lip, last, y - 0.332, roadEdge, duplicate(gutter));
@@ -1354,7 +1381,7 @@ export function spadinaRoad(r, side) {
       );
     }
   }
-  pavingLevel(outer, lip, last, 244, roadEdge, duplicate(gutter));
+  pavingLevel(outer, lip, last, harbordStart, roadEdge, duplicate(gutter));
   let x = spadina + side * 5.34;
   for (let j = 0; j < 192; j++) {
     let u = (j * 38.2) / 192,
@@ -1389,9 +1416,14 @@ export function avenue() {
   for (let side of [-1, 1]) {
     platform(side);
     let x = spadina + side * 9.12;
-    for (let y = -88; y < 242; y += 5.29) {
+    for (let y = -88; y < 192; y += 5.29) {
       if (y < -14.5 || y > 12.8) {
-        pavingLevel(x - 0.056, x + 0.056, y, y + 2.84, 0.0037, new M(0xe1ddd7));
+        const a=y,b=Math.min(192.84,y+2.84);
+        for(const [l,t]of [[a,Math.min(b,harbordStart)],[Math.max(a,harbordStart),b]]){
+          if(t<=l)continue;
+          const point=(u,v)=>new V(x+u,v,harbordGrade(v,.0037));
+          pavingCap(point(-.056,l),point(.056,l),point(.056,t),point(-.056,t),new M(0xe1ddd7));
+        }
       }
     }
     let stop = side < 0 ? 12.68 : -9.8;

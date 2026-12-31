@@ -299,6 +299,7 @@ function lobby() {
   side.ledge(2.812,2.898,1.037,1.364,.124,.196,aluminium);
   side.ledge(.948,3.197,2.881,3.148,-.019,.459,splay);
   plate(foot,ground-.041,splay,true);
+  plate(foot,ground,precast);
   B(x0,y,.094,x1,-351.967,low,linoleum);
   // Polished floor and a recessed illuminated reception desk.
   B(x0,-369.251,3.773,x1,-354.083,4.117,precast);

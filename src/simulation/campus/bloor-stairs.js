@@ -34,6 +34,9 @@ export function bloorStair(x,y){
     const width=howland?.835:1.345;
     if(offset>width+.17)continue;
     if(d>a.stop-.233)return -1;
+    // Madison's green stair is wider than the arched return. The
+    // southern reveal at local u=4.331..4.382 abuts the sidelight.
+    if(madison&&x<204.99&&y<745.01)return -1;
     if(d>-.169&&offset>width-.325)return -1;
     if(d<=-.169&&offset>(howland?.783:1.421))return null;
     const step=Math.max(0,Math.min(a.steps,Math.floor(d/a.tread)+1));

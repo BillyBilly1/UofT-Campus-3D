@@ -1,3 +1,4 @@
+import {raisedCrossing} from './ursula.js';
 import { bahenStair as ba, onBahenStair } from './bahen.js';
 import { clamp } from '../../engine/geometry/math.js';
 import { links, routes, ramps } from './plan.js';
@@ -164,9 +165,8 @@ export function grade(x, y) {
     }
   }
   let e = edge(x, y);
-  if (x > 216.68 && x < 241.77 && Math.abs(y + 192) < 4.19) {
-    return 0.137;
-  }
+  const crossing=raisedCrossing(x,y);
+  if(crossing!==undefined)return crossing;
   if (e < 4) {
     return 0.026 + (kerb(x, y) - 0.026) * clamp(0.5 + e * 2, 0, 1);
   }

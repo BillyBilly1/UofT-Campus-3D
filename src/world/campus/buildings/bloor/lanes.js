@@ -3,9 +3,20 @@
 import {B,v,X,Y,place,quad,rod,ash,zinc,lead,cream,iron} from '../charles/parts.js';
 import {mat,title,white,ink,lit,roundel} from '../bloor-annex/counter.js';
 import {southParked} from '../assets.js';
+import {policeCourts} from './police-courts.js';
+import {cutSlab} from '../../streets/survey-cuts.js';
 import {block} from '../../../../engine/geometry/context.js';
 const green=mat(0x157244,.35),yellow=mat(0xe1ad3a,.39),worn=mat(0xddd2a3,.0219),apron=mat(0x676464,.0213),paving=mat(0x5d5c5b,.0213);
 const cars=[0x2b3942,0xdcd8ce,0xadafae,0x343336,0x535656,0x363333,0x6a2924];
+function charger(u,t,z=.154){
+  B(u-.26,t-.214,z,u+.231,t+.215,1.182,iron);
+  B(u-.221,t-.26,1.163,u+.195,t+.255,1.733,green);
+  B(u-.174,t-.274,1.315,u+.154,t+.275,1.558,ink);
+  for(let j=0;j<7;j++){
+    const p=k=>v(u+.204+.178*Math.sin(k*.62),t-.172,1.201-.782*Math.sin(k*.521));
+    rod(p(j),p(j+1),.029,lead,5);
+  }
+}
 function row(x,y,n,s,gaps,pitch=2.57,ev=0){
   for(let i=0;i<=n;i++){
     const a=x+i*pitch;
@@ -14,13 +25,7 @@ function row(x,y,n,s,gaps,pitch=2.57,ev=0){
     const u=a+pitch*.5,t=y+2.28*s;
     if(i<ev){
       B(a+.049,y-2.532,.15,a+pitch-.051,y+2.54,.161,green);
-      B(u-.26,t-.214,.154,u+.231,t+.215,1.182,iron);
-      B(u-.221,t-.26,1.163,u+.195,t+.255,1.733,green);
-      B(u-.174,t-.274,1.315,u+.154,t+.275,1.558,ink);
-      for(let j=0;j<7;j++){
-        const p=k=>v(u+.204+.178*Math.sin(k*.62),t-.172,1.201-.782*Math.sin(k*.521));
-        rod(p(j),p(j+1),.029,lead,5);
-      }
+      charger(u,t);
     }
     B(a+.475,t-.078,.17,a+pitch-.467,t+.077,.273,ash);
     if(gaps.includes(i))continue;
@@ -57,8 +62,8 @@ function fence(x,y,n,d){
     }
   });
 }
-function mast(x,y){
-  rod(v(x,y,.15),v(x,y,.85),.276,ash,10);
+function mast(x,y,z=.15){
+  rod(v(x,y,z),v(x,y,.85),.276,ash,10);
   rod(v(x,y,.812),v(x,y,6.421),.087,iron,8,.065);
   B(x-.71,y-.181,6.374,x+.697,y+.173,6.551,iron);
   B(x-.633,y-.138,6.348,x+.623,y+.141,6.38,lit);
@@ -66,9 +71,26 @@ function mast(x,y){
 export function croft(){
   // 144 stalls (TPA 51), four transverse rows. Car colours and the empty
   // spaces are illustrative. Preserve the actual break in Croft Street.
-  B(-388.21,553.512,.064,-285.91,588.14,.15,apron);
-  B(-387.76,578.395,.124,-286.07,582.27,.155,paving);
-  B(-387.91,559.62,.124,-286.54,562.86,.154,paving);
+  // TPA 51, 2025 Toronto orthophoto. Two rows of frontage trees
+  // flank the parking aisles. The next clear lane starts at y=578.395.
+  // Stop at the actual edges of Lippincott and Borden's public walks.
+  const bed=mat(0x73844d,.0217);
+  B(-385.04,553.512,.064,-288.51,588.14,.15,apron);
+  for(const [l,r,east] of [[-387.47,-385.04,false],[-288.51,-286.05,true]]){
+    const plot=(b,t,planted)=>{
+      if(!planted)return B(l,b,.064,r,t,.15,apron);
+      B(l+.117,b+.117,.064,r-.117,t-.117,.155,bed);
+      B(l,b,.064,r,b+.117,.193,ash);
+      B(l,t-.117,.064,r,t,.193,ash);
+      for(const x of [l,r-.117])B(x,b+.117,.064,x+.117,t-.117,.193,ash);
+    };
+    plot(553.512,559.19,east);
+    plot(559.19,563.14,false);
+    plot(563.14,577.98,true);
+    plot(577.98,588.14,false);
+  }
+  B(-387.47,578.395,.124,-286.05,582.27,.155,paving);
+  B(-387.47,559.62,.124,-286.05,562.86,.154,paving);
   // The lane stops at the apron. Leave the stall aligned with its mouth
   // free so walkers can continue to the crossing aisle between rows.
   row(-384.83,585.178,36,1,[1,8,14,18,26,27,31,35],2.623);
@@ -131,23 +153,31 @@ export function loretto(){
     B(-439.269,y+.467,.619,-439.151,y+1.592,1.127,white);
   }
   for(const y of [492.21,530.82,577.672])mast(-441.179,y);
-  B(-495.6,476.083,.075,-391.451,484.75,.147,paving);
-  B(-391.362,476.449,.085,-278.322,484.346,.143,paving);
+  // Lennox is shared by the Bathurst roadbed and the surveyed section
+  // from Lippincott to Borden. Keep the private access inside its lot.
 }
 
-// OSM 25544056. The access lies on Markham, opposite the subway's
-// west entrance. The north row ends early beyond the back fence.
+// OSM 25544056. Two parking courts on opposite sides of the lane.
 export function markham(){
-  B(-691.511,684.817,.058,-604.91,698.968,.151,apron);
-  B(-644.421,698.816,.042,-605.11,702.923,.154,apron);
-  B(-608.758,690.447,.114,-600.846,696.417,.163,apron);
-  row(-690.56,687.462,32,-1,[3,4,7,11,14,16,22,25,29,31],2.56);
-  row(-643.471,700.267,14,1,[4,10,12],2.577,2);
-  row(-689.78,696.33,16,1,[1,5,6,11,12],2.62);
-  fence(-690.94,684.722,37,X);fence(-642.15,702.879,16,X);
-  for(const x of [-683.6,-646.1,-609.48])mast(x,684.992);
+  // The north return through London now reaches the end of the city
+  // cut. Continue the same backing on the adjoining private parcels,
+  // cut by the survey, and keep the narrow planted frontages.
+  const ground=mat(0x8a8378,.0214),greenery=mat(0x74834d,.0217);
+  for(let a=-711;a< -510;a+=22)for(let b=757;b<813;b+=24)
+    cutSlab(a,b,-.087,Math.min(a+22,-510),Math.min(b+24,813),.053,ground);
+  // City 2025 orthophoto. Private yards south of Eleanor Ross Lane,
+  // both Markham verges and the rear gardens before London Street.
+  for(const [l,b,r,t] of [
+    [-653.65,662.82,-644.87,677.05],[-605.81,665.63,-603.72,676.2],
+    [-547.89,680.34,-545.35,690],[-603.91,756.88,-602.44,783],
+    [-590.35,722,-588.68,752],[-590.47,760,-587.54,787],
+    [-587.54,763.81,-574.6,765.83],[-587.54,776.84,-575,779.13],
+    [-661.39,700.05,-657.06,705.6],
+  ])cutSlab(l,b,.053,r,t,.151,greenery);
+  policeCourts({mast,fence,charger,cars,apron,greenery});
   B(-590.656,680.31,.076,-547.92,701.524,.145,paving);
-  B(-596.322,698.181,.114,-576.221,700.516,.164,ash);
+  quad(v(-595.14,698.181,.133),v(-590.656,698.181,.145),
+       v(-590.656,700.516,.145),v(-595.14,700.516,.133),ash);
   B(-586.721,683.612,.139,-582.174,698.259,.157,ash);
   B(-586.988,703.757,.072,-577.801,718.279,.146,mat(0x7d874a,.0214));
   B(-591.512,711.322,.136,-577.317,712.782,.157,ash);
@@ -164,7 +194,9 @@ export function field(){
   const cx=36.024,cy=501.164,z=.166;
   B(3.588,448.74,.076,63.676,551.421,.15,grass);
   B(2.64,454.124,.054,7.131,549.871,.158,paving);
-  B(64.627,449.771,.102,68.251,554.32,.156,apron);
+  // One surface through the mews. The Bloor approach begins at 502.82.
+  quad(v(64.627,449.771,.156),v(68.251,449.771,.156),
+       v(67.01,502.82,.133),v(63.37,502.82,.133),apron);
   B(6.45,548.43,.144,61.52,550.765,.163,grass);
   for(let i=0;i<9;i++)B(9.72,453.47+i*10.49,.142,62.68,458.717+i*10.49,.159,stripe);
   function mark(x,y,r,t){

@@ -1,3 +1,8 @@
+import {bankParcel as bankParcelDundas} from '../downtown/bank.js';
+import {salon455} from './dundas-455.js';
+import {highSoffit} from './magic-landing.js';
+import {harmony,noodles478} from './dundas-478.js';
+import { dundasWest } from '../spadina-south/dundas-west.js';
 import { eastShop } from './dundas-east.js';
 import { bankParcel } from './scotiabank.js';
 import { dragonParcel } from './dragon-city.js';
@@ -16,6 +21,7 @@ export function shop(p, s = 1) {
     w = b - a,
     base = 0.15 + step;
   group((s > 0 ? 'N / ' : 'S / ') + k + ' ' + String(Math.trunc(a)));
+  if(s===-1&&((k==='cibc'&&a===49.07)||(k==='ankang'&&a===62.54)||(k==='tim'&&a===68)))return bankParcelDundas(k);
   if (k === 'context' && a >= 188.75 && b <= 213.5) return eastShop(p, s);
   if (s<0 && k==='context' && b<=-25) {
     dragonParcel(p);
@@ -31,7 +37,11 @@ export function shop(p, s = 1) {
       bankParcel(a,b);
       return;
     }
-    h=7.155;
+    // Three western shop volumes keep their original group and stream offsets.
+    // One frame material choice and three shades on the old second storey.
+    for (let i=0;i<4;i++)scene.gen.sample();
+    dundasWest(a);
+    return;
   }
   let depth = (d) => {
     return y + d * s;
@@ -41,13 +51,15 @@ export function shop(p, s = 1) {
   };
   let mat = tile(brick, 2.68);
   let surveyed = s > 0 && a >= 48 && b < 144;
-  piece(a, b, 6.56, 18, 0, h, mat);
-  piece(a, b, 0, 6.58, 3.18, 4.48, mat);
+  const salon=k==='matNB'&&s<0;
+  piece(a, b, 6.56, 18, salon?4.48:0, h, mat);
+  const split=s>0&&((k==="trade"&&a===85.7)||(k==="hey"&&a===89.2));
+  if(!salon)piece(a,b,0,6.58,split?3.796:k==="magic"?highSoffit:3.18,4.48,mat);
   piece(a, b, 1.235, 6.58, 4.48, h, mat);
-  new Room(a, b, y, s, base).furnish(k);
+  if(!split&&!salon)new Room(a,b,y,s,base).furnish(k);
   piece(a - 0.02, b + 0.02, -0.112, 18.05, h, h + 0.16, new M(0x564e4a));
   piece(a, b, -0.16, 0.01, h - 0.27, h - 0.16, new M(0x826c60));
-  piece(a, b, -0.065, 0.01, 4.12, 4.24, new M(trim));
+  if(!salon)piece(a, b, -0.065, 0.01, 4.12, 4.24, new M(trim));
   if (!floors) {
     floors = Math.max(1, Math.trunc(Math.round((h - 4.3) / 3.1)));
   }
@@ -70,8 +82,9 @@ export function shop(p, s = 1) {
       s,
       Math.max(2, Math.trunc(w / 2.45)),
       choose([black, 0x3f3631, 0x6c6059, 0xe0dcca]),
-      k === 'cibc' || k === 'spa' || k === 'bank' || k === 'spice' || k === 'sacred',
+      salon || k === 'cibc' || k === 'spa' || k === 'bank' || k === 'spice' || k === 'sacred',
       mat,
+      k === 'hair' && i === 0,
     );
   }
   if (h > 9) {
@@ -87,8 +100,10 @@ export function shop(p, s = 1) {
     block(b-0.329,y-0.063,b,y+18);
     return;
   }
+  if(salon)return salon455(a,b,y);
   if (surveyed) {
-    northGround(p);
+    if(split)(k==="trade"?harmony:noodles478)();
+    else northGround(p);
     piece(a, b, -0.241, 0.015, h - 0.115, h - 0.047, new M(0x625952));
     if (!(k === 'bank') && !(k === 'tea')) {
       for (let x = a + 0.139; x < b - 0.18; x += 0.36) {

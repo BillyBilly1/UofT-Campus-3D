@@ -1,6 +1,7 @@
+import {dundasFixtures} from './dundas-fixtures.js';
 import { M, scene } from '../../../engine/geometry/context.js';
 import { V, duplicate } from '../../../engine/geometry/math.js';
-import { box, rod, black, iron, front, tile, white, cream, PI, B, face } from '../core/geometry.js';
+import { box, pole, rod, black, iron, steel, front, tile, white, cream, PI, B, face } from '../core/geometry.js';
 import { loft, Slice, patchMesh } from '../core/shapes.js';
 import { Z, X, Y } from '../../../simulation/chinatown/coordinates.js';
 
@@ -117,6 +118,7 @@ export class Room {
         }
       }
       if (cafe) {
+        if(k==='laon'||k==='brothers')continue;
         let z = Math.min(1.38, ceiling - 0.815),
           width = Math.min(1.52, w / n - 0.127);
         let artwork =
@@ -214,6 +216,7 @@ export class Room {
         }
       }
     }
+    if(dundasFixtures(this,k,ceiling))return;
     let cx = mid + 0.085 * w,
       cw = w * 0.65;
     if (k === 'rex') {
@@ -365,7 +368,7 @@ export class Room {
 
 // Upper-storey openings cut through the brick skin. Every aperture has
 // splayed jambs, glazing, reveal, cloth or blinds and its own recessed wall.
-export function upperWindows(a, b, y, z, h, s, cols, frame, ribbon, masonry) {
+export function upperWindows(a, b, y, z, h, s, cols, frame, ribbon, masonry, annie = false) {
   let step = (b - a) / cols;
   for (let j = 0; j < cols; j++) {
     let x = a + step * (j + 0.5),
@@ -390,7 +393,33 @@ export function upperWindows(a, b, y, z, h, s, cols, frame, ribbon, masonry) {
     for (let i = 1; i < n; i++) {
       boxAt(l + (w * i) / n - 0.026, l + (w * i) / n + 0.026, -0.032, 0.142, z, z + h, new M(frame));
     }
-    if (style < 3) {
+    if (annie) {
+      // Use the glass and reveal above the stair. Keep the original shade
+      // draw so later lots still receive their own deterministic fittings.
+      const hi=z+h;
+      boxAt(l+.043,r-.048,.449,.951,z,z+.239,new M(0x694338));
+      boxAt(l+.031,r-.031,.432,.972,z+.226,z+.286,new M(0xd4ad79));
+      if(j===0){
+        boxAt(l+.065,r-.065,.836,.945,z+.319,hi-.151,new M(0x483839));
+        boxAt(l+.106,r-.114,.812,.841,z+.382,hi-.211,new M(0x91a6ad,.54));
+        for(const p of [l+.076,r-.082])
+          boxAt(p-.022,p+.022,.772,.828,z+.359,hi-.213,new M(0xffdec0,1.38));
+        pole(x,y+.538*s,z+.287,z+.536,.034,new M(steel),7);
+        boxAt(x-.195,x+.195,.36,.548,z+.519,z+.867,new M(0x743937));
+        boxAt(x-.144,x+.144,.387,.525,z+.876,z+.972,new M(0x512828));
+      }else{
+        boxAt(l+.087,r-.096,.579,.928,z+.753,z+.788,new M(0x905f49));
+        for(const [n,depth,base,height,c] of [[0,.714,.288,.267,0xe9ccac],[1,.6,.288,.169,0x80383c],[2,.71,.288,.314,0x586f84],[0,.715,.788,.313,0x4f6859],[1,.747,.788,.243,0xe6d8bd]]){
+          const p=x-.173+n*.16,h=z+base;
+          pole(p,y+depth*s,h,h+height,.053,new M(c),7);
+          pole(p,y+depth*s,h+height,h+height+.043,.025,new M(iron),6);
+        }
+        for(let j=0;j<5;j++){
+          const t=hi-.061-j*.073;
+          face(new V(l,y+.326*s,t),X.scale(w),new V(0,.042*s,-.039),new M(0xddc9b5));
+        }
+      }
+    } else if (style < 3) {
       let limit = z + h * (0.51 - 0.177 * style);
       for (let t = z + h - 0.05; t > limit; t -= 0.058) {
         face(new V(l, y + 0.229 * s, t), X.scale(w), new V(0, 0.042 * s, -0.049), new M(style ? 0xc4b49e : 0x8c9298));

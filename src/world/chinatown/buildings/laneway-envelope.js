@@ -1,3 +1,5 @@
+import {churchRoof} from '../spadina-south/first-baptist.js';
+import { darcyRoof, terraceTar, terraceSheet } from '../spadina-south/darcy-roofs.js';
 import { ShapeUtils, Vector2 } from 'three';
 import { M } from '../../../engine/geometry/context.js';
 import { V } from '../../../engine/geometry/math.js';
@@ -17,7 +19,7 @@ export function footprint(id, height, points, paint) {
     r = Math.max(...xs),
     b = Math.min(...ys),
     t = Math.max(...ys);
-  const near = Math.hypot(Math.max(0, l - 209, -36 - r), Math.max(0, b - 72, -90 - t));
+  const near = Math.hypot(Math.max(0, l - 218, -155 - r), Math.max(0, b - 112, -680 - t));
   return { id, height, ring, l, r, b, t, near, paint };
 }
 
@@ -67,8 +69,8 @@ export function frontage(site, sites, a, b) {
   );
   const joined = seam(site, midpoint, normal);
   const distance = Math.hypot(
-    Math.max(0, midpoint.x - 209, -36 - midpoint.x),
-    Math.max(0, midpoint.y - 72, -90 - midpoint.y),
+    Math.max(0, midpoint.x - 218, -155 - midpoint.x),
+    Math.max(0, midpoint.y - 112, -680 - midpoint.y),
   );
   const road =
     (normal.x > 0.73 && (Math.abs(midpoint.x + 25) < 3.45 || Math.abs(midpoint.x - 144) < 2.05)) ||
@@ -102,9 +104,23 @@ export function triangulate(site) {
   return ShapeUtils.triangulateShape(ring, []);
 }
 
+// Keep the surveyed roof on the rear rooms only. The front bays have
+// steep cross-gables, plus two single-storey shop extensions. The old
+// 5.35 m sheet must not cut through upper panes along the street.
+function behindGables(a,b,c,m,cut=-141.255){
+  const points=[];
+  let prev=c;
+  for(const p of [a,b,c]){
+    if((p.x<cut)!==(prev.x<cut))points.push(prev.add(p.sub(prev).scale((cut-prev.x)/(p.x-prev.x))));
+    if(p.x>=cut)points.push(p);
+    prev=p;
+  }
+  if(points.length>2)quad(points[0],points[1],points[2],points.at(-1),m);
+}
 export function roof(site) {
   const { id, height: h, ring } = site;
-  const tar = new M(id % 2 ? 0x68615b : 0x595653, 0.141);
+  if (+id===140925) return churchRoof(h,ring);
+  const tar = terraceTar(+id) ?? new M(id % 2 ? 0x68615b : 0x595653, 0.141);
   const lift = Z.scale(h);
   let best = 0,
     center;
@@ -114,7 +130,11 @@ export function roof(site) {
       c = ring[k].add(lift);
     const area = b.sub(a).cross(c.sub(a)).z;
     if (area < 1e-5) continue;
-    quad(a, b, c, c, tar);
+    if (+id===140130||+id===140624) behindGables(a,b,c,tar);
+    // The third west-facing bay of 87 Huron spans the roof datum.
+    else if (+id===141677) behindGables(a,b,c,tar,173.421);
+    else if (+id===141267 || +id===141298) terraceSheet(a,b,c,+id);
+    else quad(a, b, c, c, tar);
     // The incircle fits even on a concave plan. Keep machinery and roof
     // access entirely inside the roof edge and off the adjoining building.
     if (site.near > 48 || h < 3.5) continue;
@@ -132,7 +152,7 @@ export function roof(site) {
         .scale(1 / perimeter);
     }
   }
-  if (best < 1.46) return;
+  if (darcyRoof(+id,h,ring) || best < 1.46) return;
   const { x, y } = center;
   const cap = new M(0xb6b5a9, 0.352),
     steel = new M(0x757675, 0.338),

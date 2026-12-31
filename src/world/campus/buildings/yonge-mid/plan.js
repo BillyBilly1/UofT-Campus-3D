@@ -64,7 +64,8 @@ export const corners={
   collegeNear:rect(1490.6,-388.52,1513.35,-359.26),
   collegeWest:rect(1446.09,-388.29,1490.22,-357.96),
   collegeEnd:rect(1436.46,-388.3,1445.97,-361.49),
-  wellesleyEast:rect(1668.61,25.8,1688.11,54.32),
+  wellesleyEast:[[1669,25.8],[1686.2,25.9],[1686.2,27.6],[1688.1,27.6],
+    [1687.8,52.9],[1678.6,52.8],[1678.6,54.3],[1668.6,54.2]],
   wellesleySouth:rect(1654.84,-42.94,1685.63,-9.71),
   wellesleySouthBay:rect(1658.43,-9.7,1669.83,-4.13),
   pole:rect(1632.03,16.01,1632.45,16.39),
@@ -80,10 +81,44 @@ function outline(f){
     point530(parksideWidth,parksideDepth),point530(8.08,parksideDepth)];
   return f.ring;
 }
+// Eight Wellesley West. The surveyed rectangle locates the upper tower.
+// At grade, ribbon piers project at both ends and four enclosed bays face
+// the street (clip 25, 1100–1106 s). Keep the gaps between the bays open.
+export const eight = {
+  bays: [3.1, 8.52, 13.94, 19.36], half: 1.32, depth: 0.866,
+  pier: 0.847, inset: 0.28, lobby: 8.9, face: 0.122,
+};
+function eightGround() {
+  const [[l,b],,[r,t]] = corners.eight;
+  const p = eight.pier / 2, a = 0.092, m = eight.inset + 0.27;
+  const ring = [[l-a,b-p],[l+m,b-p],[l+m,b]];
+  for (const x of eight.bays) {
+    const left = l+x-eight.half, right = l+x+eight.half;
+    ring.push([left,b],[left,b-eight.depth],[right,b-eight.depth],[right,b]);
+  }
+  // Curtain frame at face + 116 mm, then the short return onto Bistro Ln.
+  const w = r-eight.lobby, f = b-eight.face-0.116;
+  ring.push([w,b],[w,f],[r-m,f],[r-m,b-p],[r+a,b-p],[r+a,b+p]);
+  function piers(length, point, start=p, end=p) {
+    const n = Math.round(length/4);
+    ring.push(point(start,0));
+    for (let i=1;i<n;i++) {
+      const x = i*length/n;
+      ring.push(point(x-p,0),point(x-p,a),point(x+p,a),point(x+p,0));
+    }
+    ring.push(point(length-end,0),point(length-end,a));
+  }
+  piers(t-b,(y,d)=>[r+d,b+y],p,m);
+  ring.push([r+p,t-m],[r+p,t+a],[r+a,t+a],[r+a,t+p],[r-m,t+p],[r-m,t+a]);
+  piers(r-l,(x,d)=>[r-x,t+d],m,m);
+  ring.push([l+m,t+p],[l-a,t+p],[l-a,t+a],[l-p,t+a],[l-p,t-m],[l-a,t-m]);
+  piers(t-b,(y,d)=>[l-d,t-y],m,p);
+  return ring;
+}
 const singlyMapped=fronts.filter(f=>f.s!==-1||!(f.id==='502A'||f.id>=470&&f.id<=528));
 export const rings=[...singlyMapped.map(outline),...breadCorner,canteenEnvelope,cycleEnvelope,
   lemonEntry,villageEntry,binRow,pastryPlot,milanoPlot,clinicPlot,marketBody,cornerPier,immixFootprint,counterLine,
-  pier530,wall145,station,dundonald,...Object.values(corners)];
+  pier530,wall145,station,dundonald,...Object.values(corners).map(r=>r===corners.eight?eightGround():r)];
 export const stops=[
  ['央街海登街口','Hayden Street shop windows',1549.51,516.28,-.53,.09],
  ['查尔斯街旧邮局','Postal Station F at Charles',1549.67,458.96,.08,.33],

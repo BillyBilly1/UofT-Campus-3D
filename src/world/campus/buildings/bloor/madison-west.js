@@ -101,7 +101,7 @@ function leafDoor(x,y,z,m,h=2.388){
 }
 // Cut an elliptical light all the way through its enclosing panel. Brick
 // and stone extrados have independent joints, colours and protrusion.
-function vault(a,b,z,s,r,top,m,door=false,n=1,rough=false,trim=white){
+function vault(a,b,z,s,r,top,m,door=false,n=1,rough=false,trim=white,mat=null){
   const x=(a+b)/2,w=(b-a)/2,d=door?.947:.146,N=22;
   const p=(i,k=0,y=0)=>v(x+(w+k)*Math.cos(pi*i/N),y,s+(r+k)*Math.sin(pi*i/N));
   B(a-.04,-.006,z,a+.012,d+.033,s,m);
@@ -124,7 +124,14 @@ function vault(a,b,z,s,r,top,m,door=false,n=1,rough=false,trim=white){
   if(door){
     B(a,d,z,b,d+.15,s+.016,shadow);
     leafDoor(x,d-.091,z,timber,Math.min(2.522,s-z-.037));
-    B(a,-.021,z-.156,b,d+.074,z,stone);
+    // The pub mat and the top stair meet at the face of the arch.
+    // Leave the exposed stone return beside and behind the mat.
+    if(mat){
+      B(mat.step,-.021,z-.156,b,0,z,stone);
+      B(a,0,z-.156,mat.edge,mat.back,z-.012,stone);
+      B(mat.edge,0,z-.156,b,mat.back,z,stone);
+      B(a,mat.back,z-.156,b,d+.074,z,stone);
+    }else B(a,-.021,z-.156,b,d+.074,z,stone);
     rod(v(x-.612,.269,s-.085),v(x-.612,.269,s-.258),.081,lamp,7,.117);
   }else{
     light(a,b,z,s,n,trim,0);
@@ -252,7 +259,7 @@ function awning(x){
   frame(3.677,4.239,-.143,2.817,3.17,.019,carved,.063);
   label('14',3.969,-.156,3.017,.291,.176,white,1,.027);
   B(3.69,-.003,1.217,6.569,.982,1.478,lead);
-  B(3.79,-.004,1.472,6.51,.953,1.48,green);
+  B(3.79,0,1.472,pubMat.edge,pubMat.back,1.48,green);
   steps(3.8,6.49,-2.38,1.48,8,.2975,green,vermilion);
   for(const u of [.084,7.436]){
     B(u-.062,-.818,4.39,u+.073,.031,4.444,cast);
@@ -299,6 +306,7 @@ function atticPair(w,z,h,pub){
   course(-.063,w+.069,-.028,z-.063,warm);
   dentils(.136,w-.136,z-.186,-.02,carved,.309);
 }
+const pubMat={edge:6.51,back:.953,step:6.49+.008};
 function southHouses(pub){
   const w=pub?7.54:7.62,cut=pub?.572:.885,z=pub?8.228:8.021,h=z+(pub?4.617:4.899),m=pub?rust:brick;
   const s=pub?1.935:1.926,split=pub?5.156:4.948;
@@ -307,7 +315,7 @@ function southHouses(pub){
   panel(a,b,0,.141,s,m);
   vault(a,b,s,3.633,(b-a)*.5,split,m);
   panel(c,d,0,.14,1.48,m);
-  vault(c,d,1.48,3.422,(d-c)*.49,split,m,true);
+  vault(c,d,1.48,3.422,(d-c)*.49,split,m,true,1,false,white,pub?pubMat:null);
   // Tall side light inset left of the actual door and the recessed return.
   const sidelight=pub?4.47:4.556;
   panel(sidelight,sidelight+.431,.923,1.838,3.272,glass);

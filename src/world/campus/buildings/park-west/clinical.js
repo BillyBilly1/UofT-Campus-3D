@@ -85,6 +85,7 @@ function link(f, z, h) {
 }
 export function clinical(f, z, h, points, id) {
   const w = f.width;
+  if (id === 138700) return westPlant(f,z,h);
   if (id === 138710) {
     // Only 1.80 m is exposed at the re-entrant corner of Gerstein.
     // Its remainder is embedded in two surveyed historical wings.
@@ -101,6 +102,7 @@ export function clinical(f, z, h, points, id) {
   return stair(f, z, h, id);
 }
 export function clinicalRoof() {
+  plantCap();
   // Bubbles above the return gallery. Their irregular distribution follows
   // the diagonal edge instead of extending a full gridded equipment deck.
   for (const [x, y] of [
@@ -132,5 +134,51 @@ export function clinicalRoof() {
       const u = a + i * 1.619;
       rod(v(u, -273.107, 9.037), v(u, -269.914, 9.366), 0.035, rail, 6);
     }
+  }
+}
+
+// T138700 is a setback plant enclosure, not another row of classrooms.
+// The east side shares the higher mechanical spine. Leave the survey lid.
+function westPlant(f,z,h) {
+  const w=f.width;
+  if(w<6) {
+    medicalPanels(f,0,w,z,h,3,2,0xbfb7ad);
+  } else {
+    const cut = [0,2.62,7.41,10.608,15.487,18.686,23.436,w];
+    for(let i=0;i+1<cut.length;i++) {
+      const a=cut[i], b=cut[i+1];
+      if (!(i%2)) medicalPanels(f,a,b,z,h,2,2,0xbfb9b0);
+      else {
+        medicalPanels(f,a,b,z,z+1.087,3,1);
+        medicalPanels(f,a,b,h-.834,h,3,1);
+        for(let j=0;j<3;j++) {
+          const l=a+j*(b-a)/3, r=l+(b-a)/3;
+          grilles(f,l+.032,r-.032,z+1.087,h-.834);
+          f.ledge(l-.035,l+.035,z+1.085,h-.823,-.077,.192,concrete);
+        }
+      }
+    }
+  }
+  f.ledge(0,w,z,z+.176,-.01,.094,painted);
+  flat(f,h,warm,.088);
+}
+function plantCap() {
+  for(let j=0;j<15;j++) {
+    const y=-233.924+1.74*j;
+    B(674.692,y,19.776,679.168,y+.041,19.821,rail);
+  }
+  for(const y of [-230.359,-221.14,-215.47]) {
+    B(675.707,y,19.776,678.541,y+1.378,20.022,painted);
+    B(675.787,y+.069,20.022,678.476,y+1.311,20.691,rail);
+    for(let i=0;i<8;i++)B(675.738,y+.103,20.054+i*.077,675.796,y+1.241,20.092+i*.077,metal);
+    B(675.647,y-.035,20.688,678.572,y+1.403,20.774,aluminium);
+  }
+  for(const x of [673.719,673.421]) {
+    rod(v(x,-232.46,15.268),v(x,-211.311,15.268),.112,rail,10);
+    for(const y of [-232.46,-211.311])rod(v(x,y,15.268),v(674.61,y,15.268),.112,rail,10);
+  }
+  for(let j=0;j<9;j++){
+    const y=-231.5+j*2.362;
+    B(673.184,y,14.927,674.081,y+.135,15.171,painted);
   }
 }

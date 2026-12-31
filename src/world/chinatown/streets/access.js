@@ -1,3 +1,8 @@
+import {beverleyLane,huronApron} from '../../../simulation/spadina-beverley.js';
+import {east,north} from '../../../simulation/spadina-origin.js';
+import {cecilExtension} from '../../spadina/corridor-lots.js';
+import { surfaceCuts } from './surface-cuts.js';
+import { larchTurn, turnFaces } from '../../../simulation/chinatown/service.js';
 // Clip 164, 164–166 s at the lane beside 64 m. Rear routes follow the
 // clearances in Toronto 2025 massing. Patching, fittings, loading bays
 // and parking arrangements out of frame are reconstruction choices.
@@ -34,7 +39,7 @@ function drain(x, y, z, r = 0.246) {
 }
 // Closed loops with a damp rim. An independent deterministic sequence
 // avoids changing the street's storefront and vegetation random streams.
-function patch(x, y, z, a, b, tone, seed) {
+function patch(x, y, z, a, b, tone, seed, cut) {
   const k = 15;
   const at = (i) => {
     const t = (2 * Math.PI * i) / k;
@@ -45,16 +50,21 @@ function patch(x, y, z, a, b, tone, seed) {
   for (let i = 0; i < k; i++) {
     const p = at(i),
       n = at((i + 1) % k);
+    if (cut) {
+      cut([c,p,n], tone);
+      continue;
+    }
     const m = p.add(n).scale(0.5);
     quad(c, p, m, n, tone);
   }
 }
-function split(x, y, z, dx, dy, n) {
+function split(x, y, z, dx, dy, n, cuts) {
   let a = new V(x, y, z);
   const edge = new V(dy, -dx, 0).unit().scale(0.013);
   for (let i = 0; i < n; i++) {
     const b = a.add(new V(dx + 0.067 * Math.sin(i * 4.517), dy + 0.082 * Math.cos(i * 3.12)));
-    quad(a, a.add(edge), b.add(edge), b, sealant);
+    if (cuts) cuts([a, a.add(edge), b.add(edge), b], sealant);
+    else quad(a, a.add(edge), b.add(edge), b, sealant);
     a = b;
   }
 }
@@ -91,7 +101,11 @@ function sideLane() {
     if (x > 60) quad(p.sub(Z.scale(0.155)), q.sub(Z.scale(0.022)), q, p, concrete);
     else quad(q.sub(Z.scale(0.022)), p.sub(Z.scale(0.155)), p, q, concrete);
   }
-  for (let [x, y, a, b, c] of [
+  // The repairs interrupt the wheel-track discolouration. Clip their
+  // irregular outlines once, before emitting either track underneath.
+  const tint = surfaceCuts();
+  patch(63.35, 6.44, 0.16, 0.33, 0.625, new M(0x474646, 0.87), 4, tint);
+  for (const [x, y, a, b, c] of [
     [62.96, 5.16, 0.82, 0.39, 0x504b47],
     [61.87, 5.09, 0.79, 0.28, 0x6a655f],
     [62.87, 6.21, 0.83, 0.98, 0x46403e],
@@ -101,23 +115,25 @@ function sideLane() {
     [62.64, 16.7, 0.98, 2.644, 0x746f6a],
     [58.84, 21.48, 0.81, 1.77, 0x5b5854],
   ])
-    patch(x, y, 0.156 + (x % 1) * 0.002, a, b, new M(c, 0.0213), x);
-  patch(63.35, 6.44, 0.16, 0.33, 0.625, new M(0x474646, 0.87), 4);
+    patch(x, y, 0.156 + (x % 1) * 0.002, a, b, new M(c, 0.0213), x, tint);
   for (let j = 0; j < 2; j++) {
     const x = 59.52 + 2.16 * j;
     for (let i = 0; i < 12; i++) {
       const y = 7.42 + i * 1.308;
       const u = x + 0.076 * Math.sin(i * 0.7 + 2 * j);
-      road(u - 0.154, y, u + 0.179, y + 1.307, 0.1572, new M(i % 3 ? 0x746f69 : 0x776f6e, 0.0213));
+      const at = (x,t) => new V(x,t,0.1572);
+      const l = u - 0.154, r = u + 0.179, t = y + 1.307;
+      tint([at(l,y), at(r,y), at(r,t), at(l,t)], new M(i % 3 ? 0x746f69 : 0x776f6e, 0.0213));
     }
   }
   drain(61.72, 5.296, 0.157, 0.274);
   drain(59.291, 5.547, 0.158, 0.149);
   drain(60.71, 19.57, 0.156);
   drain(62.54, 34.82, 0.021);
-  split(58.18, 5.04, 0.161, 0.203, 0.106, 16);
-  split(60.57, 5.66, 0.161, -0.049, 0.412, 33);
-  split(58.052, 17.88, 0.161, 0.176, -0.028, 29);
+  const cracks = surfaceCuts();
+  split(58.18, 5.04, 0.161, 0.203, 0.106, 16, cracks);
+  split(60.57, 5.66, 0.161, -0.049, 0.412, 33, cracks);
+  split(58.052, 17.88, 0.161, 0.176, -0.028, 29, cracks);
   split(63.293, 32.72, 0.026, -0.111, 0.105, 52);
   road(57.55, 42.45, 63.91, 43.3, 0.024, new M(0x5a5652, 0.0213));
   road(57.56, 42.45, 63.91, 42.477, 0.029, sealant);
@@ -207,7 +223,7 @@ function spadina() {
       max = Math.max(x, o);
     for (const [start, end] of [
       [6.3, 93.9],
-      [-111.4, -17.28],
+      [-75, -17.28],
     ]) {
       B(min, start, -0.012, max, end, 0.132, new M(0x625d53, 0.0214));
       const n = Math.ceil((end - start) / 1.694);
@@ -251,8 +267,8 @@ function spadina() {
   }
 }
 
-function van(x, y, tint, alongX = false, reversed = false) {
-  const o = new V(x, y, 0.022),
+function van(x, y, tint, alongX = false, reversed = false, z = .022) {
+  const o = new V(x, y, z),
     a = (alongX ? X : Y).scale(reversed ? -1 : 1);
   section(o, o.add(a), () => car(0, 0, tint, true));
   scene.obstacles.pop();
@@ -267,16 +283,33 @@ function yard() {
   road(51.38, 25.15, 64.05, 86.6, 0.014, new M(0x68635e, 0.0213));
   road(51.5, 48.38, 141.1, 53.22, 0.019, new M(0x74716f, 0.0213));
   road(77.89, 53.22, 133, 86.6, 0.019, new M(0x686764, 0.0213));
-  road(44.641, -104.1, 51.3, -35.947, 0.016, asphalt);
-  road(75.75, -103.6, 88.64, -35.971, 0.018, new M(0x605d58, 0.0213));
-  road(45.14, -50.751, 128.948, -46.069, 0.019, new M(0x726e69, 0.0213));
+  // South ribbons and the loading court share a station at y=-75.
+  // Each strip stops at the cross aisle. No second asphalt under parked cars.
+  const larch=new M(0x605d58,.0213);
+  for(const [a,b,c] of turnFaces){
+    const p=new V(...larchTurn[c]);
+    quad(new V(...larchTurn[a]),new V(...larchTurn[b]),p,p,larch);
+  }
+  for (const [l,r,z,end,m] of [[44.641,51.3,.016,-35.947,asphalt],[75.75,88.64,.018,-35.971,larch]]) {
+    sloping(l,r,-75,-73.5,.002,z,m);
+    road(l,-73.5,r,-50.751,z,m);
+    road(l,-46.069,r,end,z,m);
+  }
+  road(44.641, -50.751, 128.948, -46.069, 0.019, new M(0x726e69, 0.0213));
   road(88.568, -46.068, 128.947, -45.71, 0.021, asphalt);
   road(126.91, -46.013, 138.1, -43.88, 0.019, concrete);
   road(126.91, -48.15, 128.945, -45.998, 0.023, concrete);
   apron(138.1, 141.1, -45.11, -44.01, 0.018, 0.145);
   apron(141.1, 144.25, 48.38, 53.22, 0.019, 0.149);
-  apron(163.8, 166.95, 49.83, 54.17, 0.149, 0.019);
-  road(166.95, 49.83, 212.2, 54.17, 0.019, new M(0x74716f, 0.0213));
+  // One ownership boundary at x=320.601. The district transfer stops
+  // short of the dogleg behind the Gospel Church, so both old inlets
+  // remain even when the six east panels are supplied by downtown.
+  const lane=new M(0xaaa79f,.0213),spur=new M(0x777473,.0213);
+  for(const {ring,heights,index} of beverleyLane){
+    if(cecilExtension&&index>=2)continue;
+    const [a,b,c]=ring.map(([x,y],i)=>new V(x-east,y-north,heights[i]));
+    quad(a,b,c,c,index===0?concrete:index===1?spur:lane);
+  }
   for (const y of [48.52, 52.95]) {
     road(64.52, y, 141.05, y + 0.108, 0.023, new M(0x4c4948, 0.0214));
     road(52.29, y, 57.31, y + 0.108, 0.023, new M(0x4c4948, 0.0214));
@@ -295,7 +328,7 @@ function yard() {
     [115.07, -48.93],
     [184.55, 52.67],
   ])
-    drain(x, y, 0.022);
+    drain(x, y, y < -75 ? .006 : .022);
   for (let j = 0; j < 10; j++) {
     const x = 56 + j * 7.21;
     road(x, -50.266, x + 0.139, -46.64, 0.022, new M(0x4b4745, 0.0213));
@@ -332,9 +365,9 @@ function yard() {
     [128.71, 68.719, 0x5a6268],
     [78.537, -61.66, 0xd9d8ce],
     [78.61, -72.31, 0x5a6268, false, true],
-    [85.741, -83.762, 0x343e48],
+    [84.22, -96.38, 0x343e48],
   ])
-    van(x, y, tint, along, rev);
+    van(x, y, tint, along, rev, y < -75 ? .006 : .022);
   for (const x of [91.13, 119.94]) {
     for (const s of [-1, 1]) {
       const a = new V(x + 0.728 * s, 63.88, 0.027),
@@ -363,11 +396,14 @@ function hub() {
   }
   road(146.22, 54.06, 160.31, 54.365, 0.025, white);
   van(147.29, 60.869, 0x394652);
-  van(159.262, 66.392, 0x343e48, false, true);
+  van(157.568, 66.392, 0x343e48, false, true);
   van(147.29, 76.845, 0xd9d8ce);
   // Open corners beside the Spadina back lane. No fence across the gap.
   for (let x of [145.08, 161.34]) {
-    for (let y of [48.26, 54.99]) post(x, y, 0.149);
+    for (let y of [48.26, 54.99]) {
+      const t=x>160 && y===48.26 ? 48.901 : y;
+      post(x,t,x>160?huronApron(x,t):.149);
+    }
   }
 }
 

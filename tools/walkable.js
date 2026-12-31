@@ -1,3 +1,12 @@
+import {westPassage} from '../src/simulation/campus/quad-west.js';
+import {corePassage} from '../src/simulation/campus/quad-core.js';
+import {parkPassage} from '../src/simulation/campus/quad-park.js';
+import {eastPassage} from '../src/simulation/campus/quad-east.js';
+import {trunkBarriers} from './roads/trunks.js';
+import {resolvePaving} from './roads/ownership.js';
+import {amendedGround} from './roads/survey.js';
+import {shopSills} from './shop-sills.js';
+import { brunswickSolid } from '../src/simulation/campus/brunswick-solid.js';
 import { westLevel } from '../src/simulation/campus/quad-west.js';
 import { axisAt } from '../src/simulation/campus/bloor-road.js';
 import { westOffset } from '../src/simulation/campus/grid.js';
@@ -17,6 +26,7 @@ import { danielsApron, danielsBank } from '../src/simulation/campus/heritage-lev
 // Derive walkable ground from the final static mesh. Run in the Node build
 // only. The game and the geometry Worker share the resulting site packets,
 // but never need the rasterizer or its temporary working set.
+import { crescentApproach } from '../src/simulation/campus/bridge.js';
 import { bodyRadius } from '../src/simulation/barriers.js';
 import { playable } from '../src/simulation/campus/scene.js';
 import { surface } from '../src/simulation/campus/grade.js';
@@ -44,7 +54,7 @@ function triangles(mesh, visit, heights = false) {
     // -0.76 marks flexible leaf blades. The adjacent bark and masonry
     // use different finishes. Do not bake transient blades as rigid walls.
     if (heights && Math.abs(A[a + 10] + 0.76) < 0.0001) continue;
-    visit(A[a], A[a + 1], u, B[b], B[b + 1], v, C[c], C[c + 1], w);
+    visit(A[a], A[a + 1], u, B[b], B[b + 1], v, C[c], C[c + 1], w, A[a + 10], A[a + 9]);
   }
 }
 
@@ -56,7 +66,12 @@ function floors(mesh) {
   const floor = new Uint8Array(W * H);
   const verges = [];
   const vergeWest = (478 + westOffset) * R, vergeEast = (611 + westOffset) * R;
-  triangles(mesh, (x, y, z, u, v, w, m, n, h) => {
+  // Untinted tile layers acquire their final finish only in pack.js.
+  // Keep walls and poles out of the extra ground set even if the packer
+  // later assigns them the same finish as the pavement.
+  const paving = mesh.tiles.map(name =>
+    ['road', 'sidewalk', 'curb', 'bed', 'aging', 'grit'].includes(name));
+  triangles(mesh, (x, y, z, u, v, w, m, n, h, material, layer) => {
     // Wilson Hall's terrace is explicit geometry. Its sloping grass
     // strips and the stone ledge share exact elevations on all bays.
     const terrace =
@@ -73,7 +88,13 @@ function floors(mesh) {
     const verge = Math.abs(z - 0.054) < 1e-5 && z === w && w === h;
     if (verge && (Math.min(y,v,n) > -431 || Math.max(x,u,m) < 478 || Math.min(x,u,m) > 611)) return;
     const twice = (u - x) * (n - y) - (m - x) * (v - y);
-    if (terrace ? Math.abs(twice) < 0.002 : twice < 0.002) return;
+    // A valid tessellation either side of a narrow longitudinal seam
+    // can have much less than 10 cm² of area (Sappers Lane). Rasterise
+    // every supported, upward asphalt or footway face. Keep the slope, furniture,
+    // background and wall tests independent of its triangle size.
+    const surface = (material === 0 && paving[layer]) ||
+      Math.abs(material - .0213) < 1e-6 || Math.abs(material - .0214) < 1e-6;
+    if (terrace ? Math.abs(twice)<.002 : twice<(surface ? .000002 : .002)) return;
     const sx = ((w - z) * (n - y) - (h - z) * (v - y)) / twice;
     const sy = ((h - z) * (u - x) - (w - z) * (m - x)) / twice;
     if (sx * sx + sy * sy > 1.15) return;
@@ -223,11 +244,20 @@ function slices(mesh, plot) {
 // Analytical grades are needed in the original individually authored blocks.
 // Code 255 explicitly defers to that surface function at runtime.
 function markOriginal(floor, paths) {
+  const amended=amendedGround(paths);
   for (let j = 1, k = W; j < H - 1; j++, k += W) {
     const y = j / R - 460;
     for (let i = 1; i < W - 1; i++) {
       const index = i + k;
       const x = i / R - westOffset;
+      // The normal terrain pass accepts low slabs only. At Queen's
+      // Park the old ground survey is clipped away and the real slope
+      // is well above .31. Restore its analytical grade before solving
+      // walls, railings and guide reachability on the normal grid.
+      if(x>829 && x<848 && y> -64 && y<79 && crescentApproach(x,y)){
+        floor[index]=authored;
+        continue;
+      }
       // The six steps at 25 Grosvenor reach the same landing as the
       // parallel ramp. The floor pass only sees the sidewalk underneath.
       if (y > -230.7 && y < -217.6 && x > 1449.5 && x < 1461.4 && eastLevel(x, y) !== null) {
@@ -271,6 +301,9 @@ function markOriginal(floor, paths) {
       // The new Harbord deck, footways and mews supersede the low
       // background skirt, including the old sidewalks across its mouths.
       if (x > -5.62 && x < 196.41 && y > 158.25 && y < 274.24 && floor[index] >= 99) continue;
+      // A newly recut surface has no legacy override. Keep the measured
+      // height and the independent wall raster instead of guessing a floor.
+      if (amended && amended[index>>>3] & (1<<(index&7)) && floor[index]) continue;
       if (floor[index] >= 171) continue;
       if (paths[index]) {
         floor[index] = paths[index];
@@ -392,9 +425,31 @@ function connected(floor, wall, start, width) {
   }
 }
 
-export function campusAccess(mesh, paths, stops) {
+export function campusAccess(mesh, paths, stops, trunks=[]) {
+  const paving=resolvePaving(mesh);
+  console.log('Paving interfaces',paving.length,paving.reduce((a,b)=>a+b.removed,0).toFixed(4),'m² reconciled');
   const floor = floors(mesh);
+  // West of the original grade raster. The 25 Brunswick canopy is
+  // passable between columns. The added south school range is solid.
+  for (const [left,right,bottom,top] of [[-132,-124,-319,-303],[-370,-295,225,282],[-583,-546,-416,-389]]) {
+    for (let j=(bottom+460)*R;j<=(top+460)*R;j++) {
+      for (let i=(left+westOffset)*R;i<=(right+westOffset)*R;i++) {
+        const solid=brunswickSolid(i/R-westOffset,j/R-460);
+        if (solid!==undefined) floor[j*W+i]=solid ? 0 : 56;
+      }
+    }
+  }
   markOriginal(floor, paths);
+  console.log('Trunk barriers',trunkBarriers(mesh,(x,y,z)=>{
+    const u=Math.round((x+westOffset)*R),v=Math.round((y+460)*R);
+    const cell=u>=0&&u<W&&v>=0&&v<H ? floor[v*W+u] : 0;
+    return surface(x,y,z,cell);
+  },(box,x,y)=>{
+    // Architectural passages intentionally override obsolete building
+    // hulls. Preserve the independent living trees inside these openings.
+    const open=(a,b)=>(westPassage(a,b)??corePassage(a,b)??parkPassage(a,b)??eastPassage(a,b))===false;
+    if(open(x,y)||open(x-.3,y)||open(x+.3,y)||open(x,y-.3)||open(x,y+.3))trunks.push(box);
+  }));
   const wall = wallField(mesh, floor);
   markBoxes(mesh.boxes, wall);
   for (const { pose: p } of stops)
@@ -413,11 +468,17 @@ export function campusAccess(mesh, paths, stops) {
 // avoiding an extra runtime terrain packet. Radius is applied once, in
 // barriers.js. The wall pixels have no artificial clearance padding.
 export function streetAccess(mesh, stops) {
+  console.log('Trunk barriers',trunkBarriers(mesh,street));
+  const paving=resolvePaving(mesh);
+  console.log('Paving interfaces',paving.length,paving.reduce((a,b)=>a+b.removed,0).toFixed(4),'m² reconciled');
   const R = 16,
-    left = -38,
-    bottom = -92,
-    width = 250 * R,
-    height = 166 * R;
+    // Cover Paul Lane and the full Queen block through Drom Taberna.
+    left = -293,
+    bottom = -716,
+    // The joined market remains accessible east to world X=520.
+    // The previous local X=274 stopped midway through Beverley Lane.
+    width = (368 - left) * R,
+    height = 841 * R;
   const walls = new Uint8Array(width * height);
   slices(mesh, (x, y, u, v, z) => {
     const steps = Math.max(1, Math.ceil(Math.max(Math.abs(x - u), Math.abs(y - v)) * R));
@@ -451,7 +512,13 @@ export function streetAccess(mesh, stops) {
   for (const { pose: p } of stops)
     connected(null, walls, Math.round((p.y - bottom) * R) * width + Math.round((p.x - left) * R), width);
   for (let k = 0; k < walls.length; k++) walls[k] = walls[k] === 2 ? 0 : 1;
+  // The sentinel ring bounds flood fill only. Never export it into a
+  // through street, including when the next block lives in the campus frame.
+  walls.fill(0, 0, width);
+  walls.fill(0, width * (height - 1));
+  for (let k = 0; k < walls.length; k += width) walls[k] = walls[k + width - 1] = 0;
   boxes(0);
+  shopSills(mesh,triangles,{walls,width,left,bottom,R});
   const first = mesh.boxes.length;
   for (let j = 0; j < height; j++)
     for (let i = 0; i < width; i++) {

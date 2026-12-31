@@ -234,5 +234,35 @@ export function parkPlantings(rows) {
     const flank = (y < 163 && d > 13 && d < 51) || (y >= 163 && d > 6 && d < 19);
     if (flank && p[6] > 6.7) p[6] = Math.max(p[6], Math.min(22.1, 6.9 + p[6] * 1.13));
   }
+  // The older survey located the trunks on a narrower cross section.
+  // 2025 City orthophoto: keep the service court and the ten
+  // parking bays clear. Move each complete source record, including
+  // its root collar, guard, collision box and any retained grate.
+  const courtVerges=[
+    [173.7394,-323.9144,173.038,-319.366], // University Station
+    [211.4001,-311.5209,213.595,-308.059],
+    [195.0637,-307.3065,191.286,-309.094],
+    [198.5862,-297.9546,191.369,-300.285],
+    [349.4709,-319.4855,354.381,-319.462], // 215 Huron east lawn
+  ];
+  // Move each whole planting record before the grates, pedestrian masks
+  // and instances are generated. Keep their order and the crown RNG.
+  for (const p of rows) {
+    const [kind,x,y]=p;
+    if(kind!==1&&kind!==2)continue;
+    const verge=courtVerges.find(([u,v])=>Math.abs(x-u)<.01&&Math.abs(y-v)<.01);
+    if(verge)p.splice(1,2,verge[2],verge[3]);
+    if(x>670&&x<912&&y>-394&&y<-389.45){
+      // Stagger the westernmost horse chestnut. A straight shift
+      // would put it inside the 2.68 m clearance of the sugar maple.
+      if(Math.abs(x-672.3707)<.01&&Math.abs(y+392.8415)<.01)p[1]=675.12;
+      const edge=-399.34+(p[1]-947)*.0046+10.12;
+      if(y<edge+.72)p[2]=edge+1.14;
+    }
+    if(y>180&&y<287&&x>1329&&x<1335){
+      const west=1342.38-(y-150)*Math.tan(.0237)-8.76/Math.cos(.0237);
+      if(x>=west-.68 && x<west+2.2)p[1]=west-1.13;
+    }
+  }
   return rows;
 }

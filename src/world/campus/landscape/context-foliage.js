@@ -338,7 +338,8 @@ export function cityscapePlant(grove) {
   for (let x of [486.62, 501.133, 515.184, 527.668, 556.267, 568.531]) {
     set(x, 223.734 + random.sample(-0.41, 0.62), random.sample(0.683, 0.956), x > 510 ? NewLeaf : avenuesBroad, 0.129);
   }
-  set(481.433, -57.347, 0.968, Maple, 0.124);
+  // South lawn at 63 St George, clear of the service walk.
+  set(481.433, -58.65, 0.968, Maple, 0.129);
   set(478.358, -70.341, 1.144, avenuesBroad);
   set(474.41, -103.163, 1.172, avenuesBroad);
   set(475.27, -119.346, 0.983, avenuesElm);
@@ -365,10 +366,10 @@ export function cityscapePlant(grove) {
     [1079,-225,.71],[1094,-225,.67],[1125,-225,.76],[1139,-225,.68],[1146,-243,.79],
     [1069,-156,.91],[1085,-142,.91],[1113,-142,.98],[1136,-140,.79],[1146,-102,.65],
     [1069,-124,.89],[1069,-98,.8],[1071,-73,.95],[1067,-61,.68],[1068,-32,.8],
-    [1163,-181,.81],[1170,-163,.93],[1211,-155,.87],[1237,-161,.73],[1266,-157,.91],
+    [1168.66,-181.112,.81,.17],[1170,-163,.93],[1211,-155,.87],[1237,-161,.73],[1266,-157,.91],
     [1177,-11,.91],[1193,-14,.83],[1218,-14,.75],[1247,-19,.9],[1259,-11,.87]
   ];
-  east.forEach(([x,y,s],i)=>grove.placements.push(
+  east.forEach(([x,y,s,z=.104],i)=>grove.placements.push(
     new Tree(base + [Maple, avenuesElm, avenuesBroad, NewLeaf, avenuesCrimson, avenuesElm][i%6],
-      new V(x,y,.104), (i*1.942)%6.28, s,s*1.08,68,true)));
+      new V(x,y,z), (i*1.942)%6.28, s,s*1.08,68,true)));
 }

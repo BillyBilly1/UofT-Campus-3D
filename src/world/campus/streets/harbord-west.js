@@ -2,6 +2,10 @@
 // follow OSM 1183691070, 284623219 and 1346501682. Film 167 (155–203 s)
 // shows the bike box, zebra crossings and utility cuts. Paving joints,
 // lamp clearances and service manholes interpolate between those views.
+import {harbordRows,harbordCorner,harbordAsphalt,harbordPanels} from '../../../simulation/campus/harbord-junction.js';
+import {mews,lanes,acrossCourt,eastLeg,elbow} from '../../../simulation/campus/sussex-mews.js';
+import {sussexStops} from '../../../simulation/campus/sussex.js';
+import {inlays} from './inlays.js';
 import { southMast } from './college.js';
 import { hydrant } from './curbside.js';
 import { trackGauge, trackCentre } from './spadina.js';
@@ -58,21 +62,63 @@ function lid(x, y, z) {
     panel(x - u, y + v - 0.007, x + u, y + v + 0.007, z + 0.009, grey);
   }
 }
+const centre = [
+  [5.3, 207.33],
+  [64.47, 206.64],
+  [92.79, 206.18],
+  [97.49, 206.11],
+  [121.89, 205.63],
+  [126.7, 205.72],
+];
+
+// Lane Edge 43112 and 43095 end at Harbord (23481), with continuous
+// sidewalks 12390 and 12394. Fit the surveyed mouth widths to the local
+// Harbord normal and taper into each existing court, keeping its setback.
+// The crossfall between those known edges is inferred.
+function mewsApron({ side, mouth, lane, rear, left, right }, index) {
+  // Share every tangent change on the gutter, including the break inside
+  // each drive. The rear cross section is the end of the lane mesh.
+  const mix = (a, b, t) => a + (b - a) * t;
+  function axis(x) {
+    const i = centre.findIndex(([u]) => u >= x);
+    const [l, a] = centre[i - 1], [r, b] = centre[i];
+    return mix(a, b, (x - l) / (r - l));
+  }
+  const middle = (mouth[0] + mouth[1]) / 2;
+  const cuts = [left, ...mouth, middle, ...centre.map(([x]) => x).filter(x => left < x && x < right), right]
+    .sort((a, b) => a - b);
+  const row = (t, z) => cuts.map(x => {
+    const edge = axis(x) + side * 6.21;
+    const wing = x === left || x === right;
+    const atLane = wing ? x : mix(lane[0], lane[1], (x - mouth[0]) / (mouth[1] - mouth[0]));
+    const end = wing ? axis(x) + side * (side > 0 ? 9.61 : 11.08) : rear;
+    return p(mix(x, atLane, t), mix(edge, end, t), wing ? (t === 0 ? .207 : .202) : z);
+  });
+  const slab = (a, b, c, d, m) => side > 0 ? quad(a, b, c, d, m) : quad(a, d, c, b, m);
+  const bottom = q => p(q.x, q.y, -.10);
+  let prev = row(0, .144);
+  for (const [t, z, material] of [[.052, .151, basalt], [.35, .178, concrete[index]],
+    [.354, .177, joint], [.59, .177, concrete[index + 1]], [1, .118, concrete[index + 2]]]) {
+    const next = row(t, z);
+    for (let i = 1; i < cuts.length; i++) {
+      slab(prev[i - 1], prev[i], next[i], next[i - 1], material);
+      // Close only the flanks. The drive itself stays open at both ends.
+      if (i === 1 || i === cuts.length - 1) {
+        if (t === .052) slab(bottom(prev[i - 1]), bottom(prev[i]), prev[i], prev[i - 1], basalt);
+        if (t === 1) slab(bottom(next[i]), bottom(next[i - 1]), next[i - 1], next[i], basalt);
+      }
+    }
+    prev = next;
+  }
+}
+
 function harbord() {
-  const centre = [
-    [5.3, 207.33],
-    [64.47, 206.64],
-    [92.79, 206.18],
-    [97.49, 206.11],
-    [121.89, 205.63],
-    [126.7, 205.72],
-  ];
   for (let k = 1; k < centre.length; k++) {
     const [x, y] = centre[k - 1],
       [a, b] = centre[k];
     const P = (t, d, z) => p(x + (a - x) * t, y + (b - y) * t + d, z);
     const strip = (l, r, u, v, z, m) => quad(P(l, u, z), P(r, u, z), P(r, v, z), P(l, v, z), m);
-    strip(0, 1, -6.21, 6.21, 0.144, tile('road', 4.82, 0x85817d));
+    strip(0, 1, -6.21, 6.21, 0.144, tile('road', 4.82, 0xe0dedc));
     strip(0, 1, -0.054, 0.054, 0.15, warm);
     for (const s of [-1, 1]) {
       const edge = 6.21 * s;
@@ -82,20 +128,31 @@ function harbord() {
       const pedestrian = Math.ceil((a - x) / 1.718);
       const v = s > 0 ? 6.21 : -outer,
         w = s > 0 ? outer : -6.21;
-      strip(0, 1, v, w, 0.195, joint);
-      for (let j = 0; j < pedestrian; j++) {
-        const l = (j + 0.004) / pedestrian,
-          r = (j + 0.996) / pedestrian;
-        for (let i = 0; i < 2; i++) {
-          const f = v + ((w - v) * i) / 2;
-          strip(l, r, f + 0.007, f + (w - v) / 2 - 0.007, 0.202, concrete[(i * 3 + j) % 5]);
-        }
+      // Split all four faces of the walk at the same x coordinates.
+      // The new driveway owns the opening, including its lowered kerb.
+      let parts = [[0, 1]];
+      for (const { side, left, right } of mews) {
+        if (s !== side || left >= a || right <= x) continue;
+        const lo = (left - x) / (a - x), hi = (right - x) / (a - x);
+        parts = parts.flatMap(([u, t]) => [[u, Math.min(lo, t)], [Math.max(hi, u), t]])
+          .filter(([u, t]) => u < t);
       }
-      const l = s > 0 ? 0 : 1,
-        r = 1 - l;
-      quad(P(l, edge, 0.117), P(r, edge, 0.117), P(r, edge, 0.203), P(l, edge, 0.203), basalt);
-      quad(P(r, s * outer, -0.1), P(l, s * outer, -0.1), P(l, s * outer, 0.201), P(r, s * outer, 0.201), basalt);
-      strip(0, 1, Math.min(edge, 6.396 * s), Math.max(edge, 6.396 * s), 0.207, basalt);
+      for (const [u, t] of parts) {
+        strip(u, t, v, w, 0.195, joint);
+        for (let j = 0; j < pedestrian; j++) {
+          const l = Math.max(u, (j + 0.004) / pedestrian);
+          const r = Math.min(t, (j + 0.996) / pedestrian);
+          if (l >= r) continue;
+          for (let i = 0; i < 2; i++) {
+            const f = v + ((w - v) * i) / 2;
+            strip(l, r, f + 0.007, f + (w - v) / 2 - 0.007, 0.202, concrete[(i * 3 + j) % 5]);
+          }
+        }
+        const [l, r] = s > 0 ? [u, t] : [t, u];
+        quad(P(l, edge, 0.117), P(r, edge, 0.117), P(r, edge, 0.203), P(l, edge, 0.203), basalt);
+        quad(P(r, s * outer, -0.1), P(l, s * outer, -0.1), P(l, s * outer, 0.201), P(r, s * outer, 0.201), basalt);
+        strip(u, t, Math.min(edge, 6.396 * s), Math.max(edge, 6.396 * s), 0.207, basalt);
+      }
     }
   }
   // Robert crossing; meet the linework from the southern approach.
@@ -111,23 +168,35 @@ function harbord() {
   lid(119.74, 202.63, 0.15);
 }
 function lane() {
-  const patches = [
-    [62.93, 158.36, 66.22, 195.66],
-    [62.66, 216.19, 67.45, 251.24],
-    [62.66, 251.24, 90.11, 256.127],
-    [90.11, 250.227, 94.33, 253.844],
-    [91.71, 215.68, 94.068, 250.227],
-  ];
-  for (const [x, y, a, b] of patches) {
+  // One connected surface, with longitudinal gutters only. The former
+  // perpendicular rectangular panels left a turf notch across the bend.
+  const mix=tile('road',3.16,0x736f6b);
+  const point=(x,y,z=.118)=>p(x,y,z);
+  const wall=(a,b)=>quad(p(a.x,a.y,-.102),p(b.x,b.y,-.102),b,a,joint);
+  for(let j=1;j<acrossCourt.length;j++){
+    const [x,s,n]=acrossCourt[j-1],[u,l,r]=acrossCourt[j];
+    const a=point(x,s),b=point(u,l),c=point(u,r),d=point(x,n);
+    quad(a,b,c,d,mix);
+    if(j>1){wall(a,b);wall(c,d);}
+  }
+  for(let j=1;j<eastLeg.length;j++){
+    const section=([y,l,r])=>[l,l+.132,l+.264,r-.286,r-.154,r].map(x=>point(x,y));
+    const a=section(eastLeg[j-1]),b=section(eastLeg[j]);
+    for(let k=1;k<a.length;k++)quad(a[k-1],a[k],b[k],b[k-1],k===2||k===4?grey:mix);
+    wall(b[0],a[0]);
+    wall(a.at(-1),b.at(-1));
+  }
+  const turn=elbow.map(([x,y])=>point(x,y));
+  quad(...turn,mix);
+  wall(turn[1],turn[2]);wall(turn[2],turn[3]);
+  for (const [x, y, a, b] of lanes) {
     B(x, y, -0.147, a, b, 0.118, tile('road', 3.16, 0x736f6b));
     for (let i = 0; i < 2; i++) {
       const v = i ? x + 0.132 : a - 0.286;
       panel(v, y, v + 0.132, b, 0.123, grey);
     }
   }
-  B(62.97, 195.34, 0.101, 66.26, 200.446, 0.213, concrete[0]);
-  B(62.71, 212.83, 0.102, 67.45, 216.37, 0.213, concrete[1]);
-  B(91.69, 212.39, 0.105, 94.12, 215.96, 0.213, concrete[2]);
+  mews.forEach(mewsApron);
   for (const [x, y] of [
     [62.928, 172.21],
     [63.08, 224.55],
@@ -148,30 +217,85 @@ function lane() {
     panel(x, y, x + 0.237, y + 6, 0.122, black);
   }
 }
-function zebra(x, y, w, h, across) {
-  const n = Math.round((across ? w : h) / 1.53);
-  for (let i = 0; i < n; ++i) {
-    const a = (i + 0.224) / n,
-      b = (i + 0.652) / n;
-    if (across) panel(x + a * w, y, x + b * w, y + h, 0.187, white);
-    else panel(x, y + a * h, x + w, y + b * h, 0.187, white);
-  }
-  for (const i of [0, 1]) {
-    if (across) panel(x, y + i * h - 0.043, x + w, y + i * h + 0.043, 0.19, white);
-    else panel(x + i * w - 0.043, y, x + i * w + 0.043, y + h, 0.19, white);
-  }
-}
+// Sample both curbs and the crown together. All paint and rail heads
+// inherit the final triangulated road elevation, including the north fall.
 function junction() {
-  // The older Spadina strip places narrow sidewalk slabs over both mouths.
-  // A single repaired asphalt course bridges them and carries all markings.
-  B(126.7, 194.19, 0.061, 164.09, 215.896, 0.179, tile('road', 4.69, 0x827e7a));
-  for (const y of [195.69, 214.42]) zebra(132.8, y - 1.37, 27.09, 2.74, true);
-  for (const x of [131.03, 161.58]) zebra(x - 1.58, 197.054, 3.16, 15.991, false);
-  // Eastbound set-back at the south edge, protected green waiting box.
-  B(163.37, 199.271, 0.121, 169.83, 203.61, 0.181, new M(0x658347, 0.0213));
-  for (const y of [199.33, 203.55]) panel(163.37, y - 0.035, 169.83, y + 0.035, 0.189, white);
-  panel(169.83, 199.28, 170.12, 209.821, 0.188, white);
-  for (const x of [165.98, 167.24]) ring(p(x, 201.62, 0.192), X, Y, 0.347, 0.031, white, 18);
+  const layer=inlays();
+  function ink(l,y,r,t,material=white,lift=.005,order=3){
+    layer.add([p(l,y,0),p(r,y,0),p(r,t,0),p(l,t,0)],{material,lift},order);
+  }
+  function zebra(x,y,w,h,across) {
+    const n=Math.round((across?w:h)/1.53);
+    for(let i=0;i<n;i++){
+      const a=(i+.224)/n,b=(i+.652)/n;
+      if(across)ink(x+a*w,y,x+b*w,y+h);
+      else ink(x,y+a*h,x+w,y+b*h);
+    }
+    for(const i of [0,1]){
+      if(across)ink(x,y+i*h-.043,x+w,y+i*h+.043);
+      else ink(x+i*w-.043,y,x+i*w+.043,y+h);
+    }
+  }
+  for(const y of [195.69,214.42])zebra(132.8,y-1.37,25.62,2.74,true);
+  zebra(129.45,199.48,3.16,12.46,false);
+  zebra(160,199.24,3.16,13.19,false);
+  for(const side of [-1,1])for(const edge of [-1,1]){
+    const x=spadina+side*trackCentre+edge*trackGauge/2;
+    ink(x-.043,194.19,x+.043,215.896,iron,.008,1);
+    ink(x-.022,194.19,x+.022,215.896,new M(0xb5b2a6,.72),.013,0);
+  }
+  const finish=tile('road',4.69,0xe8e6e4);
+  function carriage(a,b,c){
+    if(b.sub(a).cross(c.sub(a)).z<1e-7)return;
+    quad(a,b,c,c,finish);
+    layer.tile([a,b,c],null,(u,v,w,paint)=>{
+      if(!paint)return;
+      const d=p(0,0,paint.lift),q=w.add(d);
+      quad(u.add(d),v.add(d),q,q,paint.material);
+    });
+  }
+  // The old joint material represents the narrow gaps between slabs.
+  // Give the walk itself the same stone finish as the surveyed returns.
+  const slabs=[0xb5afa3,0xb6b0a4,0xb3aea1].map(tint=>new M(tint,.0224));
+  for(const [a,b,c,tint]of harbordPanels){
+    const last=p(...c);
+    quad(p(...a),p(...b),last,last,slabs[tint]);
+  }
+  const road=(x,y)=>p(x,y,harbordAsphalt(x,y));
+  const walk=(x,y)=>p(x,y,harbordCorner(x,y));
+  for(let i=1;i<harbordRows.length;i++){
+    const [x,s,n]=harbordRows[i-1],[u,t,h]=harbordRows[i];
+    // Grade breaks are transverse to Spadina, including the 30 mm
+    // grade change between the rail crossing and the north approach.
+    const levels=[194.19,198.4778,199.1778,213.12,215.896];
+    const row=y=>[road(x,Math.max(s,Math.min(n,y))),road(u,Math.max(t,Math.min(h,y)))];
+    let [a,b]=row(levels[0]);
+    for(const y of levels.slice(1)){
+      const [c,d]=row(y);
+      carriage(a,b,d);carriage(a,d,c);
+      a=c;b=d;
+    }
+    for(const bottom of [true,false]){
+      const y=bottom?s:n,v=bottom?t:h,limit=bottom?194.19:215.896;
+      if(limit===y&&limit===v)continue;
+      const a=walk(x,y),b=walk(u,v);
+      if(bottom){
+        quad(road(u,v),road(x,y),a,b,basalt);
+      }else{
+        quad(road(x,y),road(u,v),b,a,basalt);
+      }
+    }
+  }
+  // The east waiting area is painted directly on the inherited .129 m
+  // lane, clear of the ramp. Its icon is flat road paint, not metal tubing.
+  panel(164.09,199.271,169.83,203.61,.132,new M(0x40836d,.0213));
+  for(const y of [199.33,203.55])panel(164.09,y-.035,169.83,y+.035,.136,white);
+  panel(169.83,199.28,170.12,209.821,.135,white);
+  const bike=inlays();
+  for(const x of [165.98,167.24]){
+    const wheel=i=>p(x+.347*Math.cos(i*Math.PI/12),201.62+.347*Math.sin(i*Math.PI/12),0);
+    for(let i=0;i<24;i++)bike.strip(wheel(i),wheel(i+1),.054,white);
+  }
   for (const [x, y, u, v] of [
     [165.98, 201.62, 166.39, 202.14],
     [166.39, 202.14, 166.73, 201.62],
@@ -180,33 +304,31 @@ function junction() {
     [167.09, 202.13, 167.24, 201.62],
     [167.09, 202.13, 166.39, 202.14],
   ])
-    rod(p(x, y, 0.196), p(u, v, 0.196), 0.025, white, 5);
-  for (const side of [-1, 1])
-    for (const edge of [-1, 1]) {
-      const x = spadina + side * trackCentre + (edge * trackGauge) / 2;
-      panel(x - 0.043, 194.19, x + 0.043, 215.896, 0.191, iron);
-      panel(x - 0.022, 194.19, x + 0.022, 215.896, 0.195, new M(0xb5b2a6, 0.72));
-    }
+    bike.strip(p(x,y,0),p(u,v,0),.05,white,1);
+  const a=p(165,200.78,.136),b=p(168,200.78,.136),c=p(168,202.75,.136),d=p(165,202.75,.136);
+  for(const face of [[a,b,c],[a,c,d]])bike.tile(face,null,(u,v,w,m)=>{if(m)quad(u,v,w,w,m);});
   panel(125.788, 200.099, 126.194, 205.582, 0.153, white);
   for (const x of [133.78, 156.14]) {
     panel(x - 1.89, 193.75, x + 1.89, 194.096, 0.185, white);
-    panel(x - 1.89, 216.14, x + 1.89, 216.478, 0.185, white);
+    panel(x - 1.89, 216.14, x + 1.89, 216.478, 0.155, white);
   }
   for (let k = 0; k < 7; k++) {
     const x = 127.249 + k * 0.305;
     B(x, 215.915, 0.203, x + 0.262, 216.39, 0.221, basalt);
   }
   lid(127.87, 216.812, 0.209);
-  drain(132.06, 216.49, 0.186, true);
-  drain(162.83, 197.69, 0.193, true);
+  drain(132.06, 216.94, 0.152, true);
+  drain(163.67, 199.56, harbordAsphalt(163.67,199.56)+.003, true);
 }
 function storefronts() {
   // West shopfront, then the wider north-east institutional setback.
   apron(126.428, 215.896, 131.811, 245.84, 0.206, 3, 19);
-  apron(126.464, 215.264, 126.7, 215.896, 0.209, 1, 1);
+  const y=215.33-.09*(126.7-126.464)/(126.7-121.89);
+  quad(p(126.464,y,.203),p(126.7,215.33,.203),
+       p(126.7,215.896,.206),p(126.464,215.896,.206),concrete[1]);
   apron(161.68, 215.896, 168.54, 244.67, 0.205, 4, 18);
-  apron(163.647, 244.67, 168.54, 274.18, 0.205, 3, 18);
-  apron(168.54, 215.34, 196.32, 219.15, 0.206, 16, 2);
+  apron(161.68, 244.67, 168.54, 274.18, 0.205, 4, 18);
+  apron(168.54, 215.896, 196.32, 219.15, 0.206, 16, 2);
   quad(
     p(168.54, 219.15, 0.21),
     p(196.34, 219.15, 0.21),
@@ -228,23 +350,31 @@ function storefronts() {
 // The two carriageways are separate OSM features. The western half
 // (126713282, then 30326732) was grass in the old terrain survey.
 function southbound() {
-  const asphalt = tile('road', 4.33, 0x928e88);
+  const asphalt = tile('road', 4.33, 0xe1deda);
   const x = 131.811;
-  B(x, 215.896, 0.071, 144.33, 382.66, 0.149, asphalt);
-  B(144.33, 215.896, 0.071, 148.46, 382.66, 0.145, new M(0x857e70, 0.0214));
-  apron(126.38, 245.84, x, 382.66, 0.204, 3, 79);
-  B(x - 0.215, 215.896, 0.095, x, 382.66, 0.217, basalt);
-  panel(133.92, 217.7, 134.014, 382.66, 0.154, white);
-  panel(141.053, 216.246, 141.156, 382.66, 0.158, warm);
+  // Both sides of the concrete reservation use the actual rail-bed
+  // alignment through the curve and the raised Sussex stops.
+  for(const [a,b,l,r]of [[215.896,244,144.33,144.33],
+      [244,354,141.596,143.265],[354,382.05,143.265,143.265]])
+    quad(p(x,a,.149),p(l,a,.149),p(r,b,.149),p(x,b,.149),asphalt);
+  quad(p(x,382.05,.149),p(143.265,382.05,.149),
+       p(143.265,382.66,.164),p(x,382.66,.164),asphalt);
+  B(144.33, 215.896, 0.071, 148.46, 244, 0.145, new M(0x857e70, 0.0214));
+  apron(126.38, 245.84, x, 378.95, 0.204, 3, 79);
+  B(x - 0.215, 215.896, 0.095, x, 378.95, 0.217, basalt);
+  panel(133.92, 217.7, 134.014, 379.94, 0.154, white);
+  // The yellow edge terminates before the tapered platform nose.
+  const stop=sussexStops.find(q=>!q.north);
+  panel(141.053,216.246,141.156,stop.rows[0][0]-.04,.154,warm);
   for (let y = 219.64; y < 380; y += 9.067) {
     panel(137.17, y, 137.266, y + 2.48, 0.154, white);
-    panel(144.41, y, 148.39, y + 0.023, 0.153, joint);
+    if(y<244)panel(144.41, y, 148.39, y + 0.023, 0.153, joint);
   }
   for (const side of [-1, 1])
     for (const edge of [-1, 1]) {
       const a = spadina + side * trackCentre + (edge * trackGauge) / 2;
-      panel(a - 0.068, 215.896, a + 0.068, 382.66, 0.153, iron);
-      panel(a - 0.032, 215.896, a + 0.032, 382.66, 0.158, new M(0xaba89e, 0.69));
+      panel(a - 0.068, 215.896, a + 0.068, 244, 0.153, iron);
+      panel(a - 0.032, 215.896, a + 0.032, 244, 0.158, new M(0xaba89e, 0.69));
     }
   for (let y = 231.6; y < 377; y += 23.88) drain(132.09, y, 0.157, true);
   for (let y = 251.69; y < 377; y += 51.76) lid(136.33, y, 0.156);

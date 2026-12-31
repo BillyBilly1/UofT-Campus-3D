@@ -3,6 +3,7 @@
 // turn towards the side lanes at different heights.
 import { M,V,B,quad,rod,pole,wall,sub,block,group,arch,reveal,sign,
   grille,parapet,steel,stone,frame,glazing,shopPane,rail } from './details.js';
+import { walk13, kofflerApron } from '../../../../simulation/campus/koffler-apron.js';
 import { hedge } from '../design.js';
 import { sortingBin } from '../../streets/furnishings/myhal-east.js';
 import { fan } from './energy.js';
@@ -168,10 +169,23 @@ export function house13(){
     grille(f,x+0.087,x+1.287,13.695,14.344,0.607,frame,0.115);
   }
   // Forecourt and concrete walk, with a narrow paver band on the axis.
-  B(190.116,-101.732,0.061,200.517,-94.129,0.177,plinth);
+  B(190.116,-101.732,0.061,walk13.slab,-94.129,0.177,plinth);
   B(199.821,-94.142,0.089,202.232,-86.815,0.179,plinth);
-  B(192.523,-99.813,0.154,207.113,-96.917,0.184,new M(0x9e978c,0.0216));
-  for(let i=0;i<8;i++)B(192.654+1.811*i,-101.463,0.174,192.673+1.811*i,-94.148,0.179,seam);
+  const w=walk13,band=new M(0x9e978c,.0216);
+  B(w.front,w.south,.154,w.slab,w.north,w.top,band);
+  const edge=(x,y)=>new V(x,y,kofflerApron(x,y));
+  const foot=p=>new V(p.x,p.y,w.bed);
+  for(const [l,r] of [[w.slab,w.slope],[w.slope,w.end]]){
+    const a=edge(l,w.south),b=edge(r,w.south),c=edge(r,w.north),d=edge(l,w.north);
+    quad(a,b,c,d,band);
+    quad(foot(a),foot(b),b,a,band);
+    quad(foot(c),foot(d),d,c,band);
+    if(r===w.end)quad(foot(b),foot(c),c,b,band);
+  }
+  // The joints stop at the edge of this slab. Continuing through the
+  // approach left dark strips suspended above the brick road.
+  for(let x=192.654;x+.019<=w.slab;x+=1.811)
+    B(x,-101.463,.174,x+.019,-94.148,.179,seam);
   for(const y of [-96.079]){
     pole(193.554,y,0.15,1.135,0.081,yellow,10);
     block(193.473,y-0.087,193.641,y+0.087);

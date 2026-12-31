@@ -1,3 +1,4 @@
+import {bedfordAt} from '../../../../simulation/campus/bedford-road.js';
 // TTC, St George station, Bedford Road. The surveyed 359578 is the
 // south brick wing only. Continue the bus-side wall and the two roofs to
 // the limits of 359577/579. The doors remain shut at the edge of the map.
@@ -237,7 +238,7 @@ export function busLoop() {
     [615.53, 714.32],
   ];
   B(608.133, 695.843, 0.013, 653.629, 728.158, 0.147, lane);
-  B(653.025, 712.017, 0.042, 661.476, 721.911, 0.157, lane);
+  // The bus outlet meets this apron at x=653.629.
   for (const [p, h] of [
     [bay, 3.063],
     [island, 2.376],
@@ -272,32 +273,13 @@ export function busLoop() {
 function street() {
   const pavement = new M(0xaaa59b, 0.0214),
     stripe = new M(0xd8d0bb, 0.245);
-  B(654.941, 641.782, 0.059, 658.231, 685.734, 0.174, pavement);
-  B(653.548, 685.74, 0.069, 658.229, 697.613, 0.171, lane);
-  B(653.606, 697.62, 0.061, 658.228, 712.128, 0.178, pavement);
-  B(658.229, 641.815, 0.049, 671.403, 724.194, 0.118, lane);
-  B(671.399, 641.796, 0.038, 675.88, 659.951, 0.175, pavement);
-  B(671.411, 683.907, 0.046, 675.883, 718.219, 0.174, pavement);
-  B(653.91, 721.001, 0.052, 658.066, 727.96, 0.173, pavement);
-  for (const [a, b] of [
-    [641.883, 685.638],
-    [697.642, 711.962],
-    [721.014, 727.616],
-  ]) {
-    B(658.089, a, 0.107, 658.273, b, 0.212, light);
-    for (let t = a + 0.414; t < b - 0.117; t += 1.716) B(655.016, t, 0.173, 658.07, t + 0.018, 0.18, stone);
-  }
-  B(671.253, 642.047, 0.107, 671.473, 719.823, 0.208, light);
-  B(664.331, 646.362, 0.114, 664.406, 688.552, 0.122, yellow);
-  B(665.081, 688.55, 0.114, 665.15, 709.429, 0.124, yellow);
-  for (let j = 0; j < 10; j++) {
-    const x = 658.512 + j * 1.274;
-    B(x, 642.117, 0.109, x + 0.689, 644.57, 0.124, stripe);
-  }
-  B(658.295, 645.145, 0.118, 664.276, 645.507, 0.126, stripe);
-  for (const y of [664.17, 676.714, 685.349, 697.772, 712.231]) {
-    B(657.628, y - 0.067, 0.115, 658.216, y + 0.058, 1.003, metal);
-    B(657.698, y - 0.007, 0.99, 658.152, y + 0.015, 1.091, steel);
+  // EOR 6415, both sidewalks, the crossover and the bus entrance
+  // share the Bedford profile in bloor-carriageway. Keep the guards
+  // entirely behind the kerb as the street bends toward the TTC loop.
+  for (const y of [664.17, 676.714, 685.12, 698.162, 711.71]) {
+    const x=bedfordAt(y)[1]-.26;
+    B(x-.588,y-.067,.115,x,y+.058,1.003,metal);
+    B(x-.518,y-.007,.99,x-.064,y+.015,1.091,steel);
   }
   for (const x of [638.412, 641.118, 643.771]) {
     B(x - 0.052, 698.691, 0.143, x + 0.053, 704.011, 0.161, stripe);
@@ -306,7 +288,7 @@ function street() {
   B(604.125, 661.328, 0.037, 616.148, 694.835, 0.143, lane);
   for (let y = 667.173; y < 696.533; y += 2.642) B(604.398, y, 0.139, 609.51, y + 0.07, 0.155, stripe);
   for (let y = 673.072; y < 695.441; y += 2.578) B(627.458, y, 0.144, 632.874, y + 0.071, 0.153, stripe);
-  B(633.511, 641.793, 0.052, 654.956, 644.885, 0.174, pavement);
+  B(633.511, 641.793, 0.052, 654.941, 644.885, 0.174, pavement);
   B(632.121, 641.803, 0.052, 634.163, 648.622, 0.174, pavement);
 }
 

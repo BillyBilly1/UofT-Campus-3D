@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UofT Campus 3D · 街区建筑复核</title>
+<style>
+:root{--ink:#182f38;--line:#d2d9d5;--paper:#f8f8f3;--ink2:#547077;--accent:#cc4d2b;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:14px}
+*{box-sizing:border-box}body{margin:0}header{display:flex;align-items:center;gap:22px;padding:15px 22px;border-bottom:1px solid var(--line);background:#fff}
+header h1{font-size:19px;margin:0 auto 0 0;letter-spacing:-.02em}header b{font-size:12px;letter-spacing:.16em;color:var(--accent)}
+a{color:#11695c;text-underline-offset:3px}main{display:grid;grid-template-columns:315px 1fr 338px;height:calc(100dvh - 57px);min-height:460px}nav,article{background:#fff;overflow:auto}nav{display:flex;flex-direction:column;border-right:1px solid var(--line)}
+section{padding:16px}article{border-left:1px solid var(--line);padding:21px}input,select,button{font:inherit;color:inherit;border:1px solid var(--line);background:white;border-radius:5px;padding:8px}button{cursor:pointer}input{width:100%;margin-bottom:8px}select{max-width:50%;flex:1}.row{display:flex;gap:6px}#total{font-size:13px;margin:12px 0 0;color:var(--ink2)}
+#list{overflow-y:auto}#list button{width:100%;text-align:left;border:0;border-radius:0;border-top:1px solid #e4e8e5;display:block;padding:11px 16px}#list button:hover{background:#faf5ea}#list button.on{box-shadow:inset 4px 0 var(--accent);background:#fff1e6}#list strong{font-weight:600;line-height:1.4;display:block;margin-top:5px;overflow-wrap:anywhere}small{font-size:12px;color:var(--ink2);line-height:1.6}.dot{border-radius:40%;width:10px;height:10px;display:inline-block;margin-right:5px}
+#map{isolation:isolate;position:relative;overflow:hidden;background:#eef0e9;min-height:370px}svg{display:block;width:100%;height:100%;touch-action:none;cursor:grab}svg:active{cursor:grabbing}
+#legend,.controls,.credits{position:absolute;z-index:1;left:12px}#legend{display:flex;flex-wrap:wrap;gap:10px;padding:10px;background:#fffffff5;top:12px;border:1px solid var(--line);font-size:12px;border-radius:6px;right:12px}
+.controls{display:grid;gap:4px;top:98px}.controls button{width:38px;height:37px;font-size:18px;box-shadow:0 1px 6px #1835320d}
+.credits{font-size:11px;bottom:12px;right:12px;background:#ffffffed;border:1px solid var(--line);line-height:1.6;padding:7px 9px;border-radius:4px}
+path{stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}.lot{cursor:pointer;stroke:#f7f8ef;stroke-width:.63;fill-rule:evenodd}.lot:hover,.lot.on{stroke:#9c260a;stroke-width:2.4;fill:#ff895e}.lot.dim{opacity:.18;pointer-events:none}
+text{paint-order:stroke;stroke:#eef0e9;stroke-width:5;fill:#496068;font-size:16px;letter-spacing:1px;font-weight:500;pointer-events:none}
+h2{font-size:21px;line-height:1.35;margin:8px 0 10px;overflow-wrap:anywhere}h3{font-size:12px;color:var(--ink2);letter-spacing:.05em;margin:0 0 6px}p{margin:5px 0;font-size:14px;line-height:1.65;overflow-wrap:anywhere}.block{border-top:1px solid #e2e6e3;margin-top:14px;padding-top:14px}.muted{font-size:13px;color:#53686a}.badge{display:inline-block;border:1px solid var(--line);padding:4px 7px;font-size:12px;border-radius:4px;margin-bottom:9px}
+article img{width:100%;display:block;margin:7px 0 1px;border-radius:3px;aspect-ratio:16/9;object-fit:contain;background:#17252a}details{padding:10px 0;font-size:13px;overflow-wrap:anywhere}summary{cursor:pointer;color:var(--ink2)}code{font-variant-numeric:tabular-nums;font-size:12px}
+.compare{display:block;width:100%;margin-top:12px;background:#11695c;color:#fff;border:0;padding:10px}
+.compare:hover{background:#165048}
+.thumbnail{display:block;border:0;padding:0;width:100%;cursor:zoom-in;margin:7px 0}.thumbnail img{margin:0}.thumbnail~a{font-size:12px;margin-right:1em}
+#viewer{background:#14242a;color:#fff;width:min(1600px,96vw);max-width:none;border:0;padding:0;max-height:97dvh;border-radius:9px;overflow:auto}
+#viewer::backdrop{background:#061016cc}
+#viewer .row{align-items:center;justify-content:space-between;padding:10px 15px;gap:12px}
+#viewer button{background:#233c45;border-color:#547077;white-space:nowrap}
+#viewer a{color:#b1e6d8}#viewer small{color:#c5d7db;display:block;overflow-wrap:anywhere}#viewer strong{overflow-wrap:anywhere}
+#wipe{position:relative;width:100%;height:min(73dvh,54vw,900px);background:#081318;--split:50%}
+#wipe img,#wipe input{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#wipe input{opacity:0;cursor:ew-resize;margin:0;padding:0;touch-action:pan-y}
+#wipe:focus-within{outline:2px solid #9eded0;outline-offset:-2px}
+#old{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#wipe:after{content:"";position:absolute;left:clamp(0px,var(--split),100% - 2px);height:100%;width:2px;background:#fff;box-shadow:0 0 5px #112;pointer-events:none}
+#wipe b{position:absolute;top:10px;left:10px;font-size:12px;padding:5px 8px;background:#0d232beb;border-radius:4px}
+#wipe b+b{left:auto;right:10px}
+#viewer .hint{font-size:12px;text-align:center;color:#b9cdcf}
+@media(max-width:650px),(max-height:460px){#viewer .row{padding:6px 10px}#viewer .hint{display:none}#viewer button{padding:5px}#viewer{font-size:13px}}
+@media(max-width:1070px){main{grid-template-columns:241px 1fr 271px}header{gap:13px;padding:15px}article{padding:14px}header b{display:none}#legend{gap:6px}}
+@media(max-width:790px){main{height:auto;grid-template-columns:1fr;grid-template-rows:auto 54vh auto}#list{display:flex}#list button{min-width:200px}nav section{padding:10px}header{flex-wrap:wrap}header h1{width:100%;font-size:17px}nav{max-height:247px}article{overflow:visible}.controls{top:82px}}
+</style>
+<header><b>UOFT CAMPUS 3D</b><h1>Spadina 至 Yonge · 建筑复核</h1><a href="../../qa/campus-detail/index.html">校园建筑对照</a><a href="progress.csv">进度表</a><a href="masses.csv">市府体块</a><a href="README.md">范围与来源</a></header>
+<main>
+<nav><section>
+<input type=search id=q placeholder="搜索门牌、名称、商铺、编号" aria-label="搜索建筑">
+<div class=row><select id=sector aria-label="街区"><option value="">全部街区</option></select><select id=stage aria-label="进度"><option value="">全部进度</option></select></div>
+<div id=total></div></section><div id=list></div>
+</nav>
+<div id=map>
+<div id=legend></div>
+<div class=controls><button id=in title="放大">+</button><button id=out title="缩小">−</button><button id=reset title="查看全区">⌂</button></div>
+<svg xmlns="http://www.w3.org/2000/svg" id=plan aria-label="可缩放的街区建筑轮廓图"></svg>
+<div class=credits>点选建筑，滚轮缩放，拖动平移。北向上，边线按道路中心线。<br>
+© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://open.toronto.ca/open-data-licence/">City of Toronto Open Data</a></div>
+</div>
+<article id=detail></article>
+</main>
+<dialog id=viewer aria-labelledby=subject>
+<div class=row><div><strong id=subject></strong><small id=camera aria-live=polite></small></div><button id=closeViewer>关闭</button></div>
+<div id=wipe>
+<img id=current alt="本次实机"><img id=old alt="改动前">
+<b>改动前</b><b>本次实机</b>
+<input type=range min=0 max=100 id=split value=50 aria-label="拖动对比同一机位的两版画面">
+</div>
+<div class=row>
+<button id=prev>上一张</button><a id=beforeFile target=_blank rel=noopener>旧图 ↗</a>
+<span class=hint>拖动画面比较 · 翻页用 Page Up 和 Page Down</span>
+<a id=afterFile target=_blank rel=noopener>新图 ↗</a><button id=next>下一张</button>
+</div>
+</dialog>
+<script src=review-data.js></script>
+<script src=review.js></script>
+</html>

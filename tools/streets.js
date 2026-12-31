@@ -7,6 +7,7 @@ import { gunzipSync } from 'node:zlib';
 // Local display translations for the named centre lines in walks.json.gz.
 // Keep the original spelling and geometry for the English label.
 const names = {
+  'Palmerston Boulevard':'帕默斯顿林荫道', 'Palmerston Avenue':'帕默斯顿大道',
   'Markham Street':'马克姆街', 'Bathurst Street':'巴瑟斯特街', 'Loretto Lane':'洛雷托巷',
   'Lippincott Street':'利平科特街', 'Albany Avenue':'奥尔巴尼大道', 'Croft Street':'克罗夫特街',
   'Borden Street':'博登街', 'Howland Avenue':'霍兰大道', 'Brunswick Avenue':'布伦瑞克大道',
@@ -100,7 +101,7 @@ export function campusStreets() {
     for(const [s,short] of [[-1,south],[1,north]]) {
       if(!short) continue;
       const name=short.replace(/ St$/,' Street').replace(/ Ave$/,' Avenue').replace(/ Rd$/,' Road')
-        .replace(/ Pl$/,' Place').replace('St George','St. George').replace('Queens Park',"Queen's Park");
+        .replace(/ Pl$/,' Place').replace(/ Blvd$/,' Boulevard').replace('St George','St. George').replace('Queens Park',"Queen's Park");
       if (!names[name]) throw Error('Missing Chinese street name for '+name);
       const title=names[name]+' · '+name;
       if(streets.some(([label,,points])=>label===title&&points.some(([u,t])=>Math.abs(u-x)<12&&s*(t-y)>4&&s*(t-y)<length)))continue;

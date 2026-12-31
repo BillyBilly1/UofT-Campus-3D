@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>UofT Campus 3D · 两区实机图册</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, sans-serif;
+      background: #101818;
+      color: #e7efe9;
+      --muted: #aec1ba;
+      --gold: #f1c67e;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0 auto;
+      padding: 0 3.5vw 24px;
+      max-width: 2050px;
+    }
+    header,
+    .tools,
+    footer,
+    .line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header {
+      justify-content: space-between;
+      padding: 21px 0 18px;
+      border-bottom: 1px solid #30403f;
+    }
+    b {
+      color: var(--gold);
+      font-size: 14px;
+      letter-spacing: 0.14em;
+    }
+    small,
+    p,
+    output {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    header a {
+      font-size: 14px;
+      margin-left: 12px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 25px;
+    }
+    h1 {
+      font-size: clamp(18px, 1.6vw, 30px);
+      font-weight: 570;
+      margin: 0;
+      letter-spacing: 0.01em;
+    }
+    .line {
+      margin: 18px 0 12px;
+      min-height: 42px;
+      justify-content: space-between;
+    }
+    button,
+    select,
+    input,
+    .play {
+      font: inherit;
+      font-size: 14px;
+      line-height: 1.25;
+      background: #1d2b29;
+      border: 1px solid #37504b;
+      color: #eef6f2;
+      padding: 9px 14px;
+      border-radius: 6px;
+    }
+    button:hover,
+    .play:hover {
+      border-color: var(--gold);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--gold);
+    }
+    button[aria-pressed='true'],
+    .play {
+      background: var(--gold);
+      color: #191b19;
+    }
+    #photo {
+      display: block;
+      width: 100%;
+      object-fit: contain;
+      max-height: calc(100vh - 265px);
+      aspect-ratio: 1694/935;
+      background: #070e0e;
+      border-radius: 6px;
+    }
+    footer {
+      justify-content: space-between;
+      margin: 15px 0;
+    }
+    aside {
+      margin-top: 18px;
+    }
+    aside .tools {
+      margin-bottom: 9px;
+    }
+    input {
+      flex: 1;
+      min-width: 100px;
+      width: 130px;
+    }
+    #plot {
+      display: block;
+      width: 100%;
+      background: #14211f;
+      border: 1px solid #324341;
+      border-radius: 7px;
+      margin-top: 10px;
+    }
+    #plot circle {
+      cursor: pointer;
+      fill: #69998e;
+      stroke: #14211f;
+      stroke-width: 0.9;
+    }
+    #plot circle:hover,
+    #plot circle.chosen {
+      fill: var(--gold);
+      stroke: #faebd4;
+      stroke-width: 1.4;
+    }
+    #results {
+      height: clamp(170px, calc(100vh - 510px), 600px);
+      overflow: auto;
+      border-bottom: 1px solid #31453f;
+      scrollbar-color: #36504a #111b1a;
+    }
+    #results button {
+      display: block;
+      border: none;
+      border-radius: 0;
+      background: none;
+      color: #c9d8d2;
+      line-height: 1.35;
+      text-align: left;
+      width: 100%;
+      padding: 9px 8px;
+      border-bottom: 1px solid #25332f;
+      font-size: 13px;
+    }
+    #results button:hover,
+    #results button[aria-pressed='true'] {
+      background: #263936;
+      color: #f4cf91;
+    }
+    #pose {
+      font-variant-numeric: tabular-nums;
+    }
+    #count {
+      display: block;
+      margin: 6px 0;
+    }
+    @media (max-width: 1000px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      aside {
+        margin-top: 0;
+      }
+      #plot {
+        max-width: 400px;
+      }
+      #results {
+        height: 198px;
+      }
+      header {
+        padding: 12px 0;
+      }
+      .line {
+        margin-top: 10px;
+      }
+      .play {
+        padding: 8px;
+      }
+      #photo {
+        max-height: none;
+      }
+    }
+  </style>
+  <header>
+    <div><b>UOFT CAMPUS 3D</b>　<small id="totals">09　实机图册</small></div>
+    <div><a href="index.html">改造前后对照 ↗</a><a href="../../docs/atlas.html">建模地图 ↗</a></div>
+  </header>
+  <main>
+    <section>
+      <div class="line">
+        <h1 id="title" aria-live="polite"></h1>
+        <div class="tools" id="times"><button>日间</button><button>斜阳</button><button>入夜</button></div>
+      </div>
+      <a id="original" title="打开原始 PNG" target="_blank" rel="noopener"><img id="photo" alt="" /></a>
+      <footer>
+        <div class="tools">
+          <button id="prev" aria-label="上一站">← 上一站</button><button id="next" aria-label="下一站">下一站 →</button>
+        </div>
+        <output id="pose"></output><a class="play" id="open" target="_blank" rel="noopener">到这里漫游 ↗</a>
+      </footer>
+      <p>
+        日间保留默认视角，斜阳与入夜分别转向取景。点击图片查看原始截图。方向键切站，数字键 1、2、3 切换时段。<br />来自解压后的同一离线游戏，采用
+        WebGPU 平衡画质。漫游入口复用拍摄时的位置和视角，车辆、门扇和树叶可能随时间变化。
+      </p>
+    </section>
+    <aside>
+      <div class="tools">
+        <select aria-label="街区" id="zone">
+          <option value="Campus">校园</option>
+          <option value="Chinatown">唐人街</option></select
+        ><input type="search" id="find" placeholder="地点或 M 编号" aria-label="查找地点" />
+      </div>
+      <small id="count" role="status"></small>
+      <div id="results"></div>
+      <svg id="plot" viewBox="0 0 300 212" aria-label="本区落点分布"></svg>
+      <small>落点按本区坐标排列，点选圆点可跳转。上下层可能重叠，可用编号区分。</small>
+    </aside>
+  </main>
+  <script>
+    const catalogue=/* VIEWS */;
+    document.getElementById('totals').textContent = `09　实机图册　·　${catalogue.length} 站　${catalogue.length * 3} 张`;
+    const el=id=>document.getElementById(id);
+    const times=[...el('times').children];
+    const requested=location.hash.slice(1).split('/');
+    let active=catalogue.find(r=>r.name===requested[0])||catalogue.find(r=>r.name==='Ca-109');
+    let time=[0,1,2].includes(+requested[1])?+requested[1]:0;
+    el('zone').value=active.zone;
+    let filtered=[];
+    function render(scroll=true){
+     const frame=active.frames[time], c=frame.camera;
+     el('title').textContent='M'+active.stop+'　'+active.title;
+     el('original').href=el('photo').src=frame.src;
+     el('photo').alt=el('title').textContent+' · '+times[time].textContent;
+     el('open').href=frame.url;
+     el('pose').textContent='X '+c[0]+'　Y '+c[1]+'　Z '+c[2]+' m　／　'+c[3]+'°　'+c[4]+'°';
+     times.forEach((b,i)=>b.setAttribute('aria-pressed',i===time));
+     for(const b of el('results').children){
+      const yes=b.dataset.name===active.name;b.setAttribute('aria-pressed',yes);
+      if(yes&&scroll){const list=el('results');list.scrollTop+=b.getBoundingClientRect().top-list.getBoundingClientRect().top-list.clientHeight/2+b.offsetHeight/2}
+     }
+     document.querySelectorAll('circle').forEach(c=>c.classList.toggle('chosen',c.dataset.name===active.name));
+     location.replace('#'+active.name+'/'+time);
+    }
+    function show(r){active=r;render()}
+    function filter(reset){
+     const all=catalogue.filter(r=>r.zone===el('zone').value);
+     const q=el('find').value.trim().toLowerCase(), exact=q.match(/^m?([0-9]+)$/);
+     filtered=all.filter(r=>exact?r.stop===Number(exact[1]):r.title.toLowerCase().includes(q));
+     el('count').textContent=filtered.length?'找到 '+filtered.length+' 站，共 '+all.length+' 站':'没有匹配地点，保留上一张照片';
+     el('prev').disabled=el('next').disabled=filtered.length<2;
+     el('results').replaceChildren();el('plot').replaceChildren();
+     const xs=all.map(r=>r.frames[0].camera[0]),ys=all.map(r=>r.frames[0].camera[1]);
+     const range=a=>Math.max(...a)-Math.min(...a);
+     const scale=Math.min(272/range(xs),185/range(ys));
+     for(const r of filtered){
+      const b=document.createElement('button');b.dataset.name=r.name;b.textContent='M'+r.stop+'　'+r.title;b.onclick=()=>show(r);el('results').append(b);
+      const [x,y]=r.frames[0].camera,svg=tag=>document.createElementNS('http://www.w3.org/2000/svg',tag);
+      const p=svg('circle');p.dataset.name=r.name;p.setAttribute('cx',150+(x-Math.min(...xs)-range(xs)/2)*scale);p.setAttribute('cy',106-(y-Math.min(...ys)-range(ys)/2)*scale);p.setAttribute('r',all.length>100?3.5:5);
+      const text=svg('title');text.textContent=b.textContent;p.append(text);p.onclick=b.onclick;el('plot').append(p);
+     }
+     if(filtered.length&&(reset||!filtered.includes(active)))active=filtered[0];
+     render();
+    }
+    function move(d){if(filtered.length)show(filtered[(filtered.indexOf(active)+d+filtered.length)%filtered.length])}
+    el('zone').onchange=()=>{el('find').value='';filter(true)};
+    el('find').oninput=()=>filter(false);
+    el('next').onclick=()=>move(1);el('prev').onclick=()=>move(-1);
+    times.forEach((b,i)=>b.onclick=()=>{time=i;render(false)});
+    addEventListener('keydown',e=>{
+     if(e.altKey||e.ctrlKey||e.metaKey||['INPUT','SELECT'].includes(e.target.tagName))return;
+     if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowLeft')move(-1);else if(/^[123]$/.test(e.key))times[+e.key-1].click();
+    });
+    filter(false);
+  </script>
+</html>

@@ -16,6 +16,8 @@ import {
   branchStreet,
   axisZone,
   axisHeight,
+  westSurface,
+  westLink,
   profile,
   subway,
   junctions,
@@ -83,7 +85,7 @@ for (const [x, y, s] of subway)
   else if (s === 2) box(x - 2.75, y, 2.81, 1.27);
   else box(x, y + s * 2.75, 1.27, 2.81);
 for (const j of junctions)
-  if (j[7]) {
+  if (j[7] && !j[8]) {
     const [c, w] = profile(j[0]);
     for (const s of [-1, 1]) {
       const d = s * (w + 1.36),
@@ -130,13 +132,13 @@ export function inside(x, y, ring, margin = 0.239) {
 }
 export const arcade = (x, y) => x > 922.9 && x < 927.8 && y > 673.32 && y < 705;
 export const inExtension = (x, y) => axisZone(x, y) || arcade(x, y);
-export function axisBlocked(x, y) {
-  if (!inExtension(x, y)) return true;
+export function axisBlocked(x, y, district = false) {
+  if (!district && !inExtension(x, y)) return true;
   const [c, w, m] = profile(y),
     d = Math.abs(x - c);
-  if (y > 1397 || y < -1525) return true;
-  if (d > (y > 0 ? 44 : 57)) {
-    let link = y < 0 && branchStreet(x, y, 3.21);
+  if (!district && (y > 1397 || y < -1525)) return true;
+  if (!district && d > (y > 0 ? 44 : 57)) {
+    let link = y < 0 ? branchStreet(x,y,3.21) : westSurface(x,y)!=null || westLink(x,y);
     for (const j of junctions)
       if (d < j[x < c ? 2 : 3] - 0.8 && Math.abs(crossY(j, x - c) - y) < j[4] + 4.3) {
         link = true;

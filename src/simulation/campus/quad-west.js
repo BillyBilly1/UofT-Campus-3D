@@ -27,6 +27,15 @@ function glenStairs(x,y,...section){
 // Each flight starts at the sill or a side of the raised platform.
 // [outward normal, centre along that side, width, going]
 export const westPorches = {
+  henry64: landing(580.55,-492.5,0,1,3.972,7.753,-1.146,.019,6,1.094,[[0,5.836,3.721,.284]]),
+  henry60: landing(580.74,-505.29,0,1,.276,11.35,-2.635,.022,5,.915,[[0,1.54,1.779,.298],[0,10.08,1.761,.298]]),
+  henry56: landing(580.95,-517.91,0,1,3.749,7.737,-1.181,.026,4,.808,[[0,5.744,3.912,.301]]),
+  henryPair: landing(581.112,-456.021,0,1,3.708,7.768,-.091,1.186,5,.976,[[0,5.737,4.04,.293]]),
+  crowther: landing(440.648,474.344,0,1,5.603,9.163,-1.167,.882,6,1.084,[[0,7.297,2.184,.289]]),
+  gluskin: landing(436.67,470.344,0,1,-2.557,2.557,-1.397,0,4,.806,[[0,0,3.848,.313]]),
+  lambda: landing(441.4,502.34,0,1,-1.436,1.436,-1.104,0,5,.982,[[0,0,1.909,.293]]),
+  ernescliff: landing(433.24,517.136,0,1,-3.142,3.132,-1.741,0,5,.985,[[0,0,3.126,.307]]),
+  kirkland: landing(444.747,559.647,0,1,-1.063,1.082,-1.228,0,4,.816,[[0,0,1.593,.309]]),
   glen15: washOdd(226.45,284.97,0.37,8.17,-1.86,0,5,0.988,[[0,2.12,1.636,0.297]]),
   playground: washEven(227.7,270.22,11.04,17.31,-1.74,0,4,0.824,[[0,12.81,2.13,0.33]]),
   learning: washOdd(240.35,284.51,0,4.86,-1.99,0,4,0.825,[[0,2.35,4.36,0.322]]),
@@ -112,6 +121,30 @@ export const westPorches = {
   veranda: huron(333.25, 547.72, 0.311, 5.763, 0.06, 1.92, 7, 1.327, [[0, 1.786, 1.888, 0.305]]),
 };
 
+// Kwong Centre. The two insect screens are made of 7 and 9 mm strips.
+// Their widths are below a single 25 mm skyline tick. Keep the real
+// geometry for near rendering and flight, including the holes between
+// the wires and the completely open space between the two balconies.
+export const verandaSide={along:10.165,depth:4.811,span:8.027};
+export const verandaWires=[];
+for (const [z,top] of [[2.376,4.042],[5.923,8.027]]) {
+  const width=verandaSide.span;
+  for(let x=.181;x<width-.134;x+=.087)verandaWires.push([x,x+.009,-.008,z,top]);
+  for(let h=z+.04;h<top;h+=.103)verandaWires.push([.177,width-.125,-.007,h,h+.007]);
+}
+
+export function verandaContact(x,y,z,radius) {
+  const f=westPorches.veranda;
+  const u=x-f.x-verandaSide.depth,v=y-f.y+verandaSide.along;
+  if(u< -radius||u>verandaSide.span+radius||Math.abs(v)>radius+.008)return false;
+  const r2=radius*radius;
+  for(const [a,b,d,low,high] of verandaWires) {
+    const dx=Math.max(0,a-u,u-b),dz=Math.max(0,low-z,z-high);
+    if(dx*dx+dz*dz+(d-v)*(d-v)<r2)return true;
+  }
+  return false;
+}
+
 // East verge from the surveyed sidewalk to each front landing, the two
 // narrow bpNichol passages and the service courts beyond the kitchens.
 // Only these slices rise above the old lawn. Keep the through sidewalk.
@@ -136,7 +169,7 @@ export const huronCourts = [
   [327.866, 490.434, 352.549, 491.796, 0.131, 0],
   [359.892, 492.745, 378.706, 534.872, 0.129, 0],
   [358.51, 505.972, 359.906, 528.462, 0.128, 0],
-  [367.997, 534.868, 387.073, 535.379, 0.129, 0],
+  [367.997, 534.872, 387.073, 535.379, 0.129, 0],
   [378.101, 535.354, 387.151, 561.39, 0.134, 0],
   [362.474, 547.497, 378.108, 561.396, 0.131, 0],
   [330.844, 559.24, 362.481, 561.378, 0.132, 0],
@@ -209,7 +242,9 @@ function parishCourt(x, y) {
   return null;
 }
 function porchSurface(x, y) {
-  if ((x < 238 || x > 246 || y < 266 || y > 271) &&
+  if ((x < 579.5 || x > 585.7 || y < -518.1 || y > -448.05) &&
+      (x < 432 || x > 450 || y < 467 || y > 562) &&
+      (x < 238 || x > 246 || y < 266 || y > 271) &&
       (x < 217 || x > 241 || y < 284 || y > 290) &&
       (x < 217 || x > 266 || y < 303 || y > 314) &&
       (x < 163 || x > 171 || y < 307 || y > 370) &&
@@ -224,7 +259,22 @@ function porchSurface(x, y) {
     if (Math.abs(x - f.x) > (northSouth ? 7 : 15) || Math.abs(y - f.y) > (northSouth ? Math.max(15,f.b+0.33) : 9)) continue;
     const dx = x - f.x, dy = y - f.y;
     const u = dx * f.c + dy * f.s, v = dy * f.c - dx * f.s;
+    if (f === westPorches.massey) {
+      // The two flights run in opposite directions. The projecting stone
+      // caps, the sloped iron rails and the recessed doorway are separate.
+      for (const [side, centre, , run] of f.flights) {
+        const edge = side < 0 ? f.a : f.b;
+        const along = side * (u - edge);
+        if (Math.abs(along - .077) < .437 && v > f.front - .18 && v < f.front + .573) return -1;
+        if (along >= -.113 && along <= (f.count - 1) * run + .113 &&
+            (Math.abs(v - (centre + .812)) < .173 || Math.abs(v - (f.front + .129)) < .173)) return -1;
+        const column = (f.a + f.b) / 2 + side * 1.224;
+        if (Math.abs(u - column) < .384 && v > -.511 && v < .21) return -1;
+      }
+    }
     if (u > f.a - 0.1 && u < f.b + 0.1 && v > f.front - 0.08 && v < f.rear + 0.28) {
+      // The outer balusters of the timber porch stand inside the stair slab.
+      if (f === westPorches.crowther && (u < f.a + .404 || u > f.b - .392)) return -1;
       if (v > f.rear - 0.21 || u < f.a + 0.13 || u > f.b - 0.13 || v < f.front + 0.2) {
         if (v > f.rear - 0.21) return -1;
         // Leave a gap only at the head of a real flight.
@@ -723,7 +773,9 @@ export const sussexOldTrees=[
   [194.516,380.168,5,0.475,0.911,1.039],
   [203.646,380.232,4,1.672,0.91,1.197],
   [211.265,380.157,5,0.849,0.557,0.716],
-  [216.719,380.255,0,-0.938,0.932,1.313],
+  // Toronto TOPO_TREE record 931722, east of lane 43103. The soil bed
+  // ends at the grass boundary before sidewalk 12395.
+  [218.275,381.819,0,-0.938,0.932,1.313,[.35,.45,.108]],
   [197.814,366.653,3,1.527,1.119,1.535],
   [220.093,380.536,4,-1.376,0.729,0.942],
   [224.509,350.959,0,1.315,1.072,1.524],
@@ -1525,6 +1577,19 @@ function washingtonRail(x, y) {
   return false;
 }
 export function westPassage(x, y) {
+  if (x > 579.5 && x < 585.7 && y > -518.1 && y < -448.05) {
+    const z=porchSurface(x,y);
+    if (z !== null) return z<0;
+  }
+  if (x > 431 && x < 451 && y > 456 && y < 596) {
+    const z = porchSurface(x,y);
+    if (z !== null) return z < 0;
+    if (Math.abs(y-588.4)<1.312 && x>=444.25 && x<449.61) return x<444.654;
+    // The canopy posts flanking 162, and the thin stone fins at 156.
+    if (Math.abs(x-447.9)<.26 && (Math.abs(y-586.48)<.26 || Math.abs(y-594.273)<.26))return true;
+    if (x>434.196 && x<435.143 && Math.abs(y-517.136)>1.723 && Math.abs(y-517.136)<5.292)return true;
+    if (x>433.285 && x<433.839 && y>493.01 && y<494.145)return true;
+  }
   if(y>=213&&y<=291&&x>=163&&x<=261.5){
     const h=southGlenSurface(x,y);
     if(h!==null)return h<0;
@@ -1600,7 +1665,12 @@ export function westPassage(x, y) {
     if (x > 327.863 && x < 329.965 && y > 476.351 && y < 477.753) return true;
     if (x > 331.414 && x < 334.721 && y > 471.609 && y < 473.273) return true;
     if (x > 329.126 && x < 329.679 && y > 478.402 && y < 478.859) return true;
-    if (x > 354.048 && x < 356.667 && y > 462.216 && y < 466.51) return x > 356.102;
+    if (x > 354.048 && x < 356.667 && y > 462.216 && y < 466.51) {
+      // Parish Hall. The two brick pilasters project 139 mm west
+      // of the wall. Keep the 2.081 m door between them reachable.
+      const gap=Math.max(0,Math.abs(Math.abs(y-464.382)-1.361)-.104);
+      return x>356.102 || Math.max(0,356.028-x)**2+gap*gap<.24**2;
+    }
     if (x > 385.693 && y > 453.516 && y < 476.711) return x < 386.219;
     if (x > 375.578 && x < 376.197 && y > 474.973 && y < 485.268) return true;
   }

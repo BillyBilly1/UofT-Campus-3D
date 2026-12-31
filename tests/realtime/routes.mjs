@@ -1,3 +1,4 @@
+import {east,north} from '../../src/simulation/spadina-origin.js';
 // Absolute wall-clock paths. No fixed render timestep or repeated frames.
 import { shots, pose } from '../../tools/film/shots.mjs';
 import { axisAt } from '../../src/simulation/campus/bloor-road.js';
@@ -32,6 +33,17 @@ export function route(key, t, campus = true) {
     s = Math.sin(a),
     c = Math.cos(a);
   switch (key) {
+    // Separate optional runs keep the original benchmark suite comparable.
+    case 'bloor_spadina':
+      return [124+33*s,627+5*c,2.1,92+81*s,8+6*c];
+    case 'dundas':
+      return [east+16+30*s,north-8-2*c,2.2,112+83*s,5+4*c];
+    case 'dupont':
+      return [128+2*s,1610-66*c,1.89,94+55*s,3+5*c];
+    case 'sullivan':
+      return [east+4.8+1.2*s,north-224+52*c,2.01,196+63*s,4+3*c];
+    case 'queen':
+      return [east-14+1.2*s,north-484+32*c,2.15,-64+79*s,4+6*c];
     case 'college':
       return [642 + 14 * s, -58 - 25 * c, 1.78 + 1.1 * (1 - c), 90 + 12 * s, 12 + 3 * s];
     case 'rotunda':
@@ -68,7 +80,7 @@ export function route(key, t, campus = true) {
     case 'pond':
       return [1704 + 13 * s, -862 + 1 * c, 2.4, -74 + 48 * s, -1 + 6 * c];
     case 'cross':
-      return campus ? [642 + 10 * s, -55 + 17 * c, 2, 90 + 60 * s, 9] : [132 + 16 * s, -5.5, 2.65, 180 + 64 * s, 5];
+      return t<15 || Math.floor((t-15)/20)%2 ? [642 + 10 * s, -55 + 17 * c, 2, 90 + 60 * s, 9] : [east+132 + 16 * s, north-5.5, 2.65, 180 + 64 * s, 5];
     case 'roam': {
       const x = 575 - 1100 * Math.cos((t * Math.PI) / 150);
       return [

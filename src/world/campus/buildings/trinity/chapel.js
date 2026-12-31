@@ -176,6 +176,7 @@ function bay(w, apse, n, door, bayId) {
   pier(-w / 2);
 }
 export function chapel() {
+  westReturn();
   const apex = v(676.632, 249.142, 19.414);
   const outline = [
     [671.017, 249.041],
@@ -309,4 +310,66 @@ export function chapel() {
   });
   B(666.231, 249.351, 10.028, 671.221, 263.706, 10.282, patina);
   B(666.274, 258.141, 12.089, 671.221, 263.641, 12.342, lead);
+}
+
+// Lower west return at the Hoskin apse. The two roof levels abut the
+// nave at x=671.017. T138549, T138551 and T138553 share the same masonry.
+function westReturn() {
+  function lightPair(x,lo,top) {
+    const r=.683, spring=top-.726;
+    face(v(x-r,.873,lo),X.scale(2*r),Z.scale(top-lo),dark);
+    face(v(x-r,.191,lo),X.scale(2*r),Z.scale(top-lo),glazing(upperPane));
+    spandrel(x,-.006,spring,r,.611,top,.391,grey,.48);
+    arch(x,-.11,spring,r,.611,.085,.306,ash,18,.48);
+    for(const s of sides) {
+      const c=x+s*.341;
+      B(x+s*r,-.087,lo,x+s*(r+.087),.47,spring,ash);
+      B(x+s*(r+.092),-.046,lo,x+s*(r+.146),.248,spring,bed);
+      arch(c,-.085,spring-.31,.267,.394,.062,.231,light,10,.48);
+      cusps(c,-.119,spring-.04,.247,ash);
+      diamonds(c,.277,lo+.067,spring-.202,.156,.177);
+      B(c-.28,.067,lo+.873,c+.28,.179,lo+.901,lead);
+      for(const z of [lo+.161,spring-.23])B(x+s*.645,-.135,z,x+s*.799,.226,z+.098,light);
+    }
+    B(x-.052,-.118,lo,x+.052,.251,spring+.312,ash);
+    B(x-.028,-.151,lo,x+.028,.097,spring+.296,light);
+    B(x-.894,-.226,lo-.138,x+.894,.486,lo+.019,ash);
+    B(x-.932,-.26,lo-.041,x+.932,.463,lo+.045,light);
+  }
+  function side(x,y,u,t,h,bays,seed) {
+    along(x,y,u,t,w=>{
+      const holes=[];
+      for(const c of bays) {
+        holes.push(opening(c,.683,1.546,4.073),opening(c,.683,5.819,8.517));
+      }
+      stonework(0,w,.005,h,seed,holes,true,.418);
+      for(const c of bays) {
+        lightPair(c,1.546,4.073);
+        lightPair(c,5.819,8.517);
+      }
+      for(const z of [.394,.632,4.506,h-.351,h-.128]) {
+        B(-.039,-.142,z,w+.037,.36,z+.107,ash);
+        B(-.07,-.172,z+.081,w+.066,.318,z+.134,light);
+      }
+      for(const x of [.139,w-.14]) {
+        for(let k=0;k<27;k++) {
+          const z=.13+k*(h-.367)/27;
+          B(x-.167,-.163,z,x+.164,.071,z+(h-.367)/27-.013,k%3?bed:ash);
+        }
+      }
+      B(-.068,-.169,h+.006,w+.068,.429,h+.085,lead);
+    });
+  }
+  side(666.68,249.35,671.017,249.374,10.264,[2.126],310);
+  side(666.62,257.98,666.68,249.35,10.264,[2.211,6.342],311);
+  side(666.59,263.54,666.62,257.98,12.321,[2.779],312);
+  side(671.017,263.57,666.59,263.54,12.321,[],313);
+  B(666.604,257.964,10.249,671.119,258.231,12.327,grey);
+  for(let j=0;j<6;j++) B(666.441+j*.772,249.399,10.281,666.477+j*.772,257.97,10.328,lead);
+  for(const y of [249.884,257.582,263.014]) {
+    const h=y>260?12.22:10.19;
+    pole(666.357,y,.321,h,.061,patina,8);
+    for(let t=.693;t<h;t+=1.453) B(666.264,y-.049,t,666.659,y+.049,t+.046,lead);
+    rod(v(666.357,y,.321),v(666.164,y,.193),.065,patina,8);
+  }
 }

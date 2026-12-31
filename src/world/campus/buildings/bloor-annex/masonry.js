@@ -1,3 +1,4 @@
+import {sevenSide,sevenUpper} from '../../spadina-west/subway-court.js';
 import {north27Upper,north27West,north27Front,north27Roof} from './north27.js';
 import {westUpper,westFront,westSide} from './west27.js';
 import {bookshopParapet} from './bmv-roof.js';
@@ -72,7 +73,14 @@ export function upper(w,pattern,h,roof,layers,m,style='',seed=23){
             panel(u,u+width/n,1.312,sill,head,mat(0x494749,.37914+(k%4)*.00004));
             if(k)B(u-.031,-.041,sill,u+.031,.159,head,zinc);
           }
-        }else opening(mid,0,sill,head,width,top,m,style.includes('=')||round?stone:lead,round,c==='d'?2:c==='t'||c==='w'?3:1,seed+i+7*j);
+        }else {
+          const key=seed+i+7*j;
+          // Avoid putting opening()'s generic blind behind the separate
+          // suites at 334. They use their own per-bay lengths and folds.
+          const special=seed===334&&pattern==='sddsdsdsdd';
+          opening(mid,0,sill,head,width,top,m,style.includes('=')||round?stone:lead,round,c==='d'?2:c==='t'||c==='w'?3:1,special&&key%4===1?key+2:key);
+        }
+        if(seed===334&&pattern==='sddsdsdsdd')sevenUpper(l,r,sill,head,i,j);
         if(!round&&c!=='r'){
           for(const x of [l+.023,r-.023])B(x-.026,.071,sill,x+.026,.161,head,white);
           B(l,.074,sill+(head-sill)*.55,r,.124,sill+(head-sill)*.55+.054,white);
@@ -166,7 +174,8 @@ function side(d,h,n,m,style,no,turn){
       return;
     }
     const l=turn>0?off:0,r=turn>0?d:d-off;
-    if(r-l>10){
+    if(no===334&&turn===1)sevenSide(l,r,m);
+    else if(r-l>10){
       // Masonry service bays, inset sash and a rear personnel door.
       const count=Math.max(2,Math.floor((r-l)/4.1));
       for(let k=0;k<count;k++){

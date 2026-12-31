@@ -1,3 +1,15 @@
+import {east,north} from '../simulation/spadina-origin.js';
+import {StreetGuide} from '../simulation/chinatown/guide.js';
+const markets=new WeakMap();
+function marketSheet(sim) {
+  if(!markets.has(sim)) {
+    const boxes=sim.boxes.slice(0,sim.fixed).filter(b=>b.bottom<north+112 && b.left<east+259)
+      .map(b=>({left:b.left-east,right:b.right-east,bottom:b.bottom-north,top:b.top-north}));
+    markets.set(sim,dundasMap(new StreetGuide(boxes).raster()));
+  }
+  return markets.get(sim);
+}
+import { drawAnnex, drawKensington } from './spadina-map.js';
 import {drawYonge} from './yonge-map.js';
 import { junctions, walmer } from '../simulation/campus/bloor-road.js';
 import { drawAxis } from './axis-map.js';
@@ -10,6 +22,14 @@ const streets = [
   [-5, -51, '士巴丹拿大道 · Spadina Ave', true],
   [80, -5.4, '登打士西街 · Dundas St W', false],
   [153, -51, '休伦街 · Huron St', true],
+  [-5, -167, '士巴丹拿大道 · Spadina Ave', true],
+  [-5, -358, '士巴丹拿大道 · Spadina Ave', true],
+  [-93, -347, '卡梅伦街 · Cameron St', true],
+  [70, -133, '格兰奇大道 · Grange Ave', false],
+  [66, -243, '沙利文街 · Sullivan St', false],
+  [70, -338, '菲比街 · Phoebe St', false],
+  [69, -413, '布尔沃街 · Bulwer St', false],
+  [-59, -491, '皇后西街 · Queen St W', false],
 ];
 const floors = { M160: false, M161: true, M166: true, M167: false };
 const $ = (id) => document.getElementById(id);
@@ -136,6 +156,12 @@ export function createMap(begin, teleport) {
         ctx.fillStyle='#b2afa6';
         ctx.fillRect(x-r,v,2*r,u-v);
       }
+      drawAnnex(ctx);
+      ctx.save();
+      ctx.translate(east,north);
+      drawDundas(ctx,roadSheet,scale);
+      ctx.restore();
+      drawKensington(ctx);
       if (district.meta.bloor?.length) {
         ctx.beginPath();
         for (const [x, y] of district.meta.bloor) ctx.lineTo(x, y);
@@ -186,11 +212,11 @@ export function createMap(begin, teleport) {
     ctx.textAlign = 'center';
     ctx.strokeStyle = '#faf8f2';
     ctx.lineWidth = 3.5;
-    if (!district.campus) {
+    {
       ctx.font = streetFont;
       for (const [x, y, names, vertical] of streets) {
         const title = placeName(names);
-        const [a, b] = point(x, y);
+        const [a, b] = district.campus ? point(x+east,y+north) : point(x,y);
         const extent = ctx.measureText(title).width / 2 + 6;
         if (vertical && extent > scale * 32) continue;
         const bounds = vertical ? [a, b, 10, extent] : [a, b, extent, 10];
@@ -224,7 +250,31 @@ export function createMap(begin, teleport) {
       shown.add(title);
       return true;
     }
-    for (const item of landmarks) label(item, ...point(item.cx, item.cy), false);
+    // When the long north–south route is fitted, the line itself
+    // occupies most on-street label anchors. Keep a readable western
+    // margin for the main junctions and link each back to its stop.
+    if (district.campus && route && scale<.55) {
+      for (const id of [539,529,607,612,585,598,537]) {
+        const item=available[id-1];
+        if (!item) continue;
+        const [u,v]=point(item.x,item.y);
+        if(u<24||u>width-24||v<14||v>height-14)continue;
+        ctx.font='600 12px '+family;
+        const w=ctx.measureText(placeName(item.title)).width*.5;
+        const x=u-56-w;
+        if(!label(item,x,v,true))continue;
+        ctx.save();
+        ctx.strokeStyle='#698886';
+        ctx.lineWidth=1;
+        ctx.beginPath();
+        ctx.moveTo(x+w+5,v);
+        ctx.lineTo(u-9,v);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+    for (const item of landmarks)
+      if(!shown.has(placeName(item.title)))label(item, ...point(item.cx, item.cy), false);
     if (zoom > 1.23) {
       for (const item of available) {
         const [a, b] = point(item.x, item.y);
@@ -245,6 +295,7 @@ export function createMap(begin, teleport) {
   function resetView() {
     zoom = 1;
     focus = district.campus ? { x: 544, y: 148 } : { x: 86.5, y: -9 };
+    if (!district.campus && start && (start[1]<-70 || start[0]<-34)) focus={x:start[0],y:start[1]};
     if (district.campus && start && (start[1]<-420 || start[1]>665 || start[0]>1440)) {
       zoom = 2.2;
       focus = { x:start[0], y:start[1] };
@@ -265,7 +316,23 @@ export function createMap(begin, teleport) {
     showStatus();
     draw();
   }
-  function plan(item) {
+  // A search can span both ends of the city. When it leaves the current
+  // view, include every bend and the start marker. Pointer selection keeps
+  // its screen position for a second click.
+  function includeRoute(points) {
+    if (!district.campus || !scale || width<84 || height<84) return;
+    let l=start[0], r=l, b=start[1], t=b;
+    for(let i=0; i<points.length; i+=3) {
+      l=Math.min(l,points[i]); r=Math.max(r,points[i]);
+      b=Math.min(b,points[i+1]); t=Math.max(t,points[i+1]);
+    }
+    const [x,y]=point(l,t),[u,v]=point(r,b);
+    if(x>26 && y>26 && u<width-26 && v<height-26)return;
+    focus={x:(l+r)*.5,y:(t+b)*.5};
+    zoom=Math.min(zoom, (width-68)/Math.max(1,r-l)*zoom/scale,
+      (height-68)/Math.max(1,t-b)*zoom/scale);
+  }
+  function plan(item, search=false) {
     const { x, y, code } = item;
     if (!district.campus) {
       const { left, bottom, width, height, scale } = district.layers;
@@ -274,6 +341,7 @@ export function createMap(begin, teleport) {
     }
     selection = item;
     route = district.plan(x, y, district.campus ? floors[code] : undefined);
+    if(search&&route)includeRoute(route.points);
     go.disabled = !route;
     status = route ? null : 'noRoute';
     showStatus();
@@ -287,11 +355,11 @@ export function createMap(begin, teleport) {
     const exact = ({ title }) =>
       normalize(title) === input || title.split(' · ').some((name) => normalize(name) === input);
     const stop = landmarks.find(exact) ?? available.find(exact);
-    if (stop) return plan(stop);
+    if (stop) return plan(stop,true);
     const found = matches(available, input);
-    if (found.length === 1) return plan(found[0]);
+    if (found.length === 1) return plan(found[0],true);
     const named = matches(landmarks, input);
-    if (named.length === 1) return plan(named[0]);
+    if (named.length === 1) return plan(named[0],true);
     const count = found.length || named.length;
     clearRoute(count || 'noPlaces');
   };
@@ -305,7 +373,7 @@ export function createMap(begin, teleport) {
     draw();
   };
   $('mapOut').onclick = () => {
-    zoom = Math.max(district.campus ? .35 : .8, zoom / 1.56);
+    zoom = Math.max(district.campus ? .30 : .20, zoom / 1.56);
     draw();
   };
   canvas.onwheel = (event) => {
@@ -313,7 +381,7 @@ export function createMap(begin, teleport) {
     const x = event.offsetX,
       y = event.offsetY;
     const [a, b] = world(x, y);
-    const next = Math.min(18, Math.max(district.campus ? .35 : .8, zoom * Math.exp(-event.deltaY * 0.002)));
+    const next = Math.min(18, Math.max(district.campus ? .30 : .20, zoom * Math.exp(-event.deltaY * 0.002)));
     focus.x = a - ((a - focus.x) * zoom) / next;
     focus.y = b - ((b - focus.y) * zoom) / next;
     zoom = next;
@@ -396,7 +464,7 @@ export function createMap(begin, teleport) {
     show(area, state, places) {
       district = area;
       bearing = state[3];
-      roadSheet = district.campus ? null : dundasMap(district.layers);
+      roadSheet = district.campus ? marketSheet(district.w.sim) : dundasMap(district.layers);
       available = places;
       landmarks = labelsFor(district.zone, places);
       start = [state[0], state[1]];

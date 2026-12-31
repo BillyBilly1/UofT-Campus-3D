@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UofT Campus 3D · 第 @stage 期实机对照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#121816;color:#eeefe9;font:15px/1.55 system-ui,sans-serif}
+main{width:min(96%,1790px);margin:20px auto}
+header,nav,.row,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{color:#b5bfb9;padding-bottom:12px;border-bottom:1px solid #35433d}
+strong{color:#c4dbb9;letter-spacing:.14em}
+nav{margin:16px 0 10px}
+button,a{color:inherit;font:inherit;cursor:pointer;text-underline-offset:4px}
+button{border:1px solid #3c4a42;background:#202b26;border-radius:5px;padding:6px 13px}
+button:hover{background:#34493d}
+button[aria-pressed=true]{background:#e0edc7;color:#1a281d;border-color:#e0edc7}
+h1{font:normal clamp(24px,2.1vw,36px) Georgia,serif;margin:0 0 3px}
+p{margin:.4em 0;color:#b9c2bc}
+#view{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0;background:#0a0e0c}
+figure{margin:0;position:relative}
+img{display:block;width:100%;aspect-ratio:1694/935;object-fit:contain}
+figcaption{position:absolute;top:12px;left:12px;background:#121816df;padding:3px 10px;border-radius:3px;pointer-events:none}
+#view:not(.pair){width:min(100%,126vh);margin:12px auto;display:block}
+#view.swipe figure:last-child{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos,50%))}
+#view.swipe figure:last-child figcaption{left:auto;right:12px}
+#view.swipe:after{position:absolute;content:'';inset:0 auto 0 var(--pos,50%);border-left:2px solid white;pointer-events:none}
+#view.current figure:first-child{display:none}
+#strip{display:flex;gap:9px;overflow-x:auto;padding:6px 1px 13px}
+#strip button{padding:3px;width:148px;flex:none;font:13px/1.9 system-ui}
+#strip img{border-radius:3px}
+small,#pos{color:#b8c6bd;font-variant-numeric:tabular-nums}
+#slider{width:min(31vw,280px);accent-color:#d9ebbb}
+@media(max-width:770px){#view{grid-template-columns:1fr}header{font-size:12px}button{font-size:13px;padding:5px 8px}#strip button{width:109px}}
+</style>
+<main>
+<header><strong>UOFT CAMPUS 3D &nbsp; / &nbsp; 0@stage</strong><span>@total 组同机位对照 · 离线实机 · WebGPU</span><a href="../../docs/heritage-@stage.md">建模与测试记录</a></header>
+<nav aria-label="建筑"></nav>
+<div class="row"><div><h1></h1><p id="detail"></p></div><div class="tools">
+<button id="prev" aria-label="上一张">←</button><span id="pos"></span><button id="next" aria-label="下一张">→</button>
+<button data-mode="pair">并排</button><button data-mode="swipe">滑动对照</button><button data-mode="current">改后大图</button>
+<input type="range" id="slider" aria-label="对照分界" hidden><a id="go">进入游戏</a>
+</div></div>
+<div id="view" class="pair">
+<figure><a target="_blank"><img id="before" alt="改造前原图"></a><figcaption>改造前</figcaption></figure>
+<figure><a target="_blank"><img id="after" alt="改造后原图"></a><figcaption>改造后</figcaption></figure>
+</div>
+<div class="row"><span id="info"></span><small>点击图片打开原图 · 左右方向键切换 · 高位为固定相机</small></div>
+<div id="strip" aria-label="机位"></div>
+</main>
+<script>
+const groups=@models;
+const $=s=>document.querySelector(s), nav=$('nav'), strip=$('#strip'), view=$('#view'), slider=$('#slider');
+const labels=['全景','斜视 A','斜视 B','入口','立面细部','背侧','通道','仰视','低空','屋顶','黄昏','夜间'];
+let active,index;
+function button(parent,title,on){
+  const b=document.createElement('button'); b.textContent=title;b.onclick=on;parent.append(b);return b;
+}
+function go(group,i){location.hash=group.key+'/'+(i+1)}
+function step(n){go(active,(index+n+active.shots.length)%active.shots.length)}
+for(const g of groups)button(nav,g.name,()=>go(g,g.first-1));
+function display(){
+  const [key,s]=location.hash.slice(1).split('/');
+  const g=groups.find(m=>m.key===key)||groups[0];
+  const i=Number.isInteger(+s)&&+s>0&&+s<=g.shots.length?+s-1:g.first-1;
+  if(g!==active){
+    active=g;strip.replaceChildren();
+    Array.from(nav.children).forEach((b,j)=>b.setAttribute('aria-pressed',groups[j]===g));
+    $('h1').textContent=g.name;$('#detail').textContent=g.detail;
+    $('#go').href='../../UofT%20Campus%203D.html?zone=Campus&stop='+g.stop;$('#go').textContent='前往 M'+g.stop+' ↗';
+    g.shots.forEach(([file],j)=>{
+      const b=button(strip,String(j+1).padStart(2,'0')+'  '+(labels[j]||'补充视角'),()=>go(g,j));
+      const img=new Image();img.alt='';img.loading='lazy';img.src='after/'+file;b.prepend(img);
+    });
+  }
+  index=i;
+  const [file,p]=g.shots[i];
+  for(const v of ['before','after']){
+    const img=$('#'+v);img.src=img.parentNode.href=v+'/'+file;
+  }
+  $('#pos').textContent=(i+1)+' / '+g.shots.length;
+  $('#info').textContent=file.slice(0,-4)+'　'+(i===10?'黄昏':i===11?'夜间':'日间')+'　相机 '+p.slice(0,3).join(' · ')+' m';
+  Array.from(strip.children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+  const b=strip.children[i];strip.scrollLeft=b.offsetLeft-strip.offsetLeft-(strip.clientWidth-b.offsetWidth)/2;
+}
+function mode(t){
+  view.className=t;slider.hidden=t!=='swipe';
+  for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===t);
+}
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>mode(b.dataset.mode);
+slider.oninput=()=>view.style.setProperty('--pos',slider.value+'%');
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+onkeydown=e=>{if(e.target!==slider&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}};
+onhashchange=display;mode('pair');display();
+</script>
+</html>

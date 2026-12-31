@@ -1,3 +1,5 @@
+import { cityLabels } from './city-labels.js';
+import { spadinaNames } from './spadina-names.js';
 import { yongeLabels } from '../simulation/campus/yonge-profile.js';
 import { bloorNames } from './bloor-names.js';
 import { robartsNames } from './robarts-names.js';
@@ -8,6 +10,23 @@ const roads = { Robert: '罗伯特街', Willcocks: '威尔科克斯街', Spadina
   'St George': '圣乔治街', College: '学院街', Bloor: '布洛尔街' };
 
 export function modelNames(name) {
+  if (Object.hasOwn(cityLabels, name)) {
+    const label = cityLabels[name];
+    return typeof label === 'string' ? [label, name] : label;
+  }
+  if (name === "布伦瑞克街口 · 路段界线 / Temporary works")
+    return ["布伦瑞克街口临时围挡", "Brunswick Avenue · temporary barriers"];
+  if (name === 'Nassau and Huron · parked cars in the forecourts')
+    return ['拿骚街和休伦街前院停车位', name];
+  if (name === '皇后西街东段 · 地表衔接')
+    return [name, 'Queen Street West · ground beyond Beverley and John'];
+  const queenReturn = name.match(/^Queen east return \/ (Queen St W|Beverley St|John St) road & walk (-?\d+)$/);
+  if (queenReturn) {
+    const street = {'Queen St W':'皇后西街东段', 'Beverley St':'比弗利街南端', 'John St':'约翰街'}[queenReturn[1]];
+    return [street + ' / 车行道与人行道 ' + queenReturn[2], name];
+  }
+  const spadina = spadinaNames(name);
+  if (spadina) return spadina;
   const bloor = bloorNames(name);
   if (bloor) return bloor;
   if(name.startsWith('Yonge crane / ')){
@@ -128,6 +147,19 @@ const names = {
   "TMU • Victoria Building": "多伦多都会大学维多利亚楼",
   "33 Dundas East • Citytv": "登打士东街33号城市电视台",
   "Victoria Street • eastern end of Dundas": "维多利亚街与登打士东街",
+  "Victoria Hospital for Sick Children / 67 College, lantern, oriels and courtyard": "学院街六十七号原维多利亚儿童医院天窗与凸窗",
+  "790 Bay / Continental Can Building and glazed parking gallery • 141811–141813": "卑街七百九十号大陆制罐大楼与玻璃车库",
+  "Major Street / Ulster junction, sidewalks and garden approaches": "梅杰街与阿尔斯特街口、人行道及前院步道",
+  "MaRS / South Tower, atrium and mechanical court • 141800": "马尔斯中心南塔、中庭及设备院",
+  "Toronto General / 201 Elizabeth split parking decks • 141797 + 141810": "多伦多综合医院伊丽莎白街201号错层车库",
+  "Toronto General / R. Fraser Elliott and emergency entrance • 142403–407": "多伦多综合医院埃利奥特楼及急诊入口",
+  "770 Bay / Lumiere, retail podium and roof garden • 142043–48": "卑街770号卢米埃尔公寓、商铺及屋顶花园",
+  "761 and 763 Bay / Residences of College Park, carriage court": "卑街761与763号学院公园公寓车庭",
+  "763 Bay / Residences of College Park North": "卑街763号学院公园公寓北塔",
+  "761 Bay / Residences of College Park South": "卑街761号学院公园公寓南塔",
+  "750 Bay / The Penrose, stepped wings and ventilation court": "卑街750号彭罗斯公寓及通风庭院",
+  "736 Bay / Conservatory Tower and granite shopping arcade": "卑街736号温室大厦及退台",
+  "777 Bay / College Park south terraces • 141852 + 141853, east return of 141845": "卑街777号学院公园南侧退台",
   "444 Yonge / College Park, Eaton’s and the Carlu": "央街444号学院公园伊顿旧楼与卡卢厅",
   "424 Yonge / College Park Apartments": "央街424号学院公园公寓",
   "College Park / east promenade": "学院公园东步道",
@@ -421,6 +453,47 @@ const names = {
   "Back Campus / lawn bench": "后校园 / 草坪长椅",
   "Back Campus / two field hockey pitches": "后校园 / 两块曲棍球场",
   "Lassonde Mining / distant College elevation, 170": "拉松德矿业学院 / 学院街170号远景立面",
+  "Wallberg Memorial / north research courts, plant and laboratory wings": "沃尔伯格楼 / 北侧研究庭院、机房与实验楼",
+  "Engineering Annex / former University Press, copper entrance and typesetting hall": "工程附楼 / 原大学出版社铜门与排字厅",
+  "D. L. Pratt Building / rounded laboratories and Fleming bridge": "普拉特楼 / 弧形实验室与弗莱明楼连桥",
+  "D. L. Pratt Building / west laboratories and plant room": "普拉特楼 / 西实验室与机房",
+  "Wallberg Memorial / King’s College Road and the east service court": "沃尔伯格楼 / 国王学院路与东后勤院",
+  "Electro-Metallurgy Lab / rear of Engineering Annex": "电冶金实验室 / 工程附楼后院",
+  "256 McCaul Street / former factory and west stair": "麦考尔街256号 / 旧厂房与西侧楼梯",
+  "Ronald McDonald House / McCaul entrance and family courts": "麦当劳叔叔之家 / 麦考尔街门厅与家庭庭院",
+  "Communications House / College Medical Centre and McCaul ribbon": "传播楼 / 学院街医疗中心与麦考尔街带窗",
+  "175 and 171 College / former pharmacy institute and recessed pub": "学院街175与171号 / 旧药学院与内凹酒馆",
+  "Galbraith Building / St George, engineering court and plant": "加尔布雷思楼 / 圣乔治街、工程院落与机房",
+  "Physical Geography Building / St George pediment and balustraded parapet": "自然地理楼 / 圣乔治街山花与栏杆女儿墙",
+  "Myhal Centre / Galbraith Road green roof loading dock": "迈哈尔中心 / 加尔布雷思路绿顶装卸间",
+  "Stewart Building / Toronto Athletic Club, 149 College / copper dome and twin loggia": "斯图尔特楼 / 学院街149号铜穹顶与双拱廊",
+  "Old Administration Building / 263 McCaul and glazed court bridges": "旧行政楼 / 麦考尔街263号与玻璃连桥",
+  "Orde Street Public School / 1914 wings, stone crests and open-air roof terrace": "奥德街公立学校 / 1914年两翼、石饰与露天屋顶",
+  "New College / Classic Avenue gallery and Wetmore stairheads": "新学院 / 克拉西克道长廊与韦特莫尔楼梯间",
+  "bpNichol 巷东侧附房 · bpNichol Lane service garage": ["尼科尔巷东侧附属车库","bpNichol Lane service garage"],
+  "CampusOne / glazed spine, stepped brick bookends and College entrance": "校园一号学生公寓 / 玻璃连廊、退台与学院街入口",
+  "CampusOne / glazed east dining room and stepped south lane": "校园一号学生公寓 / 东餐厅与南巷退台",
+  "Horizon / Toronto service yards and returns": "多伦多后勤院落与侧街转角",
+  "Gage Building / 223 College and Ross Street portals": "盖奇楼 / 学院街223号与罗斯街门廊",
+  "Oddfellows Hall / 229 College and four-storey auditorium": "互助会堂 / 学院街229号与四层礼堂",
+  "34 Ross Street / former residence": "罗斯街34号 / 原住宅",
+  "28–32 Ross / stepped dormers and green lattice porch": "罗斯街28至32号 / 错层老虎窗与绿格门廊",
+  "24 and 26 Ross / twin centre bays and split ridge": "罗斯街24及26号 / 双凸窗与分段屋脊",
+  "20 and 22 Ross / offset peaks and garden decks": "罗斯街20及22号 / 错位山尖与花园露台",
+  "14 to 18 Ross / three front gables and rear terraces": "罗斯街14至18号 / 三山墙与后露台",
+  "23 and 25 Ross / recessed twin doors and contrasting bays": "罗斯街23及25号 / 双凹门与双色凸窗",
+  "17 to 21 Ross / terraced gables and side entry": "罗斯街17至21号 / 阶梯山墙与侧门",
+  "15 Ross / front gable and flat projecting staircase": "罗斯街15号 / 正面山墙与凸出楼梯",
+  "215 College / south service wing, two flights and lane shed": "学院街215号 / 南服务翼、双梯与巷棚",
+  "Design Haus / 181 Huron and 231–237 College, restored brick storefronts": "设计公寓 / 休伦街181号与学院街231至237号旧砖铺面",
+  "Design Haus / glass setbacks, balconies and planted rooftop": "设计公寓 / 退台、阳台与屋顶绿化",
+  "Huron south of College / single gable cottage and clipped porch": "学院街以南休伦街 / 单山墙与切角门廊",
+  "Huron east / paired houses with cross-gables and stepped returns": "休伦街东侧 / 双联屋、交叉山墙与退台",
+  "239 College / Lillian H Smith Library, Huron loading arch, copper hips and plant": "学院街239号 / 莉莲·史密斯图书馆与休伦街拱门",
+  "197–199 College / canted shop bays, paired entries and three gables": "学院街197至199号 / 双店面、入口与三座山墙",
+  "Toronto General / Norman Urquhart lift towers and south service gallery": "多伦多综合医院 / 诺曼·厄克特楼电梯塔与南侧廊道",
+  "Toronto General / John David Eaton Building, north and south patient wings": "多伦多综合医院 / 约翰·戴维·伊顿楼南北病房",
+  "Toronto General / Eaton lobby, 200 Elizabeth Street and forecourt": "多伦多综合医院 / 伊顿楼门厅与伊丽莎白街200号前庭",
   "Wallberg Memorial / guard rails and sunken basement lights": "沃尔伯格楼 / 护栏与下沉采光窗",
   "Wallberg Memorial / College Street, St George return": "沃尔伯格楼 / 学院街与圣乔治街转角",
   "Wallberg Memorial / Chemical Engineering, west hall": "沃尔伯格楼 / 化学工程系西厅",

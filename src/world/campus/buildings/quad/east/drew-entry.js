@@ -21,12 +21,13 @@ function approach(){
   for(const y of [-223.356,-221.592,-219.828,-218.064]){
     B(1450.11,y-.011,base-.002,1462.122,y+.012,base+.005,granite);
   }
-  B(west,door-.321,.156,1461.111,yTop,top,granite);
+  B(west,door-.321,.156,1461.111,yTop,top-.083,granite);
+  B(west,door-.321,top-.083,1461.111,door-.086,top,granite);
   B(west,door-.086,top-.083,1461.139,yTop,top,stone);
   for(let i=0;i<count;i++){
     const y=foot-i*tread,h=base+(i+1)*rise;
     B(rails[0],y-tread-.007,.187,1461.091,y,h-.048,granite);
-    B(rails[0],y-tread-.009,h-.052,1461.114,y+.027,h,stone);
+    B(rails[0],i===count-1?yTop:y-tread-.009,h-.052,1461.114,y+.027,h,stone);
     B(rails[0],y+.024,h-.026,1461.114,y+.034,h-.009,shutter);
   }
   for(const x of rails){

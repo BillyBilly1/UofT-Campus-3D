@@ -1,3 +1,4 @@
+import { engineApron } from '../../../../../simulation/campus/fire-apron.js';
 import { roofSlate } from '../../../../../engine/materials/masonry.js';
 // 12 Grosvenor. The apparatus room and the returning house have separate
 // eaves and pitches. T139486 and 139491 cut ACROSS that roof junction.
@@ -443,14 +444,11 @@ function rear(){
 }
 export function fireHall(){
   group('Grosvenor St / 12 Toronto Fire Station 314 • engine bays, house and yard');
+  const materials={road:new M(0x464649,.0213),concrete:new M(0xb5b1ab,.0214),
+    curb:ash,joint:new M(0x8f8a85,.0214)};
+  engineApron((a,b,c,d,key)=>quad(v(...a),v(...b),v(...c),v(...d),materials[key]));
   place(v(1493.85,-195.82),v(1,-.0171).unit(),()=>{
     front();sideWalls();rakes();dormer();house();rear();
-    const apron=new M(0xb5b1ab,.0214);
-    B(-.452,-12.517,.071,14.898,.486,.318,apron);
-    for(let y=-11.746;y<-.09;y+=2.857)
-      face(v(-.438,y,.321),X.scale(15.317),Y.scale(.021),ash);
-    for(let x=.073;x<14.85;x+=2.751)
-      face(v(x,-12.483,.322),X.scale(.022),Y.scale(12.466),ash);
     for(const x of [2.977,8.117]){
       B(x-1.911,-.874,.318,x+1.906,-.491,.326,lead);
       for(let i=0;i<35;i++){

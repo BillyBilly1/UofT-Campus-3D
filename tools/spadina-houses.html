@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>沿 Spadina 逐栋核查</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1550px;background:#f7f6ef;color:#183933;font:16px/1.58 system-ui,sans-serif;padding:24px clamp(12px,3vw,56px)}a{color:#00665e}p,h1,h2,h3{margin:.35em 0}header{display:flex;align-items:center;gap:24px;justify-content:space-between}header img{max-width:220px;width:25vw;display:block}
+nav{display:flex;align-items:center;gap:8px;padding:12px;background:#193d36;color:white;flex-wrap:wrap;position:sticky;top:0}
+button,input,select{font:inherit;min-height:37px;color:#183933;border:0;background:#fffef8;padding:5px 10px;max-width:100%;border-radius:4px}button{cursor:pointer}button:disabled{opacity:.43}input{flex:1;min-width:8em}
+section{padding:16px 0}article{padding:14px;background:white;margin-top:12px;border-top:3px solid #82a699}
+article.return{border-color:#cc5628}.return strong{color:#aa361a}small,figcaption{color:#436259}figure{margin:0}figure img{width:100%;display:block}figure a{display:block;background:#e5e7e3}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,445px),1fr));gap:10px;margin:14px 0}
+@media(max-width:650px){header{display:block}header img{width:110px}nav{position:static}header>a{display:flex;align-items:center;gap:12px;margin-bottom:12px}}
+</style>
+<header><div>
+<a href="index.html">实机路线</a>　<a href="recheck/index.html">全量判读</a>　<a href="facades8/index.html">第一次复拍</a>　<a href="facades9/index.html">第二次复拍</a>
+<h1>沿 Spadina 逐栋核查</h1>
+<p>从北往南，每次查看一个模型主体和归入该主体的全部铺位。用左右方向键切换，点击图片放大。</p>
+<p>第八、九版复查的是第七版正街退回的 137 条记录，其余保留第七版。未获实景确认的记录不能视为通过。一个主体可能只是一处裙楼、附翼或屋顶。</p>
+</div><a href="recheck/auc.jpg"><img src="recheck/auc.jpg" alt="大学学院正门">University College 对照</a></header>
+<nav>
+<select id="area" aria-label="范围"><option value="main">Spadina 正街</option><option value="all">包含侧街</option><option value="new">有第九版复拍</option></select>
+<select id="state" aria-label="判定"><option value="">所有判定</option><option>退回</option><option>需补证</option><option>待实景复核</option><option>待复核</option><option>附属另查</option><option>同轮廓</option><option>已替换</option></select>
+<input id="find" type="search" aria-label="查找" placeholder="门牌、店名、体块编号">
+<button id="back">← 向北</button><span id="counter" aria-live="polite"></span><button id="next">向南 →</button>
+</nav>
+<main id="body"></main>
+<script>
+const data=__HOUSES__;
+const el=id=>document.getElementById(id),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+let rows=[],i=0;
+function show(){
+ const item=rows[i];
+ el('back').disabled=!i;
+ el('next').disabled=i+1>=rows.length;
+ el('counter').textContent=(item?i+1:0)+' / '+rows.length;
+ if(!item){el('body').textContent='未找到记录。请更改范围、关键词或判定。';return}
+ const [m,d]=item.place,c=item.survey;
+ const foot=c?.combined??c;
+ const survey=!c?'':c.basis!=='2025'?'<p>本组按相邻住宅推断，未逐一匹配市政轮廓编号。</p>':
+ '<p><a href="facades9/massing.json">2025 市政轮廓 '+esc(foot.oids?.join(foot.operation==='subtract'?' 扣除 ':'、')??c.oid)+'</a>　市政高度 '+(foot.heights?.join('、')??c.height)+' 米　模型记录高度 '+c.surveyHeight+' 米　中心偏移 '+foot.centreOffset+' 米　平面交并比 '+(100*foot.iou).toFixed(2)+'%</p>'+
+ '<small>以上比较市政轮廓和游戏地块清单。裙楼、塔楼或合并单元的外墙与单条数据可能有差异。</small>';
+ el('body').innerHTML='<section><b>'+esc(item.area)+'</b>　'+esc(item.id)+'　<a href="../../UofT%20Campus%203D.html?stop='+m+'">附近 M'+m+'</a>　直线约 '+d+' 米'+survey+item.records.map(r=>{
+ const links=r.links?r.links.map((v,j)=>'<a target="_blank" rel="noopener" href="'+esc(v)+'">'+['Google 地图','街景入口','市政正射'][j]+'</a>').join('　'):'';
+ return '<article class="'+(r.decision==='退回'?'return':'')+'"><small>'+esc(r.type+' · '+r.street+' · '+r.key)+'</small><h2>'+esc(r.title)+'</h2>'+
+ '<strong>'+(r.links?'第九版':'第七版')+' · '+esc(r.decision)+'</strong>　'+esc(r.note)+(r.before?'<p><small>上轮意见　'+esc(r.before)+'</small></p>':'')+
+ '<div class="photos">'+r.photos.map(p=>'<figure><a href="'+esc(p.path)+'"><img loading="lazy" src="'+esc(p.path)+'" alt="'+esc(r.title)+'"></a><figcaption>'+esc(p.caption)+'</figcaption></figure>').join('')+'</div>'+links+'</article>';
+ }).join('')+'</section>';
+}
+function filter(){
+ const area=el('area').value,status=el('state').value,tokens=el('find').value.trim().toLowerCase().split(/\s+/);
+ rows=data.filter(h=>h.records.some(r=>(area==='all'||(area==='main'?r.street.startsWith('Spadina'):r.links))&&(!status||r.decision===status)&&tokens.every(t=>[h.id,h.area,r.key,r.street,r.title].join(' ').toLowerCase().includes(t))));
+ i=0;show();
+}
+function change(delta){
+ if(!rows[i+delta])return;
+ i+=delta;show();document.querySelector('nav').scrollIntoView({block:'start'});
+}
+el('back').onclick=()=>change(-1);el('next').onclick=()=>change(1);
+for(const k of ['area','state','find'])el(k).oninput=filter;
+document.onkeydown=e=>{
+ if(e.target.matches('input,select')||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();change(e.key==='ArrowLeft'?-1:1)}
+};
+filter();
+</script></html>

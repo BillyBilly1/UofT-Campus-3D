@@ -8,6 +8,17 @@ export function rect(x, y, u, t) {
     [x, t],
   ];
 }
+// Toronto Lane Edge 31594 passes below the upper storeys at 180 Queen W.
+// The modelled piers are estimated from the canopy and eastern bay rhythm.
+export const simcoePiers = [
+  [896.07, -1438.64, 0.457],
+  [895.51, -1429.72, 0.49],
+  [895.51, -1420.32, 0.49],
+  [895.51, -1410.92, 0.49],
+];
+// The court approach shares a landing with eight stone piers. The
+// pilasters stand 690 mm outboard of the cadastral wall at 361 University.
+export const courtPiers=Array.from({length:8},(_,j)=>(j-3.5)*3.5);
 export const sites = {
   air: [
     [895.9, -996.4],
@@ -187,7 +198,7 @@ export const sites = {
   ],
   hong: rect(1068, -1022, 1105, -1001.4),
   police: rect(807, -1035, 871.6, -1007),
-  queenWest: rect(821, -1438.3, 896.5, -1409.5),
+  queenWest: rect(821, -1438.3, 885.44, -1409.5),
   rex: rect(807, -1438.6, 820.8, -1409),
   queenShops: [
     [823.6, -1475],
@@ -224,9 +235,14 @@ export const rings = [
   rect(807, -1003.23, 836.7, -1001.21),
   rect(839.4, -1003.23, 859.7, -1001.21),
   rect(826.49, -989.31, 852, -988.29),
-  rect(750.74, -961.47, 767.5, -960.45),
+  rect(750.73, -961.153, 767.32, -960.093),
   ...Object.values(sites),
+  ...courtPiers.map(u=>rect(1019.01,-1226-u-.34,1020.31,-1226-u+.34)),
+  ...simcoePiers.map(([x, y, r]) => rect(x - r, y - r, x + r, y + r)),
   ...rear.map((b) => rect(...b)),
+  // Canada Life, 330 University. The twelve granite blocks on each
+  // side of the 9.5 m stair extend behind the rail to the facade.
+  ...[-1,1].map(s=>rect(935,-1336.35+s*5.5,936.67,-1336.35+s*12.81)),
   // Ground-level arch remains open between 361 and Osgoode.
   rect(862, -1345, 876, -1328),
   // Fence & stairs. Keep the central and lateral garden gates open.

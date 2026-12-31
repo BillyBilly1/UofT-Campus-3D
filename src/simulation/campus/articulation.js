@@ -4,6 +4,7 @@ import { V } from '../../engine/geometry/math.js';
 import { tramTrack, platformNose, northFleet, carDir, carX } from './mobility.js';
 import { noseToStart, southbound, Basis, startY, crescentSample, streetWidth } from './arc.js';
 import { siteAxis, bloor, crown } from './site-levels.js';
+import { throughOffset } from './bathurst-turn.js';
 import { collegePose } from './college-traffic.js';
 
 export function coach(body) {
@@ -101,10 +102,12 @@ export class Consist {
 export function roadPose(car, y) {
   if (car >= northFleet) {
     let dir = carDir(car);
-    let t = new V(4, siteAxis(y + 2) - siteAxis(y - 2), 0).unit().scale(dir);
+    const offset=throughOffset(y,-dir);
+    const lateral=offset===1.631?0:dir*(throughOffset(y+2,-dir)-throughOffset(y-2,-dir));
+    let t = new V(4, siteAxis(y + 2) - siteAxis(y - 2)-lateral, 0).unit().scale(dir);
     let right = new V(t.y, -t.x, 0);
     return new Basis(
-      new V(y, siteAxis(y), y < bloor[0].x ? 0.129 : crown(1.631)).add(right.scale(1.631)),
+      new V(y, siteAxis(y), y < bloor[0].x ? 0.129 : crown(offset)).add(right.scale(offset)),
       t.clone(),
       right.clone(),
     );

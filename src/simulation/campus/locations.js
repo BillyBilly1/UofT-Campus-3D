@@ -1,3 +1,8 @@
+import { cityStops, cityGroup } from './downtown/streets.js';
+import {linkStops} from '../spadina-corridor.js';
+import {list as downtown,stillAt as marketTimes} from '../chinatown/locations.js';
+import {east,north,marketBase} from '../spadina-origin.js';
+import { northStops } from '../spadina.js';
 import { yongeStops } from './yonge.js';
 import { collegeViews } from './college-views.js';
 import { bloorFirst, bloorViews } from './bloor-views.js';
@@ -322,8 +327,27 @@ for (const [i,[en,zh,x,y,yaw,pitch]] of collegeViews.entries()) {
     (collegeBase+i+1)+'   '+en+' · '+zh, i===0?'Athletic Centre & University College　体育中心与大学学院':null));
 }
 
+export const spadinaBase = list.length;
+for(const [i,[zh,en,x,y,yaw,pitch]] of northStops.entries()) {
+  list.push(new Stop(new Spawn(x,y,yaw,pitch),1.635,
+    (spadinaBase+i+1)+'   '+en+' · '+zh,i===0?'Spadina Road　士巴丹拿路':null));
+}
+
 // Only off-line stills start at a chosen instant. The in-game menu
 // preserves the live clock and avoids occupied camera marks.
+if(list.length!==marketBase)throw Error('Spadina index changed');
+for (const [i,s] of downtown.entries()) {
+  const {x,y,yaw,pitch}=s.pose;
+  list.push(new Stop(new Spawn(x+east,y+north,yaw,pitch),s.eye,
+    (marketBase+i+1)+'   '+s.title.replace(/^\d+\s+/,''),i===0?'Chinatown　唐人街':s.group));
+}
+for (const [i,[zh,en,x,y,yaw,pitch]] of linkStops.entries()) {
+  list.push(new Stop(new Spawn(x,y,yaw,pitch),1.63,(list.length+1)+'   '+en+' · '+zh,i===0?'Kensington Market　肯辛顿市场':null));
+}
+export const cityBase=list.length;
+for (const [i,[zh,en,x,y,yaw,pitch]] of cityStops.entries()) {
+  list.push(new Stop(new Spawn(x,y,yaw,pitch),1.63,(list.length+1)+'   '+en+' · '+zh,cityGroup(i)));
+}
 export const stillAt = [
   1.04, 1.5, 3.18, 4.53, 2.1, 2.15, 2.445, 2.22, 1.5, 3.221, 2.33, 1.1, 3.3, 2.5, 2.116, 1.1, 0.41, 0.5, 0.25, 1.613,
   1.16, 2.46, 2.82, 3.214, 3.03, 1.1, 1.6, 2.1, 1.23, 0.1, 0.88, 4.54, 4.96, 0.91, 4.16, 1.15, 3.61, 3.91, 3.486, 1.61,
@@ -351,6 +375,10 @@ export const stillAt = [
   ...axisStops.map(()=>1.3),
   ...yongeStops.map(()=>1.3),
   ...collegeViews.map(()=>1.3),
+  ...northStops.map(()=>1.3),
+  ...marketTimes,
+  ...linkStops.map(()=>1.3),
+  ...cityStops.map(()=>1.4),
 ];
 
 export function locationsLanding(wanted, boxes, fixed, traffic) {
@@ -383,7 +411,13 @@ export function locationsLanding(wanted, boxes, fixed, traffic) {
     r.right += 0.05;
     r.top += 0.05;
   }
-  for (let k = 1; k <= 10; k++) {
+  // A turning coach can leave no clear landing within 1.8 m. Extend
+  // only for targets inside the moving body. Keep clearance, ground
+  // and intervening wall checks unchanged, including for saved stops.
+  const aboard = boxes.slice(fixed).some(b =>
+    wanted.x >= b.left && wanted.x <= b.right && wanted.y >= b.bottom && wanted.y <= b.top);
+  const rings = aboard ? 15 : 10;
+  for (let k = 1; k <= rings; k++) {
     for (let j = 0; j < 16; j++) {
       let a = j * 0.392699082,
         r = 0.18 * k;

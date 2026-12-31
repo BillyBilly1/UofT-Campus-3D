@@ -1,6 +1,7 @@
 // The two T139195/196 rectangles predate the park. Toronto's 2025
 // orthophoto locates the slab and green, and the 2023 design submissions
 // (pp.249–252) show the linear sprays, long seat and south guard rail.
+import {cloverLawn} from './clover-edge.js';
 import {M, group, v, plate, pole, rod, quad, segment, ash, metal, pale, lamp, emitter} from './common.js';
 import {block} from '../../../../engine/geometry/context.js';
 import {oval} from '../../core/shapes.js';
@@ -153,7 +154,7 @@ function lamps(){
 }
 export function clover(){
   group('Clover Hill Park / St Basil forecourt and dry fountain');
-  plate([[1306.77,209.51],[1310.69,230.504],[1322.641,227.252],[1323.66,205.926],[1314.59,205.19]],.146,grass);
+  plate(cloverLawn,.146,grass);
   plate([[1296.541,210.106],[1299.327,224.561],[1301.29,225.184],[1298.568,210.684]],.146,soil);
   plaza();
   bench();

@@ -1,4 +1,4 @@
-import { label } from './letters.js';
+import { letters } from '../spadina-south/kit.js';
 import { churchDoor } from './gospel-church.js';
 import { inscription } from './dundas-inscriptions.js';
 import { pole, B, rod, iron, silver, steel, ring, PI, black, quad, face } from '../core/geometry.js';
@@ -239,16 +239,21 @@ export function dundasEast(w,i,side) {
     ['CHINESE BAKERY',0xe2b977,0x7f2a23,'大龍鳳餅家'],
     ['RESTAURANT',0x4d312a,0xdaba88,'']
   ]:[
-    ['NOODLES',0x203f5b,0xfaf5e9,''],
-    ['PHARMACY',0xf1ece0,0x213753,''],
-    ['HOT POT',0x962123,0xf7e4ba,'']
+    ['MATSUTEI SUKIYAKI',0x203f5b,0xfaf5e9,''],
+    ['99 PHARMACY',0xf1ece0,0x213753,''],
+    ['FOUR SEASON CAFE',0x962123,0xf7e4ba,'']
   ];
   const [name,bg,fg,han]=lines[i];
     const lettering=new M(fg,-1.26),trim=new M(0x544840,.34);
     B(.09,-.39,3.215,w-.087,-.29,4.115,new M(bg,.26));
     for(const z of [3.218,4.077])B(.078,-.412,z,w-.078,-.356,z+.039,trim);
     const width=Math.min(6.99,name.length*.493);
-    if(side>0) label(name,new V(w/2,-.416,3.652),new V(1,0),width,.38,.026,lettering);
+    if(side>0 && i===0){
+      // In dundas-east.js the projecting disc and its steel arm occupy
+      // x=4.58..4.81. Keep its surveyed position between the two words.
+      letters('MATSUTEI',2.062,-.447,3.652,3.306,.38,lettering,1,.029);
+      letters('SUKIYAKI',6.664,-.447,3.652,2.681,.38,lettering,1,.029);
+    }else if(side>0) letters(name,w/2,-.447,3.652,width,.38,lettering,1,.029);
     else inscription(name,(w-width)*.5,-.409,han?3.306:3.474,width,han?.21:.364,lettering);
     if(han) inscription(han,1.899,-.412,3.678,w-3.798,.305,lettering);
     if(side<0&&i===0) {
@@ -283,12 +288,38 @@ export function noodleBay(w) {
   B(0.297,-0.038,1.642,w-2.067,0.181,1.721,metal);
   B(0.282,0.012,2.866,w-0.209,2.144,3.182,new M(0xd1c5ae));
   entry(w-2.092,w-0.329,0.743,0x958e85);
-  foodStrip(0.394,w-2.133,0.019,0.602,4);
+  // Keep the menu at sill level. Use small separate placards on the
+  // outer panels so eye level views can reach the two dining tables.
+  const pitch=(w-2.407)/4;
+  for(const i of [0,3]){
+    const u=.318+(i+.5)*pitch;
+    const board=new Panel(new V(u,.052,.827),X.scale(pitch-.139),Z.scale(.423));
+    board.slab(.5,.5,1,1,i?finish:new M(0xe3ceb0),.006);
+    if(i){
+      board.dish(.731,.498,.422,.772,2);
+      for(let j=0;j<3;j++)board.slab(.251,.274+j*.195,j===1?.315:.273,.038,new M(paper),.003,.008);
+    }else{
+      board.disc(.244,.467,.362,.561,metal);
+      board.disc(.244,.527,.336,.461,new M(0x9d3520),.011);
+      board.line(.198,.548,.387,.884,.012,finish,.015);
+      board.line(.241,.529,.431,.83,.012,finish,.015);
+      board.disc(.667,.497,.292,.441,finish);
+      board.disc(.667,.572,.289,.377,new M(0x748044),.012);
+      board.slab(.664,.169,.396,.051,finish,.004,.008);
+    }
+  }
   for (const x of [1.154,2.737,5.083]){
     const p=new Panel(new V(x,0.054,1.358),X.scale(0.841),Z.scale(0.459));
-    p.slab(0.5,0.5,1,1,new M(0xe5ddd0),0.005);
-    p.dish(0.71,0.461,0.47,0.722,Math.floor(x));
-    for(let j=0;j<4;j++)p.slab(0.228,0.251+j*0.162,j%2?0.269:0.334,0.039,new M(0x563735),0.004,0.009);
+    if(x===2.737){
+      p.slab(.5,.5,.68,.93,new M(0x923d31),.005);
+      p.dish(.5,.55,.477,.71,3);
+      p.slab(.5,.125,.32,.043,new M(paper),.004,.009);
+    }else{
+      const right=x>3;
+      p.slab(.5,.5,1,1,new M(0xe5ddd0),.005);
+      p.dish(right?.327:.71,.461,right?.531:.47,.722,Math.floor(x));
+      for(let j=0;j<(right?3:4);j++)p.slab(right?.786:.228,.251+j*(right?.204:.162),j%2?.245:.31,.039,new M(0x563735),.004,.009);
+    }
   }
   B(0.217,-0.233,3.016,w-0.244,0.057,4.136,blackened);
   B(w-3.114,-0.256,3.046,w-0.271,-0.211,4.105,new M(0xf2ebdf,1.352));
@@ -331,17 +362,62 @@ export function noodleBay(w) {
     const f=(i)=>new V(3.492+0.365*Math.cos(i*Math.PI/12),0.126,2.604+0.151*Math.sin(i*Math.PI/12));
     rod(f(j),f(j+1),0.008,new M(0x52b4a3,1.697),5);
   }
+  // The generic shop room starts 2.26 m inside the glass. Continue the
+  // floor under the near tables and leave the whole door width clear.
+  const timber=new M(0x81432b),warm=new M(0xffd998,1.42);
+  B(.123,.061,.061,w-.131,2.283,.15,new M(0xaca39b));
+  B(.168,5.996,.148,5.513,6.437,2.716,timber);
+  B(.179,5.538,.147,5.53,6.041,1.014,blackened);
+  B(.141,5.487,1.008,5.566,6.101,1.079,metal);
+  for(const z of [1.376,1.917,2.487])B(.246,5.691,z,5.464,6.121,z+.053,finish);
+  B(.302,5.729,2.453,5.365,5.846,2.49,warm);
+  for(const [x,z,size] of [[.684,1.429,.193],[1.345,1.429,.122],[1.721,1.429,.121],[2.851,1.97,.136],[3.464,1.97,.161]]){
+    for(let k=0;k<3;k++)pole(x,5.861,z+.06*k,z+.063+.06*k,size-k*.012,new M(paper),9);
+  }
+  B(4.021,.843,.147,5.831,2.937,1.159,timber);
+  B(3.985,.784,1.157,5.861,3,1.239,metal);
+  B(4.078,1.336,1.237,4.412,2.783,1.292,blackened);
+  for(let j=0;j<4;j++){
+    const d=1.405+j*.342;
+    B(4.097,d,1.291,4.389,d+.304,1.336,new M([0xa37d31,0x49704f,0xc45c31,0xf9dab2][j]));
+  }
+  // Small vessels and a covered pot sit on the front tables.
+  for(const [x,y]of [[1.504,1.177],[2.724,1.393],[3.269,1.207]]){
+    rod(new V(x,y,.96),new V(x,y,1.083),.073,new M(paper),11,.14);
+    pole(x,y,1.081,1.099,.146,metal,11);
+    pole(x,y,1.099,1.103,.126,finish,10);
+  }
+  for(const s of [-1,1]){
+    rod(new V(2.706+s*.023,1.422,1.1),new V(2.841+s*.043,1.448,1.349),.008,timber,6);
+  }
+  for(const [x,h]of [[2.959,1.102],[3.078,1.227]]){
+    pole(x,1.621,.96,h,.046,h>1.2?finish:new M(paper),8);
+    pole(x,1.621,h,h+.036,.052,blackened,8);
+  }
+  // Show the terminal and raised serving shelf above the menu strip.
+  B(5.167,1.138,1.231,5.411,1.369,1.651,blackened);
+  B(4.874,1.069,1.551,5.657,1.193,2.038,blackened);
+  B(4.921,1.052,1.599,5.615,1.08,1.999,new M(0x41646e,.32));
+  for(const x of [4.058,4.601])for(const y of [.879,2.832])B(x,y,1.231,x+.033,y+.05,1.872,metal);
+  B(4.045,.821,1.858,4.648,2.893,1.927,finish);
+  B(4.106,.85,1.836,4.536,2.84,1.864,warm);
   for(let i=0;i<3;i++) {
-    const x=1.316+1.719*i;
+    const x=[1.232,3.002,4.968][i];
     for (const d of [1.364,3.127,4.873]) {
+      if(i===2&&d<4)continue;
       pole(x,d,0.156,0.907,0.073,blackened,7);
       B(x-0.497,d-0.465,0.899,x+0.493,d+0.469,0.96,finish);
       pole(x,d,0.951,0.973,0.161,metal,14);
+      if(i===0||d>4){
+        pole(x,d,.972,1.208,.139,metal,11);
+        pole(x,d,1.207,1.244,.148,blackened,11);
+        pole(x,d,1.243,1.311,.032,finish,7);
+      }
       for(const s of [-1,1]){
-        const px=x+0.685*s;
+        const px=x+0.655*s;
         pole(px,d,0.149,0.643,0.064,blackened,7);
         B(px-0.184,d-0.21,0.593,px+0.184,d+0.21,0.659,new M(0x752922));
-        B(px+0.147*s,d-0.21,0.615,px+0.204*s,d+0.21,1.148,new M(0x842e2a));
+        B(px+.176*s-.028,d-.21,.615,px+.176*s+.028,d+.21,1.148,new M(0x842e2a));
       }
       pole(x,d,2.135,3.17,0.013,new M(iron),6);
       rod(new V(x,d,1.998),new V(x,d,2.266),0.212,new M(0xc5823a),10,0.081);

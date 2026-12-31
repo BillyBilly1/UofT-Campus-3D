@@ -18,6 +18,18 @@ export const landing = (f) => (f.base ?? 0.17) + f.rise * f.count;
 function level(f, x, y) {
   const u = (x - f.x) * f.c + (y - f.y) * f.s;
   const v = (y - f.y) * f.c - (x - f.x) * f.s;
+  // The 19 mm nosing of the lowest Prichard tread falls between
+  // terrain samples. Outside it retain Erindale's pavers, the two
+  // borders of the sloping public path and the lawn at the south end.
+  // The outer planters and their existing collision volumes stay intact.
+  if(f===alumni && Math.abs(u)<4.03 && v>=f.edge-.106 && v<f.edge){
+    if(v>=f.edge-.019)return .17+f.rise*(.5+(v-f.edge)/f.run);
+    if(y>=-18.0608)return .147;
+    const lower=-20.25-(x-547.17)*1.83/12.09;
+    const upper=-18.13-(x-547.49)*1.64/10.78;
+    if(y>=lower&&y<=upper)return .166;
+    return y>=lower-.1127&&y<=upper+.1127?.151:.095;
+  }
   if (Math.abs(u) > f.width / 2 || v < f.edge || v > f.end) return null;
   return (f.base ?? 0.17) + f.rise * Math.min(f.count, (v - f.edge) / f.run + 0.5);
 }

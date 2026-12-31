@@ -90,6 +90,8 @@ export function release(catalogue, root = '.') {
     title,
     'data/walk.css',
     'data/walk.js',
+    'data/photo.css',
+    'data/photo.js',
     'data/catalogue.js',
     ...files(root + '/data/notices').map((f) => 'data/notices/' + f),
   ];

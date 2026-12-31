@@ -1,23 +1,34 @@
+import {instituteFront} from '../spadina-west/institute.js';
+import {westHouses} from '../../../simulation/campus/crescent-houses.js';
+import {casing} from '../spadina-west/joinery.js';
 import { M, group } from '../../../engine/geometry/context.js';
 import { X, Z, Y } from '../../../simulation/campus/coordinates.js';
 import { rod, quad, tile, B, face } from '../core/geometry.js';
 import { V, duplicate } from '../../../engine/geometry/math.js';
 import { housesWall } from '../buildings/house-joinery.js';
-import { housesPlace, Clipped } from '../landscape/house-flora.js';
+import { housesPlace, Clipped, Hydrangea, Hosta, Spirea, Sedge, Box } from '../landscape/house-flora.js';
 import { neighbour } from '../buildings/house-context.js';
 
 export function light(w, c, d, bottom, width, height, frame, tall) {
-  let l = c - width * 0.5,
-    r = c + width * 0.5;
-  w.slab(l, r, -0.062, d + 0.042, bottom, bottom + height, new M(frame));
-  w.flat(l + 0.073, r - 0.073, d + 0.043, bottom + 0.069, bottom + height - 0.069, new M(0x383735));
-  w.flat(l + 0.074, r - 0.074, d + 0.058, bottom + 0.068, bottom + height - 0.064, new M(0x8d9597, -6));
-  w.slab(l - 0.054, r + 0.054, d - 0.018, d + 0.119, bottom - 0.067, bottom + 0.051, new M(0xa09786));
-  if (tall) {
-    w.slab(c - 0.026, c + 0.026, d + 0.024, d + 0.077, bottom, bottom + height, new M(frame));
+  const l=c-width*.5,r=c+width*.5;
+  w.openings.push([l,r,bottom,bottom+height]);
+  casing(w,l,r,bottom,bottom+height,d,frame,tall?2:1,bottom>3);
+}
+// Build jambs and wall sections between measured openings only. Do
+// not run the former continuous brick or ashlar plate through the panes.
+function bays(w,length,base,top,material){
+  const heights=[...new Set([base,top,...w.openings.flatMap(o=>o.slice(2))])].sort((a,b)=>a-b);
+  for(let i=1;i<heights.length;i++){
+    const z=heights[i-1],h=heights[i];
+    if(z<base||h>top)continue;
+    const spans=w.openings.filter(o=>o[2]<h&&o[3]>z).sort((a,b)=>a[0]-b[0]);
+    let left=0;
+    for(const [a,b] of spans){
+      w.slab(left,a,-.64,0,z,h,material);
+      left=Math.max(left,b);
+    }
+    w.slab(left,length,-.64,0,z,h,material);
   }
-  let level = bottom + 0.631 * height;
-  w.slab(l, r, d + 0.037, d + 0.078, level, level + 0.041, new M(frame));
 }
 
 export function flag(p, type) {
@@ -46,10 +57,10 @@ export function institute() {
   let brick = tile('wine', 3.1, 0xccb4a3);
   let cope = 0x91887f;
   B(82.51, 71.68, 0.109, 86.21, 84.36, 9.18, duplicate(brick));
-  B(86.16, 71.68, 0.109, 110.38, 95.13, 9.18, duplicate(brick));
-  B(110.31, 71.78, 0.109, 118.64, 91.71, 9.18, duplicate(brick));
-  B(86.16, 95.105, 0.109, 118.55, 107.59, 12.95, duplicate(brick));
-  B(110.389, 91.71, 0.109, 118.55, 95.14, 12.95, duplicate(brick));
+  B(86.16, 72.318, 0.109, 110.38, 95.13, 9.18, duplicate(brick));
+  B(110.31, 71.78, 0.109, 118.002, 91.71, 9.18, duplicate(brick));
+  B(86.16, 95.105, 0.109, 116.03, 107.59, 12.95, duplicate(brick));
+  B(110.389, 91.71, 0.109, 116.03, 95.14, 12.95, duplicate(brick));
   B(86.085, 95.022, 12.844, 118.647, 107.678, 13.041, new M(cope));
   B(110.306, 91.623, 12.844, 118.647, 95.031, 13.041, new M(cope));
   B(82.435, 71.594, 9.037, 118.725, 91.719, 9.26, new M(cope));
@@ -57,26 +68,17 @@ export function institute() {
   let hall = new housesWall(new V(118.64, 71.78, 0), Y.clone()),
     residence = new housesWall(new V(118.55, 91.71, 0), Y.clone()),
     south = new housesWall(new V(86.16, 71.68, 0), X.clone());
+  for(const w of [hall,residence,south])w.openings=[];
   for (let i = 0; i < 7; i++) {
     let c = 1.36 + i * 2.753;
-    if (i < 4) {
+    {
       light(hall, c, 0, 1.07, 1.305, 1.92, 0x5b5148, true);
     }
     for (let j = 0; j < 2; j++) {
       light(hall, c, 0, 4.026 + 2.612 * j, 1.295, 1.731, 0x5b5148, true);
     }
   }
-  for (let i = 0; i < 6; i++) {
-    let c = 1.297 + i * 2.603;
-    for (let j = 0; j < 4; j++) {
-      let z = 0.991 + j * 3.032;
-      light(residence, c, 0, z, 1.264, 1.781, 0x8f8073, false);
-      if ((j * 23 + i * 7) % 5 == 1) {
-        residence.slab(c - 0.362, c + 0.358, 0.071, 0.38, z + 0.035, z + 0.438, new M(0xbab4a6));
-        residence.flat(c - 0.316, c + 0.319, 0.387, z + 0.088, z + 0.39, new M(0x696963));
-      }
-    }
-  }
+  instituteFront(residence,flag);
   for (let j = 0; j < 3; j++) {
     for (let i = 0; i < 6; i++) {
       light(south, 5.47 + i * 3.554, 0.03, 1.019 + j * 2.68, 1.195, 1.72, 0x615448, false);
@@ -85,31 +87,23 @@ export function institute() {
   for (let h of [3.771, 6.394, 8.862]) {
     hall.slab(-0.084, 20.003, -0.018, 0.141, h, h + 0.109, new M(0x9a846d));
   }
-  for (let h of [3.739, 6.791, 9.785, 12.659]) {
-    residence.slab(0, 15.81, -0.025, 0.117, h, h + 0.137, new M(0x9f968b));
-  }
-  let c = 15.676;
-  hall.slab(c - 2.854, c + 2.854, -0.074, 0.118, 0.499, 3.61, new M(0x313736));
-  for (let i = -2; i <= 2; i++) {
-    let a = c + i * 1.044;
-    hall.flat(a - 0.477, a + 0.477, 0.128, 0.839, 3.471, new M(0x93a8a6, -6));
-  }
-  hall.slab(c - 3.16, c + 3.15, -0.081, 1.531, 3.426, 3.614, new M(0xb2a99b));
-  hall.slab(c - 3.16, c + 3.15, 1.484, 1.578, 3.412, 3.594, new M(0x615647));
-  for (let j = 0; j < 5; j++) {
-    hall.slab(c - 2.943, c + 2.943, j * 0.293, (j + 1) * 0.293, 0.13, 0.93 - j * 0.158, tile('bed', 3, 0xbcb2a3));
-  }
-  for (let x of [c - 2.79, c + 2.79]) {
-    rod(hall.at(x, 0.086, 1.812), hall.at(x, 1.456, 1.169), 0.024, new M(0x494948), 5);
-    hall.wallEdge(x, 1.456, 0.123, 1.177, 0.022, new M(0x494948), 5);
-  }
-  for (let j = 0; j < 3; j++) {
-    flag(hall.at(c + (j - 1) * 1.91, 0.021, 4.024), j);
-  }
+  bays(hall,19.93,.109,9.18,brick);
+  bays(south,24.22,.109,9.18,brick);
+  B(120.12,98.26,.071,128.71,103.432,.147,tile('sidewalk',2.1,0xdbd3ca));
   B(120.025, 84.515, 0.115, 128.711, 90.434, 0.147, tile('sidewalk', 2.1, 0xdbd3ca));
   B(118.65, 71.5, 0.126, 128.711, 75.507, 0.145, tile('road', 4.7, 0xb4b1aa));
-  for (let y of [77.46, 78.43, 79.4, 80.37, 93.77, 94.71, 95.68, 96.675, 97.62]) {
-    housesPlace(Clipped, new V(121.119, y, 0.133), 1.571, 1.17, 1.363);
+  // Leave the breaks in front of all three walks. The dark soil edge
+  // and grouped shrubs sit inside the original strip.
+  const mulch=new M(0x533f2b), lip=new M(0xa0907a);
+  for (const [a,b,plants] of [
+    [77.019,80.926,[[77.516,Clipped,1.08,1.09],[78.708,Box,.97,.78],[79.502,Hosta,.74,.59],[80.311,Hydrangea,1.104,.97]]],
+    [93.244,97.931,[[93.761,Spirea,.986,1.08],[94.309,Sedge,.816,.656],[94.967,Hydrangea,1.21,1.29],[95.843,Box,.943,.907],[96.431,Hosta,.879,.633],[97.284,Spirea,.963,.913]]],
+    [104.186,107.024,[[104.686,Box,.89,.85],[105.606,Hydrangea,1.01,1.244],[106.583,Spirea,.816,.903]]],
+  ]){
+    B(120.529,a,.115,121.713,b,.193,mulch);
+    B(121.676,a,.131,121.759,b,.229,lip);
+    for(const [y,k,w,h] of plants)
+      housesPlace(k,new V(k===Hosta?121.315:k===Sedge?121.412:k===Box?120.916:k===Spirea?121.196:121.013,y,.193),y*.7,w,h);
   }
 }
 
@@ -150,13 +144,14 @@ export function chapel() {
 
 export function lofts() {
   let ashlar = tile('grit', 2.4, 0xf4e7cd);
-  B(107.88, -73.24, 0.118, 122.91, -62.28, 10.34, duplicate(ashlar));
+  B(107.88, -73.24, 0.118, 122.91, -62.918, 10.34, duplicate(ashlar));
   B(108.76, -74.41, 0.118, 113.12, -73.13, 10.27, duplicate(ashlar));
-  B(122.78, -72.23, 0.127, 123.61, -63.16, 10.23, duplicate(ashlar));
+  B(122.78, -72.23, 0.127, 122.973, -63.16, 10.23, duplicate(ashlar));
   B(107.79, -73.294, 10.265, 123.138, -62.174, 10.41, new M(0x393833));
   B(122.97, -72.34, 10.16, 123.695, -63.031, 10.358, new M(0x4f4a40));
   let front = new housesWall(new V(123.61, -72.23, 0), Y.clone()),
     north = new housesWall(new V(122.91, -62.28, 0), X.scale(-1));
+  front.openings=[];north.openings=[];
   for (let i = 0; i < 4; i++) {
     let c = 1.176 + i * 2.228;
     for (let j = 0; j < 3; j++) {
@@ -166,8 +161,14 @@ export function lofts() {
       light(north, 2.237 + i * 3.377, 0, z + 0.379, 1.314, 1.953, 0x494844, true);
     }
   }
-  for (let h = 0.978; h < 10.29; h += 0.611) {
-    front.flat(0, 9.07, 0.002, h, h + 0.016, new M(0x867968));
+  bays(front,9.07,.127,10.23,ashlar);
+  bays(north,15.03,.118,10.34,ashlar);
+  for (let h of [3.471,6.58,9.733]) {
+    front.slab(-.026,9.096,-.054,.096,h,h+.063,new M(0x867968));
+  }
+  for(const x of [3.404,5.632]){
+    for(const sign of [-1,1])front.slab(x+.082*sign-.021,x+.082*sign+.021,.122,.206,1.594,2.042,new M(0x958877,.55));
+    front.slab(x-.61,x+.61,.084,.145,.691,.854,new M(0x383634,.23));
   }
   front.slab(2.217, 6.893, -0.061, 1.332, 3.414, 3.578, new M(0x414037));
   for (let j = 0; j < 4; j++) {
@@ -180,16 +181,16 @@ export function outer() {
   group('Spadina / west approach');
   face(new V(73.23, 54.5, 0.133), X.scale(128.711 - 73.23), Y.scale(81.86), new M(0x475831, -0.693));
   face(new V(100.18, -88, 0.133), X.scale(128.711 - 100.18), Y.scale(33.5), new M(0x495833, -0.693));
-  neighbour(606, 50.54, 56.897, 123.52, 101.77, 7.49, true);
-  neighbour(608, 60.637, 67.672, 122.51, 93.08, 8.76, true);
+  neighbour(606, ...westHouses[606], true);
+  neighbour(608, ...westHouses[608], true);
   B(95.54, 58.678, 0.091, 110.148, 60.697, 8.2, tile('wine', 3.1, 0xd3c9be));
   institute();
   chapel();
-  neighbour(580, -60.907, -54.551, 123.118, 103.82, 9.36, true);
+  neighbour(580, ...westHouses[580], true);
   lofts();
-  neighbour(574, -83.529, -77.621, 121.92, 102.89, 9.71, true);
-  neighbour(572, -89.381, -83.529, 121.92, 102.84, 9.71, true);
+  neighbour(574, ...westHouses[574], true);
+  neighbour(572, ...westHouses[572], true);
   B(109.67, -91.263, 0.103, 118.164, -76.197, 8.635, tile('terracotta', 3.1, 0xdfd1c4));
-  neighbour(570, -98.654, -91.536, 125.12, 107.47, 9.4, true);
-  neighbour(568, -106.813, -99.197, 122.88, 110.4, 10.77, true);
+  neighbour(570, ...westHouses[570], true);
+  neighbour(568, ...westHouses[568], true);
 }

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UofT Campus 3D · 同机位画面对比</title>
+<style>
+:root{color-scheme:dark;--ink:#f3f2eb;--muted:#aab5bd;--sky:#a2e3ef;--gap:clamp(12px,2.7vw,52px)}
+*{box-sizing:border-box}
+body{margin:0;background:#10161a;color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+button,input,select{font:inherit;color:inherit;cursor:pointer}button,select{padding:.4em .85em;border:1px solid #485158;border-radius:6px;background:#202a31}
+a{color:var(--sky);text-decoration:none}
+a:hover{text-decoration:underline}
+button:hover,select:hover,button[aria-pressed=true]{background:#315462;border-color:var(--sky)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ceab78;outline-offset:3px}
+main{max-width:1840px;margin:auto;padding:20px var(--gap)}
+header,nav,article,footer,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #3a4247;padding-bottom:14px}
+header strong{font-size:17px;font-weight:650;letter-spacing:.02em}
+header small{font-size:12px;letter-spacing:.13em;color:var(--sky);margin-right:14px}
+article{justify-content:space-between;padding:12px 0 10px}
+h1{font-weight:590;font-size:clamp(18px,1.8vw,29px);margin:0;line-height:1.4}
+#order{font-variant-numeric:tabular-nums;color:var(--sky);min-width:66px;text-align:center}
+#view{position:relative;width:min(100%,calc((100svh - 300px)*1.812));min-width:min(100%,650px);margin:auto;isolation:isolate;background:#18212a;border-radius:7px;overflow:hidden;--part:50%;aspect-ratio:1694/935;box-shadow:0 8px 24px #0003}
+#view img{display:block;position:absolute;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#newer{clip-path:inset(0 0 0 var(--part))}
+#divide{position:absolute;left:var(--part);top:0;height:100%;width:2px;background:#fffc;box-shadow:0 0 8px #111b;pointer-events:none;transform:translateX(-1px)}
+#divide:after{content:'↔';font:26px/46px system-ui;background:#fcfaf6;position:absolute;top:50%;left:0;color:#13252f;border-radius:50%;width:46px;text-align:center;box-shadow:0 3px 12px #1118;transform:translate(-50%,-50%)}
+#split{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:none}
+#view:focus-within{outline:2px solid var(--sky)}
+figcaption span{position:absolute;bottom:14px;padding:3px 10px;background:#0b1018dc;border-radius:4px;color:#faf9f1;font-size:13px;pointer-events:none}
+#oldTag{left:14px}#newTag{right:14px}
+#view.solo #divide,#view.solo #split{display:none}
+.controls{justify-content:center;padding:13px 0 9px;font-size:14px}
+.controls a{font-size:13px;margin:0 10px}
+aside,footer{color:var(--muted);font-size:13px}
+aside{text-align:center;font-variant-numeric:tabular-nums}
+#offset{color:#ffc67e}
+footer{justify-content:space-between;border-top:1px solid #3a4247;margin-top:16px;padding:13px 0}
+#stop{max-width:min(365px,68vw)}
+@media(max-width:800px){header small{display:block}article{align-items:flex-start}nav{gap:6px}#view{width:100%}main{padding-top:10px}footer{gap:4px}#stop{max-width:55vw}.controls{gap:5px}.controls a{margin:0}}
+</style>
+<main>
+<header>
+<strong><small>UOFT CAMPUS 3D　/　9.0</small>同机位画面对比</strong>
+<nav>
+<select id="zone" aria-label="选择街区"><option value="">两个街区</option><option value="Campus">校园</option><option value="Chinatown">唐人街</option></select>
+<select id="time" aria-label="选择光照"><option value="">全部时段</option><option value="0">日间</option><option value="1">斜阳</option><option value="2">入夜</option></select>
+<select id="stop" aria-label="选择地点"></select>
+</nav>
+</header>
+<article>
+<div><h1 id="title"></h1></div>
+<nav><button id="prev" aria-label="上一组">←</button><span id="order"></span><button id="next" aria-label="下一组">→</button></nav>
+</article>
+<figure id="view">
+<img id="older" alt="优化前">
+<img id="newer" alt="本次交付">
+<figcaption><span id="oldTag">优化前</span><span id="newTag">本次交付</span></figcaption>
+<div id="divide"></div>
+<input type="range" min="0" max="100" step=".1" value="50" id="split" aria-label="拖动对比两张原图">
+</figure>
+<div class="controls">
+<a id="source" target="_blank">原图 ↗</a>
+<button id="old">优化前</button><button id="both" aria-pressed="true">拖动对比</button><button id="final">本次交付</button>
+<a id="current" target="_blank">新图 ↗</a>
+</div>
+<aside><div id="pose"></div><div id="offset"></div></aside>
+<footer>
+<span>左右拖动分界线，或用 A、D 切换机位。车辆、树叶与光线随运行而变化。</span>
+<nav><a id="launch" target="_blank">打开游戏机位</a><a href="survey.html">全站图册</a><a href="../../docs/acceptance.md">验收记录</a><a href="pairs.json">原始机位与差值</a></nav>
+</footer>
+</main>
+<script>
+const list=/*poses*/[];
+const by=id=>document.getElementById(id);
+const period=['日间','斜阳','入夜'];
+const menu=by('stop');
+let pool=[],pos=0,mode='both';
+function controls(key){
+ mode=key;
+ const p=mode==='old'?100:mode==='final'?0:+by('split').value;
+ by('view').classList.toggle('solo',key!=='both');
+ by('view').style.setProperty('--part',p+'%');
+ by('oldTag').hidden=p<15;
+ by('newTag').hidden=p>85;
+ for(const k of ['old','both','final'])by(k).setAttribute('aria-pressed',String(k===mode));
+}
+function draw(i){
+ pos=(i+pool.length)%pool.length;
+ const p=pool[pos];
+ menu.selectedIndex=pos;
+ by('order').textContent=String(pos+1).padStart(2,'0')+' / '+pool.length;
+ by('title').textContent=(p.zone==='Campus'?'校园':'唐人街')+'　M'+p.stop+'　'+p.title;
+ by('older').src=by('source').href=p.before;
+ by('newer').src=by('current').href=p.after;
+ by('view').style.aspectRatio=p.w+'/'+p.h;
+ by('launch').href='../../UofT%20Campus%203D.html?'+p.query;
+ by('pose').textContent=[period[p.period],p.backend,p.w+' × '+p.h,'位置 ('+p.x+', '+p.y+', '+p.z+') m','朝向 '+p.yaw+'°','俯仰 '+p.tilt+'°',p.fixed?'两张实测机位一致':'同一选站参数'].join('　·　');
+ by('offset').textContent=p.fixed?'':'实测机位有偏移，依次为 X、Y、眼高、朝向、俯仰　'+p.delta.join(' / ');
+ history.replaceState(null,'','#'+p.id);
+}
+function filter(){
+ const id=Number(location.hash.slice(1))||48;
+ pool=list.filter(p=>(!by('zone').value||p.zone===by('zone').value)&&(by('time').value===''||String(p.period)===by('time').value));
+ menu.replaceChildren(...pool.map(p=>new Option('M'+p.stop+'　'+p.title+' · '+period[p.period],p.id)));
+ draw(Math.max(0,pool.findIndex(p=>p.id===id)));
+}
+by('prev').onclick=()=>draw(pos-1);
+by('next').onclick=()=>draw(pos+1);
+by('zone').onchange=by('time').onchange=filter;
+menu.onchange=()=>draw(menu.selectedIndex);
+by('split').oninput=()=>controls('both');
+for(const k of ['old','both','final'])by(k).onclick=()=>controls(k);
+onkeydown=e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==='SELECT')return;
+ if(e.code==='KeyD'||e.code==='KeyA')draw(pos+(e.code==='KeyD'?1:-1));
+};
+filter();
+</script>
+</html>

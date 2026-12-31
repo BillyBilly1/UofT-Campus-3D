@@ -1,3 +1,5 @@
+import {facades} from './wall-sections.js';
+import {indexBarriers,collides} from '../barriers.js';
 import { westOffset, gridWidth, gridHeight } from './grid.js';
 import { lowerBound, resize } from '../../engine/geometry/math.js';
 import { danielsBank } from './heritage-levels.js';
@@ -32,6 +34,8 @@ export class Range {
 }
 
 export const bands = [];
+const trunks=[];
+export const onTrunk=(x,y)=>trunks.length>0&&collides(x,y,trunks);
 export const authored = 255;
 export let finalized = false;
 
@@ -77,6 +81,25 @@ export function load(path, game = false) {
         invalidData('Bad path range');
       }
       row.push(r);
+    }
+  }
+  trunks.length=0;
+  facades.clear();
+  if(!source.done) {
+    if(source.text(4)!=='BARK')invalidData('Unexpected path extension');
+    const n=source.u32();
+    if(source.data.byteLength-source.i<16*n)invalidData('Invalid tree count');
+    for(let i=0;i<n;i++) {
+      const [left,right,bottom,top]=source.floats(4);
+      if(!(left<right&&bottom<top&&right-left<1&&top-bottom<1))invalidData('Invalid tree bounds');
+      trunks.push({left,right,bottom,top});
+    }
+    indexBarriers(trunks,trunks.length);
+    if(!source.done) {
+      if(source.text(4)!=='FACE')invalidData('Unexpected wall section');
+      const count=source.u32();
+      if(source.data.byteLength-source.i!==20*count)invalidData('Invalid wall section count');
+      for(let j=0;j<count;j++)facades.add(...source.floats(5));
     }
   }
 }

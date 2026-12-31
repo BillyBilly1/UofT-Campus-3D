@@ -1,3 +1,4 @@
+import { fieldHouse, northPanels, loadingCourt, cup, harbordService } from './athletics-arcades.js';
 // Warren Stevens Building. The main volume, Spadina projection and low
 // canopy have separate survey IDs. The red sheet turns over the edge
 // between the first two. Window stations on the service sides, concrete
@@ -165,7 +166,7 @@ function louvers(f, a, b, z, h, d) {
 }
 
 // Projection 138818 is a single continuous sloping red return at the top.
-// Spadina has deep horizontal intake slots and one double-height glazed bay.
+// On Spadina the louvred slots stop at a double-height recess with yellow nosings.
 export function athleticsWest(f, id, i, z, h) {
   const w = f.width;
   if (f.n.x > 0.92) return; // Attached edge against the main building.
@@ -187,7 +188,7 @@ export function athleticsWest(f, id, i, z, h) {
       spadinaEntry(f, 15.944, a, pour);
     } else pour(f, cursor, a, z, 9.527);
     if (j === 3) {
-      gallery(f, a, b, 0.217, 9.527, -0.844, 2.237, 'lobby');
+      loadingCourt(f, a, b, 9.527, pour);
       pour(f, a, b, z, 0.217);
       f.ledge(a, b, 4.537, 4.976, -0.875, 0.021, wine);
       f.ledge(a, b, 4.488, 4.538, -0.901, 0.046, oxide);
@@ -196,14 +197,14 @@ export function athleticsWest(f, id, i, z, h) {
       if (j !== 0) pour(f, a, b, z, 0.269);
       if (j === 2) {
         pour(f, a, b, 0.269, 6.486);
-        pennant(f, (a + b) / 2, 0.523, 0.063, b - a - 0.91, 2.567, false);
+        northPanels(f, a, b);
       } else {
         const end = j === 0 ? 15.944 : b;
         if (j === 0) {
           pour(f, a, end, z, 0.269);
           pour(f, end, b, 3.131, 6.486, 0, -3.367);
         }
-        gallery(f, a, end, 0.269, 3.887, -1.43, j === 0 ? 1.721 : 1.989, 'pool');
+        fieldHouse(f, a, end, j === 1, pour);
         pour(f, a, end, 3.887, 6.486);
         f.ledge(a, end, 3.851, 3.902, -1.526, 0.086, zinc);
       }
@@ -264,8 +265,7 @@ function northLobby(f, z, h) {
   gallery(f, 1.944, 8.716, 0.178, h, -0.614, 6.072, 'harbord', c);
   cafe(f, 8.716, 13.748, h);
   pour(f, 13.748, 16.114, z, h);
-  gallery(f, 16.114, 29.576, 0.391, h, -0.095, 3.967, 'office');
-  pour(f, 16.114, 29.576, z, 0.391);
+  cup(f, 16.114, 29.576, h);
   for (const [l, r] of [
     [29.576, 32.667],
     [43.529, 46.624],
@@ -277,8 +277,7 @@ function northLobby(f, z, h) {
     [32.667, 43.529],
     [46.624, 57.783],
   ]) {
-    pour(f, a, b, z, 0.663);
-    gallery(f, a, b, 0.663, h, -0.529, 3.841, 'pool');
+    harbordService(f, a, b, h, a > 45, pour);
   }
 }
 

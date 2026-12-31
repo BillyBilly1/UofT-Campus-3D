@@ -133,5 +133,6 @@ export function sidewalkDetails() {
   for(const x of [31.6,42.8])station(x,1.58,1.341,1);
   for(const x of [101.1,124.6])station(x,-12.64,1.212,-1);
   station(177.832,1.793,1.513,1);
+  station(52.829,-12.786,1.496,-1);
   servicePlate();
 }

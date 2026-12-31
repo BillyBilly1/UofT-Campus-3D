@@ -76,7 +76,19 @@ export function grounds() {
       let wall = outer.add(X.scale(side * 23));
       wall.z = 0.088;
       if (j) {
-        quad(verge.clone(), rear.clone(), wall.clone(), outer.clone(), new M(0x556534, -0.693));
+        // The surveyed Russell mouth crosses the west outer bank.
+        // Intersect the shoulder with both returns, preserving its slope.
+        const lawn=new M(0x556534,-.693);
+        if(side>0||Math.min(verge.y,outer.y)>=-182.92||Math.max(verge.y,outer.y)<=-192.73){
+          quad(verge.clone(),rear.clone(),wall.clone(),outer.clone(),lawn);
+        }else for(const [y,k] of [[-182.92,1],[-192.73,-1]]){
+          const left=(verge.y-y)*k>=0,right=(outer.y-y)*k>=0;
+          if(!left&&!right)continue;
+          const t=(y-verge.y)/(outer.y-verge.y);
+          const a=verge.add(outer.sub(verge).scale(t)),b=rear.add(wall.sub(rear).scale(t));
+          if(left)quad(verge.clone(),rear.clone(),b,a,lawn);
+          else quad(a,b,wall.clone(),outer.clone(),lawn);
+        }
       }
       verge = outer;
       rear = wall;

@@ -1,3 +1,10 @@
+import { downtownTrees } from '../downtown/index.js';
+import {corridorTrees} from '../../spadina/corridor.js';
+import { edgeTrees as sideGardens } from '../spadina-north/edges.js';
+import { edgeTrees as railGardens } from '../dupont/extension.js';
+import { sideTrees } from '../landscape/annex-verges.js';
+import { annexTrees } from '../spadina-north/index.js';
+import { dupontTrees } from '../dupont/index.js';
 import { beginFittings } from '../buildings/quad/core/fittings.js';
 import { surveyedInstances } from '../buildings/quad/index.js';
 import {yongeTrees} from '../streets/yonge/road.js';
@@ -93,6 +100,13 @@ export function generateCity(observe) {
   medicalTrees(mesh.grove);
   yongeTrees(mesh.grove);
   surveyedInstances(mesh.grove);
+  annexTrees(mesh.grove);
+  dupontTrees(mesh.grove);
+  sideGardens(mesh.grove);
+  railGardens(mesh.grove);
+  sideTrees(mesh.grove);
+  corridorTrees(mesh.grove);
+  downtownTrees(mesh.grove);
   mesh.prototypes = [...mesh.grove.high, ...mesh.grove.low, ...farCanopy(mesh.grove)];
   mesh.placements = mesh.grove.placements.map((t) => [
     t.origin.x,

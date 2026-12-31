@@ -116,7 +116,8 @@ export function campusFrontage(){
     inscription('VARSITY',-.182,-.03,.481,.367,.071,white);
     inscription('CENTRE',-.183,-.029,.334,.369,.083,blue);
   });
-  for(const [a,b] of [[590.4,613.8],[669.81,672.158]]){
+  // Stop the fence on the Varsity side of the Devonshire sidewalk.
+  for(const [a,b] of [[591.84,613.8],[669.81,672.158]]){
     const n=Math.ceil((b-a)/2);
     for(let i=0;i<=n;i++) {
       const x=a+(b-a)*i/n;

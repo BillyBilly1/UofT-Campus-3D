@@ -1,3 +1,4 @@
+import { wetmoreLounge } from './wetmore-lounge.js';
 import { group, M, block } from '../../../engine/geometry/context.js';
 import { Wall, place, Dice, hedge, rosette } from './design.js';
 import { tile, B, rod, quad, face, PI, white, cream } from '../core/geometry.js';
@@ -18,6 +19,10 @@ export function wetmoreDoor() {
   f.part(298.527, 298.817, -0.078, 2.966, 1.703, 4.436, tile('grit', 2.33, 0xbab0a0));
   place(new V(298.792, 32.161, 0), Y.clone(), () => {
     timber(new Wall(0, 1), 1.245, 1.732, 1.036, -0.073, 2);
+    // Reader on the landing jamb, clear of both timber door lights.
+    B(.052,-.108,2.796,.188,.048,3.097,new M(0x444344,.42));
+    B(.063,-.129,2.846,.174,-.101,3.041,new M(0x242d35,.35));
+    B(.079,-.136,2.986,.151,-.122,2.998,new M(0xbada9d,.34));
   });
   f.text('300 HURON ST', 300.786, -0.152, 4.733, 3.019, 0.316, 0.031, new M(0x2e2928));
   place(new V(303.084, 32.055, 0), Y.clone(), () => {
@@ -83,14 +88,7 @@ export function tower() {
   iveyBands(f, 275.145, 280.981, 4, 3, 4.093, 13.753, false);
   f.part(280.729, 281.023, -3.095, 0.389, 0.14, 13.8, duplicate(brick));
   let front = new Wall(22.329, 1);
-  front.part(281.942, 294.072, 0.039, 0.681, 0.139, 3.098, duplicate(brick));
-  front.bond(282.241, 294.042, 0.178, 3.171, -0.021, 0x875142, 0.206, 0.074);
-  for (let j = 0; j < 4; j++) {
-    let x = 282.297 + j * 2.938;
-    front.col(x, -0.136, 0.181, 3.327, 0.231, 0.746, trim, 2);
-    front.part(x + 0.119, x + 2.743, -0.056, 0.013, 0.577, 3.115, new M(0x353130));
-    front.glass(x + 0.215, x + 2.648, -0.071, 0.616, 3.113, 2, 0.058, 0x3a3534);
-  }
+  wetmoreLounge(front, trim);
   iveyBands(front, 282.112, 294.13, 7, 3, 3.091, 13.89, true);
   place(new V(294.16, 22.421, 0), Y.clone(), () => {
     let f = new Wall(0, 1);

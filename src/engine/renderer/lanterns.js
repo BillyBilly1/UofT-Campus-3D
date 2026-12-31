@@ -1,3 +1,4 @@
+import { checkLightGrid, probeBytes } from '../geometry/light-pages.js';
 // A sparse, world-locked irradiance volume carries local light from every
 // luminaire. Near the viewer a few real lights add highlights and a moving
 // shadow. Their contribution fades *before* selection changes at the edge.
@@ -21,22 +22,13 @@ function atlas(index, bricks, bounds, side) {
   };
 }
 export function readLightField(buffer) {
-  const [x, y, w, h, side, depth, cols, count] = new Int32Array(buffer, 0, gridWords);
-  if (
-    !(
-      w > 0 &&
-      h > 0 &&
-      cols > 0 &&
-      cols * cols > count &&
-      depth === levels &&
-      side === samples * cols &&
-      side <= 2048 &&
-      4 * (gridWords + w * h + side * side * depth * 2) === buffer.byteLength
-    )
-  )
-    throw Error('灯光分块不完整');
-  const tiles = new T.DataTexture(new Uint8Array(buffer, 4 * gridWords, w * h * 4), w, h);
-  const bricks = new T.Data3DTexture(new Uint8Array(buffer, 4 * (gridWords + w * h)), side, side, levels * 2);
+  const grid = checkLightGrid(buffer);
+  const { x,y,w,h,side } = grid;
+  const probes = probeBytes(buffer, grid);
+  const pages = new Uint8Array(buffer, 4 * gridWords, w * h * 4);
+  // Drop the incoming bitset and packed probes once the full atlas exists.
+  const tiles = new T.DataTexture(grid.sparse ? pages.slice() : pages, w, h);
+  const bricks = new T.Data3DTexture(probes, side, side, levels * 2);
   return atlas(tiles, bricks, new T.Vector4(x, y, w, h), side);
 }
 export class Lanterns {
